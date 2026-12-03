@@ -24,6 +24,7 @@ final class Configurar extends AbstractCommand
 {
     use ComModelosDoJoomla;
     use ConfigurarAgenda;
+    use ConfigurarBlocos;
     use ConfigurarConecta;
     use ConfigurarListas;
     use ConfigurarMenus;
@@ -80,6 +81,7 @@ final class Configurar extends AbstractCommand
         $this->criarItemEntrar();
         $this->configurarNoticias();
         $this->configurarConecta();
+        $this->configurarBlocos();
         $this->definirAgendaComoInicial();
         $this->criarTarefaDasRealizadas();
         $this->definirTemaPadrao();
