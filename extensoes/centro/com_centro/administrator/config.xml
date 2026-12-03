@@ -14,7 +14,8 @@
             <option value="6">Sábado</option>
             <option value="7">Domingo</option>
         </field>
-        <field name="tipo_solicitacao_padrao" type="number" min="0" filter="integer" default=""
+        <field name="tipo_solicitacao_padrao" type="listacentro" lista="TiposSolicitacao" filter="integer" default=""
+            addfieldprefix="Firjan\Component\Centro\Administrator\Field"
             label="Tipo de solicitação dos pedidos do site"
             description="Valor padrão; a administração pode trocar no registro."/>
         <field name="email_setor" type="email" validate="email" default="" label="E-mail do setor"

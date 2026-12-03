@@ -8,7 +8,7 @@ Este arquivo nasce do modelo `BrunoLXavier/padrao-projetos`. As seções marcada
 
 `[PROJETO]` Site interno do Centro de Tecnologia da Firjan SENAI SESI, no Parque Tecnológico da Universidade Federal do Rio de Janeiro (UFRJ), em Joomla 6.2. Para os colaboradores do prédio: agenda de visitas e eventos, notícias, a newsletter mensal Conecta News e a apresentação da unidade. A administração da unidade publica e gerencia tudo pelo painel do Joomla. Interface só em português do Brasil; o componente de achados traz também inglês e espanhol, porque será reaproveitado no Prometheus-Joomla (ADR 0003).
 
-Comece pela especificação `docs/especificacoes/2026-12-03-site-centro-tecnologia-design.md`, aprovada pelo Bruno em 03/12/2026, e pelos mockups em `docs/especificacoes/mockups/`. Estado: especificação e mockups aprovados; plano do protótipo local aprovado em `docs/planos/2026-12-03-prototipo-local.md`; tarefa 1 (ambiente local) feita; tarefa 2 (pacote do site e `centro:configurar`) feita; tarefa 2b (idioma pt-BR, PEN-005) feita; próximo passo, a tarefa 3. Requisitos com ID em `docs/requisitos/requisitos.md`.
+Comece pela especificação `docs/especificacoes/2026-12-03-site-centro-tecnologia-design.md`, aprovada pelo Bruno em 03/12/2026, e pelos mockups em `docs/especificacoes/mockups/`. Estado: especificação e mockups aprovados; plano do protótipo local aprovado em `docs/planos/2026-12-03-prototipo-local.md`; tarefa 1 (ambiente local) feita; tarefa 2 (pacote do site e `centro:configurar`) feita; tarefa 2b (idioma pt-BR, PEN-005) feita; tarefa 3 (listas de opções e sugestões) feita, com os testes dela pendentes da verificação do Bruno; próximo passo, a tarefa 4. Requisitos com ID em `docs/requisitos/requisitos.md`.
 
 Regra de merge: a (b), padrão do modelo (seção 10).
 
@@ -169,6 +169,11 @@ Ao fim de cada mudança, registre aqui uma linha com o aprendizado durável (com
 - Idioma pt-BR: o pacote oficial mais novo da série 6 é o 6.0.3.1 (vale de 6.0 a 6.4; textos criados depois da 6.0.3 podem sair em inglês). O `downloads.joomla.org` recusa o `Invoke-WebRequest` com 403; o `atualizar.ps1` baixa com `curl.exe`. Versão nova: troque nome, URL e SHA-256 no script pelos de `update.joomla.org/language/details6/pt-BR_details.xml`.
 - Os textos de componente ficam em `administrator/language/pt-BR/` dentro do próprio componente (`<folder>language</folder>` no manifesto): `COM_X` em `.sys.ini` e `.ini`, e `COM_X_CONFIGURATION` (título da tela de opções) no `.ini`.
 - `phpstan.neon` carrega as constantes `JPATH_*` de `/joomla/includes/defines.php` por `ferramentas/phpstan-constantes.php`.
+- Tabelas novas: o arquivo vai em `sql/install.mysql.sql` e numa versão nova de `sql/updates/mysql/<VERSAO>.sql`, os dois com `CREATE TABLE IF NOT EXISTS`. Componente sem linha em `#__schemas` (instalado antes de ter `<update>`) roda todos os arquivos de atualização a partir de 0.0.0.
+- Campo de formulário: o Joomla procura a classe `ucfirst(type) . 'Field'`, então `type="listacentro"` é `ListacentroField`. Fora do `com_centro` (perfil, artigos), o `plg_fields_centro` registra o prefixo do namespace; no XML, `addfieldprefix`.
+- Os casos de uso do `com_centro` saem de `CentroComponent::instancia()`, a composição do `services/provider.php`; serve também a plugins e ao console.
+- Campo personalizado gravado pelo `FieldModel` precisa de `required` nos dados; sem ele, o PHP avisa "Undefined property ... required".
+- No Git Bash, `docker compose cp` e `exec` com caminho do contêiner precisam de `MSYS_NO_PATHCONV=1`; o `atualizar.ps1` com saída num arquivo roda por `cmd /c "powershell -File ... > arquivo 2>&1"` (o `*>` do PowerShell transforma o aviso do Docker em erro).
 
 ## 16. Nunca
 

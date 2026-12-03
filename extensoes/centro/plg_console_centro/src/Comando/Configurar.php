@@ -23,6 +23,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 final class Configurar extends AbstractCommand
 {
     use ComModelosDoJoomla;
+    use ConfigurarListas;
 
     /** @var string */
     protected static $defaultName = 'centro:configurar';
@@ -55,7 +56,9 @@ final class Configurar extends AbstractCommand
 
     protected function configure(): void
     {
-        $this->setDescription('Cria ou atualiza grupos, categorias, fluxo de pautas e configuração do site.');
+        $this->setDescription(
+            'Cria ou atualiza grupos, categorias, fluxo de pautas, listas, campos e configuração do site.'
+        );
     }
 
     protected function doExecute(InputInterface $input, OutputInterface $output): int
@@ -67,6 +70,7 @@ final class Configurar extends AbstractCommand
         $this->ajustarConfiguracaoGlobal($output);
         $this->definirIdiomaPadrao();
         $this->preencherOpcoesDoSite();
+        $this->configurarListas();
         (new SymfonyStyle($input, $output))->success('Site configurado.');
 
         return 0;

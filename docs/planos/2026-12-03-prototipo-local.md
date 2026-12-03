@@ -146,11 +146,11 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 - Conteúdo inicial pelo `centro:configurar`: salas Sala do Conselho (5º andar), Sala Conecta (5º andar), Sala GRT e Inovateca; unidades Firjan Parque Tecnológico e Firjan Sede; objetivos "Visitar e conhecer a infraestrutura e as competências", "Reunião de projeto", "Reunião de prospecção" e "Workshop". As demais listas recebem opções fictícias pelo `centro:exemplo`.
 - Campos personalizados criados pelo `centro:configurar`: "Cargo" no perfil do usuário (`listacentro`, Cargos), "Setor" e "Liberado para divulgação interna" nos cases, "Motivo de não publicação" nos artigos de Notícias.
 
-- [ ] **Passo 1:** domínio e casos de uso; adaptador com o `DatabaseInterface`; contagem de usos soma `#__centro_visitas` e `#__fields_values` dos campos `listacentro`.
-- [ ] **Passo 2:** tela 11 conforme o mockup (seletor de lista, colunas Ordem, Nome, Complemento, Situação, Usos; ordenar por arrastar; excluir só com zero usos) e tela 21 (sugestões pendentes com as três ações).
-- [ ] **Passo 3:** `composer verificar`, `atualizar.ps1`.
-- [ ] **Passo 4: verificação do Bruno.** Criar a sala "Auditório (térreo)" e vê-la no campo de sala da visita, sem mudar código; desativar a Sala GRT: some do formulário novo, continua na visita antiga e na tela com "Usos 1"; o botão excluir não aparece para opção usada.
-- [ ] **Passo 5:** commit e PR.
+- [x] **Passo 1:** domínio e casos de uso; adaptador com o `DatabaseInterface`; contagem de usos soma os `#__fields_values` dos campos `listacentro` (as visitas entram na contagem na tarefa 4, que cria a tabela). Cada sugestão guarda a visita de origem (`visita_id`); criar opção ou associar grava a opção em `#__centro_visitas.organizacao_id` ou `objetivo_id`.
+- [x] **Passo 2:** tela 11 conforme o mockup (seletor de lista, colunas Ordem, Nome, Complemento, Situação, Usos; ordenar por arrastar; excluir só com zero usos) e tela 21 (sugestões pendentes com as três ações).
+- [x] **Passo 3:** `composer verificar`, `atualizar.ps1`.
+- [ ] **Passo 4: verificação do Bruno.** O campo de sala da visita só nasce na tarefa 4; aqui a prova usa o campo "Cargo" do perfil. Em Agenda de visitas › Listas de opções, criar a sala "Auditório" com complemento "térreo" e vê-la na lista, sem mudar código; criar o cargo "Pesquisador visitante", escolhê-lo no próprio perfil (Usuários › editar a conta › aba Campos) e ver "Usos 1" na lista de cargos, sem o botão Excluir; desativar esse cargo: some do campo Cargo de uma conta nova e continua na própria conta, marcado "(inativa)".
+- [x] **Passo 5:** commit e PR (PR #6, mesclado com o ok do Bruno; o passo 4 foi conferido no painel com uma conta temporária autorizada por ele e continua pendente da verificação dele, que libera os testes).
 
 **Testes (depois do ok):**
 - `RN-02: opção com usos não pode ser excluída` (`podeSerExcluida(1)` é falso; `podeSerExcluida(0)` é verdadeiro).
@@ -175,7 +175,7 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 - `MudarEstadoDeVisitas::executar(list<int> $ids, EstadoVisita $destino, ?int $motivoId): RelatorioDoLote` (quantas mudaram, quais não puderam e por quê).
 
 - [ ] **Passo 1:** domínio e casos de uso, sem Joomla.
-- [ ] **Passo 2:** tabela com `data DATE`, `inicio TIME`, `fim TIME`, chaves das listas, `*_texto` para "Não está na lista", `estado`, `motivo_id`, `origem`, `registrado_por`, `observacoes`, `aberta_em` (nula até alguém abrir), índices `(data, sala_id)` e `(estado)`. Antes, consultar `supabase:supabase-postgres-best-practices` para tipos e índices (vale para MariaDB no que for genérico).
+- [ ] **Passo 2:** tabela com `data DATE`, `inicio TIME`, `fim TIME`, chaves das listas (`organizacao_id` e `objetivo_id` com esses nomes, porque a tarefa 3 grava neles ao resolver uma sugestão), `*_texto` para "Não está na lista", `estado`, `motivo_id`, `origem`, `registrado_por`, `observacoes`, `aberta_em` (nula até alguém abrir), índices `(data, sala_id)` e `(estado)`. O `usos()` do `RepositorioDeOpcoesJoomla` passa a somar as visitas que apontam para a opção. Antes, consultar `supabase:supabase-postgres-best-practices` para tipos e índices (vale para MariaDB no que for genérico).
 - [ ] **Passo 3:** tela 9 conforme o mockup: filtros (período, sala, estado, origem, só com conflito, busca), lote aprovar, recusar e cancelar (motivo pedido numa janela), coluna de origem, linha em negrito enquanto `aberta_em` for nula, conflito destacado em cada linha envolvida. Tela 10: todos os campos de 6.1 e o aviso de conflito no topo; ao salvar com conflito, a tela volta com o aviso e o botão "Salvar mesmo assim".
 - [ ] **Passo 4:** `composer verificar`, `atualizar.ps1`; `centro:exemplo` cria 12 visitas fictícias na semana corrente, com dois conflitos (um entre aprovadas, um entre aprovada e solicitada).
 - [ ] **Passo 5: verificação do Bruno** (critério de aceite 3). Registrar uma visita na Sala do Conselho no horário de outra: ver o aviso, salvar mesmo assim, ver as duas linhas destacadas. Recusar sem motivo: a tela pede o motivo. Abrir um pedido novo: o destaque some.
