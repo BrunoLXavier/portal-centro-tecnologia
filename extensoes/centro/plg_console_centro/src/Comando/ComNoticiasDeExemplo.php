@@ -13,10 +13,13 @@ use RuntimeException;
 
 /**
  * Oito notícias fictícias publicadas pelo fluxo "Pautas", metade com foto desenhada (sem pessoas), para conferir
- * que notícias com e sem foto ficam alinhadas (critério 13).
+ * que notícias com e sem foto ficam alinhadas (critério 13), e duas edições da Conecta News: a do mês, publicada,
+ * e a do mês seguinte, aberta (tarefa 10).
  */
 trait ComNoticiasDeExemplo
 {
+    use ComEdicoesDeExemplo;
+
     private const PASTA_DAS_FOTOS = 'images/exemplo';
 
     /** Título, apelido da categoria, dias atrás e paleta da foto (null: sem foto). */
@@ -37,46 +40,76 @@ trait ComNoticiasDeExemplo
         if (!$modelo instanceof ArticleModel) {
             throw new RuntimeException('Modelo de artigos não encontrado.');
         }
-        $publicar = $this->idDaTransicao('Publicar');
         // Com o fluxo ligado, salvar artigo carrega o formulário, que no console precisa desta constante.
         if (!\defined('JPATH_COMPONENT')) {
             \define('JPATH_COMPONENT', JPATH_ADMINISTRATOR . '/components/com_content');
         }
-        foreach (self::NOTICIAS as $posicao => [$titulo, $categoria, $diasAtras, $paleta]) {
-            $foto = $paleta === null ? '' : $this->desenharFoto($posicao, $paleta);
-            $quando = Factory::getDate("-{$diasAtras} days 09:00")->toSql();
-            $modelo->setState($modelo->getName() . '.id', 0);
-            $dados = [
-                'id' => 0,
-                'title' => $titulo,
-                'catid' => $this->idDaCategoria($categoria),
-                'articletext' => '<p>Texto fictício para conferir a página da notícia no protótipo.</p>',
-                'note' => self::NOTA_DOS_ARTIGOS,
-                'language' => '*',
-                'created' => $quando,
-                'publish_up' => $quando,
-                'images' => $foto === '' ? [] : [
-                    'image_intro' => $foto, 'image_intro_alt' => 'Ilustração fictícia de laboratório',
-                    'image_fulltext' => $foto, 'image_fulltext_alt' => 'Ilustração fictícia de laboratório',
-                ],
-            ];
-            $salvou = $modelo->save($dados);
-            $id = (int) $modelo->getState('article.id');
-            if ($salvou && $foto !== '') {
-                // No console o plugin de campos não grava os valores do formulário: gravados aqui.
-                $this->gravarCampo('autorizacao-imagem', $id, 'sem-pessoas');
+        $edicoes = $this->criarEdicoesDeExemplo($modelo);
+        foreach (self::NOTICIAS as $posicao => $noticia) {
+            $id = $this->criarNoticia($modelo, $posicao, $noticia);
+            // A quinta notícia fica para a edição aberta; as mais antigas, sem edição.
+            $edicao = match (true) {
+                $posicao === 4 => $edicoes['aberta'],
+                $posicao < 6 => $edicoes['publicada'],
+                default => 0,
+            };
+            if ($edicao > 0) {
+                $this->gravarCampo('edicao-conecta', $id, (string) $edicao);
             }
-            if (!$salvou || !$modelo->executeTransition([$id], $publicar)) {
-                // Transição recusada costuma ser uma regra de publicação (RN-31): confira foto e autorização.
-                throw new RuntimeException("Falha ao criar a notícia \"{$titulo}\": " . $modelo->getError());
-            }
-            // No console, o plugin "Fluxo de trabalho - Publicação" não muda o estado depois da transição.
-            $this->aplicacao()->set('plgWorkflowPublishing.com_content.article', [$id]);
-            $ids = [$id];
-            $modelo->publish($ids, 1);
         }
 
         return count(self::NOTICIAS);
+    }
+
+    /** @param array{string, string, int, ?array{string, string}} $noticia */
+    private function criarNoticia(ArticleModel $modelo, int $posicao, array $noticia): int
+    {
+        [$titulo, $categoria, $diasAtras, $paleta] = $noticia;
+        $foto = $paleta === null ? '' : $this->desenharFoto($posicao, $paleta);
+        $alt = 'Ilustração fictícia de laboratório';
+        $id = $this->salvarArtigo($modelo, [
+            'title' => $titulo,
+            'catid' => $this->idDaCategoria($categoria),
+            'articletext' => '<p>Texto fictício para conferir a página da notícia no protótipo.</p>',
+            'publish_up' => Factory::getDate("-{$diasAtras} days 09:00")->toSql(),
+            'images' => $foto === '' ? [] : [
+                'image_intro' => $foto,
+                'image_intro_alt' => $alt,
+                'image_fulltext' => $foto,
+                'image_fulltext_alt' => $alt,
+            ],
+        ]);
+        if ($foto !== '') {
+            // No console o plugin de campos não grava os valores do formulário: gravados aqui.
+            $this->gravarCampo('autorizacao-imagem', $id, 'sem-pessoas');
+        }
+        if (!$modelo->executeTransition([$id], $this->idDaTransicao('Publicar'))) {
+            // Transição recusada costuma ser uma regra de publicação (RN-31): confira foto e autorização.
+            throw new RuntimeException("Falha ao publicar a notícia \"{$titulo}\": " . $modelo->getError());
+        }
+        $this->publicar($modelo, $id);
+
+        return $id;
+    }
+
+    /** @param array<string, mixed> $dados */
+    private function salvarArtigo(ArticleModel $modelo, array $dados): int
+    {
+        $modelo->setState($modelo->getName() . '.id', 0);
+        $dados += ['id' => 0, 'note' => self::NOTA_DOS_ARTIGOS, 'language' => '*', 'created' => $dados['publish_up']];
+        if (!$modelo->save($dados)) {
+            throw new RuntimeException("Falha ao criar \"{$dados['title']}\": " . $modelo->getError());
+        }
+
+        return (int) $modelo->getState('article.id');
+    }
+
+    /** No console, o plugin "Fluxo de trabalho - Publicação" não muda o estado depois da transição. */
+    private function publicar(ArticleModel $modelo, int $id): void
+    {
+        $this->aplicacao()->set('plgWorkflowPublishing.com_content.article', [$id]);
+        $ids = [$id];
+        $modelo->publish($ids, 1);
     }
 
     /**

@@ -7,13 +7,10 @@
 
 declare(strict_types=1);
 
-use Joomla\CMS\Factory;
+use Firjan\Component\Centro\Site\Helper\Noticia;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
-use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
-use Joomla\Component\Content\Site\Helper\RouteHelper;
-use Joomla\Database\DatabaseInterface;
 
 \defined('_JEXEC') or die;
 
@@ -21,22 +18,10 @@ use Joomla\Database\DatabaseInterface;
 
 $codigo = (int) $this->error->getCode();
 $naoEncontrada = $codigo === 404;
-$categoria = static function (string $caminho): string {
-    $banco = Factory::getContainer()->get(DatabaseInterface::class);
-    $consulta = $banco->getQuery(true)
-        ->select($banco->quoteName('id'))
-        ->from($banco->quoteName('#__categories'))
-        ->where($banco->quoteName('extension') . ' = ' . $banco->quote('com_content'))
-        ->where($banco->quoteName('path') . ' = :caminho')
-        ->bind(':caminho', $caminho);
-    $id = (int) $banco->setQuery($consulta)->loadResult();
-
-    return $id > 0 ? Route::_(RouteHelper::getCategoryRoute($id)) : Uri::root();
-};
 $caminhos = $naoEncontrada ? [
     'TPL_CENTRO_AGENDA' => Uri::root(),
-    'TPL_CENTRO_NOTICIAS' => $categoria('noticias'),
-    'TPL_CENTRO_EDICOES' => $categoria('conecta-news'),
+    'TPL_CENTRO_NOTICIAS' => Noticia::linkDeTodas(),
+    'TPL_CENTRO_EDICOES' => Noticia::linkDeTodas('edicoes'),
 ] : [];
 $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
 $this->getWebAssetManager()->useStyle('template.centro')->useScript('template.centro.ourela');
