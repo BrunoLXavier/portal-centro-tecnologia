@@ -81,10 +81,10 @@ final class PedirVisita
         }
         $ids = array_map(static fn (Visita $visita): int => (int) $visita->id, $conflitos);
 
-        return array_map(
+        return array_values(array_map(
             static fn (VisitaPublica $visita): VisitaPublica => $visita->comConflito(),
             $this->repositorio->publicas($ids)
-        );
+        ));
     }
 
     /** @param array<string, string> $erros */

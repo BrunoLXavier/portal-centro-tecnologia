@@ -79,7 +79,7 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
             return [];
         }
         $consulta = $this->banco->getQuery(true)
-            ->select(['v.data', 'v.inicio', 'v.fim', 's.nome AS sala', 's.complemento AS andar'])
+            ->select(['v.id', 'v.data', 'v.inicio', 'v.fim', 's.nome AS sala', 's.complemento AS andar'])
             ->select('COALESCE(o.nome, v.organizacao_texto) AS organizacao')
             ->from($this->banco->quoteName(self::TABELA, 'v'))
             ->join('LEFT', $this->banco->quoteName(self::OPCOES, 'o'), 'o.id = v.organizacao_id')
@@ -87,8 +87,9 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
             ->whereIn('v.id', array_map('intval', $ids))
             ->order(['v.data', 'v.inicio']);
 
-        return array_map(
-            static fn (object $linha): VisitaPublica => new VisitaPublica(
+        $publicas = [];
+        foreach ($this->banco->setQuery($consulta)->loadObjectList() as $linha) {
+            $publicas[(int) $linha->id] = new VisitaPublica(
                 new Intervalo(
                     new DateTimeImmutable("{$linha->data} {$linha->inicio}"),
                     new DateTimeImmutable("{$linha->data} {$linha->fim}")
@@ -96,9 +97,52 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
                 (string) $linha->organizacao,
                 $linha->sala === null ? null : implode(', ', array_filter([$linha->sala, $linha->andar])),
                 false
-            ),
-            $this->banco->setQuery($consulta)->loadObjectList()
-        );
+            );
+        }
+
+        return $publicas;
+    }
+
+    public function publicasEntre(DateTimeImmutable $primeiroDia, DateTimeImmutable $ultimoDia): array
+    {
+        $de = $primeiroDia->format('Y-m-d');
+        $ate = $ultimoDia->format('Y-m-d');
+        $estados = [EstadoVisita::Aprovada->value, EstadoVisita::Realizada->value];
+        $consulta = $this->selecionar()
+            ->whereIn('estado', $estados, ParameterType::STRING)
+            ->where('data BETWEEN :de AND :ate')
+            ->bind(':de', $de)
+            ->bind(':ate', $ate)
+            ->order(['data', 'inicio', 'id']);
+
+        return array_map(self::paraVisita(...), $this->banco->setQuery($consulta)->loadObjectList());
+    }
+
+    public function proximaAprovadaDepois(DateTimeImmutable $instante): ?Visita
+    {
+        [$dia, $hora] = [$instante->format('Y-m-d'), $instante->format('H:i:s')];
+        $consulta = $this->aprovadas()
+            ->where('(data > :dia OR (data = :hoje AND inicio > :hora))')
+            ->bind(':dia', $dia)
+            ->bind(':hoje', $dia)
+            ->bind(':hora', $hora)
+            ->order(['data', 'inicio', 'id'])
+            ->setLimit(1);
+        $linha = $this->banco->setQuery($consulta)->loadObject();
+
+        return $linha === null ? null : self::paraVisita($linha);
+    }
+
+    public function aprovadasTerminadasAte(DateTimeImmutable $instante): array
+    {
+        [$dia, $hora] = [$instante->format('Y-m-d'), $instante->format('H:i:s')];
+        $consulta = $this->aprovadas()
+            ->where('(data < :dia OR (data = :hoje AND fim <= :hora))')
+            ->bind(':dia', $dia)
+            ->bind(':hoje', $dia)
+            ->bind(':hora', $hora);
+
+        return array_map(self::paraVisita(...), $this->banco->setQuery($consulta)->loadObjectList());
     }
 
     /** RN-04: o texto de "Não está na lista" fica no registro e vira sugestão pendente. */
@@ -163,6 +207,13 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
             'email' => $dados->email,
             'observacoes' => $dados->observacoes === '' ? null : $dados->observacoes,
         ];
+    }
+
+    private function aprovadas(): QueryInterface
+    {
+        $aprovada = EstadoVisita::Aprovada->value;
+
+        return $this->selecionar()->where('estado = :estado')->bind(':estado', $aprovada);
     }
 
     private function selecionar(): QueryInterface

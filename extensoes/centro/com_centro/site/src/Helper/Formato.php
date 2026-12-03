@@ -21,6 +21,12 @@ final class Formato
             . mb_strtolower($dia->format('F', false, true));
     }
 
+    /** "Sex", para os dias que não são hoje na agenda da semana. */
+    public static function diaCurto(string $data): string
+    {
+        return (new Date($data . ' 12:00:00', 'UTC'))->format('D', false, true);
+    }
+
     /** HH:MM ou HH:MM:SS para "14h" ou "14h30". */
     public static function hora(string $horario): string
     {

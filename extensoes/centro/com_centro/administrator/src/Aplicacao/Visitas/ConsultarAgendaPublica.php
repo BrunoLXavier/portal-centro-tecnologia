@@ -1,0 +1,88 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
+
+use DateTimeImmutable;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\AgoraASeguir;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\DetectorDeConflito;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\EscopoDoConflito;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\JanelaDaAgenda;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\Visita;
+
+/**
+ * Página inicial, sem login: só aprovadas e realizadas, e conflito só entre aprovadas (RN-17), na forma
+ * pública (RN-18). Aprovada que já terminou aparece como realizada, sem esperar a tarefa agendada (RN-12).
+ */
+final class ConsultarAgendaPublica
+{
+    public function __construct(
+        private readonly RepositorioDeVisitas $repositorio,
+        private readonly Relogio $relogio,
+        private readonly int $diaSemanaSeguinte,
+        private readonly string $horaSemanaSeguinte,
+    ) {
+    }
+
+    public function executar(): AgendaPublica
+    {
+        $agora = $this->relogio->agora();
+        // As visitas guardam o relógio de parede do prédio (DATE e TIME), sem fuso; a comparação também.
+        $agoraLocal = new DateTimeImmutable($agora->format('Y-m-d H:i:s'));
+        $periodo = (new JanelaDaAgenda())->periodo($agora, $this->diaSemanaSeguinte, $this->horaSemanaSeguinte);
+        $visitas = $this->repositorio->publicasEntre($periodo->primeiroDia, $periodo->ultimoDia);
+        $cartao = AgoraASeguir::calcular($visitas, $agoraLocal);
+        // Fora da janela só pode estar a próxima, quando a janela não tem mais nenhuma (RN-19).
+        $aSeguir = $cartao->aSeguir ?? $this->repositorio->proximaAprovadaDepois($agora);
+        $publicas = $this->repositorio->publicas(self::ids([...$visitas, $cartao->agora, $aSeguir]));
+        $emCurso = array_values(array_filter(
+            $visitas,
+            static fn (Visita $visita): bool => !self::terminou($visita, $agoraLocal)
+        ));
+        $item = fn (Visita $visita): ItemDaAgenda => $this->item($visita, $publicas, $emCurso, $agoraLocal);
+
+        return new AgendaPublica(
+            $agora,
+            $cartao->agora === null ? null : $item($cartao->agora),
+            $aSeguir === null ? null : $item($aSeguir),
+            $periodo,
+            array_map($item, $visitas),
+        );
+    }
+
+    /**
+     * @param array<int, VisitaPublica> $publicas
+     * @param list<Visita> $emCurso as aprovadas da janela que ainda não terminaram
+     */
+    private function item(Visita $visita, array $publicas, array $emCurso, DateTimeImmutable $agora): ItemDaAgenda
+    {
+        $publica = $publicas[(int) $visita->id];
+        if (self::terminou($visita, $agora)) {
+            return new ItemDaAgenda($publica, true, null);
+        }
+        $conflitos = (new DetectorDeConflito())->conflitos($visita, $emCurso, EscopoDoConflito::SoAprovadas);
+
+        $conflitoAs = $conflitos === [] ? null : $conflitos[0]->intervalo->inicio->format('H:i');
+
+        return new ItemDaAgenda($publica, false, $conflitoAs);
+    }
+
+    /**
+     * @param list<?Visita> $visitas
+     * @return list<int>
+     */
+    private static function ids(array $visitas): array
+    {
+        $ids = array_map(static fn (Visita $visita): int => (int) $visita->id, array_filter($visitas));
+
+        return array_values(array_unique($ids));
+    }
+
+    /** Realizada, ou aprovada cujo fim já chegou: esmaecida e sem aviso de conflito. */
+    private static function terminou(Visita $visita, DateTimeImmutable $agora): bool
+    {
+        return $visita->estado() === EstadoVisita::Realizada || $visita->intervalo->fim <= $agora;
+    }
+}

@@ -39,6 +39,7 @@ trait ConfigurarMenus
                 'client_id' => 0,
                 'browserNav' => 0,
                 'home' => 0,
+                'menuordering' => 0,
                 'params' => [],
             ]);
         }
