@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mockup: telas da administração</title>
+<style>
+body{margin:0;background:#e9edf2;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c2430;font-size:14px}
+.nota{max-width:1080px;margin:20px auto 10px;color:#3b4a5e;line-height:1.5}
+.tela{width:1080px;margin:0 auto 34px;border:1px solid #c9d1dc;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.cap{width:1080px;margin:0 auto 8px;font-weight:600;font-size:15px}
+.top{background:#132f53;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 18px}
+.top b{font-weight:600}
+.lay{display:flex;min-height:520px}
+.side{width:200px;background:#1c3d66;color:#dbe4ef;padding:14px 0;font-size:13px}
+.side div{padding:8px 18px}.side .on{background:#2a5185;color:#fff;font-weight:600}.side .g{color:#9fb3cc;font-size:12px;padding-top:16px}
+.main{flex:1;padding:18px 22px;background:#f4f6f9}
+h1{font-size:20px;margin:0 0 12px;font-weight:600}
+.tb{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.b{border:1px solid #b7c2d0;background:#fff;padding:7px 12px;border-radius:4px;font-size:13px}
+.b.pri{background:#2a5185;color:#fff;border-color:#2a5185}
+.b.ok{background:#2f6b3b;color:#fff;border-color:#2f6b3b}
+.b.no{background:#fff;color:#8a2a1e;border-color:#c9958e}
+.flt{display:flex;gap:8px;margin-bottom:12px}
+.sel{border:1px solid #b7c2d0;background:#fff;padding:7px 10px;border-radius:4px;font-size:13px;min-width:130px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d6dde6;font-size:13px}
+th{background:#eef2f7;text-align:left;padding:9px 10px;font-weight:600;border-bottom:1px solid #d6dde6}
+td{padding:9px 10px;border-bottom:1px solid #e5eaf0;vertical-align:top}
+tr.cf td{background:#fff7ef}
+.st{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px}
+.s-ap{background:#e3f1e6;color:#2f6b3b}.s-so{background:#e9edfb;color:#24358f}.s-re{background:#eceff3;color:#44505f}.s-ca{background:#f6e6e4;color:#8a2a1e}.s-rz{background:#eceff3;color:#44505f}
+.cfx{color:#a3500a;font-size:12px;margin-top:3px}
+.ck{width:14px;height:14px;border:1px solid #8a96a8;display:inline-block;background:#fff;vertical-align:middle}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;background:#fff;border:1px solid #d6dde6;padding:18px}
+.f label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}
+.f .in{border:1px solid #b7c2d0;border-radius:4px;padding:8px 10px;background:#fff;min-height:18px}
+.f .hint{font-size:12px;color:#5b6b80;margin-top:3px}
+.full{grid-column:1 / -1}
+.f .in.sel{position:relative;padding-right:30px}.f .in.sel:after{content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;border-right:2px solid #5b6b80;border-bottom:2px solid #5b6b80;transform:translateY(-70%) rotate(45deg)}
+.tabs{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap}.tabs span{padding:6px 11px;border:1px solid #c9d1dc;background:#fff;border-radius:4px;font-size:12px}.tabs .on{background:#2a5185;color:#fff;border-color:#2a5185}
+.warn{border:1px solid #e3b27a;background:#fff4e6;color:#6b3a06;padding:12px 14px;border-radius:4px;margin-bottom:14px}
+.pag{display:flex;justify-content:space-between;color:#5b6b80;font-size:12px;margin-top:8px}
+</style>
+</head>
+<body>
+<p class="nota">Mockup de referência das telas que o componente de visitas cria no painel de administração do Joomla, com conteúdo fictício. O visual segue o padrão do painel do Joomla e não tem a identidade do site público. As telas 23 a 29 são telas nativas do Joomla (artigos, campos personalizados e contas), mostradas com os campos e as escolhas deste projeto.</p>
+
+<div class="cap">9. Visitas (lista)</div>
+<div class="tela">
+<div class="top"><b>Centro de Tecnologia, administração</b><span>Usuário: administração</span></div>
+<div class="lay">
+<div class="side"><div class="g">Conteúdo</div><div>Artigos (notícias e pautas)</div><div>Categorias</div><div>Módulos</div><div class="g">Agenda de visitas</div><div class="on">Visitas</div><div>Listas de opções</div><div class="g">Usuários</div><div>Contas</div></div>
+<div class="main">
+<h1>Visitas</h1>
+<div class="tb"><span class="b pri">Nova visita</span><span class="b ok">Aprovar</span><span class="b no">Recusar</span><span class="b">Cancelar visita</span><span class="b">Excluir</span></div>
+<div class="flt"><span class="sel">Período: esta semana</span><span class="sel">Sala: todas</span><span class="sel">Estado: todos</span><span class="sel">Origem: todas</span><span class="sel">Só com conflito: não</span><span class="sel" style="flex:1">Buscar por evento ou demandante</span></div>
+<table>
+<tr><th style="width:24px"><span class="ck"></span></th><th>Data</th><th>Horário</th><th>Evento ou empresa</th><th>Sala</th><th>Demandante</th><th>Origem</th><th>Estado</th></tr>
+<tr><td><span class="ck"></span></td><td>Qui 03/12</td><td>10h às 11h30</td><td>Empresa do setor têxtil</td><td>Sala Conecta, 5º andar</td><td>Pessoa Exemplo A, pesquisadora</td><td>Administração</td><td><span class="st s-ap">Aprovada</span></td></tr>
+<tr><td><span class="ck"></span></td><td>Qui 03/12</td><td>10h às 12h</td><td>Secretaria estadual de ciência</td><td>Sala GRT</td><td>Pessoa Exemplo B, especialista</td><td>Administração</td><td><span class="st s-ap">Aprovada</span></td></tr>
+<tr class="cf"><td><span class="ck"></span></td><td>Qui 03/12</td><td>14h30 às 17h</td><td>Associação empresarial<div class="cfx">Conflito de sala com "Startup de sensores", 16h às 17h30</div></td><td>Sala Conecta, 5º andar</td><td>Pessoa Exemplo C, pesquisadora</td><td>Site</td><td><span class="st s-ap">Aprovada</span></td></tr>
+<tr class="cf" style="font-weight:600"><td><span class="ck"></span></td><td>Qui 03/12</td><td>16h às 17h30</td><td><span class="st s-so" style="margin-right:6px">Novo</span>Startup de sensores<div class="cfx">Conflito de sala com "Associação empresarial", 14h30 às 17h</div></td><td>Sala Conecta, 5º andar</td><td>Pessoa Exemplo D, coordenador</td><td>Site</td><td><span class="st s-so">Solicitada</span></td></tr>
+<tr><td><span class="ck"></span></td><td>Sex 04/12</td><td>9h às 11h</td><td>Laboratório universitário parceiro</td><td>Sala do Conselho, 5º andar</td><td>Pessoa Exemplo E, pesquisador</td><td>Site</td><td><span class="st s-so">Solicitada</span></td></tr>
+<tr><td><span class="ck"></span></td><td>Seg 30/11</td><td>8h às 12h</td><td>Visita de universidade</td><td>Sala do Conselho, 5º andar</td><td>Pessoa Exemplo E, pesquisador</td><td>Administração</td><td><span class="st s-rz">Realizada</span></td></tr>
+<tr><td><span class="ck"></span></td><td>Ter 01/12</td><td>15h às 17h</td><td>Sindicato do setor alimentício</td><td>Sala do Conselho, 5º andar</td><td>Pessoa Exemplo A, pesquisadora</td><td>Administração</td><td><span class="st s-ca">Cancelada</span></td></tr>
+</table>
+<div class="pag"><span>7 visitas no período, 1 pedido novo do site</span><span>Página 1 de 1</span></div>
+</div></div></div>
+
+<div class="cap">10. Registrar ou editar visita</div>
+<div class="tela">
+<div class="top"><b>Centro de Tecnologia, administração</b><span>Usuário: administração</span></div>
+<div class="lay">
+<div class="side"><div class="g">Agenda de visitas</div><div class="on">Visitas</div><div>Listas de opções</div></div>
+<div class="main">
+<h1>Editar visita</h1>
+<div class="tb"><span class="b pri">Salvar</span><span class="b">Salvar e fechar</span><span class="b">Salvar e registrar outra</span><span class="b">Fechar sem salvar</span></div>
+<div class="warn"><b>Conflito de sala.</b> A Sala Conecta já tem uma visita aprovada das 14h30 às 17h nesse dia ("Associação empresarial"). Você pode salvar mesmo assim; o conflito fica destacado na lista.</div>
+<div class="form">
+<div class="f"><label>Organização visitante ou evento</label><div class="in sel">Startup de sensores</div><div class="hint">Lista de organizações. Pedido veio com "Não está na lista": <a href="#">transformar em opção</a>.</div></div>
+<div class="f"><label>Estado</label><div class="in sel">Solicitada</div><div class="hint">Use "Solicitada" enquanto sala ou horário não estiverem confirmados.</div></div>
+<div class="f"><label>Data</label><div class="in sel">03/12/2026</div></div>
+<div class="f" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Início</label><div class="in sel">16:00</div></div><div><label>Fim</label><div class="in sel">17:30</div></div></div>
+<div class="f"><label>Sala</label><div class="in sel" style="border-color:#e3b27a">Sala Conecta, 5º andar</div></div>
+<div class="f"><label>Tipo de solicitação</label><div class="in sel">Organizar e registrar visita ou evento</div></div>
+<div class="f"><label>Objetivo</label><div class="in sel">Conhecer infraestrutura e competências</div></div>
+<div class="f"><label>Motivo de recusa ou cancelamento</label><div class="in sel" style="color:#8a96a8">Escolha ao recusar ou cancelar</div></div>
+<div class="f"><label>Unidade solicitante</label><div class="in sel">Firjan Parque Tecnológico</div></div>
+<div class="f" style="display:grid;grid-template-columns:1.4fr 1fr;gap:10px"><div><label>Nome do demandante</label><div class="in">Pessoa Exemplo D</div></div><div><label>Cargo</label><div class="in sel">Coordenador</div></div><div class="hint" style="grid-column:1/-1;margin-top:-6px">Não aparece para quem lê o site sem login.</div></div>
+<div class="f"><label>E-mail de contato</label><div class="in">pessoa.d@exemplo.invalid</div><div class="hint">Responda ao demandante por este e-mail. O site não envia e-mail.</div></div>
+<div class="f"><label>Origem</label><div class="in" style="background:#f4f6f9">Pedido pelo site, sem login</div></div>
+<div class="f full"><label>Observações internas</label><div class="in" style="min-height:44px">Aguardando confirmação de horário pelo demandante.</div><div class="hint">Visíveis só para a administração.</div></div>
+<div class="f full hint">Recebido em 02/12/2026 às 14h12. Aberto pela administração em 02/12/2026 às 15h05.</div>
+</div>
+</div></div></div>
+
+<div class="cap">11. Listas de opções</div>
+<div class="tela">
+<div class="top"><b>Centro de Tecnologia, administração</b><span>Usuário: administração</span></div>
+<div class="lay" style="min-height:420px">
+<div class="side"><div class="g">Agenda de visitas</div><div>Visitas</div><div class="on">Listas de opções</div><div class="g">Conteúdo</div><div>Artigos (notícias e pautas)</div><div>Categorias</div></div>
+<div class="main">
+<h1>Listas de opções</h1>
+<div class="tabs"><span>Salas</span><span>Tipos de solicitação</span><span>Unidades</span><span>Objetivos</span><span class="on">Organizações</span><span>Cargos</span><span>Motivos de recusa</span><span>Motivos de não publicação</span><span>Setores dos cases</span></div>
+<div class="warn" style="background:#eef3fb;border-color:#b6c6e3;color:#1f3a66"><b>2 sugestões pendentes</b> vindas de "Não está na lista": "Startup de sensores" e "Startup de sensores Ltda". <a href="#">Revisar sugestões</a></div>
+<div class="tb"><span class="b pri">Nova opção</span><span class="b">Ativar</span><span class="b">Desativar</span><span class="b">Salvar ordem</span></div>
+<table>
+<tr><th style="width:24px"><span class="ck"></span></th><th style="width:60px">Ordem</th><th>Nome</th><th>Situação</th><th>Usos</th></tr>
+<tr><td><span class="ck"></span></td><td>1</td><td>Empresa do setor têxtil</td><td><span class="st s-ap">Ativa</span></td><td>4</td></tr>
+<tr><td><span class="ck"></span></td><td>2</td><td>Empresa do setor de energia</td><td><span class="st s-ap">Ativa</span></td><td>2</td></tr>
+<tr><td><span class="ck"></span></td><td>3</td><td>Secretaria estadual de ciência</td><td><span class="st s-ap">Ativa</span></td><td>6</td></tr>
+<tr><td><span class="ck"></span></td><td>4</td><td>Laboratório universitário parceiro</td><td><span class="st s-ap">Ativa</span></td><td>3</td></tr>
+<tr><td><span class="ck"></span></td><td>5</td><td>Associação empresarial</td><td><span class="st s-re">Inativa</span></td><td>1</td></tr>
+</table>
+<div class="pag"><span>Opção já usada não pode ser excluída, só desativada. Opção inativa some dos formulários e continua nos registros antigos.</span><span></span></div>
+</div></div></div>
+
+<div class="cap">21. Sugestões de "Não está na lista"</div>
+<div class="tela">
+<div class="top"><b>Centro de Tecnologia, administração</b><span>Usuário: administração</span></div>
+<div class="lay" style="min-height:380px">
+<div class="side"><div class="g">Agenda de visitas</div><div>Visitas</div><div class="on">Listas de opções</div><div>Opções do site</div></div>
+<div class="main">
+<h1>Sugestões pendentes</h1>
+<p style="margin:0 0 12px;color:#3b4a5e">Textos digitados em "Não está na lista". Cada sugestão vira opção nova ou é associada a uma opção que já existe; os registros que a usaram passam a apontar para a opção escolhida.</p>
+<table>
+<tr><th>Lista</th><th>Texto digitado</th><th>Usado em</th><th>Recebido</th><th style="width:330px">Decisão</th></tr>
+<tr><td>Organizações</td><td>Startup de sensores</td><td>1 visita</td><td>02/12 14h12</td><td><span class="b pri">Criar opção</span> <span class="b">Associar a…</span> <span class="b">Descartar</span></td></tr>
+<tr><td>Organizações</td><td>Startup de sensores Ltda</td><td>1 visita</td><td>03/12 09h40</td><td><span class="sel" style="display:inline-block;min-width:200px">Associar a: Startup de sensores</span> <span class="b pri">Confirmar</span></td></tr>
+<tr><td>Objetivos</td><td>Gravar vídeo institucional</td><td>1 visita</td><td>03/12 10h05</td><td><span class="b pri">Criar opção</span> <span class="b">Associar a…</span> <span class="b">Descartar</span></td></tr>
+</table>
+<div class="pag"><span>"Descartar" mantém o texto no registro, sem criar opção.</span><span></span></div>
+</div></div></div>
+
+<div class="cap">22. Opções do site</div>
+<div class="tela">
+<div class="top"><b>Centro de Tecnologia, administração</b><span>Usuário: administração</span></div>
+<div class="lay" style="min-height:440px">
+<div class="side"><div class="g">Agenda de visitas</div><div>Visitas</div><div>Listas de opções</div><div class="on">Opções do site</div></div>
+<div class="main">
+<h1>Opções do site</h1>
+<div class="tb"><span class="b pri">Salvar</span><span class="b">Salvar e fechar</span><span class="b">Fechar sem salvar</span></div>
+<div class="tabs"><span class="on">Visitas</span><span>Pautas e Conecta News</span><span>Proteção do formulário</span></div>
+<div class="form">
+<div class="f" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Abre às</label><div class="in sel">08:00</div></div><div><label>Fecha às</label><div class="in sel">18:00</div></div><div class="hint" style="grid-column:1/-1;margin-top:-6px">Os horários dos formulários vão de 30 em 30 minutos dentro deste intervalo.</div></div>
+<div class="f"><label>Dias com visitas</label><div class="in">Segunda a sexta</div></div>
+<div class="f"><label>Tipo de solicitação dos pedidos do site</label><div class="in sel">Organizar e registrar visita ou evento</div><div class="hint">Valor padrão; a administração pode trocar no registro.</div></div>
+<div class="f"><label>E-mail do setor</label><div class="in">agenda.centrotec@exemplo.invalid</div><div class="hint">Aparece em "Pedir visita", em "Participe" e em "Esqueci minha senha". Nunca um e-mail pessoal.</div></div>
+<div class="f"><label>Semana seguinte aparece a partir de</label><div class="in sel">Sexta, 12:00</div></div>
+<div class="f"><label>Passar para "realizada" depois do fim</label><div class="in sel">Imediatamente</div></div>
+</div>
+<p style="color:#5b6b80;font-size:12px;margin:12px 0 4px">Aba "Pautas e Conecta News": dia do prazo das pautas (5) e texto do aviso do prazo. Aba "Proteção do formulário": envios permitidos por endereço de rede (5 por hora) e o campo escondido contra robôs (sempre ligado).</p>
+</div></div></div>
+
+<div class="cap">23. Notícias e pautas (lista de artigos nativa)</div>
+<div class="tela">
+<div class="top"><b>Centro de Tecnologia, administração</b><span>Usuário: administração</span></div>
+<div class="lay">
+<div class="side"><div class="g">Conteúdo</div><div class="on">Artigos (notícias e pautas)</div><div>Categorias</div><div>Campos</div><div>Módulos</div><div class="g">Agenda de visitas</div><div>Visitas</div><div>Listas de opções</div><div class="g">Usuários</div><div>Contas</div></div>
+<div class="main">
+<h1>Artigos</h1>
+<div class="tb"><span class="b pri">Novo</span><span class="b ok">Publicar</span><span class="b no">Não publicar</span><span class="b">Mudar categoria</span></div>
+<div class="flt"><span class="sel">Estágio: todos</span><span class="sel">Categoria: notícias</span><span class="sel">Edição: todas</span><span class="sel">Autor: todos</span><span class="sel" style="flex:1">Buscar por título</span></div>
+<table>
+<tr><th style="width:24px"><span class="ck"></span></th><th>Título</th><th>Categoria</th><th>Edição da Conecta News</th><th>Foto</th><th>Autor</th><th>Estágio</th><th>Data</th></tr>
+<tr style="font-weight:600"><td><span class="ck"></span></td><td><span class="st s-so" style="margin-right:6px">Nova</span>Laboratório recebe novo equipamento de ensaio</td><td>Eventos</td><td>Janeiro de 2027</td><td>Sim, autorizada</td><td>Pessoa Exemplo F</td><td><span class="st s-so">Em revisão</span></td><td>03/12</td></tr>
+<tr><td><span class="ck"></span></td><td>Manutenção predial de fim de ano</td><td>Comunicados</td><td>Dezembro de 2026</td><td>Sim</td><td>Administração</td><td><span class="st s-ap">Publicada</span></td><td>25/11</td></tr>
+<tr><td><span class="ck"></span></td><td>Dois projetos concluem mudanças de escopo em até quatro dias</td><td>Reconhecimentos</td><td>Dezembro de 2026</td><td>Sim</td><td>Pessoa Exemplo A</td><td><span class="st s-ap">Publicada</span></td><td>23/11</td></tr>
+<tr><td><span class="ck"></span></td><td>A pesquisadora que coleciona fibras naturais</td><td>Colunas › Além do Crachá</td><td>Novembro de 2026</td><td>Não</td><td>Pessoa Exemplo C</td><td><span class="st s-ap">Publicada</span></td><td>10/11</td></tr>
+<tr><td><span class="ck"></span></td><td>Visita técnica ao laboratório parceiro<div class="cfx" style="color:#5b6b80">Motivo: assunto já publicado</div></td><td>Eventos</td><td>Novembro de 2026</td><td>Não</td><td>Pessoa Exemplo F</td><td><span class="st s-re">Não publicada</span></td><td>06/11</td></tr>
+</table>
+<div class="pag"><span>Estágios do fluxo de trabalho nativo do Joomla: Em revisão, Publicada e Não publicada. Pauta nova fica em destaque até alguém abri-la.</span><span>Página 1 de 4</span></div>
+</div></div></div>
+
+<div class="cap">24. Revisar pauta ou editar notícia</div>
+<div class="tela">
+<div class="top"><b>Centro de Tecnologia, administração</b><span>Usuário: administração</span></div>
+<div class="lay">
+<div class="side"><div class="g">Conteúdo</div><div class="on">Artigos (notícias e pautas)</div><div>Categorias</div><div>Campos</div></div>
+<div class="main">
+<h1>Editar artigo: pauta em revisão</h1>
+<div class="tb"><span class="b pri">Salvar</span><span class="b">Salvar e fechar</span><span class="b ok">Publicar</span><span class="b no">Não publicar</span><span class="b">Fechar sem salvar</span></div>
+<div class="tabs"><span class="on">Conteúdo</span><span>Imagens</span><span>Campos da notícia</span><span>Publicação</span></div>
+<div class="form">
+<div class="f full"><label>Título</label><div class="in">Laboratório recebe novo equipamento de ensaio</div></div>
+<div class="f full"><label>Texto</label><div class="in" style="min-height:86px">O laboratório de materiais recebeu nesta semana um equipamento de ensaio de tração. A instalação termina em janeiro…</div><div class="hint">Editor nativo do Joomla.</div></div>
+<div class="f"><label>Categoria</label><div class="in sel">Eventos</div><div class="hint">Sugerida pelo autor: Eventos.</div></div>
+<div class="f"><label>Edição da Conecta News</label><div class="in sel">Janeiro de 2027</div><div class="hint">Campo personalizado. Vazio: a notícia não entra em nenhuma edição.</div></div>
+<div class="f"><label>Foto</label><div class="in" style="display:flex;gap:10px;align-items:center"><svg width="64" height="36" viewBox="0 0 64 36" aria-hidden="true"><rect width="64" height="36" fill="#c9d6e6"/><rect y="22" width="64" height="14" fill="#5d6f88"/><rect x="10" y="8" width="14" height="14" fill="#2a5185"/></svg>equipamento.jpg, 1280 × 720, recorte 16:9 pelo centro <a href="#">ajustar recorte</a></div></div>
+<div class="f"><label>Texto alternativo da foto</label><div class="in">Equipamento de ensaio de tração na bancada do laboratório</div><div class="hint">Obrigatório quando há foto.</div></div>
+<div class="f"><label>Autorização de uso de imagem</label><div class="in">Sim, a foto mostra pessoas e elas autorizaram</div><div class="hint">Informado pelo autor. Confirme antes de publicar.</div></div>
+<div class="f"><label>Motivo de não publicação</label><div class="in sel" style="color:#8a96a8">Escolha ao clicar em "Não publicar"</div><div class="hint">Lista de motivos; aparece para o autor em "Meus envios".</div></div>
+<div class="f full hint">Pauta enviada por Pessoa Exemplo F em 03/12/2026 às 09h12. Aberta pela administração em 03/12/2026 às 10h30.</div>
+</div>
+</div></div></div>
+
+<div class="cap">25. Edição da Conecta News</div>
+<div class="tela">
+<div class="top"><b>Centro de Tecnologia, administração</b><span>Usuário: administração</span></div>
+<div class="lay" style="min-height:460px">
+<div class="side"><div class="g">Conteúdo</div><div class="on">Artigos (notícias e pautas)</div><div>Categorias</div></div>
+<div class="main">
+<h1>Editar artigo: Conecta News, dezembro de 2026</h1>
+<div class="tb"><span class="b pri">Salvar</span><span class="b">Salvar e fechar</span><span class="b ok">Publicar</span><span class="b">Copiar link da edição</span><span class="b">Fechar sem salvar</span></div>
+<div class="form">
+<div class="f"><label>Categoria</label><div class="in" style="background:#f4f6f9">Conecta News</div></div>
+<div class="f"><label>Mês da edição</label><div class="in sel">Dezembro de 2026</div><div class="hint">A página da edição lista as notícias publicadas marcadas com este mês.</div></div>
+<div class="f full"><label>Apresentação</label><div class="in" style="min-height:44px">O que aconteceu no Centro de Tecnologia em novembro, contado por quem trabalha aqui.</div></div>
+<div class="f full"><label>Notícias que entram nesta edição (7)</label>
+<table style="margin-top:4px"><tr><th>Título</th><th>Categoria ou coluna</th><th>Estágio</th></tr>
+<tr><td>Dois projetos concluem mudanças de escopo em até quatro dias</td><td>Reconhecimentos</td><td><span class="st s-ap">Publicada</span></td></tr>
+<tr><td>Manutenção predial de fim de ano</td><td>Comunicados</td><td><span class="st s-ap">Publicada</span></td></tr>
+<tr><td>Novo horário da recepção do 5º andar</td><td>Comunicados</td><td><span class="st s-so">Em revisão</span></td></tr>
+</table><div class="hint">Só leitura. Notícia em revisão aparece aqui, mas só entra na página quando for publicada. Para tirar uma notícia, mude o campo dela.</div></div>
+</div>
+</div></div></div>
+
+<div class="cap">26. A unidade em números</div>
+<div class="tela">
+<div class="top"><b>Centro de Tecnologia, administração</b><span>Usuário: administração</span></div>
+<div class="lay" style="min-height:380px">
+<div class="side"><div class="g">Conteúdo</div><div class="on">Artigos (notícias e pautas)</div><div>Categorias</div></div>
+<div class="main">
+<h1>Editar artigo: A unidade em números</h1>
+<div class="tb"><span class="b pri">Salvar</span><span class="b">Salvar e fechar</span><span class="b">Fechar sem salvar</span></div>
+<table>
+<tr><th style="width:60px">Ordem</th><th>Valor</th><th>Rótulo</th><th>Fonte</th><th>Data da fonte</th><th style="width:70px"></th></tr>
+<tr><td>1</td><td>682</td><td>colaboradores</td><td>Painel interno de pessoas</td><td>05/2026</td><td><span class="b">Remover</span></td></tr>
+<tr><td>2</td><td>106</td><td>bolsistas de pesquisa</td><td>Painel interno de pessoas</td><td>05/2026</td><td><span class="b">Remover</span></td></tr>
+<tr><td>3</td><td>mais de 12 mil m²</td><td>de laboratórios</td><td>Painel de infraestrutura</td><td>04/2026</td><td><span class="b">Remover</span></td></tr>
+<tr><td>4</td><td>mais de 100</td><td>projetos na carteira</td><td>Painel de projetos</td><td>04/2026</td><td><span class="b">Remover</span></td></tr>
+</table>
+<div class="tb" style="margin-top:10px"><span class="b">Acrescentar número</span></div>
+<div class="pag"><span>Artigo fixo, fora das listas de notícias, com um campo de subformulário nativo (valor, rótulo, fonte e data). A ordem da tabela é a da página inicial.</span><span></span></div>
+</div></div></div>
+
+<div class="cap">27. Quem está no prédio</div>
+<div class="tela">
+<div class="top"><b>Centro de Tecnologia, administração</b><span>Usuário: administração</span></div>
+<div class="lay" style="min-height:360px">
+<div class="side"><div class="g">Conteúdo</div><div class="on">Artigos (notícias e pautas)</div><div>Categorias</div></div>
+<div class="main">
+<h1>Editar artigo: Quem está no prédio</h1>
+<div class="tb"><span class="b pri">Salvar</span><span class="b">Salvar e fechar</span><span class="b">Fechar sem salvar</span></div>
+<table>
+<tr><th style="width:60px">Ordem</th><th>Nome</th><th>Tipo de unidade</th><th>Competências (uma linha)</th><th style="width:70px"></th></tr>
+<tr><td>1</td><td>Instituto SENAI de Inovação em Química Verde e Biossintéticos</td><td>Instituto SENAI</td><td>Bioprocessos e química de renováveis</td><td><span class="b">Remover</span></td></tr>
+<tr><td>2</td><td>Instituto SENAI de Inovação em Fibras e Integridade de Materiais</td><td>Instituto SENAI</td><td>Fibras, compósitos e ensaios de materiais</td><td><span class="b">Remover</span></td></tr>
+<tr><td>3</td><td>Instituto SENAI de Inovação em Sistemas Virtuais de Produção</td><td>Instituto SENAI</td><td>Simulação, gêmeos digitais e realidade estendida</td><td><span class="b">Remover</span></td></tr>
+<tr><td>4</td><td>Centro de Inovação SESI em Saúde Ocupacional</td><td>Centro SESI</td><td>Ergonomia e saúde no trabalho</td><td><span class="b">Remover</span></td></tr>
+</table>
+<div class="tb" style="margin-top:10px"><span class="b">Acrescentar unidade</span></div>
+<div class="pag"><span>Mesmo formato da tela 26: artigo fixo com subformulário nativo. "Tipo de unidade" vem de uma lista simples do próprio campo (Instituto SENAI, Centro SESI).</span><span></span></div>
+</div></div></div>
+
+<div class="cap">28. Case (projeto da casa)</div>
+<div class="tela">
+<div class="top"><b>Centro de Tecnologia, administração</b><span>Usuário: administração</span></div>
+<div class="lay" style="min-height:400px">
+<div class="side"><div class="g">Conteúdo</div><div class="on">Artigos (notícias e pautas)</div><div>Categorias</div></div>
+<div class="main">
+<h1>Editar artigo: case</h1>
+<div class="tb"><span class="b pri">Salvar</span><span class="b">Salvar e fechar</span><span class="b">Fechar sem salvar</span></div>
+<div class="warn" style="background:#eef3fb;border-color:#b6c6e3;color:#1f3a66">Este case só aparece no site com "Liberado para divulgação interna" em Sim.</div>
+<div class="form">
+<div class="f"><label>Categoria</label><div class="in" style="background:#f4f6f9">Cases</div></div>
+<div class="f"><label>Setor</label><div class="in sel">Siderurgia</div><div class="hint">Lista "Setores dos cases", mantida em Listas de opções.</div></div>
+<div class="f full"><label>Título</label><div class="in">Inspeção automatizada de bobinas laminadas</div></div>
+<div class="f full"><label>Resumo</label><div class="in" style="min-height:44px">Visão computacional para detectar defeitos de superfície na linha de laminação.</div></div>
+<div class="f"><label>Nível de maturidade alcançado</label><div class="in sel">TRL 7</div><div class="hint">No site aparece como texto: "Siderurgia, TRL 7".</div></div>
+<div class="f"><label>Liberado para divulgação interna</label><div class="in sel">Não</div><div class="hint">Confirme com o responsável pelo contrato antes de mudar para Sim.</div></div>
+</div>
+</div></div></div>
+
+<div class="cap">29. Conta de usuário (tela nativa)</div>
+<div class="tela">
+<div class="top"><b>Centro de Tecnologia, administração</b><span>Usuário: administração</span></div>
+<div class="lay" style="min-height:400px">
+<div class="side"><div class="g">Usuários</div><div class="on">Contas</div><div>Grupos</div></div>
+<div class="main">
+<h1>Nova conta</h1>
+<div class="tb"><span class="b pri">Salvar</span><span class="b">Salvar e fechar</span><span class="b">Salvar e criar outra</span><span class="b">Fechar sem salvar</span></div>
+<div class="tabs"><span class="on">Conta</span><span>Grupos</span><span>Perfil</span></div>
+<div class="form">
+<div class="f"><label>Nome</label><div class="in">Pessoa Exemplo G</div></div>
+<div class="f"><label>Usuário</label><div class="in">pessoa.g</div></div>
+<div class="f"><label>E-mail</label><div class="in">pessoa.g@exemplo.invalid</div><div class="hint">Vem para "Pedir visita" quando a pessoa está logada. O site não envia e-mail para ele.</div></div>
+<div class="f"><label>Cargo</label><div class="in sel">Pesquisador</div><div class="hint">Campo do perfil, da lista "Cargos". Vem para "Pedir visita".</div></div>
+<div class="f"><label>Senha provisória</label><div class="in">••••••••••••</div><div class="hint">Passe à pessoa por um canal seguro.</div></div>
+<div class="f"><label>Exigir troca de senha no próximo acesso</label><div class="in sel">Sim</div><div class="hint">Recurso nativo. É também como a administração atende "Esqueci minha senha".</div></div>
+<div class="f full"><label>Grupo</label><div class="in sel">Contribuidor</div><div class="hint">Contribuidor: envia pautas e vê "Meus envios". Administração: tudo do painel, menos configuração do Joomla (Superusuário).</div></div>
+</div>
+</div></div></div>
+
+</body>
+</html>
