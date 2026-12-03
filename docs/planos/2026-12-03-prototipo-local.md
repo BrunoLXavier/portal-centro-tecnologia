@@ -270,12 +270,12 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 
 **Produz:** `iniciarPalco(elemento: HTMLElement, opcoes: { primeiraVisitaDoDia: boolean, reduzirMovimento: boolean }): void`.
 
-- [ ] **Passo 1:** decidir a visita pela data guardada em `localStorage` (`centro.ultimaVisita`, formato `AAAA-MM-DD`); qualquer exceção ao ler ou gravar conta como visita seguinte (RN-80).
-- [ ] **Passo 2:** desenho em `canvas`, com a trama calculada por progresso `p` de 0 a 1 ao longo dos primeiros ~600 px de rolagem: fibra (0 a 0,33), trama (0,33 a 0,66), fachada (0,66 a 1), com três azuis para cada laranja nas duas direções, losangos chegando a altura ≈ 1,4 × largura e os dois painéis azul e laranja (7.2). Texto "Centro de Tecnologia", "Firjan SENAI SESI, Parque Tecnológico da UFRJ" e "Role para tecer" sobre área escura que garante 4,5:1.
-- [ ] **Passo 3:** desempenho: redesenho só em `requestAnimationFrame` disparado pela rolagem, `IntersectionObserver` para parar quando o palco sai da tela, nenhum `preventDefault` em rolagem (RN-84).
-- [ ] **Passo 4:** visita seguinte e reduzir movimento: palco já como fachada, sem animar; na visita seguinte, mais curto, de modo que o cartão "Agora / A seguir" apareça no fim da primeira tela (RN-80, RN-81).
+- [x] **Passo 1:** decidir a visita pela data guardada em `localStorage` (`centro.ultimaVisita`, formato `AAAA-MM-DD`); qualquer exceção ao ler ou gravar conta como visita seguinte (RN-80).
+- [x] **Passo 2:** desenho em `canvas`, com a trama calculada por progresso `p` de 0 a 1 ao longo dos primeiros ~600 px de rolagem: fibra (0 a 0,33), trama (0,33 a 0,66), fachada (0,66 a 1), com três azuis para cada laranja nas duas direções, losangos chegando a altura ≈ 1,4 × largura e os dois painéis azul e laranja (7.2). Texto "Centro de Tecnologia", "Firjan SENAI SESI, Parque Tecnológico da UFRJ" e "Role para tecer" sobre área escura que garante 4,5:1.
+- [x] **Passo 3:** desempenho: redesenho só em `requestAnimationFrame` disparado pela rolagem, `IntersectionObserver` para parar quando o palco sai da tela, nenhum `preventDefault` em rolagem (RN-84).
+- [x] **Passo 4:** visita seguinte e reduzir movimento: palco já como fachada, sem animar; na visita seguinte, mais curto, de modo que o cartão "Agora / A seguir" apareça no fim da primeira tela (RN-80, RN-81).
 - [ ] **Passo 5: verificação do Bruno** (critérios 4 e 14). Primeira visita anima; recarregar mostra a fachada e o cartão na primeira tela; janela anônima com armazenamento bloqueado abre como visita seguinte; com "reduzir movimento" ligado no Windows, palco estático. No celular intermediário (ou DevTools com CPU 4× mais lenta), rolagem sem travar.
-- [ ] **Passo 6:** commit e PR.
+- [x] **Passo 6:** commit e PR.
 
 **Testes (depois do ok):** de ponta a ponta na tarefa 13: `RN-80: segunda carga do dia abre como fachada`, `RN-81: com prefers-reduced-motion o canvas não redesenha na rolagem`.
 

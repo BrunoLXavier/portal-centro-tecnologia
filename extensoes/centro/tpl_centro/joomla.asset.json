@@ -9,13 +9,19 @@
       "name": "template.centro",
       "type": "style",
       "uri": "leitura.css",
-      "dependencies": ["template.centro.base", "template.centro.ourela"]
+      "dependencies": [
+        "template.centro.base",
+        "template.centro.ourela"
+      ]
     },
     {
       "name": "template.centro.base",
       "type": "style",
       "uri": "base.css",
-      "dependencies": ["bootstrap.css", "fontawesome"]
+      "dependencies": [
+        "bootstrap.css",
+        "fontawesome"
+      ]
     },
     {
       "name": "template.centro.ourela",
@@ -26,7 +32,33 @@
       "name": "template.centro.ourela",
       "type": "script",
       "uri": "ourela.js",
-      "attributes": {"defer": true}
+      "attributes": {
+        "defer": true
+      }
+    },
+    {
+      "name": "template.centro.palco",
+      "type": "style",
+      "uri": "palco.css",
+      "dependencies": [
+        "template.centro"
+      ]
+    },
+    {
+      "name": "template.centro.palco.visita",
+      "type": "script",
+      "uri": "palco-visita.js"
+    },
+    {
+      "name": "template.centro.palco",
+      "type": "script",
+      "uri": "palco.js",
+      "attributes": {
+        "defer": true
+      },
+      "dependencies": [
+        "template.centro.palco.visita"
+      ]
     }
   ]
 }
