@@ -1,0 +1,17 @@
+# O código do Joomla vem do contêiner do site, montado só para leitura em /joomla (compose.yaml).
+parameters:
+    level: 6
+    paths:
+        - extensoes
+        - ferramentas
+        - testes
+    scanDirectories:
+        - /joomla/libraries/src
+        - /joomla/libraries/vendor
+        - /joomla/administrator/components
+        - /joomla/components
+        - /joomla/plugins
+    excludePaths:
+        analyseAndScan:
+            - */tmpl/*
+            - */html/*

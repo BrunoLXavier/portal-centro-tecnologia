@@ -8,9 +8,9 @@ Este arquivo nasce do modelo `BrunoLXavier/padrao-projetos`. As seções marcada
 
 `[PROJETO]` Site interno do Centro de Tecnologia da Firjan SENAI SESI, no Parque Tecnológico da Universidade Federal do Rio de Janeiro (UFRJ), em Joomla 6.2. Para os colaboradores do prédio: agenda de visitas e eventos, notícias, a newsletter mensal Conecta News e a apresentação da unidade. A administração da unidade publica e gerencia tudo pelo painel do Joomla. Interface só em português do Brasil; o componente de achados traz também inglês e espanhol, porque será reaproveitado no Prometheus-Joomla (ADR 0003).
 
-Comece pela especificação `docs/especificacoes/2026-12-03-site-centro-tecnologia-design.md`, aprovada pelo Bruno em 03/12/2026, e pelos mockups em `docs/especificacoes/mockups/`. Estado: especificação e mockups aprovados; plano do protótipo local aprovado em `docs/planos/2026-12-03-prototipo-local.md`; próximo passo, a tarefa 1. Requisitos com ID em `docs/requisitos/requisitos.md`.
+Comece pela especificação `docs/especificacoes/2026-12-03-site-centro-tecnologia-design.md`, aprovada pelo Bruno em 03/12/2026, e pelos mockups em `docs/especificacoes/mockups/`. Estado: especificação e mockups aprovados; plano do protótipo local aprovado em `docs/planos/2026-12-03-prototipo-local.md`; tarefa 1 (ambiente local) feita; próximo passo, a tarefa 2. Requisitos com ID em `docs/requisitos/requisitos.md`.
 
-As demais seções `[PROJETO]` (arquitetura, comandos, máquina local, arquivos grandes e armadilhas) são preenchidas pela primeira tarefa do plano, quando a instalação existir. Até lá, a regra de merge é a (b), padrão do modelo.
+Regra de merge: a (b), padrão do modelo (seção 10).
 
 ## 2. Fontes e hierarquia
 
@@ -65,7 +65,7 @@ Clean Architecture e SOLID:
 - A dependência aponta para dentro. Integração fica atrás de uma porta, e o sistema funciona com ela desligada.
 - Uma responsabilidade por caso de uso; extensão por registro ou porta, sem alterar quem usa; adaptador cumpre o contrato da porta; portas pequenas; dependência de abstrações.
 
-`[PROJETO]` Nomes das camadas e pastas, e a ferramenta que confere a regra de dependência. Exemplo (Prometheus): `src/componentes/<nome>/{dominio,aplicacao,infra,interface}` e `composicao.ts`, conferidos por `pnpm arquitetura`.
+`[PROJETO]` Dois pacotes (ADR 0005): `extensoes/centro/` (`pkg_centro`, só deste site) e `extensoes/achados/` (`pkg_achados`, reutilizável). Em cada componente, `administrator/src/{Dominio,Aplicacao,Infra}` e as pastas do MVC do Joomla (`Controller`, `Model`, `View`, `Table`, `Field`) como interface; `services/provider.php` é a composição. Namespaces `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados\Administrator\…`. O Deptrac (`deptrac.yaml`, `composer arquitetura`) confere: `Dominio` não importa nada de fora, `Aplicacao` só importa `Dominio`, e nada de `Achados` importa `Centro`.
 
 ## 7. Código
 
@@ -78,7 +78,14 @@ Clean Architecture e SOLID:
 
 ## 8. Comandos
 
-`[PROJETO]` Comandos de instalação, ambiente local, lint, tipos, build, testes e checks próprios. Exemplo (kid_games_android): `gradlew.bat ktlintCheck lint :domain:test testDebugUnitTest assembleDebug`.
+`[PROJETO]` Na raiz do repositório, com o `.env` preenchido (modelo em `.env.exemplo`):
+
+- `docker compose up -d`: sobe o site em `http://localhost:8081` e o painel em `/administrator`. A primeira subida instala o Joomla com as variáveis `JOOMLA_*`.
+- `docker compose run --rm ferramentas composer install`: instala as ferramentas (uma vez, e quando o `composer.lock` mudar).
+- `docker compose run --rm ferramentas composer verificar`: lint (phpcs), tipos (phpstan nível 6, com o Joomla do contêiner em `/joomla`; precisa que o site tenha subido ao menos uma vez), arquitetura (deptrac) e testes (phpunit), nessa ordem. Cada um roda sozinho com `composer lint`, `tipos`, `arquitetura` ou `testes`.
+- `docker compose run --rm ferramentas composer pacotes`: gera `_build/pkg_centro.zip` e `_build/pkg_achados.zip`; a versão vem de `extensoes/<pacote>/VERSAO`.
+- `.\ferramentas\atualizar.ps1`: empacota, instala os pacotes no site e roda `centro:configurar`.
+- `docker compose down`: para o site; `down -v` apaga também o banco e os arquivos do Joomla.
 
 Antes de dizer "pronto": rode lint, tipos, build, os testes existentes e os checks do projeto, e mostre a evidência. Nunca diga que passou sem ter rodado.
 
@@ -108,7 +115,7 @@ Exemplo: o Prometheus usa (a) e o kid_games_android usa (c).
 - Instalar ferramenta de desenvolvimento é reversível: faça e conte.
 - Senhas e chaves de assinatura o Bruno digita; ficam fora da pasta do repositório.
 
-`[PROJETO]` Pasta do projeto no PC, kits de desenvolvimento e variáveis de ambiente. Exemplo (kid_games_android): `C:\Projetos\Brinca Comigo` e `ANDROID_HOME=%LOCALAPPDATA%\Android\Sdk`.
+`[PROJETO]` PC AL_XAVIER, pasta `C:\Projetos\portal-centro-tecnologia`, Docker Desktop com WSL 2. PHP e Composer só no contêiner `ferramentas`, nada instalado no Windows. Portas: 8081 é deste site; 8080 e 8026 são do Prometheus-Joomla e 3000 e 8025 do `prometheus-v2`, que dividem a máquina. Nunca rode `docker system prune` nem comandos sobre outros projetos do Compose.
 
 ## 12. Segurança e dados
 
@@ -124,7 +131,7 @@ Exemplo: o Prometheus usa (a) e o kid_games_android usa (c).
 - Subagentes só quando o ganho justificar o custo, com aviso antes. Plano aprovado que já os prevê conta como o aviso.
 - Se o limite semanal de uso chegar a 95%, pause e avise o Bruno.
 
-`[PROJETO]` Arquivos que não se leem inteiros. Exemplo (Arena do Saber): `bun.lock`, `docs/lovable/historico-lovable.md` e `supabase/baseline/`.
+`[PROJETO]` Arquivos que não se leem inteiros: `composer.lock`, `vendor/` e `_build/`.
 
 ## 14. Comunicação com o Bruno
 
@@ -140,7 +147,20 @@ Exemplo: o Prometheus usa (a) e o kid_games_android usa (c).
 
 Ao fim de cada mudança, registre aqui uma linha com o aprendizado durável (comando, armadilha, convenção). Procedimento longo vai para `docs/`, com um ponteiro de uma linha aqui.
 
-`[PROJETO]` Exemplo (Arena do Saber): "Homologação usa o mesmo banco da produção: não rode teste destrutivo sem um usuário de teste dedicado."
+`[PROJETO]`
+
+- Prova dos recursos nativos do Joomla 6.2.2 (tarefa 1, num site recém-instalado): todos funcionam como o plano espera. Detalhes abaixo.
+- Fluxo de trabalho: com `workflow_enabled = 1` em `com_content`, três estágios (Em revisão, Publicada, Não publicada) e transições com a opção `publishing` mudam o estado do artigo (Publicar → estado 1; Não publicar → estado 0). O autor no site não vê nenhuma transição, só o estágio atual.
+- Envio pelo site (`index.php?option=com_content&view=form&layout=edit`, o mesmo do item de menu "Criar artigo"): o artigo cai no estágio padrão do fluxo, com estado 0. O contexto do evento é `com_content.form`, não `com_content.article`.
+- `onContentBeforeSave` não traz o estágio de destino: traz `$data['transition']` (ID da transição; vazio quando não há); o destino é `to_stage_id` em `#__workflow_transitions`. A transição roda **depois** de salvar (`workflowAfterSave`), e só então dispara `onWorkflowBeforeTransition` (com `transition->to_stage_id` e `stopTransition` para cancelar). Validação de publicação precisa dos dois eventos: o primeiro para o salvar com transição, o segundo para a transição pela lista.
+- `onContentBeforeSave` também dispara no gerenciador de mídia (`com_media.file`), com `getData()` como objeto, não array: todo plugin de conteúdo filtra o contexto antes de ler os dados.
+- Campos: subformulário (com campos filhos marcados "só em subformulário"), campo SQL e campos no perfil (`com_users.user`, com `custom_fields_enable = 1` em `com_users`) funcionam no painel e no site. Para o usuário editar o próprio campo no perfil do site, o grupo dele precisa da permissão "Editar valor do campo" (`core.edit.value`); sem ela, o Joomla mostra o campo, aceita a digitação e descarta o valor em silêncio.
+- Agendador preguiçoso: ligado por padrão (intervalo de 300 s); uma visita a qualquer página com JavaScript executa a tarefa vencida. Sem cron no contêiner.
+- Mídia: o plugin "Mídia - Redimensionar" (`plg_media-action_resize`) com `batch_width`/`batch_height` reduz a imagem no envio (2000×1500 virou 800×600 com limite 800). O editor de imagem tem recorte com proporções prontas, inclusive 16:9.
+- O banco grava datas em UTC e o PHP do contêiner fica em UTC mesmo com `TZ`; a instalação nasce com `offset = UTC` e `mailonline = true`. O `centro:configurar` precisa pôr `America/Sao_Paulo` e `mailonline = 0` (RN-52).
+- O plugin "Estatísticas do Joomla" pergunta no painel se pode enviar dados para fora; o `centro:configurar` deve desligá-lo (RN-82 pede o site sem dependência externa).
+- No Docker Desktop, apagar a pasta `_build` com o contêiner no ar quebra a montagem (`file exists`) até recriar a pasta.
+- A 8080 já é do Prometheus-Joomla nesta máquina; o site usa a 8081.
 
 ## 16. Nunca
 
