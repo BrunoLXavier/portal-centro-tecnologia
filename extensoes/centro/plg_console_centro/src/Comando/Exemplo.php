@@ -22,6 +22,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  */
 final class Exemplo extends AbstractCommand
 {
+    use ComAchadosDeExemplo;
     use ComModelosDoJoomla;
     use ComListasDeOpcoes;
     use ComNoticiasDeExemplo;
@@ -76,16 +77,18 @@ final class Exemplo extends AbstractCommand
     {
         $this->entrarComoSuperusuario();
         $artigos = $this->apagarArtigosDeExemplo();
+        $achados = $this->apagarAchadosDeExemplo();
         $usuarios = $this->apagarUsuariosDeExemplo();
         // Opção usada não se exclui (RN-02): as fictícias são garantidas, nunca apagadas.
         $this->garantirOpcoes(self::OPCOES_FICTICIAS);
         $apagadas = $this->apagarVisitasDeExemplo();
         $visitas = $this->criarVisitasDeExemplo();
         $noticias = $this->criarNoticiasDeExemplo();
+        $achados = $this->criarAchadosDeExemplo();
         (new SymfonyStyle($input, $output))->success(
             "Conteúdo fictício apagado: {$artigos} artigo(s), {$usuarios} usuário(s) e {$apagadas} visita(s). "
             . "Listas fictícias garantidas, {$visitas} visitas criadas na semana corrente, "
-            . "{$noticias} notícias publicadas, duas edições da Conecta News e quatro cases."
+            . "{$noticias} notícias publicadas, duas edições da Conecta News, quatro cases e {$achados} achados."
         );
 
         return 0;
