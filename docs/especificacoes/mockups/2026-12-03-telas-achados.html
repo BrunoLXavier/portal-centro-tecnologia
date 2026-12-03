@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: telas do componente de achados</title>
+<!-- Mockup de referência. No site real, as fontes ficam hospedadas localmente. O componente herda as cores e fontes do tema que o hospeda. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500&family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500&display=swap">
+<style>
+body{margin:0;background:#e9edf2;font-family:Barlow,Arial,sans-serif;color:#0d1a2b}
+.nota{max-width:900px;margin:20px auto 6px;font-size:14px;color:#3b4a5e;line-height:1.5;padding:0 10px}
+.sec{max-width:1360px;margin:18px auto 6px;font-family:'Chakra Petch',sans-serif;font-size:18px;padding:0 12px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px 12px;max-width:1360px;margin:0 auto;padding:10px 6px 24px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cap{font-size:14px;color:#1c2430}
+.ph{width:300px;border:7px solid #03080f;border-radius:24px;overflow:hidden;background:#eef2f7;color:#0d1a2b}
+.hd{background:#0a1430;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-family:'Chakra Petch',sans-serif;font-size:15px}
+.hd span{font-family:Barlow,sans-serif;font-size:13px;color:#cfd9e6;text-decoration:underline}
+.bd{padding:16px 14px 20px}
+.bd h1{font-family:'Chakra Petch',sans-serif;font-weight:500;font-size:20px;line-height:1.2;margin:0 0 6px}
+.bd h3{font-family:'Chakra Petch',sans-serif;font-weight:500;font-size:16px;margin:16px 0 8px}
+.c{background:#fff;border:1px solid #d3dbe6;padding:10px 12px;margin-bottom:7px}
+.mt{font-size:12px;color:#55657a}
+.lb{font-size:13px;font-weight:500;margin:10px 0 4px}
+.in{border:1px solid #b9c5d4;background:#fff;padding:8px 10px;font-size:14px;min-height:18px}
+.ph-in{color:#7a889b}
+.bt{border:none;padding:11px 14px;font-family:'Chakra Petch',sans-serif;font-size:14px}
+.b1{background:#2b3fa6;color:#fff}.b2{background:#fff;color:#2b3fa6;border:1px solid #2b3fa6}
+.tool{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0 6px}
+.tool span{font-size:13px;padding:6px 9px;border:1px solid #b9c5d4;background:#fff}
+.tool .on{border:2px solid #c62828;color:#8e1b1b;font-weight:500}
+.st{display:inline-block;font-size:12px;padding:2px 8px}
+.s-ab{background:#e9edfb;color:#24358f}.s-an{background:#efe7fb;color:#4b2a8a}.s-ac{background:#e3f1e6;color:#2f6b3b}.s-re{background:#eceff3;color:#44505f}.s-de{background:#fff1e2;color:#8a4500}.s-im{background:#2f6b3b;color:#fff}
+.mk{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;font-size:11px;font-weight:600;color:#fff;margin-right:6px}
+.e{background:#c62828}.a{background:#b26a00}.s{background:#2b3fa6}
+.chip{display:inline-block;font-size:12px;padding:3px 9px;border:1px solid #b9c5d4;background:#fff;margin:0 4px 6px 0}
+.chip.on{background:#2b3fa6;border-color:#2b3fa6;color:#fff}
+.msg{padding:8px 10px;margin-bottom:6px;font-size:13px;line-height:1.45}
+.msg.adm{background:#e9edfb}.msg.eu{background:#fff;border:1px solid #d3dbe6}
+.tl{border-left:2px solid #b9c5d4;margin-left:5px;padding-left:12px;font-size:12px;color:#3b4a5e}
+.tl div{margin-bottom:6px}
+/* administração */
+.adm-tela{width:1080px;margin:0 auto 30px;border:1px solid #c9d1dc;background:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;color:#1c2430}
+.adm-cap{width:1080px;margin:0 auto 8px;font-weight:600;font-size:15px;font-family:Inter,system-ui,Arial,sans-serif}
+.top{background:#132f53;color:#fff;display:flex;justify-content:space-between;padding:10px 18px}
+.lay{display:flex;min-height:480px}
+.side{width:200px;background:#1c3d66;color:#dbe4ef;padding:14px 0;font-size:13px}
+.side div{padding:8px 18px}.side .on{background:#2a5185;color:#fff;font-weight:600}.side .g{color:#9fb3cc;font-size:12px;padding-top:16px}
+.main{flex:1;padding:18px 22px;background:#f4f6f9}
+.main h1{font-size:20px;margin:0 0 12px;font-weight:600;font-family:inherit}
+.flt{display:flex;gap:8px;margin-bottom:12px}
+.sel{border:1px solid #b7c2d0;background:#fff;padding:7px 10px;border-radius:4px;font-size:13px;min-width:120px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d6dde6;font-size:13px}
+th{background:#eef2f7;text-align:left;padding:9px 10px;font-weight:600;border-bottom:1px solid #d6dde6}
+td{padding:9px 10px;border-bottom:1px solid #e5eaf0;vertical-align:top}
+tr.nl td{font-weight:600}
+.b{border:1px solid #b7c2d0;background:#fff;padding:7px 12px;border-radius:4px;font-size:13px}
+.b.pri{background:#2a5185;color:#fff;border-color:#2a5185}
+.pan{background:#fff;border:1px solid #d6dde6;padding:14px;margin-bottom:12px}
+.pan h2{font-size:14px;margin:0 0 10px;font-weight:600}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;font-size:12px}
+.kv b{font-weight:600;color:#3b4a5e}
+.a-tabs{display:flex;gap:4px;margin-bottom:12px}.a-tabs span{padding:6px 11px;border:1px solid #c9d1dc;background:#fff;border-radius:4px;font-size:12px}.a-tabs .on{background:#2a5185;color:#fff;border-color:#2a5185}
+.a-form{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;background:#fff;border:1px solid #d6dde6;padding:18px}
+.a-form label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}
+.a-in{border:1px solid #b7c2d0;border-radius:4px;padding:8px 10px;background:#fff}
+.a-h{font-size:12px;color:#5b6b80;margin-top:3px}
+</style>
+</head>
+<body>
+<p class="nota">Mockups de referência do componente de achados, com conteúdo fictício. No site, a janela e as telas seguem o tema do site; no painel de administração, o padrão do Joomla. O componente é genérico (ADR 0003): as cores vêm do tema que o hospeda.</p>
+
+<div class="sec">No site (celular)</div>
+<div class="gal">
+
+<div class="cell"><div class="ph"><div class="hd">Relatar achado<span>Fechar</span></div><div class="bd">
+<div class="mt">Passo 1 de 2: marque na tela</div>
+<svg viewBox="0 0 272 300" width="272" style="display:block;margin-top:8px;border:1px solid #b9c5d4" role="img" aria-label="Captura da tela com três marcações">
+<rect width="272" height="300" fill="#eef2f7"/><rect width="272" height="30" fill="#0a1430"/><rect x="10" y="10" width="90" height="10" fill="#cfd9e6"/>
+<rect x="12" y="42" width="248" height="62" fill="#fff" stroke="#2b3fa6"/><rect x="20" y="50" width="60" height="7" fill="#9aa7b8"/><rect x="20" y="64" width="34" height="12" fill="#c25e00"/><rect x="62" y="64" width="120" height="9" fill="#0d1a2b"/><rect x="62" y="79" width="90" height="7" fill="#9aa7b8"/>
+<rect x="12" y="116" width="120" height="12" fill="#0d1a2b"/>
+<rect x="12" y="136" width="248" height="44" fill="#fff" stroke="#d3dbe6"/><rect x="20" y="146" width="30" height="20" fill="#0d1a2b"/><rect x="60" y="146" width="140" height="9" fill="#0d1a2b"/><rect x="60" y="160" width="60" height="7" fill="#9aa7b8"/>
+<rect x="12" y="188" width="248" height="52" fill="#fff" stroke="#d3dbe6"/><rect x="20" y="198" width="30" height="20" fill="#0d1a2b"/><rect x="60" y="198" width="120" height="9" fill="#0d1a2b"/><rect x="60" y="212" width="70" height="7" fill="#9aa7b8"/><rect x="60" y="224" width="130" height="7" fill="#a3500a"/>
+<rect x="12" y="248" width="248" height="44" fill="#fff" stroke="#d3dbe6"/>
+<rect x="60" y="77" width="96" height="11" fill="#000"/>
+<rect x="8" y="184" width="256" height="60" fill="none" stroke="#c62828" stroke-width="3"/><rect x="8" y="184" width="18" height="18" fill="#c62828"/><text x="17" y="197" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<rect x="8" y="111" width="132" height="22" fill="none" stroke="#2b3fa6" stroke-width="3"/><rect x="122" y="111" width="18" height="18" fill="#2b3fa6"/><text x="131" y="124" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+</svg>
+<div class="tool"><span class="on">Erro</span><span>Atenção</span><span>Sugestão</span><span>Tarja</span><span>Desfazer</span></div>
+<div class="mt">Escolha o tipo e arraste o dedo sobre a captura. A tarja cobre dados que não devem ir junto.</div>
+<button class="bt b1" style="width:100%;margin-top:12px">Continuar com 2 marcações</button>
+</div></div><div class="cap">12. Relatar achado, passo 1</div></div>
+
+<div class="cell"><div class="ph"><div class="hd">Relatar achado<span>Fechar</span></div><div class="bd">
+<div class="mt">Passo 2 de 2: conte o que viu</div>
+<h3>Marcações</h3>
+<div class="c"><div style="font-size:13px;font-weight:500"><span class="mk e">1</span>Erro</div><div class="lb">Comentário</div><div class="in">O aviso de conflito aparece, mas não diz com qual visita.</div></div>
+<div class="c"><div style="font-size:13px;font-weight:500"><span class="mk s">2</span>Sugestão</div><div class="lb">Comentário</div><div class="in"><span class="ph-in">O que você sugere?</span></div><div style="font-size:12px;color:#b3261e;margin-top:4px">Escreva o comentário desta marcação.</div></div>
+<div class="c"><div style="font-size:13px"><span class="mk" style="background:#000">■</span>Tarja: cobre um dado sensível</div></div>
+<div class="lb">Descrição geral (opcional quando há marcações)</div><div class="in" style="min-height:40px"><span class="ph-in">O que você estava fazendo?</span></div>
+<div class="c" style="margin-top:10px"><div style="font-size:13px;font-weight:500">Vai junto com o achado</div><div class="mt" style="line-height:1.6">Tela: início, agenda da semana<br>Versão do site: 0.4.0<br>Perfil: contribuidor<br>Navegador: Chrome no Android, 390 × 844<br>Erros do navegador: nenhum</div></div>
+<div style="display:flex;gap:8px;margin-top:12px"><button class="bt b2">Voltar</button><button class="bt b1" style="flex:1">Enviar achado</button></div>
+</div></div><div class="cap">13. Relatar achado, passo 2</div></div>
+
+<div class="cell"><div class="ph"><div class="hd">Centro de Tecnologia<span>Relatar achado (1)</span></div><div class="bd">
+<h1>Meus achados</h1>
+<div style="margin:8px 0 4px"><span class="chip on">Todos</span><span class="chip">Abertos</span><span class="chip">Em andamento</span><span class="chip">Encerrados</span></div>
+<div class="c"><span class="st s-an">Em análise</span><div style="font-size:14px;font-weight:500;margin-top:6px">Início, agenda da semana</div><div class="mt">3 de dezembro, 14h32. 1 erro, 1 sugestão</div><div style="font-size:12px;color:#2b3fa6;margin-top:4px;font-weight:500">1 resposta nova</div></div>
+<div class="c"><span class="st s-de">Em desenvolvimento</span><div style="font-size:14px;font-weight:500;margin-top:6px">Enviar pauta</div><div class="mt">1 de dezembro, 10h05. 1 atenção</div></div>
+<div class="c"><span class="st s-im">Implantado</span><div style="font-size:14px;font-weight:500;margin-top:6px">Notícia</div><div class="mt">28 de novembro, 16h40. 2 sugestões</div></div>
+<div class="c"><span class="st s-re">Recusado</span><div style="font-size:14px;font-weight:500;margin-top:6px">Pedir visita</div><div class="mt">27 de novembro, 9h12. 1 sugestão</div></div>
+</div></div><div class="cap">14. Meus achados</div></div>
+
+<div class="cell"><div class="ph"><div class="hd">Centro de Tecnologia<span>Meus achados</span></div><div class="bd">
+<span class="st s-an">Em análise</span>
+<h1 style="margin-top:8px">Início, agenda da semana</h1>
+<div class="mt">Registrado em 3 de dezembro, 14h32</div>
+<svg viewBox="0 0 272 120" width="272" style="display:block;margin:10px 0;border:1px solid #b9c5d4" role="img" aria-label="Miniatura da captura com marcações"><rect width="272" height="120" fill="#eef2f7"/><rect x="12" y="20" width="248" height="36" fill="#fff" stroke="#d3dbe6"/><rect x="12" y="64" width="248" height="44" fill="#fff" stroke="#d3dbe6"/><rect x="8" y="60" width="256" height="52" fill="none" stroke="#c62828" stroke-width="3"/><rect x="8" y="60" width="16" height="16" fill="#c62828"/><text x="16" y="72" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">1</text><rect x="8" y="6" width="120" height="12" fill="none" stroke="#2b3fa6" stroke-width="3"/><rect x="112" y="4" width="16" height="16" fill="#2b3fa6"/><text x="120" y="16" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">2</text></svg>
+<div style="font-size:13px;margin-bottom:4px"><span class="mk e">1</span>O aviso de conflito aparece, mas não diz com qual visita.</div>
+<div style="font-size:13px"><span class="mk s">2</span>Mostrar a semana seguinte já na quinta.</div>
+<h3>Histórico</h3>
+<div class="tl"><div>3 dez, 14h32: Aberto</div><div>3 dez, 16h10: Em análise, pela administração</div></div>
+<h3>Conversa</h3>
+<div class="msg adm"><b style="font-weight:500">Administração</b>, 3 dez, 16h10<br>Confirmamos o erro do aviso. A sugestão vamos avaliar com a divulgação científica.</div>
+<div class="in" style="margin-top:8px"><span class="ph-in">Escreva um comentário</span></div>
+<button class="bt b1" style="width:100%;margin-top:8px">Comentar</button>
+</div></div><div class="cap">15. Achado, visão do demandante</div></div>
+
+</div>
+
+<div class="sec">No painel de administração</div>
+
+<div class="adm-cap">16. Achados (lista)</div>
+<div class="adm-tela">
+<div class="top"><b>Centro de Tecnologia, administração</b><span>Usuário: administração</span></div>
+<div class="lay">
+<div class="side"><div class="g">Achados</div><div class="on">Achados</div><div>Opções</div><div class="g">Agenda de visitas</div><div>Visitas</div><div>Listas de opções</div></div>
+<div class="main">
+<h1>Achados</h1>
+<div class="flt"><span class="sel">Estado: não encerrados</span><span class="sel">Tipo: todos</span><span class="sel">Autor: todos</span><span class="sel">Período: últimos 30 dias</span><span class="sel" style="flex:1">Buscar por tela ou comentário</span></div>
+<table>
+<tr><th>Registrado em</th><th>Autor</th><th>Tela</th><th>Marcações</th><th>Estado</th><th>Última atividade</th></tr>
+<tr class="nl"><td>03/12 14h32</td><td>Pessoa Exemplo F</td><td>Início, agenda da semana</td><td>1 erro, 1 sugestão</td><td><span class="st s-an">Em análise</span></td><td>Comentário do autor, 03/12 17h02</td></tr>
+<tr><td>02/12 11h20</td><td>Pessoa Exemplo A</td><td>Pedir visita</td><td>1 atenção</td><td><span class="st s-ab">Aberto</span></td><td>Registrado, 02/12 11h20</td></tr>
+<tr><td>01/12 10h05</td><td>Pessoa Exemplo F</td><td>Enviar pauta</td><td>1 atenção</td><td><span class="st s-de">Em desenvolvimento</span></td><td>Estado mudado, 02/12 09h00</td></tr>
+<tr><td>30/11 15h44</td><td>Administração</td><td>Painel: Visitas</td><td>Sem marcações</td><td><span class="st s-ac">Aceito</span></td><td>Estado mudado, 01/12 08h30</td></tr>
+</table>
+<div style="font-size:12px;color:#5b6b80;margin-top:8px">Linha em negrito: atividade que a administração ainda não leu.</div>
+</div></div></div>
+
+<div class="adm-cap">17. Achado (administração)</div>
+<div class="adm-tela">
+<div class="top"><b>Centro de Tecnologia, administração</b><span>Usuário: administração</span></div>
+<div class="lay">
+<div class="side"><div class="g">Achados</div><div class="on">Achados</div><div>Opções</div></div>
+<div class="main" style="display:grid;grid-template-columns:1fr 330px;gap:16px">
+<div>
+<h1>Início, agenda da semana</h1>
+<div class="pan">
+<svg viewBox="0 0 520 300" width="100%" role="img" aria-label="Captura ampliada com marcações"><rect width="520" height="300" fill="#eef2f7"/><rect width="520" height="34" fill="#0a1430"/><rect x="20" y="46" width="480" height="62" fill="#fff" stroke="#2b3fa6"/><rect x="120" y="80" width="190" height="12" fill="#000"/><rect x="20" y="118" width="230" height="16" fill="#0d1a2b"/><rect x="20" y="144" width="480" height="48" fill="#fff" stroke="#d3dbe6"/><rect x="20" y="200" width="480" height="60" fill="#fff" stroke="#d3dbe6"/><rect x="12" y="194" width="496" height="72" fill="none" stroke="#c62828" stroke-width="4"/><rect x="12" y="194" width="24" height="24" fill="#c62828"/><text x="24" y="211" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text><rect x="12" y="112" width="250" height="28" fill="none" stroke="#2b3fa6" stroke-width="4"/><rect x="238" y="112" width="24" height="24" fill="#2b3fa6"/><text x="250" y="129" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2</text></svg>
+<div style="font-size:13px;margin-top:10px"><span class="mk e">1</span><b style="font-weight:600">Erro.</b> O aviso de conflito aparece, mas não diz com qual visita.</div>
+<div style="font-size:13px;margin-top:6px"><span class="mk s">2</span><b style="font-weight:600">Sugestão.</b> Mostrar a semana seguinte já na quinta.</div>
+</div>
+<div class="pan"><h2>Conversa</h2>
+<div class="msg adm"><b>Administração</b>, 03/12 16h10<br>Confirmamos o erro do aviso. A sugestão vamos avaliar com a divulgação científica.</div>
+<div class="msg eu"><b>Pessoa Exemplo F</b>, 03/12 17h02<br>Obrigada. Se ajudar, o erro acontece também na lista de sexta.</div>
+<div style="border:1px solid #b7c2d0;border-radius:4px;padding:8px 10px;color:#7a889b;min-height:40px;margin-top:8px">Responder ao autor</div>
+<div style="margin-top:8px"><span class="b pri">Responder</span></div>
+</div>
+</div>
+<div>
+<div class="pan"><h2>Estado</h2>
+<div style="border:1px solid #b7c2d0;border-radius:4px;padding:8px 10px;margin-bottom:8px">Em análise</div>
+<div style="border:1px solid #b7c2d0;border-radius:4px;padding:8px 10px;color:#7a889b;min-height:34px;margin-bottom:8px">Comentário da mudança (opcional)</div>
+<span class="b pri">Mudar estado</span>
+<div class="tl" style="margin-top:14px"><div>03/12 14h32: Aberto, por Pessoa Exemplo F</div><div>03/12 16h10: Em análise, pela administração</div></div>
+</div>
+<div class="pan"><h2>Dados técnicos</h2><div class="kv"><b>Autor</b><span>Pessoa Exemplo F (contribuidor)</span><b>Tela</b><span>/ (início), agenda da semana</span><b>Versão</b><span>0.4.0</span><b>Navegador</b><span>Chrome 143, Android</span><b>Tela do aparelho</b><span>390 × 844</span><b>Erros</b><span>nenhum</span></div></div>
+<div class="pan"><h2>Captura</h2><div style="font-size:12px;color:#5b6b80">A imagem será apagada 180 dias depois do encerramento. O registro continua.</div></div>
+</div>
+</div></div></div>
+
+<div class="adm-cap">30. Opções dos achados</div>
+<div class="adm-tela">
+<div class="top"><b>Centro de Tecnologia, administração</b><span>Usuário: administração</span></div>
+<div class="lay" style="min-height:440px">
+<div class="side"><div class="g">Achados</div><div>Achados</div><div class="on">Opções</div></div>
+<div class="main">
+<h1>Opções dos achados</h1>
+<div style="display:flex;gap:6px;margin-bottom:12px"><span class="b pri">Salvar</span><span class="b">Salvar e fechar</span><span class="b">Fechar sem salvar</span></div>
+<div class="a-tabs"><span class="on">Geral</span><span>Estados</span><span>Tipos de marcação</span><span>Permissões</span></div>
+<div class="a-form">
+<div><label>Recurso ligado</label><div class="a-in">Sim</div><div class="a-h">Desligado, o botão some e nada é apagado.</div></div>
+<div><label>Atalho de teclado</label><div class="a-in">Ctrl+Alt+A</div><div class="a-h">Configurável; o Prometheus usa Ctrl+Alt+R.</div></div>
+<div><label>Marcações por achado</label><div class="a-in">9</div></div>
+<div><label>Achados por pessoa por dia</label><div class="a-in">10</div><div class="a-h">Zero: sem limite. Não vale para a administração.</div></div>
+<div><label>Apagar a imagem depois do encerramento</label><div class="a-in">180 dias</div><div class="a-h">Rotina diária. O registro do chamado continua.</div></div>
+<div><label>Tamanho máximo da imagem</label><div class="a-in">3 MB</div><div class="a-h">O servidor aceita só PNG ou JPEG.</div></div>
+</div>
+<div class="pan" style="margin-top:14px"><h2>Aba "Estados" (lista protegida)</h2>
+<table><tr><th style="width:60px">Ordem</th><th>Nome exibido</th><th>Encerra o chamado</th></tr>
+<tr><td>1</td><td>Aberto</td><td>Não</td></tr><tr><td>2</td><td>Em análise</td><td>Não</td></tr><tr><td>3</td><td>Aceito</td><td>Não</td></tr><tr><td>4</td><td>Recusado</td><td>Sim</td></tr><tr><td>5</td><td>Em desenvolvimento</td><td>Não</td></tr><tr><td>6</td><td>Implantado</td><td>Sim</td></tr></table>
+<div class="a-h" style="margin-top:6px">Só o nome é editável: não se cria, exclui nem reordena estado, porque o código depende deles. A aba "Tipos de marcação" segue o mesmo formato (Erro, Atenção e Sugestão).</div></div>
+</div></div></div>
+
+</body>
+</html>

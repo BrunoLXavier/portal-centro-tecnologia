@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: site interno do Centro de Tecnologia</title>
+<!-- Mockup de referência. No site real, as fontes ficam hospedadas localmente (ver especificação, seção 4). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500&family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500&display=swap">
+<style>
+body{margin:0;background:#e9edf2;font-family:Barlow,sans-serif;color:#0d1a2b}
+.wrap{padding:24px 0 20px}
+.nota{max-width:360px;margin:0 auto 14px;font-size:14px;color:#3b4a5e;line-height:1.5}
+#vp{position:relative;width:344px;height:600px;margin:0 auto;border:8px solid #03080f;border-radius:30px;overflow:hidden;background:#050b18;touch-action:none;cursor:grab;user-select:none}
+#lat{position:absolute;inset:0}
+#ct{position:absolute;left:0;right:0;top:0;will-change:transform}
+#rd{position:relative;background:#eef2f7;color:#0d1a2b;padding:24px 16px 0 44px}
+#rd h3{font-family:'Chakra Petch',sans-serif;font-weight:500;font-size:22px;margin:34px 0 12px;color:#0d1a2b}
+.c{background:#fff;border:1px solid #d3dbe6;padding:12px 14px;margin-bottom:8px}
+.mt{font-size:12px;color:#55657a}
+.rc{font-family:'Barlow Condensed',sans-serif;font-weight:500}
+.ctl{width:344px;margin:12px auto 0;display:flex;gap:10px;align-items:center}
+.ctl button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid #9aa7b8;background:#fff;border-radius:6px;cursor:pointer}
+.ni{display:flex;gap:12px;align-items:flex-start}
+.ni svg{flex:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="nota">Mockup de referência, com conteúdo fictício. Arraste a tela do celular para cima, use a barra ou clique em "Rolar sozinho".</p>
+<div id="vp">
+<svg id="lat" width="344" height="600" aria-hidden="true"><g id="L"></g></svg>
+<div id="ct">
+<div id="hero" style="height:600px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 18px 34px;color:#fff;box-sizing:border-box">
+<div style="font-family:'Chakra Petch';font-size:42px;line-height:1.02">Centro de<br>Tecnologia</div>
+<div style="font-size:14px;margin-top:10px;color:#cfd9e6">Firjan SENAI SESI, Parque Tecnológico da UFRJ</div>
+<div id="convite" style="font-size:12px;margin-top:16px;color:#a9b8cc">Role para tecer</div>
+</div>
+<div id="esp" style="height:620px"></div>
+<div id="rd">
+<svg id="ou" width="40" style="position:absolute;left:0;top:0;overflow:visible" aria-hidden="true"></svg>
+
+<div class="c" id="first" style="border-color:#2b3fa6">
+<div class="mt">Quinta, 3 de dezembro</div>
+<div style="display:flex;gap:12px;margin-top:8px"><div class="rc" style="font-size:20px;min-width:58px;line-height:1.1;color:#c25e00">Agora</div><div><div style="font-size:15px;font-weight:500">Empresa do setor têxtil</div><div class="mt">Sala Conecta, 5º andar, até 11h30</div></div></div>
+<div style="display:flex;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid #e3e8ef"><div class="rc" style="font-size:20px;min-width:58px;line-height:1.1;color:#2b3fa6">A seguir</div><div><div style="font-size:15px;font-weight:500">Associação empresarial</div><div class="mt">Sala Conecta, 14h30</div></div></div>
+</div>
+
+<h3 data-s>Agenda da semana</h3>
+<div class="c" style="display:flex;gap:12px"><div class="rc" style="font-size:19px;min-width:54px;line-height:1.1">10h<br>12h</div><div><div style="font-size:15px;font-weight:500">Secretaria estadual de ciência</div><div class="mt">Sala GRT</div></div></div>
+<div class="c" style="display:flex;gap:12px"><div class="rc" style="font-size:19px;min-width:54px;line-height:1.1">14h30<br>17h</div><div><div style="font-size:15px;font-weight:500">Associação empresarial</div><div class="mt">Sala Conecta, 5º andar</div><div style="font-size:12px;margin-top:4px;color:#a3500a">Conflito com outra reserva às 16h</div></div></div>
+<div class="c" style="display:flex;gap:12px"><div class="rc" style="font-size:19px;min-width:54px;line-height:1.1">Sex<br>9h</div><div><div style="font-size:15px;font-weight:500">Laboratório universitário parceiro</div><div class="mt">Sala do Conselho, 5º andar</div></div></div>
+
+<h3 data-s>Notícias</h3>
+<div class="c" style="padding:0">
+<svg viewBox="0 0 284 160" width="100%" style="display:block" role="img" aria-label="Foto ilustrativa: bancada de laboratório com equipamentos">
+<rect width="284" height="160" fill="#c9d6e6"/><rect y="0" width="284" height="70" fill="#dfe8f2"/>
+<g fill="#b3c3d8"><rect x="20" y="18" width="70" height="40"/><rect x="104" y="18" width="70" height="40"/><rect x="188" y="18" width="70" height="40"/></g>
+<rect x="0" y="96" width="284" height="12" fill="#7d8ea6"/><rect x="0" y="108" width="284" height="52" fill="#5d6f88"/>
+<g fill="#2b3fa6"><rect x="34" y="62" width="40" height="34"/><rect x="176" y="70" width="26" height="26"/></g>
+<rect x="86" y="74" width="60" height="22" fill="#eef2f7"/><rect x="92" y="78" width="48" height="10" fill="#9fb3cf"/>
+<rect x="214" y="58" width="44" height="38" fill="#3d4d66"/><circle cx="236" cy="77" r="9" fill="#f28c28"/>
+</svg>
+<div style="padding:12px 14px"><div class="mt" style="color:#2b3fa6">Reconhecimentos</div><div style="font-family:'Chakra Petch';font-size:17px;line-height:1.3;margin-top:2px">Dois projetos concluem mudanças de escopo em até quatro dias</div></div>
+</div>
+<div class="c ni">
+<svg width="72" height="72" viewBox="0 0 72 72" role="img" aria-label="Foto ilustrativa: fachada com andaime"><rect width="72" height="72" fill="#dfe8f2"/><rect x="10" y="12" width="52" height="60" fill="#9fb3cf"/><g stroke="#f28c28" stroke-width="2"><line x1="8" y1="10" x2="8" y2="72"/><line x1="64" y1="10" x2="64" y2="72"/><line x1="8" y1="30" x2="64" y2="30"/><line x1="8" y1="50" x2="64" y2="50"/><line x1="8" y1="30" x2="64" y2="50"/></g></svg>
+<div><div class="mt">Comunicados</div><div style="font-size:15px;font-weight:500">Manutenção predial programada de fim de ano</div></div>
+</div>
+<div class="c"><div class="mt">Conecta News</div><div style="font-size:15px;font-weight:500">Edição de dezembro e a coluna Além do Crachá</div></div>
+
+<h3 data-s>A unidade em números</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div class="c" style="margin:0"><div class="rc" style="font-size:34px;line-height:1">682</div><div class="mt">colaboradores</div></div>
+<div class="c" style="margin:0"><div class="rc" style="font-size:34px;line-height:1">106</div><div class="mt">bolsistas de pesquisa</div></div>
+<div class="c" style="margin:0"><div class="rc" style="font-size:34px;line-height:1">+12 mil</div><div class="mt">m² de laboratórios</div></div>
+<div class="c" style="margin:0"><div class="rc" style="font-size:34px;line-height:1">+100</div><div class="mt">projetos na carteira</div></div>
+</div>
+<div class="mt" style="margin-top:6px">Fonte: painéis internos, abril e maio de 2026</div>
+
+<h3 data-s>Quem está no prédio</h3>
+<div class="c"><div style="font-size:15px;font-weight:500">Química Verde e Biossintéticos</div><div class="mt">Instituto SENAI de Inovação</div></div>
+<div class="c"><div style="font-size:15px;font-weight:500">Fibras e Integridade de Materiais</div><div class="mt">Instituto SENAI de Inovação</div></div>
+<div class="c"><div style="font-size:15px;font-weight:500">Sistemas Virtuais de Produção</div><div class="mt">Instituto SENAI de Inovação</div></div>
+<div class="c"><div style="font-size:15px;font-weight:500">Saúde Ocupacional</div><div class="mt">Centro de Inovação SESI</div></div>
+
+<h3 data-s>Projetos da casa</h3>
+<div class="c"><div class="mt">Siderurgia, TRL 7</div><div style="font-size:15px;font-weight:500">Medição de placas com trena a laser e aplicativo</div></div>
+<div class="c"><div class="mt">Siderurgia, TRL 6</div><div style="font-size:15px;font-weight:500">Simulador da cabine do convertedor em realidade estendida</div></div>
+<div class="c"><div class="mt">Mineração, TRL 8</div><div style="font-size:15px;font-weight:500">Treinamento em realidade virtual para separador magnético</div></div>
+<div class="mt">Clientes e níveis de maturidade fictícios no mockup.</div>
+
+<h3 data-s>Participe</h3>
+<div class="c" style="font-size:14px">Tem uma visita para marcar ou uma pauta para a Conecta News? Mande pelo site e a administração cuida do resto.</div>
+<div id="last" style="display:flex;gap:8px">
+<button style="flex:1;background:#f28c28;color:#1a0d00;border:none;padding:13px;font-family:'Chakra Petch';font-size:15px">Pedir visita</button>
+<button style="flex:1;background:#2b3fa6;color:#fff;border:none;padding:13px;font-family:'Chakra Petch';font-size:15px">Enviar pauta</button>
+</div>
+<div style="margin:34px -16px 0 -44px;padding:16px 16px 24px 44px;border-top:1px solid #d3dbe6;background:#e6ebf2" class="mt">Centro de Tecnologia da Firjan SENAI SESI. Rua Fernando de Souza Barros, 120, Parque Tecnológico da UFRJ, Ilha do Fundão.</div>
+</div>
+</div>
+<svg id="pm" width="40" height="600" style="position:absolute;left:0;top:0;pointer-events:none;opacity:0" aria-hidden="true"><path d="M16 289 L26 300 L16 311 L6 300 Z" fill="#2b3fa6" stroke="#fff" stroke-width="1.5"/></svg>
+</div>
+<div class="ctl">
+<input type="range" id="rg" min="0" max="100" value="0" step="1" style="flex:1" aria-label="Posição da rolagem">
+<button id="ap">Rolar sozinho</button>
+</div>
+<div class="ctl" style="justify-content:center"><button id="md">Ver como visita seguinte do dia</button></div>
+</div>
+<script>
+const vp=document.getElementById('vp'),ct=document.getElementById('ct'),rg=document.getElementById('rg'),VH=600,VW=344,CX=172;let STAGE=600,repeat=false;
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches,$=i=>document.getElementById(i);
+let y=0,max=1;
+const cl=v=>Math.max(0,Math.min(1,v)),lerp=(a,b,t)=>a+(b-a)*t,ss=(a,b,t)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x)};
+function hx(h){return[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))}
+function mix(a,b,t){const A=hx(a),B=hx(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+const BL=['#2b3fa6','#3d5bd9','#5f7cf0'],OR='#f28c28',col=k=>{const r=((k%4)+4)%4;return r===3?OR:BL[r]};
+function weave(p){
+ if(red||repeat)p=1;
+ const t1=cl(p/0.33),t2=cl((p-0.33)/0.33),t3=cl((p-0.66)/0.34);
+ const w=t3>0?lerp(56,118,t3):lerp(84,56,t2),h=w*1.4,m=w/h,fw=t3>0?lerp(6.5,9,t3):(t1<1?lerp(1.6,3,t1):lerp(3,6.5,t2)),cy=VH/2;
+ const n=Math.ceil((VW+VH*m)/w)+1,dash=t1<1?`stroke-dasharray="${(5+190*t1).toFixed(1)} ${(16*(1-t1)).toFixed(1)}"`:'';let th='',ov='',pn='';
+ for(const s of[1,-1])for(let k=-n;k<=n;k++){const c=CX+k*w-s*m*cy,x0=c+s*m*-30,x1=c+s*m*(VH+30);if(Math.max(x0,x1)<-30||Math.min(x0,x1)>VW+30)continue;
+  const base=col(k*s+(s<0?1:0)),cc=mix(base,'#f2f6fb',t3*.85),rot=((1-t1)*(((k*37+(s>0?0:5))%11)-5)*1.8).toFixed(2),d=`M${x0.toFixed(1)} -30L${x1.toFixed(1)} ${VH+30}`;
+  th+=`<g transform="rotate(${rot} ${CX} ${VH/2})"><path d="${d}" stroke="${base}" stroke-opacity="${(.12+.1*t3).toFixed(2)}" stroke-width="${fw*3}" fill="none" ${dash}/><path d="${d}" stroke="${cc}" stroke-opacity="${(.55+.45*t1).toFixed(2)}" stroke-width="${fw}" fill="none" ${dash}/>${t3>0?`<path d="${d}" stroke="${base}" stroke-opacity="${(.25+.75*t3).toFixed(2)}" stroke-width="1.6" fill="none"/>`:''}</g>`}
+ if(t1>=1&&t2>0){const ux=m/Math.hypot(m,1),uy=1/Math.hypot(m,1),hl=fw*1.5;for(let k=-n;k<=n;k++)for(let j=-n;j<=n;j++){if(((k+j)%2+2)%2)continue;const Y=(j-k)*w/(2*m)+cy;if(Y<-10||Y>VH+10)continue;const X=CX+k*w-m*cy+m*Y;if(X<-10||X>VW+10)continue;const cc=mix(col(k),'#f2f6fb',t3*.85),a=`M${(X-ux*hl).toFixed(1)} ${(Y-uy*hl).toFixed(1)}L${(X+ux*hl).toFixed(1)} ${(Y+uy*hl).toFixed(1)}`;ov+=`<path d="${a}" stroke="#01040b" stroke-opacity="${(.5*t2).toFixed(2)}" stroke-width="${fw+3}"/><path d="${a}" stroke="${cc}" stroke-opacity="${t2.toFixed(2)}" stroke-width="${fw}"/>`}}
+ if(t3>0){const yy=cy-h;[[-1,'#2b3fa6'],[0,OR]].forEach(([k,f])=>{const x=CX+k*w+w/2;pn+=`<path d="M${x-w/2} ${yy}L${x} ${yy-h/2}L${x+w/2} ${yy}L${x} ${yy+h/2}Z" fill="${f}" opacity="${(.9*t3).toFixed(2)}"/>`})}
+ vp.style.background=mix('#050b18','#0a1430',t3);$('L').innerHTML=pn+th+ov}
+function ourela(){
+ const rd=$('rd'),W=28,HH=30,ou=$('ou');
+ const y0=$('first').offsetTop,yEnd=$('last').offsetTop+$('last').offsetHeight,nD=Math.floor((yEnd-y0)/HH),y1=y0+nD*HH,LEN=y1-y0;
+ ou.setAttribute('height',rd.offsetHeight);
+ const secs=[...rd.querySelectorAll('[data-s]')].map(e=>e.offsetTop+14);
+ let bg='',ln='',pn='';
+ for(let yy=y0;yy<y1;yy+=6){const t=(yy-y0)/LEN;const c=mix(mix('#e3e9f1','#d9e2ee',ss(.1,.4,t)),'#121b29',ss(.48,.82,t));bg+=`<rect x="0" y="${yy}" width="${W}" height="${Math.min(6.5,y1-yy)}" fill="${c}"/>`}
+ for(let i=0;i<nD;i++){const yy=y0+i*HH,cy=yy+HH/2,t=(cy-y0)/LEN;
+  const L=`M0 ${yy} L${W/2} ${cy} L0 ${yy+HH} M${W} ${yy} L${W/2} ${cy} L${W} ${yy+HH}`;
+  const jit=(1-ss(0,.38,t))*(((i*7)%5)-2)*0.9,gap=3*(1-ss(.08,.42,t));
+  const sc=t<.5?mix('#8a96a8','#2b3fa6',ss(.12,.42,t)):mix('#2b3fa6','#f2f6fb',ss(.58,.9,t));
+  const sw=1+.25*ss(.12,.42,t)+1.0*ss(.58,.9,t),sh=ss(.6,.9,t),ci=ss(.22,.42,t)*(1-ss(.56,.74,t));
+  const da=gap>.08?`stroke-dasharray="3 ${gap.toFixed(2)}"`:'';
+  if(sh>0.01)ln+=`<path d="${L}" stroke="#6f7f98" stroke-opacity="${sh.toFixed(2)}" stroke-width="4" fill="none" transform="translate(1.5 1.5)"/>`;
+  ln+=`<path d="${L}" transform="translate(${jit.toFixed(2)} 0)" stroke="${sc}" stroke-width="${sw.toFixed(2)}" fill="none" ${da}/>`;
+  if(ci>0.01)ln+=`<circle cx="${W/2}" cy="${cy}" r="2" fill="none" stroke="#2b3fa6" stroke-opacity="${ci.toFixed(2)}"/>`}
+ secs.forEach(s=>{const t=cl((s-y0)/LEN),d=`M${W/2} ${s-13} L${W-2} ${s} L${W/2} ${s+13} L2 ${s} Z`,fo=ss(.3,.8,t),gap=2*(1-ss(.08,.42,t));
+  pn+=`<path d="${d}" fill="${OR}" fill-opacity="${fo.toFixed(2)}" stroke="${OR}" stroke-width="1.6" ${gap>.08?`stroke-dasharray="2 ${gap.toFixed(2)}"`:''}/><line x1="${W}" y1="${s}" x2="${W+10}" y2="${s}" stroke="${OR}" stroke-width="${(1+ss(.3,.8,t)).toFixed(1)}"/>`});
+ const cap=(yy,c)=>`<rect x="0" y="${yy-1.5}" width="${W}" height="3" fill="${c}"/>`;
+ ou.innerHTML=bg+`<line x1="${W+.5}" y1="${y0}" x2="${W+.5}" y2="${y1}" stroke="#c3cddb"/>`+ln+pn+cap(y0,'#8a96a8')+cap(y1,'#f2f6fb');
+ window._ou={y0,y1}}
+let lastP=-1;
+function set(v){y=Math.max(0,Math.min(max,v));ct.style.transform=`translateY(${-y}px)`;rg.value=Math.round(y/max*100);
+ const p=cl(y/STAGE);if(Math.abs(p-lastP)>0.002||(p===1&&lastP!==1)){weave(p);lastP=p}
+ const rt=$('rd').offsetTop,o=window._ou||{y0:0,y1:0},mid=y+VH/2-rt;$('pm').style.opacity=(mid>o.y0+4&&mid<o.y1-4)?1:0}
+function init(){ourela();max=ct.scrollHeight-VH;lastP=-1;set(y)}
+let dr=null,auto=false;
+vp.addEventListener('pointerdown',e=>{dr=e.clientY;auto=false;vp.setPointerCapture(e.pointerId);vp.style.cursor='grabbing'});
+vp.addEventListener('pointermove',e=>{if(dr!==null){set(y-(e.clientY-dr));dr=e.clientY}});
+vp.addEventListener('pointerup',()=>{dr=null;vp.style.cursor='grab'});
+rg.addEventListener('input',()=>{auto=false;set(rg.value/100*max)});
+$('ap').onclick=()=>{if(y>=max)set(0);auto=true;const st=()=>{if(!auto)return;set(y+(red?14:4));if(y<max)requestAnimationFrame(st);else auto=false};requestAnimationFrame(st)};
+$('md').onclick=()=>{repeat=!repeat;$('hero').style.height=repeat?'420px':'600px';$('esp').style.height=repeat?'0px':'620px';$('convite').style.display=repeat?'none':'';STAGE=repeat?1:600;$('md').textContent=repeat?'Ver como primeira visita do dia':'Ver como visita seguinte do dia';y=0;init()};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(init);setTimeout(init,700);
+</script>
+</body>
+</html>
