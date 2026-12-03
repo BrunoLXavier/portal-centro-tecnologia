@@ -1,0 +1,223 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Firjan\Plugin\Console\Centro\Comando;
+
+use Joomla\CMS\Table\Extension;
+use Joomla\Console\Command\AbstractCommand;
+use Joomla\Database\DatabaseInterface;
+use Joomla\Registry\Registry;
+use RuntimeException;
+use Symfony\Component\Console\Input\ArrayInput;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Console\Style\SymfonyStyle;
+
+\defined('_JEXEC') or die;
+
+/**
+ * Monta a estrutura nativa do site; rodar de novo atualiza sem duplicar.
+ * Cada tarefa do plano acrescenta aqui os campos, menus e módulos do recurso que cria.
+ */
+final class Configurar extends AbstractCommand
+{
+    use ComModelosDoJoomla;
+
+    /** @var string */
+    protected static $defaultName = 'centro:configurar';
+
+    private const GRUPO_REGISTRADOS = 2;
+    private const GRUPO_GERENTES = 6;
+    private const FLUXO = 'com_content.article';
+
+    /** Árvore de categorias de artigos: [título, apelido, filhas]. */
+    private const CATEGORIAS = [
+        ['Notícias', 'noticias', [
+            ['Comunicados', 'comunicados', []],
+            ['Reconhecimentos', 'reconhecimentos', []],
+            ['Eventos', 'eventos', []],
+            ['Colunas', 'colunas', [['Além do Crachá', 'alem-do-cracha', []]]],
+        ]],
+        ['Conecta News', 'conecta-news', []],
+        ['Cases', 'cases', []],
+        ['Blocos da página inicial', 'blocos-da-pagina-inicial', [
+            ['Números', 'numeros', []],
+            ['Quem está no prédio', 'quem-esta-no-predio', []],
+        ]],
+    ];
+
+    public function __construct(private readonly DatabaseInterface $banco)
+    {
+        parent::__construct();
+    }
+
+    protected function configure(): void
+    {
+        $this->setDescription('Cria ou atualiza grupos, categorias, fluxo de pautas e configuração do site.');
+    }
+
+    protected function doExecute(InputInterface $input, OutputInterface $output): int
+    {
+        $this->entrarComoSuperusuario();
+        $this->criarGrupos();
+        $this->criarCategorias(self::CATEGORIAS, 1, '');
+        $this->criarFluxoDePautas();
+        $this->ajustarConfiguracaoGlobal($output);
+        $this->preencherOpcoesDoSite();
+        (new SymfonyStyle($input, $output))->success('Site configurado.');
+
+        return 0;
+    }
+
+    /** Contribuidor envia pautas no site; Administração entra no painel (RN-50). */
+    private function criarGrupos(): void
+    {
+        $grupos = $this->modelo('com_users', 'Group');
+        $contribuidor = $this->garantir(
+            $grupos,
+            ['title' => 'Contribuidor'],
+            ['title' => 'Contribuidor', 'parent_id' => self::GRUPO_REGISTRADOS]
+        );
+        $administracao = $this->garantir(
+            $grupos,
+            ['title' => 'Administração'],
+            ['title' => 'Administração', 'parent_id' => self::GRUPO_GERENTES]
+        );
+        $niveis = $this->modelo('com_users', 'Level');
+        $this->garantir($niveis, ['title' => 'Contribuidor'], [
+            'title' => 'Contribuidor',
+            'rules' => [$contribuidor, $administracao, self::GRUPO_SUPERUSUARIOS],
+        ]);
+        $this->garantir($niveis, ['title' => 'Administração'], [
+            'title' => 'Administração',
+            'rules' => [$administracao, self::GRUPO_SUPERUSUARIOS],
+        ]);
+    }
+
+    /** @param list<array{string, string, array<mixed>}> $categorias */
+    private function criarCategorias(array $categorias, int $pai, string $caminhoDoPai): void
+    {
+        $modelo = $this->modelo('com_categories', 'Category');
+        foreach ($categorias as [$titulo, $apelido, $filhas]) {
+            $caminho = ltrim($caminhoDoPai . '/' . $apelido, '/');
+            $id = $this->garantir($modelo, ['path' => $caminho, 'extension' => 'com_content'], [
+                'title' => $titulo,
+                'alias' => $apelido,
+                'parent_id' => $pai,
+                'extension' => 'com_content',
+                'published' => 1,
+                'language' => '*',
+            ]);
+            /** @var list<array{string, string, array<mixed>}> $filhas */
+            $this->criarCategorias($filhas, $id, $caminho);
+        }
+    }
+
+    /** Estágios provados na tarefa 1; o fluxo é ligado às categorias de Notícias na tarefa 9. */
+    private function criarFluxoDePautas(): void
+    {
+        $fluxo = $this->garantir(
+            $this->modelo('com_workflow', 'Workflow'),
+            ['title' => 'Pautas', 'extension' => self::FLUXO],
+            ['title' => 'Pautas', 'extension' => self::FLUXO, 'published' => 1, 'description' => '']
+        );
+        $this->garantirEstagio($fluxo, 'Em revisão', true);
+        $publicada = $this->garantirEstagio($fluxo, 'Publicada', false);
+        $naoPublicada = $this->garantirEstagio($fluxo, 'Não publicada', false);
+        $this->garantirTransicao($fluxo, 'Publicar', $publicada, '1');
+        $this->garantirTransicao($fluxo, 'Não publicar', $naoPublicada, '0');
+    }
+
+    private function garantirEstagio(int $fluxo, string $titulo, bool $inicial): int
+    {
+        $estagios = $this->modelo('com_workflow', 'Stage');
+        $chave = ['workflow_id' => $fluxo, 'title' => $titulo];
+        if ($inicial && !$estagios->getTable()->load($chave)) {
+            // Todo fluxo novo nasce com um estágio padrão; ele vira o inicial.
+            $chave = ['workflow_id' => $fluxo, 'default' => 1];
+        }
+
+        return $this->garantir($estagios, $chave, [
+            'workflow_id' => $fluxo,
+            'title' => $titulo,
+            'description' => '',
+            'published' => 1,
+            'default' => (int) $inicial,
+        ]);
+    }
+
+    private function garantirTransicao(int $fluxo, string $titulo, int $destino, string $estado): void
+    {
+        $this->garantir($this->modelo('com_workflow', 'Transition'), ['workflow_id' => $fluxo, 'title' => $titulo], [
+            'workflow_id' => $fluxo,
+            'title' => $titulo,
+            'description' => '',
+            'from_stage_id' => -1,
+            'to_stage_id' => $destino,
+            'published' => 1,
+            'options' => ['publishing' => $estado],
+        ]);
+    }
+
+    /** Fuso de São Paulo, sem e-mail (RN-52), sem cadastro aberto (RN-50), sem envio de estatísticas (RN-82). */
+    private function ajustarConfiguracaoGlobal(OutputInterface $saida): void
+    {
+        $opcoes = new ArrayInput(['options' => ['mailonline=false', 'offset=America/Sao_Paulo']]);
+        if ($this->aplicacao()->getCommand('config:set')->execute($opcoes, $saida) !== 0) {
+            throw new RuntimeException('Falha ao gravar a configuração global.');
+        }
+        $this->ajustarParametros('com_users', ['allowUserRegistration' => 0]);
+        $this->ajustarParametros('com_content', ['workflow_enabled' => 1]);
+        $estatisticas = $this->extensao(['type' => 'plugin', 'folder' => 'system', 'element' => 'stats']);
+        $estatisticas->enabled = 0;
+        $this->gravar($estatisticas);
+    }
+
+    /**
+     * O instalador não grava os padrões do config.xml (tela 22); gravados aqui, quem lê as opções
+     * não repete os padrões no código. Valor que a administração já salvou fica como está.
+     */
+    private function preencherOpcoesDoSite(): void
+    {
+        $extensao = $this->extensao(['type' => 'component', 'element' => 'com_centro']);
+        $opcoes = new Registry($extensao->params);
+        $config = simplexml_load_file(JPATH_ADMINISTRATOR . '/components/com_centro/config.xml');
+        foreach (($config === false ? null : $config->xpath('//field[@default]')) ?? [] as $campo) {
+            $nome = (string) $campo['name'];
+            $padrao = (string) $campo['default'];
+            if (!$opcoes->exists($nome)) {
+                // A tela grava caixas de seleção múltipla como lista; o padrão segue o mesmo formato.
+                $opcoes->set($nome, (string) $campo['type'] === 'checkboxes' ? explode(',', $padrao) : $padrao);
+            }
+        }
+        $extensao->params = $opcoes->toString();
+        $this->gravar($extensao);
+    }
+
+    /** @param array<string, int> $parametros */
+    private function ajustarParametros(string $componente, array $parametros): void
+    {
+        $extensao = $this->extensao(['type' => 'component', 'element' => $componente]);
+        $extensao->params = (new Registry($extensao->params))->loadArray($parametros)->toString();
+        $this->gravar($extensao);
+    }
+
+    /** @param array<string, string> $chave */
+    private function extensao(array $chave): Extension
+    {
+        $extensao = new Extension($this->banco);
+        if (!$extensao->load($chave)) {
+            throw new RuntimeException('Extensão não encontrada: ' . implode('/', $chave));
+        }
+
+        return $extensao;
+    }
+
+    private function gravar(Extension $extensao): void
+    {
+        if (!$extensao->store()) {
+            throw new RuntimeException("Falha ao gravar a extensão {$extensao->element}.");
+        }
+    }
+}

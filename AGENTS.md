@@ -8,7 +8,7 @@ Este arquivo nasce do modelo `BrunoLXavier/padrao-projetos`. As seções marcada
 
 `[PROJETO]` Site interno do Centro de Tecnologia da Firjan SENAI SESI, no Parque Tecnológico da Universidade Federal do Rio de Janeiro (UFRJ), em Joomla 6.2. Para os colaboradores do prédio: agenda de visitas e eventos, notícias, a newsletter mensal Conecta News e a apresentação da unidade. A administração da unidade publica e gerencia tudo pelo painel do Joomla. Interface só em português do Brasil; o componente de achados traz também inglês e espanhol, porque será reaproveitado no Prometheus-Joomla (ADR 0003).
 
-Comece pela especificação `docs/especificacoes/2026-12-03-site-centro-tecnologia-design.md`, aprovada pelo Bruno em 03/12/2026, e pelos mockups em `docs/especificacoes/mockups/`. Estado: especificação e mockups aprovados; plano do protótipo local aprovado em `docs/planos/2026-12-03-prototipo-local.md`; tarefa 1 (ambiente local) feita; próximo passo, a tarefa 2. Requisitos com ID em `docs/requisitos/requisitos.md`.
+Comece pela especificação `docs/especificacoes/2026-12-03-site-centro-tecnologia-design.md`, aprovada pelo Bruno em 03/12/2026, e pelos mockups em `docs/especificacoes/mockups/`. Estado: especificação e mockups aprovados; plano do protótipo local aprovado em `docs/planos/2026-12-03-prototipo-local.md`; tarefa 1 (ambiente local) feita; tarefa 2 (pacote do site e `centro:configurar`) em PR, aguardando a verificação do Bruno. Requisitos com ID em `docs/requisitos/requisitos.md`.
 
 Regra de merge: a (b), padrão do modelo (seção 10).
 
@@ -161,6 +161,12 @@ Ao fim de cada mudança, registre aqui uma linha com o aprendizado durável (com
 - O plugin "Estatísticas do Joomla" pergunta no painel se pode enviar dados para fora; o `centro:configurar` deve desligá-lo (RN-82 pede o site sem dependência externa).
 - No Docker Desktop, apagar a pasta `_build` com o contêiner no ar quebra a montagem (`file exists`) até recriar a pasta.
 - A 8080 já é do Prometheus-Joomla nesta máquina; o site usa a 8081.
+- `extension:install` extrai o zip na pasta do próprio zip; como `/pacotes` é só leitura, o `atualizar.ps1` copia o zip para o `tmp/` do site antes. A falha aparece só como "Unable to install extension".
+- O Joomla instala plugins desligados: o `script.php` do `pkg_centro` liga o `plg_console_centro` na primeira instalação.
+- O instalador não grava os padrões do `config.xml` de um componente: o `centro:configurar` grava os que faltam nas opções do `com_centro`, sem mexer no que a administração salvou.
+- Comandos de console que gravam pelos modelos do painel precisam de identidade: no console ela nasce vazia e os modelos recusam por permissão. O trait `ComModelosDoJoomla` entra como o primeiro superusuário.
+- Com o fluxo de trabalho ligado, o plugin "Fluxo de trabalho - Publicação" recusa mudar o estado de artigo fora de uma transição; o `centro:exemplo` marca os IDs em `plgWorkflowPublishing.com_content.article` antes de mandar para a lixeira e apagar.
+- `phpstan.neon` carrega as constantes `JPATH_*` de `/joomla/includes/defines.php` por `ferramentas/phpstan-constantes.php`.
 
 ## 16. Nunca
 

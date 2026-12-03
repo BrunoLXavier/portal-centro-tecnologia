@@ -4,9 +4,11 @@
 
     <rule ref="PSR12"/>
 
-    <!-- Scripts de linha de comando declaram funções e as executam no mesmo arquivo. -->
+    <!-- Scripts de linha de comando declaram funções e as executam no mesmo arquivo;
+         as extensões abrem com a guarda do Joomla, \defined('_JEXEC') or die, como o núcleo. -->
     <rule ref="PSR1.Files.SideEffects">
         <exclude-pattern>*/ferramentas/*</exclude-pattern>
+        <exclude-pattern>*/extensoes/*</exclude-pattern>
     </rule>
 
     <rule ref="SlevomatCodingStandard.Files.FileLength">

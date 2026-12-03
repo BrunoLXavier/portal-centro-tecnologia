@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="component" method="upgrade">
+    <name>com_centro</name>
+    <version>0.1.0</version>
+    <creationDate>2026-12</creationDate>
+    <author>Firjan SENAI SESI</author>
+    <description>Agenda de visitas e opções do site do Centro de Tecnologia.</description>
+    <namespace path="src">Firjan\Component\Centro</namespace>
+    <administration>
+        <files folder="administrator">
+            <filename>access.xml</filename>
+            <filename>config.xml</filename>
+            <folder>services</folder>
+        </files>
+    </administration>
+</extension>

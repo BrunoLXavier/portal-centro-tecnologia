@@ -99,7 +99,7 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 
 ### Tarefa 2: Pacote do site, estrutura nativa e comandos de console
 
-**Arquivos:** criar `extensoes/centro/pkg_centro.xml`, o esqueleto do `com_centro` (manifesto, `services/provider.php`, `access.xml`, `config.xml`), `plg_console_centro` com `src/Comando/Configurar.php` e `src/Comando/Exemplo.php`.
+**Arquivos:** criar `extensoes/centro/pkg_centro.xml` (com `script.php`, que liga o plugin de console na instalação), o esqueleto do `com_centro` (manifesto, `services/provider.php`, `access.xml`, `config.xml`), `plg_console_centro` com `src/Comando/Configurar.php` e `src/Comando/Exemplo.php`.
 
 **Produz:**
 - `centro:configurar`, idempotente (rodar duas vezes não duplica nada). Cria ou atualiza: grupos Contribuidor e Administração, com níveis de acesso; categorias Notícias › {Comunicados, Reconhecimentos, Eventos, Colunas › Além do Crachá}, Conecta News, Cases, Blocos da página inicial › {Números, Quem está no prédio}; o fluxo de trabalho de pautas (estágios da tarefa 1); configuração global com `mailonline = 0`, `offset = America/Sao_Paulo`; `com_users` com `allowUserRegistration = 0`. Os campos, menus e módulos de cada recurso entram no comando pela tarefa que cria o recurso.
@@ -107,8 +107,8 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 - `config.xml` do `com_centro` (tela 22, RF-02): `abertura` (padrão 08:00), `fechamento` (18:00), `dias_com_visitas` (seg a sex), `tipo_solicitacao_padrao` (opção da lista), `email_setor`, `semana_seguinte_dia` (5 = sexta) e `semana_seguinte_hora` (12:00), `prazo_pautas_dia` (5), `limite_envios` (10) e `limite_intervalo_min` (10).
 - Permissões em `access.xml`: `core.manage`, `centro.visitas.gerir`, `centro.listas.gerir`.
 
-- [ ] **Passo 1:** escrever manifesto, provedor e `config.xml`; escrever os dois comandos, cada passo do `Configurar` num método próprio (`criarGrupos()`, `criarCategorias()`, `criarFluxoDePautas()`, `ajustarConfiguracaoGlobal()`), usando os modelos do Joomla, não SQL direto.
-- [ ] **Passo 2:** `composer verificar` e `.\ferramentas\atualizar.ps1`; rodar `centro:configurar` duas vezes.
+- [x] **Passo 1:** escrever manifesto, provedor e `config.xml`; escrever os dois comandos, cada passo do `Configurar` num método próprio (`criarGrupos()`, `criarCategorias()`, `criarFluxoDePautas()`, `ajustarConfiguracaoGlobal()`), usando os modelos do Joomla, não SQL direto.
+- [x] **Passo 2:** `composer verificar` e `.\ferramentas\atualizar.ps1`; rodar `centro:configurar` duas vezes.
 - [ ] **Passo 3: verificação do Bruno.** No painel: os grupos, as categorias e o fluxo existem uma vez só; "Opções" do componente mostra os campos da tela 22; Configuração Global › Servidor › "Enviar e-mail" está em Não; Usuários › Opções › "Permitir cadastro" está em Não.
 - [ ] **Passo 4:** commit `feat: pacote do site e configuração reproduzível` e PR.
 

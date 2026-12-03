@@ -1,0 +1,101 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Firjan\Plugin\Console\Centro\Comando;
+
+use Joomla\CMS\MVC\Model\AdminModel;
+use Joomla\Console\Command\AbstractCommand;
+use Joomla\Database\DatabaseInterface;
+use Joomla\Database\ParameterType;
+use RuntimeException;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Console\Style\SymfonyStyle;
+
+\defined('_JEXEC') or die;
+
+/**
+ * Apaga e recria só o conteúdo fictício: artigos com a nota "exemplo" e usuários "exemplo-…".
+ * Cada tarefa do plano acrescenta aqui a criação do seu conteúdo.
+ */
+final class Exemplo extends AbstractCommand
+{
+    use ComModelosDoJoomla;
+
+    public const NOTA_DOS_ARTIGOS = 'exemplo';
+    public const PREFIXO_DOS_USUARIOS = 'exemplo-';
+
+    /** @var string */
+    protected static $defaultName = 'centro:exemplo';
+
+    public function __construct(private readonly DatabaseInterface $banco)
+    {
+        parent::__construct();
+    }
+
+    protected function configure(): void
+    {
+        $this->setDescription('Apaga e recria o conteúdo fictício (artigos com nota "exemplo", usuários "exemplo-").');
+    }
+
+    protected function doExecute(InputInterface $input, OutputInterface $output): int
+    {
+        $this->entrarComoSuperusuario();
+        $artigos = $this->apagarArtigosDeExemplo();
+        $usuarios = $this->apagarUsuariosDeExemplo();
+        (new SymfonyStyle($input, $output))->success(
+            "Conteúdo fictício apagado: {$artigos} artigo(s) e {$usuarios} usuário(s)."
+        );
+
+        return 0;
+    }
+
+    private function apagarArtigosDeExemplo(): int
+    {
+        $ids = $this->ids('#__content', 'note = :valor', self::NOTA_DOS_ARTIGOS);
+        if ($ids === []) {
+            return 0;
+        }
+        $artigos = $this->modelo('com_content', 'Article');
+        // Com o fluxo de trabalho ligado, o plugin de publicação só deixa mudar o estado dos IDs que a
+        // aplicação marca como liberados, que é o que uma transição faz. Só artigo na lixeira pode ser apagado.
+        $this->aplicacao()->set('plgWorkflowPublishing.com_content.article', $ids);
+        $lixeira = $ids;
+        $this->conferir($artigos, $artigos->publish($lixeira, -2));
+        $this->conferir($artigos, $artigos->delete($ids));
+
+        return count($ids);
+    }
+
+    private function apagarUsuariosDeExemplo(): int
+    {
+        $ids = $this->ids('#__users', 'username LIKE :valor', self::PREFIXO_DOS_USUARIOS . '%');
+        if ($ids === []) {
+            return 0;
+        }
+        $usuarios = $this->modelo('com_users', 'User');
+        $this->conferir($usuarios, $usuarios->delete($ids));
+
+        return count($ids);
+    }
+
+    /** @return list<int> */
+    private function ids(string $tabela, string $condicao, string $valor): array
+    {
+        $consulta = $this->banco->getQuery(true)
+            ->select($this->banco->quoteName('id'))
+            ->from($this->banco->quoteName($tabela))
+            ->where($condicao)
+            ->bind(':valor', $valor, ParameterType::STRING);
+
+        return array_map('intval', $this->banco->setQuery($consulta)->loadColumn());
+    }
+
+    private function conferir(AdminModel $modelo, bool $resultado): void
+    {
+        if (!$resultado) {
+            throw new RuntimeException("Falha ao apagar em {$modelo->getName()}: " . $modelo->getError());
+        }
+    }
+}

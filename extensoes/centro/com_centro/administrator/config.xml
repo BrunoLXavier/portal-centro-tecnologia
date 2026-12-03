@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Opções do site (tela 22, RF-02). Dias da semana pela ISO 8601: 1 = segunda, 7 = domingo. -->
+<config>
+    <fieldset name="visitas" label="Visitas">
+        <field name="abertura" type="time" step="1800" default="08:00" label="Abre às"/>
+        <field name="fechamento" type="time" step="1800" default="18:00" label="Fecha às"
+            description="Os horários dos formulários vão de 30 em 30 minutos dentro deste intervalo."/>
+        <field name="dias_com_visitas" type="checkboxes" default="1,2,3,4,5" label="Dias com visitas">
+            <option value="1">Segunda</option>
+            <option value="2">Terça</option>
+            <option value="3">Quarta</option>
+            <option value="4">Quinta</option>
+            <option value="5">Sexta</option>
+            <option value="6">Sábado</option>
+            <option value="7">Domingo</option>
+        </field>
+        <field name="tipo_solicitacao_padrao" type="number" min="0" filter="integer" default=""
+            label="Tipo de solicitação dos pedidos do site"
+            description="Valor padrão; a administração pode trocar no registro."/>
+        <field name="email_setor" type="email" validate="email" default="" label="E-mail do setor"
+            description="Aparece em &quot;Pedir visita&quot;, em &quot;Participe&quot; e em &quot;Esqueci minha senha&quot;. Nunca um e-mail pessoal."/>
+        <field name="semana_seguinte_dia" type="list" default="5" filter="integer"
+            label="Semana seguinte aparece a partir de">
+            <option value="1">Segunda</option>
+            <option value="2">Terça</option>
+            <option value="3">Quarta</option>
+            <option value="4">Quinta</option>
+            <option value="5">Sexta</option>
+            <option value="6">Sábado</option>
+            <option value="7">Domingo</option>
+        </field>
+        <field name="semana_seguinte_hora" type="time" step="1800" default="12:00" label="Às"/>
+    </fieldset>
+    <fieldset name="pautas" label="Pautas e Conecta News">
+        <field name="prazo_pautas_dia" type="number" min="1" max="28" filter="integer" default="5"
+            label="Dia do prazo das pautas" description="Dia do mês em que fecha o envio de pautas da edição."/>
+    </fieldset>
+    <fieldset name="protecao" label="Proteção do formulário">
+        <field name="limite_envios" type="number" min="1" filter="integer" default="10"
+            label="Envios permitidos por navegador"
+            description="Pedidos de visita sem login aceitos de um mesmo navegador dentro do intervalo."/>
+        <field name="limite_intervalo_min" type="number" min="1" filter="integer" default="10"
+            label="Intervalo, em minutos"/>
+    </fieldset>
+    <fieldset name="permissions" label="JCONFIG_PERMISSIONS_LABEL" description="JCONFIG_PERMISSIONS_DESC">
+        <field name="rules" type="rules" label="JCONFIG_PERMISSIONS_LABEL" filter="rules" validate="rules"
+            component="com_centro" section="component"/>
+    </fieldset>
+</config>
