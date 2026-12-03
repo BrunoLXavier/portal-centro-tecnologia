@@ -18,7 +18,7 @@ Valem para toda tarefa.
 - Nenhuma dependência de rede de distribuição de conteúdo (CDN): fontes, scripts e imagens no próprio site (RN-82).
 - O site não envia e-mail: `mailonline = 0` na configuração global (RN-52).
 - Nenhum segredo no repositório; senhas no `.env`, fora do Git. Dados fictícios com o domínio `exemplo.invalid`; nenhum dado pessoal real, nem em captura de tela.
-- Interface em português do Brasil; o `com_achados` traz também `en-GB` e `es-ES`.
+- Interface em português do Brasil, com o pacote oficial de idioma pt-BR do Joomla como padrão no site e no painel (tarefa 2b); o `com_achados` traz também `en-GB` e `es-ES`.
 - Contraste mínimo de 4,5:1, teclado com foco visível, `prefers-reduced-motion` respeitado (RN-81, RN-83).
 - Cores (variáveis CSS do tema, aproximadas, PEN-003): azul SENAI `#2b3fa6`, trama `#3d5bd9` e `#5f7cf0`; laranja SESI `#f28c28`; laranja-escuro para texto `#c25e00` e `#a3500a`; azul-noite `#050b18` a `#0a1430`; grafite `#121b29`; texto `#0d1a2b`, secundário `#55657a`; fundo de leitura `#eef2f7`.
 - Tipografia: títulos Chakra Petch 500; texto Barlow 400 e 500; horários e números Barlow Condensed 500; corpo ≥ 15 px no celular, auxiliar ≥ 12 px.
@@ -113,6 +113,23 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 - [x] **Passo 4:** commit `feat: pacote do site e configuração reproduzível` e PR.
 
 **Testes (depois do ok):** nenhum de unidade; a idempotência fica coberta pelo passo 2 de cada tarefa.
+
+---
+
+### Tarefa 2b: Idioma pt-BR do Joomla (PEN-005)
+
+**Arquivos:** alterar `ferramentas/atualizar.ps1`, `plg_console_centro/src/Comando/Configurar.php` e o manifesto do `com_centro`; criar `com_centro/administrator/language/pt-BR/{com_centro.ini,com_centro.sys.ini}`.
+
+**Produz:**
+- `atualizar.ps1` baixa uma vez o pacote oficial e gratuito de idioma pt-BR (`pkg_pt-BR` 6.0.3.1, o mais novo publicado para a série 6, válido de 6.0 a 6.4) de `downloads.joomla.org`, confere o SHA-256 publicado em `update.joomla.org/language/details6/pt-BR_details.xml`, guarda o zip em `_build/` e o instala antes do `pkg_centro`.
+- `centro:configurar` torna o pt-BR o idioma padrão do site e do painel (opções `site` e `administrator` do `com_languages`) e falha com mensagem clara se o pacote não estiver instalado.
+- O `com_centro` aparece no painel como "Agenda de visitas", e a tela de opções como "Opções do site", como nos mockups.
+
+- [x] **Passo 1:** `atualizar.ps1` duas vezes (a segunda reinstala sem duplicar) e `composer verificar`.
+- [ ] **Passo 2: verificação do Bruno.** A tela de entrada do painel e do site em português; no painel, menu e textos em português, "Agenda de visitas" em Componentes e "Opções do site" no título das opções do componente.
+- [ ] **Passo 3:** commit `feat: idioma pt-BR padrão no site e no painel` e PR.
+
+**Testes (depois do ok):** nenhum de unidade.
 
 ---
 
