@@ -2,7 +2,8 @@
 
 /**
  * Gera _build/pkg_<pacote>.zip para cada pasta de extensoes/ que tem um manifesto pkg_*.xml.
- * Cada subpasta do pacote é uma extensão, zipada à parte e incluída no zip do pacote.
+ * Cada subpasta do pacote é uma extensão, zipada à parte e incluída no zip do pacote; os .php da raiz
+ * do pacote (o script de instalação) entram no zip do pacote como estão.
  * A versão de extensoes/<pacote>/VERSAO substitui a tag <version> de todos os manifestos.
  *
  * Uso: php ferramentas/empacotar.php
@@ -60,7 +61,9 @@ function empacotar(string $pastaPacote, string $manifesto): string
     $versao = versaoDoPacote($pastaPacote);
     $temporaria = sys_get_temp_dir() . '/empacotar-' . bin2hex(random_bytes(4));
     mkdir($temporaria);
-    copy($manifesto, $temporaria . '/' . basename($manifesto));
+    foreach (array_merge([$manifesto], glob($pastaPacote . '/*.php') ?: []) as $arquivoDoPacote) {
+        copy($arquivoDoPacote, $temporaria . '/' . basename($arquivoDoPacote));
+    }
     foreach (glob($pastaPacote . '/*', GLOB_ONLYDIR) ?: [] as $extensao) {
         zipar($extensao, $temporaria . '/' . basename($extensao) . '.zip', $versao);
     }

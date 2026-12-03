@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="package" method="upgrade">
+    <name>Centro de Tecnologia</name>
+    <packagename>centro</packagename>
+    <version>0.1.0</version>
+    <creationDate>2026-12</creationDate>
+    <author>Firjan SENAI SESI</author>
+    <description>Extensões do site interno do Centro de Tecnologia (ADR 0005).</description>
+    <blockChildUninstall>true</blockChildUninstall>
+    <scriptfile>script.php</scriptfile>
+    <files>
+        <file type="component" id="com_centro">com_centro.zip</file>
+        <file type="plugin" id="centro" group="console">plg_console_centro.zip</file>
+    </files>
+</extension>
