@@ -6,6 +6,8 @@ namespace Firjan\Plugin\Console\Centro\Comando;
 
 use Joomla\CMS\Access\Rules;
 use Joomla\CMS\Table\Asset;
+use Joomla\CMS\Table\Extension;
+use Joomla\Registry\Registry;
 use RuntimeException;
 
 \defined('_JEXEC') or die;
@@ -22,6 +24,29 @@ trait ConfigurarPermissoes
         'com_centro' => ['core.manage', 'core.options', 'centro.visitas.gerir', 'centro.listas.gerir'],
         'com_achados' => ['core.manage', 'achados.gerir'],
     ];
+
+    /**
+     * O com_achados mostra a versão do site nos dados técnicos (RN-ACH-04) e ganha o item "Meus achados" (tela 14),
+     * só para quem entrou.
+     */
+    private function integrarAchados(): void
+    {
+        $achados = new Extension($this->banco);
+        $pacote = new Extension($this->banco);
+        $instalados = $achados->load(['type' => 'component', 'element' => 'com_achados'])
+            && $pacote->load(['type' => 'package', 'element' => 'pkg_centro']);
+        if (!$instalados) {
+            return;
+        }
+        $versao = (string) (new Registry($pacote->manifest_cache))->get('version', '');
+        $opcoes = new Registry($achados->params);
+        $opcoes->set('versao_site', $versao);
+        $achados->params = $opcoes->toString();
+        $this->gravar($achados);
+        $this->garantirItemDeMenu('Meus achados', 'meus-achados', 'index.php?option=com_achados&view=meusachados', [
+            'access' => self::ACESSO_REGISTRADOS,
+        ]);
+    }
 
     private function configurarPermissoes(): void
     {

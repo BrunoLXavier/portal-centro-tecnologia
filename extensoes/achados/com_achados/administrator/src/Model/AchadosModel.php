@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Blx\Component\Achados\Administrator\Model;
 
 use Blx\Component\Achados\Administrator\Dominio\EstadoAchado;
+use Blx\Component\Achados\Administrator\Extension\AchadosComponent;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
@@ -41,7 +42,8 @@ final class AchadosModel extends BaseDatabaseModel
     public function linhas(): array
     {
         $linhas = $this->getDatabase()->setQuery($this->consulta($this->filtros()))->loadObjectList();
-        $marcacoes = $this->contagemDeMarcacoes(array_map('intval', array_column($linhas, 'id')));
+        $ids = array_map('intval', array_column($linhas, 'id'));
+        $marcacoes = AchadosComponent::instancia()->consulta()->marcacoesPorTipo($ids);
         foreach ($linhas as $linha) {
             $linha->marcacoes = $marcacoes[(int) $linha->id] ?? [];
         }
@@ -105,29 +107,6 @@ final class AchadosModel extends BaseDatabaseModel
         } elseif (EstadoAchado::tryFrom($estado) !== null) {
             $consulta->where('a.estado = :estado')->bind(':estado', $estado);
         }
-    }
-
-    /**
-     * @param list<int> $ids
-     * @return array<int, array<string, int>>
-     */
-    private function contagemDeMarcacoes(array $ids): array
-    {
-        if ($ids === []) {
-            return [];
-        }
-        $consulta = $this->getDatabase()->getQuery(true)
-            ->select(['achado_id', 'tipo', 'COUNT(*) AS quantas'])
-            ->from($this->getDatabase()->quoteName('#__achados_marcacoes'))
-            ->whereIn('achado_id', $ids)
-            ->where("tipo <> 'tarja'")
-            ->group(['achado_id', 'tipo']);
-        $contagem = [];
-        foreach ($this->getDatabase()->setQuery($consulta)->loadObjectList() as $linha) {
-            $contagem[(int) $linha->achado_id][(string) $linha->tipo] = (int) $linha->quantas;
-        }
-
-        return $contagem;
     }
 
     private function filtro(string $nome, mixed $padrao): mixed

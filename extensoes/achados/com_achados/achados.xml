@@ -16,6 +16,14 @@
             <schemapath type="mysql">sql/updates/mysql</schemapath>
         </schemas>
     </update>
+    <files folder="site">
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+    <media destination="com_achados" folder="media">
+        <folder>css</folder>
+        <folder>js</folder>
+    </media>
     <administration>
         <menu>COM_ACHADOS</menu>
         <submenu>

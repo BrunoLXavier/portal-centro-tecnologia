@@ -17,6 +17,8 @@ use Joomla\CMS\Router\Route;
 /** Tela 17: a administração responde ao autor e muda o estado, com comentário opcional (RN-ACH-07 a 09). */
 final class AchadoController extends BaseController
 {
+    use RegistroPeloNavegador;
+
     public function responder(): void
     {
         $this->agir(function (int $id, int $usuario): void {

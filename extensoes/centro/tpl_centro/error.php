@@ -2,7 +2,7 @@
 
 /**
  * Tela 20: página não encontrada, com caminhos para a agenda, as notícias e as edições.
- * "Relatar achado", só para quem entrou, chega com o componente de achados (tarefa 12b).
+ * "Relatar achado", só para quem entrou, vem do plg_system_achados, na barra.
  */
 
 declare(strict_types=1);

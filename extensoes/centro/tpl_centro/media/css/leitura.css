@@ -6,6 +6,8 @@
 .barra form{margin:0}
 .barra__link{font:inherit;font-size:14px;color:#cfd9e6;text-decoration:underline;background:none;border:0;padding:0}
 .barra__link:hover{color:#fff}
+.barra__achados{margin-left:auto}
+.barra .achados-botao{color:#cfd9e6}
 
 .leitura{display:block}
 .leitura:focus{outline:none}

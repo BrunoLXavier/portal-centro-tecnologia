@@ -8,6 +8,7 @@ use Blx\Component\Achados\Administrator\Aplicacao\Portas\Listas;
 use Blx\Component\Achados\Administrator\Dominio\EstadoAchado;
 use Blx\Component\Achados\Administrator\Dominio\TipoMarcacao;
 use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 
 \defined('_JEXEC') or die;
@@ -18,6 +19,8 @@ use Joomla\CMS\Language\Text;
  */
 final class ListasDoComponente implements Listas
 {
+    private static bool $idiomaCarregado = false;
+
     public function nomeDoEstado(EstadoAchado $estado): string
     {
         return $this->nome('estado_' . $estado->value, 'COM_ACHADOS_ESTADO_' . strtoupper($estado->value));
@@ -31,6 +34,12 @@ final class ListasDoComponente implements Listas
     private function nome(string $opcao, string $chave): string
     {
         $escrito = trim((string) ComponentHelper::getParams('com_achados')->get($opcao, ''));
+        if ($escrito === '' && !self::$idiomaCarregado) {
+            // Fora do componente (o botão em qualquer tela), o idioma do com_achados não vem carregado.
+            $idioma = Factory::getApplication()->getLanguage();
+            $idioma->load('com_achados', JPATH_ADMINISTRATOR . '/components/com_achados');
+            self::$idiomaCarregado = true;
+        }
 
         return $escrito !== '' ? $escrito : Text::_($chave);
     }
