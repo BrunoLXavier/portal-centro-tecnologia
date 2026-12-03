@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="template" client="administrator" method="upgrade">
+    <name>atum_centro</name>
+    <version>0.1.0</version>
+    <creationDate>2026-12</creationDate>
+    <author>Firjan SENAI SESI</author>
+    <description>TPL_ATUM_CENTRO_XML_DESCRIPTION</description>
+    <inheritable>0</inheritable>
+    <parent>atum</parent>
+    <files>
+        <filename>templateDetails.xml</filename>
+        <folder>html</folder>
+    </files>
+    <languages folder="language">
+        <language tag="pt-BR">pt-BR/tpl_atum_centro.ini</language>
+        <language tag="pt-BR">pt-BR/tpl_atum_centro.sys.ini</language>
+    </languages>
+</extension>

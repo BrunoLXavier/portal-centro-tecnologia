@@ -11,7 +11,7 @@ use Joomla\Database\ParameterType;
 
 \defined('_JEXEC') or die;
 
-/** Tela 8 (RF-50), parte das visitas: as que a conta pediu pelo site, com estado e motivo. */
+/** Tela 8 (RF-50): as visitas que a conta pediu pelo site e as pautas que enviou, com estado e motivo. */
 final class MeusenviosModel extends BaseDatabaseModel
 {
     /** @return list<object> */
@@ -32,6 +32,45 @@ final class MeusenviosModel extends BaseDatabaseModel
             ->bind(':conta', $contaId, ParameterType::INTEGER)
             ->bind(':origem', $origem)
             ->order(['v.data DESC', 'v.inicio DESC', 'v.id DESC']);
+
+        return array_values($banco->setQuery($consulta)->loadObjectList());
+    }
+
+    /**
+     * Pautas da conta na árvore de Notícias, com o estágio do fluxo e, na não publicada, o motivo (RN-32).
+     *
+     * @return list<object>
+     */
+    public function pautas(int $contaId): array
+    {
+        $banco = $this->getDatabase();
+        $consulta = $banco->getQuery(true)
+            ->select(['c.id', 'c.title', 'c.created', 'c.publish_up', 'c.state'])
+            ->select(['e.title AS estagio', 'o.nome AS motivo'])
+            ->from($banco->quoteName('#__content', 'c'))
+            ->join('INNER', $banco->quoteName('#__categories', 'k'), 'k.id = c.catid')
+            ->join(
+                'INNER',
+                $banco->quoteName('#__workflow_associations', 'a'),
+                "a.item_id = c.id AND a.extension = 'com_content.article'"
+            )
+            ->join('INNER', $banco->quoteName('#__workflow_stages', 'e'), 'e.id = a.stage_id')
+            ->join(
+                'LEFT',
+                $banco->quoteName('#__fields', 'f'),
+                "f.context = 'com_content.article' AND f.name = 'motivo-nao-publicacao'"
+            )
+            ->join(
+                'LEFT',
+                $banco->quoteName('#__fields_values', 'v'),
+                'v.field_id = f.id AND v.item_id = c.id'
+            )
+            ->join('LEFT', $banco->quoteName('#__centro_opcoes', 'o'), 'o.id = v.value')
+            ->where('c.created_by = :conta')
+            ->where("(k.path = 'noticias' OR k.path LIKE 'noticias/%')")
+            ->where('c.state IN (0, 1)')
+            ->bind(':conta', $contaId, ParameterType::INTEGER)
+            ->order(['c.created DESC', 'c.id DESC']);
 
         return array_values($banco->setQuery($consulta)->loadObjectList());
     }

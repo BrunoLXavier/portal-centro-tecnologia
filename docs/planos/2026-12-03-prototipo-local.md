@@ -283,7 +283,7 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 
 ### Tarefa 9: Notícias, pautas e regras de publicação
 
-**Arquivos:** `plg_content_centro/src/Extension/RegrasDePublicacao.php`, `plg_content_centro/src/Regras/{RegraDaFoto.php,RegraDoCase.php,RegraDoMotivo.php}` (PHP puro, testáveis), sobreposições `tpl_centro/html/com_content/{form,article,category}` e `html/mod_articles/noticias.php`; acréscimos ao `centro:configurar` (campos "Autorização de uso de imagem", "Edição da Conecta News", fluxo ligado às categorias de Notícias, menus "Enviar pauta" e "Todas as notícias", módulo da posição `noticias`) e ao `centro:exemplo` (8 notícias, metade com foto). Completa "Meus envios" com as pautas.
+**Arquivos:** `plg_workflow_centro/src/Extension/RegrasDePublicacao.php` (grupo `workflow`, porque o Joomla só carrega esse grupo antes da transição feita pela lista de artigos), `com_centro/administrator/src/Dominio/Noticias/{RegraDaFoto.php,RegraDoCase.php,RegraDoMotivo.php}` (PHP puro, testáveis), sobreposições `tpl_centro/html/com_content/{form,article,category}` e `html/mod_articles/noticias.php`; acréscimos ao `centro:configurar` (campos "A foto mostra pessoas?" e "Categoria sugerida pelo autor", fluxo ligado às categorias de Notícias, menus "Enviar pauta" e "Todas as notícias", módulo da posição `noticias`) e ao `centro:exemplo` (8 notícias, metade com foto). O campo "Edição da Conecta News" nasce na tarefa 10, já com o tipo `edicaoconecta`. Completa "Meus envios" com as pautas.
 
 **Produz:**
 - `RegraDaFoto::violacoes(bool $temFoto, string $textoAlternativo, bool $autorizada, bool $publicando): list<string>` (RN-31).
@@ -293,13 +293,13 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 - Tela 23: sobreposição da lista de artigos num tema filho do Atum (`atum_centro`, no `pkg_centro`), com colunas de estágio, edição da Conecta News, foto e autor; pauta nova em destaque enquanto estiver Em revisão e ninguém além do autor a tiver salvo.
 - O plugin aplica as três em `onContentBeforeSave` (e no evento de transição do fluxo, conforme a prova da tarefa 1) e devolve as mensagens ao lado do campo.
 
-- [ ] **Passo 1:** regras puras e plugin.
-- [ ] **Passo 2:** formulário de pauta (tela 7): título, texto, categoria sugerida, edição da Conecta News (só edições abertas, tarefa 10), foto, descrição da foto e autorização; prazo da próxima edição pelo `prazo_pautas_dia`; erros ao lado do campo; formato de foto aceito: JPEG, PNG e WebP, com mensagem clara para os demais (ponto 5). Redução no envio pela opção nativa conferida na tarefa 1; se não houver, pelo `Joomla\CMS\Image\Image` no plugin, com largura máxima de 1600 px.
-- [ ] **Passo 3:** página da notícia (tela 1) e "Todas as notícias" (tela 2), com foto 16:9 por `object-fit: cover` centrado (o recorte da administração é o editor nativo de imagens) e miniatura quadrada de 72 px; bloco Notícias da página inicial com a primeira em destaque (RN-33, RN-36).
-- [ ] **Passo 4:** "Meus envios" lista as pautas da conta com o estágio e, na Não publicada, o motivo (RN-32).
-- [ ] **Passo 5:** `composer verificar`, `atualizar.ps1`.
+- [x] **Passo 1:** regras puras e plugin.
+- [x] **Passo 2:** formulário de pauta (tela 7): título, texto, categoria sugerida, edição da Conecta News (só edições abertas, tarefa 10), foto, descrição da foto e autorização; prazo da próxima edição pelo `prazo_pautas_dia`; erros ao lado do campo; formato de foto aceito: JPEG, PNG e WebP, com mensagem clara para os demais (ponto 5). Redução no envio pela opção nativa conferida na tarefa 1; se não houver, pelo `Joomla\CMS\Image\Image` no plugin, com largura máxima de 1600 px.
+- [x] **Passo 3:** página da notícia (tela 1) e "Todas as notícias" (tela 2), com foto 16:9 por `object-fit: cover` centrado (o recorte da administração é o editor nativo de imagens) e miniatura quadrada de 72 px; bloco Notícias da página inicial com a primeira em destaque (RN-33, RN-36).
+- [x] **Passo 4:** "Meus envios" lista as pautas da conta com o estágio e, na Não publicada, o motivo (RN-32).
+- [x] **Passo 5:** `composer verificar`, `atualizar.ps1`.
 - [ ] **Passo 6: verificação do Bruno** (critério 13). Enviar pauta como contribuidor: entra Em revisão e aparece em Meus envios. Tentar publicar com foto sem texto alternativo: recusado. Mover para Não publicada sem motivo: recusado; com motivo, o contribuidor vê o motivo. Notícias com e sem foto alinhadas na lista. Enviar uma foto HEIC: erro ao lado do campo, texto preservado.
-- [ ] **Passo 7:** commit e PR.
+- [x] **Passo 7:** commit e PR.
 
 **Testes (depois do ok):** `RN-31: publicar com foto sem texto alternativo é recusado`; `RN-31: publicar com foto sem autorização é recusado`; `RN-31: notícia sem foto passa`; `RN-41: case não liberado não é publicado`; `RN-32: Não publicada sem motivo é recusada`.
 

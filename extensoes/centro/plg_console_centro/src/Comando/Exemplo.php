@@ -24,6 +24,7 @@ final class Exemplo extends AbstractCommand
 {
     use ComModelosDoJoomla;
     use ComListasDeOpcoes;
+    use ComNoticiasDeExemplo;
     use ComVisitasDeExemplo;
 
     public const NOTA_DOS_ARTIGOS = 'exemplo';
@@ -80,9 +81,11 @@ final class Exemplo extends AbstractCommand
         $this->garantirOpcoes(self::OPCOES_FICTICIAS);
         $apagadas = $this->apagarVisitasDeExemplo();
         $visitas = $this->criarVisitasDeExemplo();
+        $noticias = $this->criarNoticiasDeExemplo();
         (new SymfonyStyle($input, $output))->success(
             "Conteúdo fictício apagado: {$artigos} artigo(s), {$usuarios} usuário(s) e {$apagadas} visita(s). "
-            . "Listas fictícias garantidas e {$visitas} visitas criadas na semana corrente."
+            . "Listas fictícias garantidas, {$visitas} visitas criadas na semana corrente "
+            . "e {$noticias} notícias publicadas."
         );
 
         return 0;

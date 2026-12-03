@@ -33,6 +33,9 @@
         </properties>
     </rule>
 
+    <!-- Cópia da lista de artigos nativa do Joomla (tela 23): fica no estilo do núcleo para comparar com o original. -->
+    <exclude-pattern>*/atum_centro/html/com_content/articles/default.php</exclude-pattern>
+
     <file>extensoes</file>
     <file>ferramentas</file>
     <file>testes</file>

@@ -1,0 +1,59 @@
+<?php
+
+/**
+ * Tela 2: todas as notícias (RF-30), com filtro por categoria e "Carregar mais", que mostra mais itens na mesma
+ * página e funciona sem JavaScript. Fora da árvore de Notícias, vale a lista nativa.
+ */
+
+declare(strict_types=1);
+
+use Firjan\Component\Centro\Site\Helper\Noticia;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Layout\LayoutHelper;
+use Joomla\CMS\Router\Route;
+use Joomla\CMS\Uri\Uri;
+use Joomla\Component\Content\Site\Helper\RouteHelper;
+
+\defined('_JEXEC') or die;
+
+/** @var \Joomla\Component\Content\Site\View\Category\HtmlView $this */
+
+$caminho = (string) $this->category->path;
+if ($caminho !== 'noticias' && !str_starts_with($caminho, 'noticias/')) {
+    require JPATH_SITE . '/components/com_content/tmpl/category/default.php';
+
+    return;
+}
+
+$raiz = $this->category;
+while ($raiz->path !== 'noticias' && $raiz->getParent() !== null) {
+    $raiz = $raiz->getParent();
+}
+$filtros = array_merge([$raiz], $raiz->getChildren());
+$mais = clone Uri::getInstance();
+$mais->setVar('limit', (string) ($this->pagination->limit + 10));
+$temMais = $this->pagination->pagesTotal > 1;
+?>
+<div class="centro-noticias">
+    <h1><?php echo Text::_('TPL_CENTRO_NOTICIAS_TITULO'); ?></h1>
+    <nav class="filtros" aria-label="<?php echo Text::_('TPL_CENTRO_NOTICIAS_FILTRO'); ?>">
+        <?php foreach ($filtros as $posicao => $filtro) : ?>
+            <?php $atual = (int) $filtro->id === (int) $this->category->id; ?>
+            <?php $nome = $posicao === 0 ? Text::_('TPL_CENTRO_NOTICIAS_TODAS_CATEGORIAS') : $filtro->title; ?>
+            <a class="filtro<?php echo $atual ? ' filtro--atual" aria-current="page' : ''; ?>"
+                href="<?php echo Route::_(RouteHelper::getCategoryRoute($filtro->id)); ?>">
+                <?php echo $this->escape($nome); ?>
+            </a>
+        <?php endforeach; ?>
+    </nav>
+    <?php if ($this->items === []) : ?>
+        <p><?php echo Text::_('TPL_CENTRO_NOTICIAS_VAZIA'); ?></p>
+    <?php endif; ?>
+    <?php foreach ($this->items as $item) : ?>
+        <?php echo LayoutHelper::render('centro.noticia_item', Noticia::paraLista($item)); ?>
+    <?php endforeach; ?>
+    <?php if ($temMais) : ?>
+        <a class="btn btn-outline-primary w-100 mt-2" href="<?php echo $this->escape($mais->toString()); ?>">
+            <?php echo Text::_('TPL_CENTRO_NOTICIAS_MAIS'); ?></a>
+    <?php endif; ?>
+</div>

@@ -17,6 +17,9 @@ final class HtmlView extends BaseHtmlView
     /** @var list<object> */
     public array $visitas = [];
 
+    /** @var list<object> */
+    public array $pautas = [];
+
     public function display($tpl = null): void
     {
         $modelo = $this->getModel();
@@ -25,6 +28,7 @@ final class HtmlView extends BaseHtmlView
             throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
         }
         $this->visitas = $modelo->visitas((int) $usuario->id);
+        $this->pautas = $modelo->pautas((int) $usuario->id);
         $this->getDocument()->setTitle(Text::_('COM_CENTRO_MEUS_ENVIOS_TITULO'));
         parent::display($tpl);
     }
