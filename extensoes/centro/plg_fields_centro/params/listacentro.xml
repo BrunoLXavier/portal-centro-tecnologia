@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+    <fields name="fieldparams">
+        <fieldset name="fieldparams">
+            <field name="lista" type="list" label="PLG_FIELDS_CENTRO_PARAMS_LISTA_LABEL" required="true">
+                <option value="Salas">Salas</option>
+                <option value="TiposSolicitacao">Tipos de solicitação</option>
+                <option value="UnidadesSolicitantes">Unidades solicitantes</option>
+                <option value="ObjetivosVisita">Objetivos da visita</option>
+                <option value="OrganizacoesVisitantes">Organizações visitantes</option>
+                <option value="Cargos">Cargos</option>
+                <option value="MotivosRecusaCancelamento">Motivos de recusa ou cancelamento</option>
+                <option value="MotivosNaoPublicacao">Motivos de não publicação</option>
+                <option value="SetoresCases">Setores dos cases</option>
+            </field>
+        </fieldset>
+    </fields>
+</form>

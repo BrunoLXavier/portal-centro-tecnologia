@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+    <fieldset name="opcao">
+        <field name="id" type="hidden" filter="integer"/>
+        <field name="ordem" type="hidden" filter="integer"/>
+        <field name="lista" type="list" label="COM_CENTRO_OPCAO_LISTA" required="true" readonly="true">
+            <option value="Salas">COM_CENTRO_LISTA_SALAS</option>
+            <option value="TiposSolicitacao">COM_CENTRO_LISTA_TIPOSSOLICITACAO</option>
+            <option value="UnidadesSolicitantes">COM_CENTRO_LISTA_UNIDADESSOLICITANTES</option>
+            <option value="ObjetivosVisita">COM_CENTRO_LISTA_OBJETIVOSVISITA</option>
+            <option value="OrganizacoesVisitantes">COM_CENTRO_LISTA_ORGANIZACOESVISITANTES</option>
+            <option value="Cargos">COM_CENTRO_LISTA_CARGOS</option>
+            <option value="MotivosRecusaCancelamento">COM_CENTRO_LISTA_MOTIVOSRECUSACANCELAMENTO</option>
+            <option value="MotivosNaoPublicacao">COM_CENTRO_LISTA_MOTIVOSNAOPUBLICACAO</option>
+            <option value="SetoresCases">COM_CENTRO_LISTA_SETORESCASES</option>
+        </field>
+        <field name="nome" type="text" label="COM_CENTRO_OPCAO_NOME" required="true" maxlength="150" filter="string"/>
+        <field name="complemento" type="text" label="COM_CENTRO_OPCAO_COMPLEMENTO"
+            description="COM_CENTRO_OPCAO_COMPLEMENTO_DESC" maxlength="150" filter="string"/>
+        <field name="ativa" type="radio" label="COM_CENTRO_OPCAO_SITUACAO" layout="joomla.form.field.radio.switcher"
+            default="1" filter="integer">
+            <option value="0">COM_CENTRO_INATIVA</option>
+            <option value="1">COM_CENTRO_ATIVA</option>
+        </field>
+    </fieldset>
+</form>

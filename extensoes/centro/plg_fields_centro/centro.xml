@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="fields" method="upgrade">
+    <name>plg_fields_centro</name>
+    <version>0.2.0</version>
+    <creationDate>2026-12</creationDate>
+    <author>Firjan SENAI SESI</author>
+    <description>PLG_FIELDS_CENTRO_XML_DESCRIPTION</description>
+    <namespace path="src">Firjan\Plugin\Fields\Centro</namespace>
+    <files>
+        <folder>language</folder>
+        <folder>params</folder>
+        <folder plugin="centro">services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+    <languages folder="language">
+        <language tag="pt-BR">pt-BR/plg_fields_centro.ini</language>
+        <language tag="pt-BR">pt-BR/plg_fields_centro.sys.ini</language>
+    </languages>
+</extension>

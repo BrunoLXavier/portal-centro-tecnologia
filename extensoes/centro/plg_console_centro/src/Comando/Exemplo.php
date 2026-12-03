@@ -22,9 +22,34 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 final class Exemplo extends AbstractCommand
 {
     use ComModelosDoJoomla;
+    use ComListasDeOpcoes;
 
     public const NOTA_DOS_ARTIGOS = 'exemplo';
     public const PREFIXO_DOS_USUARIOS = 'exemplo-';
+
+    /** Listas que o centro:configurar não preenche (especificação, 6.0). */
+    private const OPCOES_FICTICIAS = [
+        'TiposSolicitacao' => [['Visita técnica', null], ['Reunião', null], ['Evento', null]],
+        'OrganizacoesVisitantes' => [
+            ['Empresa do setor têxtil', null],
+            ['Empresa do setor de energia', null],
+            ['Secretaria estadual de ciência', null],
+            ['Laboratório universitário parceiro', null],
+        ],
+        'Cargos' => [['Pesquisador', null], ['Analista', null], ['Coordenador', null], ['Gerente', null]],
+        'MotivosRecusaCancelamento' => [
+            ['Sala indisponível no horário', null],
+            ['Fora do horário de funcionamento', null],
+            ['Pedido duplicado', null],
+            ['Cancelado pelo solicitante', null],
+        ],
+        'MotivosNaoPublicacao' => [
+            ['Fora da linha editorial', null],
+            ['Informação a confirmar', null],
+            ['Foto sem autorização de uso', null],
+        ],
+        'SetoresCases' => [['Siderurgia', null], ['Óleo e gás', null], ['Saúde', null], ['Energia', null]],
+    ];
 
     /** @var string */
     protected static $defaultName = 'centro:exemplo';
@@ -44,8 +69,10 @@ final class Exemplo extends AbstractCommand
         $this->entrarComoSuperusuario();
         $artigos = $this->apagarArtigosDeExemplo();
         $usuarios = $this->apagarUsuariosDeExemplo();
+        // Opção usada não se exclui (RN-02): as fictícias são garantidas, nunca apagadas.
+        $this->garantirOpcoes(self::OPCOES_FICTICIAS);
         (new SymfonyStyle($input, $output))->success(
-            "Conteúdo fictício apagado: {$artigos} artigo(s) e {$usuarios} usuário(s)."
+            "Conteúdo fictício apagado: {$artigos} artigo(s) e {$usuarios} usuário(s). Listas fictícias garantidas."
         );
 
         return 0;

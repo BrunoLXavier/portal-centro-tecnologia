@@ -6,12 +6,30 @@
     <author>Firjan SENAI SESI</author>
     <description>Agenda de visitas e opções do site do Centro de Tecnologia.</description>
     <namespace path="src">Firjan\Component\Centro</namespace>
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install.mysql.sql</file>
+        </sql>
+    </install>
+    <update>
+        <schemas>
+            <schemapath type="mysql">sql/updates/mysql</schemapath>
+        </schemas>
+    </update>
     <administration>
+        <menu>COM_CENTRO</menu>
+        <submenu>
+            <menu link="option=com_centro&amp;view=opcoes">COM_CENTRO_MENU_LISTAS</menu>
+        </submenu>
         <files folder="administrator">
             <filename>access.xml</filename>
             <filename>config.xml</filename>
+            <folder>forms</folder>
             <folder>language</folder>
             <folder>services</folder>
+            <folder>sql</folder>
+            <folder>src</folder>
+            <folder>tmpl</folder>
         </files>
     </administration>
 </extension>
