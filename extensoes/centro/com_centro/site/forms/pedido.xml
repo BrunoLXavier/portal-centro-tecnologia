@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tela 4: só nome e e-mail são texto livre, além do texto de "Não está na lista" (RN-01, RN-04). -->
+<form addfieldprefix="Firjan\Component\Centro\Administrator\Field">
+    <fieldset name="visita">
+        <field name="data" type="calendar" label="COM_CENTRO_PEDIDO_DATA" required="true" format="%Y-%m-%d"
+            translateformat="false" showtime="false" filter="raw"/>
+        <field name="inicio" type="horario" filter="string" label="COM_CENTRO_PEDIDO_INICIO" required="true"
+            validate="options"/>
+        <field name="fim" type="horario" filter="string" label="COM_CENTRO_PEDIDO_FIM" required="true"
+            validate="options"/>
+        <field name="organizacao_id" type="listacentro" lista="OrganizacoesVisitantes" naoestanalista="true"
+            filter="string" required="true" validate="options" label="COM_CENTRO_PEDIDO_ORGANIZACAO"
+            description="COM_CENTRO_PEDIDO_ORGANIZACAO_DICA"/>
+        <field name="organizacao_texto" type="text" maxlength="150" filter="string" showon="organizacao_id:-1"
+            label="COM_CENTRO_PEDIDO_ORGANIZACAO_TEXTO"/>
+        <field name="objetivo_id" type="listacentro" lista="ObjetivosVisita" naoestanalista="true"
+            filter="string" required="true" validate="options" label="COM_CENTRO_PEDIDO_OBJETIVO"/>
+        <field name="objetivo_texto" type="text" maxlength="150" filter="string" showon="objetivo_id:-1"
+            label="COM_CENTRO_PEDIDO_OBJETIVO_TEXTO"/>
+        <field name="sala_id" type="listacentro" lista="Salas" filter="string" validate="options"
+            label="COM_CENTRO_PEDIDO_SALA" description="COM_CENTRO_PEDIDO_SALA_DICA">
+            <option value="">COM_CENTRO_SEM_PREFERENCIA</option>
+        </field>
+        <field name="unidade_id" type="listacentro" lista="UnidadesSolicitantes" filter="string" required="true"
+            validate="options" label="COM_CENTRO_PEDIDO_UNIDADE"/>
+    </fieldset>
+    <fieldset name="quem">
+        <field name="demandante" type="text" maxlength="150" filter="string" required="true"
+            autocomplete="name" label="COM_CENTRO_PEDIDO_NOME"/>
+        <field name="cargo_id" type="listacentro" lista="Cargos" filter="string" required="true"
+            validate="options" label="COM_CENTRO_PEDIDO_CARGO"/>
+        <field name="email" type="email" maxlength="150" filter="string" required="true" validate="email"
+            autocomplete="email" label="COM_CENTRO_PEDIDO_EMAIL"/>
+    </fieldset>
+    <fieldset name="controle">
+        <field name="enviar_mesmo_assim" type="hidden" filter="integer" default="0"/>
+        <!-- Armadilha para robôs (RN-23): a tela a esconde de pessoas e de leitores de tela. -->
+        <field name="site_web" type="text" filter="string" label="COM_CENTRO_PEDIDO_ARMADILHA"/>
+    </fieldset>
+</form>

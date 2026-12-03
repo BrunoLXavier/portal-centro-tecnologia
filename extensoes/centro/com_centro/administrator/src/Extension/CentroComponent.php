@@ -7,13 +7,19 @@ namespace Firjan\Component\Centro\Administrator\Extension;
 use Firjan\Component\Centro\Administrator\Aplicacao\Listas\ManterOpcao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Listas\RepositorioDeOpcoes;
 use Firjan\Component\Centro\Administrator\Aplicacao\Listas\ResolverSugestao;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\LimitadorDeEnvios;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\MudarEstadoDeVisitas;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\OpcoesDoPedido;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\PedirVisita;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RegistrarVisita;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RegistroDeEnvios;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RepositorioDeVisitas;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\DetectorDeConflito;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\GradeDeHorarios;
 use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Component\Router\RouterServiceInterface;
+use Joomla\CMS\Component\Router\RouterServiceTrait;
 use Joomla\CMS\Extension\MVCComponent;
 use Joomla\CMS\Factory;
 use RuntimeException;
@@ -21,11 +27,14 @@ use RuntimeException;
 \defined('_JEXEC') or die;
 
 /** Entrega os casos de uso já ligados aos adaptadores escolhidos no services/provider.php. */
-final class CentroComponent extends MVCComponent
+final class CentroComponent extends MVCComponent implements RouterServiceInterface
 {
+    use RouterServiceTrait;
+
     private RepositorioDeOpcoes $repositorioDeOpcoes;
     private RepositorioDeVisitas $repositorioDeVisitas;
     private Relogio $relogio;
+    private RegistroDeEnvios $registroDeEnvios;
 
     /** Para quem está fora do componente, como o campo listacentro num formulário de outro componente. */
     public static function instancia(): self
@@ -90,6 +99,29 @@ final class CentroComponent extends MVCComponent
     public function registrarVisita(): RegistrarVisita
     {
         return new RegistrarVisita($this->repositorioDeVisitas, $this->gradeDeHorarios(), new DetectorDeConflito());
+    }
+
+    public function ligarRegistroDeEnvios(RegistroDeEnvios $registro): void
+    {
+        $this->registroDeEnvios = $registro;
+    }
+
+    /** Limite, intervalo e tipo padrão lidos a cada uso, como a grade (tela 22, RF-02). */
+    public function pedirVisita(): PedirVisita
+    {
+        $opcoes = ComponentHelper::getParams('com_centro');
+        $tipoPadrao = (int) $opcoes->get('tipo_solicitacao_padrao', 0);
+
+        return new PedirVisita(
+            $this->repositorioDeVisitas,
+            new LimitadorDeEnvios(
+                $this->registroDeEnvios,
+                max(1, (int) $opcoes->get('limite_envios', 10)),
+                max(1, (int) $opcoes->get('limite_intervalo_min', 10))
+            ),
+            $this->relogio,
+            new OpcoesDoPedido($this->gradeDeHorarios(), $tipoPadrao > 0 ? $tipoPadrao : null)
+        );
     }
 
     public function mudarEstadoDeVisitas(): MudarEstadoDeVisitas

@@ -24,6 +24,7 @@ final class Configurar extends AbstractCommand
 {
     use ComModelosDoJoomla;
     use ConfigurarListas;
+    use ConfigurarMenus;
 
     /** @var string */
     protected static $defaultName = 'centro:configurar';
@@ -57,7 +58,7 @@ final class Configurar extends AbstractCommand
     protected function configure(): void
     {
         $this->setDescription(
-            'Cria ou atualiza grupos, categorias, fluxo de pautas, listas, campos e configuração do site.'
+            'Cria ou atualiza grupos, categorias, fluxo de pautas, listas, campos, menus e configuração do site.'
         );
     }
 
@@ -71,6 +72,7 @@ final class Configurar extends AbstractCommand
         $this->definirIdiomaPadrao();
         $this->preencherOpcoesDoSite();
         $this->configurarListas();
+        $this->criarMenus();
         (new SymfonyStyle($input, $output))->success('Site configurado.');
 
         return 0;

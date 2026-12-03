@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Field;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\PedidoDeVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
@@ -16,7 +17,8 @@ use Joomla\CMS\Language\Text;
 
 /**
  * Seleção de uma lista de opções: <field type="listacentro" lista="Salas"/>. Mostra as ativas e,
- * no registro que já guarda uma opção desativada, mantém essa opção à vista (RN-03).
+ * no registro que já guarda uma opção desativada, mantém essa opção à vista (RN-03). Com
+ * naoestanalista="true", nas listas que aceitam, termina com "Não está na lista" (RN-04).
  */
 final class ListacentroField extends ListField
 {
@@ -47,7 +49,21 @@ final class ListacentroField extends ListField
             $opcoes
         );
 
-        return array_merge($this->opcoesFixas(), $html);
+        return array_merge($this->opcoesFixas(), $html, $this->naoEstaNaLista($lista));
+    }
+
+    /** @return array<object> */
+    private function naoEstaNaLista(Lista $lista): array
+    {
+        if ((string) $this->element['naoestanalista'] !== 'true' || !$lista->aceitaNaoEstaNaLista()) {
+            return [];
+        }
+
+        return [HTMLHelper::_(
+            'select.option',
+            (string) PedidoDeVisita::NAO_ESTA_NA_LISTA,
+            Text::_('COM_CENTRO_NAO_ESTA_NA_LISTA')
+        )];
     }
 
     /**
