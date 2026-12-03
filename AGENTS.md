@@ -8,7 +8,7 @@ Este arquivo nasce do modelo `BrunoLXavier/padrao-projetos`. As seções marcada
 
 `[PROJETO]` Site interno do Centro de Tecnologia da Firjan SENAI SESI, no Parque Tecnológico da Universidade Federal do Rio de Janeiro (UFRJ), em Joomla 6.2. Para os colaboradores do prédio: agenda de visitas e eventos, notícias, a newsletter mensal Conecta News e a apresentação da unidade. A administração da unidade publica e gerencia tudo pelo painel do Joomla. Interface só em português do Brasil; o componente de achados traz também inglês e espanhol, porque será reaproveitado no Prometheus-Joomla (ADR 0003).
 
-Comece pela especificação `docs/especificacoes/2026-12-03-site-centro-tecnologia-design.md`, aprovada pelo Bruno em 03/12/2026, e pelos mockups em `docs/especificacoes/mockups/`. Estado: especificação e mockups aprovados; próximo passo, o plano do protótipo local.
+Comece pela especificação `docs/especificacoes/2026-12-03-site-centro-tecnologia-design.md`, aprovada pelo Bruno em 03/12/2026, e pelos mockups em `docs/especificacoes/mockups/`. Estado: especificação e mockups aprovados; plano do protótipo local em `docs/planos/2026-12-03-prototipo-local.md`, aguardando aprovação. Requisitos com ID em `docs/requisitos/requisitos.md`.
 
 As demais seções `[PROJETO]` (arquitetura, comandos, máquina local, arquivos grandes e armadilhas) são preenchidas pela primeira tarefa do plano, quando a instalação existir. Até lá, a regra de merge é a (b), padrão do modelo.
 
