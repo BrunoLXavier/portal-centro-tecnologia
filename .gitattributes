@@ -1,0 +1,3 @@
+# Fim de linha LF em todo texto, também no Windows: o phpcs (PSR-12) roda no contêiner e recusa CRLF,
+# e o pacote montado sai igual em qualquer máquina.
+* text=auto eol=lf

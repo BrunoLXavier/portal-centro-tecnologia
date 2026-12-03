@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Testes de Dominio e Aplicacao em PHP puro, sem Joomla (AGENTS.md, seção 9). -->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+         cacheDirectory="_scratch/phpunit-cache"
+         failOnWarning="true"
+         failOnRisky="true">
+    <testsuites>
+        <testsuite name="Centro">
+            <directory>testes/Centro</directory>
+        </testsuite>
+        <testsuite name="Achados">
+            <directory>testes/Achados</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>extensoes</directory>
+        </include>
+    </source>
+</phpunit>

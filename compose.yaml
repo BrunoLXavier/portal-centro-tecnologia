@@ -1,0 +1,63 @@
+# Protótipo local do site do Centro de Tecnologia (ADR 0004).
+# A 8080 é do Prometheus-Joomla na mesma máquina; este site usa a 8081.
+name: centro-tecnologia
+
+services:
+  banco:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${BANCO_NOME:?preencha BANCO_NOME no .env}
+      MARIADB_USER: ${BANCO_USUARIO:?preencha BANCO_USUARIO no .env}
+      MARIADB_PASSWORD: ${BANCO_SENHA:?preencha BANCO_SENHA no .env}
+      MARIADB_ROOT_PASSWORD: ${BANCO_SENHA_ROOT:?preencha BANCO_SENHA_ROOT no .env}
+      TZ: America/Sao_Paulo
+    volumes:
+      - banco_dados:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  joomla:
+    image: joomla:6.2.2-php8.4-apache
+    restart: unless-stopped
+    depends_on:
+      banco:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8081:80"
+    environment:
+      JOOMLA_DB_TYPE: mysqli
+      JOOMLA_DB_HOST: banco
+      JOOMLA_DB_NAME: ${BANCO_NOME}
+      JOOMLA_DB_USER: ${BANCO_USUARIO}
+      JOOMLA_DB_PASSWORD: ${BANCO_SENHA}
+      JOOMLA_SITE_NAME: ${JOOMLA_NOME_SITE:?preencha JOOMLA_NOME_SITE no .env}
+      JOOMLA_ADMIN_USER: ${JOOMLA_ADMIN_NOME:?preencha JOOMLA_ADMIN_NOME no .env}
+      JOOMLA_ADMIN_USERNAME: ${JOOMLA_ADMIN_USUARIO:?preencha JOOMLA_ADMIN_USUARIO no .env}
+      JOOMLA_ADMIN_EMAIL: ${JOOMLA_ADMIN_EMAIL:?preencha JOOMLA_ADMIN_EMAIL no .env}
+      JOOMLA_ADMIN_PASSWORD: ${JOOMLA_ADMIN_SENHA:?preencha JOOMLA_ADMIN_SENHA no .env}
+      TZ: America/Sao_Paulo
+    volumes:
+      - joomla_html:/var/www/html
+      - achados_capturas:/var/www/achados-capturas
+      - ./_build:/pacotes:ro
+
+  # Só para lint, tipos, arquitetura, testes e empacotamento; não sobe com o site.
+  ferramentas:
+    build: ./ferramentas
+    profiles: ["ferramentas"]
+    working_dir: /app
+    volumes:
+      - .:/app
+      - joomla_html:/joomla:ro
+      - composer_cache:/tmp/composer-cache
+
+volumes:
+  banco_dados:
+  joomla_html:
+  achados_capturas:
+  composer_cache:

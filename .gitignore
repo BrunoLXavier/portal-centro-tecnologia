@@ -1,2 +1,6 @@
 _scratch/
 .superpowers/
+.env
+vendor/
+_build/
+.deptrac.cache

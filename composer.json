@@ -1,0 +1,43 @@
+{
+    "name": "brunolxavier/portal-centro-tecnologia",
+    "description": "Site do Centro de Tecnologia em Joomla 6.2: ferramentas de verificação e empacotamento (ADR 0004).",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.4"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12",
+        "phpstan/phpstan": "^2",
+        "squizlabs/php_codesniffer": "^3",
+        "slevomat/coding-standard": "^8",
+        "deptrac/deptrac": "^3"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Firjan\\Component\\Centro\\Administrator\\": "extensoes/centro/com_centro/administrator/src/",
+            "Blx\\Component\\Achados\\Administrator\\": "extensoes/achados/com_achados/administrator/src/",
+            "Testes\\": "testes/"
+        }
+    },
+    "scripts": {
+        "lint": "phpcs",
+        "tipos": "phpstan analyse --no-progress --memory-limit=1G",
+        "arquitetura": "deptrac analyse --no-progress",
+        "testes": "phpunit",
+        "verificar": [
+            "@lint",
+            "@tipos",
+            "@arquitetura",
+            "@testes"
+        ],
+        "pacotes": "php ferramentas/empacotar.php"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "minimum-stability": "stable"
+}

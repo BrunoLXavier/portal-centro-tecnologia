@@ -79,11 +79,11 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 - `docker compose run --rm ferramentas composer pacotes` gera os dois zips em `_build/`.
 - `.\ferramentas\atualizar.ps1` empacota, instala os dois pacotes com `php cli/joomla.php extension:install --path=/pacotes/<zip>` e roda `centro:configurar`.
 
-- [ ] **Passo 1:** conferir no PC do Bruno, por uma sessão de controle remoto, se `docker version` responde. Se não, instalar. O Docker Desktop só é gratuito para uso pessoal, educação e empresas pequenas; como o trabalho é da Firjan, **conferir a licença antes**. Sem licença, usar o Podman Desktop, gratuito, com o mesmo `compose.yaml`.
-- [ ] **Passo 2:** escrever `compose.yaml` com `joomla:6.2.2-php8.4-apache` (porta 8080, volume `joomla_html`, volume `achados_capturas` em `/var/www/achados-capturas`, pasta `_build` montada em `/pacotes`), `mariadb:11.4` (volume `banco_dados`) e `ferramentas` (`php:8.4-cli` com Composer; monta o repositório em `/app` e `joomla_html` em `/joomla` só para leitura). Variáveis: `JOOMLA_DB_*`, `JOOMLA_SITE_NAME`, `JOOMLA_ADMIN_*`, `TZ=America/Sao_Paulo`. O Bruno digita as senhas no `.env`.
-- [ ] **Passo 3:** `composer.json` com `phpunit/phpunit ^12`, `phpstan/phpstan ^2`, `squizlabs/php_codesniffer ^3`, `slevomat/coding-standard`, `deptrac/deptrac`. Em `phpcs.xml`: PSR-12, `SlevomatCodingStandard.Files.FileLength` (300), `SlevomatCodingStandard.Functions.FunctionLength` (40), `Generic.Metrics.CyclomaticComplexity` (10), excluindo `tmpl/` e `html/` só da regra de tamanho de função. `deptrac.yaml` com as camadas e as duas regras do ADR 0005.
-- [ ] **Passo 4:** `ferramentas/empacotar.php` zipa cada extensão de `extensoes/<pacote>/` e monta o zip do pacote com o manifesto `pkg_*.xml`. A versão vem de `extensoes/<pacote>/VERSAO`.
-- [ ] **Passo 5: prova dos recursos nativos do Joomla 6.2** (risco da especificação, 14). Num Joomla recém-instalado, à mão, conferir e anotar no `AGENTS.md`, seção 15:
+- [x] **Passo 1:** conferir no PC do Bruno, por uma sessão de controle remoto, se `docker version` responde. Se não, instalar. O Docker Desktop só é gratuito para uso pessoal, educação e empresas pequenas; como o trabalho é da Firjan, **conferir a licença antes**. Sem licença, usar o Podman Desktop, gratuito, com o mesmo `compose.yaml`.
+- [x] **Passo 2:** escrever `compose.yaml` com `joomla:6.2.2-php8.4-apache` (porta 8080, volume `joomla_html`, volume `achados_capturas` em `/var/www/achados-capturas`, pasta `_build` montada em `/pacotes`), `mariadb:11.4` (volume `banco_dados`) e `ferramentas` (`php:8.4-cli` com Composer; monta o repositório em `/app` e `joomla_html` em `/joomla` só para leitura). Variáveis: `JOOMLA_DB_*`, `JOOMLA_SITE_NAME`, `JOOMLA_ADMIN_*`, `TZ=America/Sao_Paulo`. O Bruno digita as senhas no `.env`.
+- [x] **Passo 3:** `composer.json` com `phpunit/phpunit ^12`, `phpstan/phpstan ^2`, `squizlabs/php_codesniffer ^3`, `slevomat/coding-standard`, `deptrac/deptrac`. Em `phpcs.xml`: PSR-12, `SlevomatCodingStandard.Files.FileLength` (300), `SlevomatCodingStandard.Functions.FunctionLength` (40), `Generic.Metrics.CyclomaticComplexity` (10), excluindo `tmpl/` e `html/` só da regra de tamanho de função. `deptrac.yaml` com as camadas e as duas regras do ADR 0005.
+- [x] **Passo 4:** `ferramentas/empacotar.php` zipa cada extensão de `extensoes/<pacote>/` e monta o zip do pacote com o manifesto `pkg_*.xml`. A versão vem de `extensoes/<pacote>/VERSAO`.
+- [x] **Passo 5: prova dos recursos nativos do Joomla 6.2** (risco da especificação, 14). Num Joomla recém-instalado, à mão, conferir e anotar no `AGENTS.md`, seção 15:
   - fluxo de trabalho de artigos com três estágios (Em revisão, Publicada, Não publicada) e transições que mudam o estado de publicação;
   - envio de artigo pelo site (item de menu "Criar artigo") caindo no estágio inicial;
   - campo de subformulário em artigo, campo SQL e campos personalizados no perfil do usuário;
@@ -91,8 +91,8 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
   - opção do gerenciador de mídia que reduz imagens no envio e o editor de imagem com recorte;
   - existência do evento `onContentBeforeSave` com o estágio de destino da transição.
   Para cada item que não funcionar como esperado, registrar em `docs/requisitos/pendencias.md` e avisar o Bruno antes da tarefa que depende dele.
-- [ ] **Passo 6:** preencher no `AGENTS.md` as seções `[PROJETO]`: camadas e Deptrac (6), comandos (8), PC e Docker (11), arquivos que não se leem inteiros: `composer.lock` e `_build/` (13).
-- [ ] **Passo 7: verificar.** `docker compose up -d`; abrir `http://localhost:8080` e entrar no painel; `docker compose run --rm ferramentas composer verificar` termina com código 0 (sem código ainda, só a configuração).
+- [x] **Passo 6:** preencher no `AGENTS.md` as seções `[PROJETO]`: camadas e Deptrac (6), comandos (8), PC e Docker (11), arquivos que não se leem inteiros: `composer.lock` e `_build/` (13).
+- [x] **Passo 7: verificar.** `docker compose up -d`; abrir `http://localhost:8080` e entrar no painel; `docker compose run --rm ferramentas composer verificar` termina com código 0 (sem código ainda, só a configuração).
 - [ ] **Passo 8:** commit `chore: ambiente local em Docker e ferramentas de verificação` e PR.
 
 ---
@@ -374,7 +374,7 @@ Maior que as outras: dividir em três PRs, na ordem 12a, 12b, 12c.
 ## Riscos e volta atrás
 
 - **Recurso nativo do Joomla 6.2 diferente do esperado** (fluxo de trabalho, campos, agendador, mídia): a tarefa 1 prova cada um antes de qualquer código depender dele; o que falhar vira pendência e decisão do Bruno.
-- **Licença do Docker Desktop na Firjan:** conferida na tarefa 1; alternativa gratuita é o Podman Desktop.
+- **Licença do Docker Desktop na Firjan:** o Bruno escolheu o Docker Desktop ciente da questão de licença; se ela pesar, o Podman Desktop, gratuito, usa o mesmo `compose.yaml`.
 - **Volume de código do `com_achados`:** dividido em três PRs; se passar do previsto, a tarefa 12 sai do caminho crítico, porque o resto do site não depende dela, mas a validação com a administração depende (especificação, 10).
 - **Desempenho do palco em celular intermediário:** a técnica pode mudar de `canvas` para SVG sem afetar o resto, porque fica isolada em `palco.js`.
 - **Volta atrás:** cada tarefa é um PR; `docker compose down -v` apaga o ambiente local, e `atualizar.ps1` com `centro:configurar` e `centro:exemplo` recria tudo a partir do repositório.

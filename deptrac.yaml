@@ -1,0 +1,61 @@
+# Regra de dependência do ADR 0005: Dominio não importa nada de fora; Aplicacao só importa Dominio;
+# Achados nunca importa Centro. "Externo" é toda classe com namespace fora do projeto, inclusive o Joomla.
+deptrac:
+  paths:
+    - ./extensoes
+  layers:
+    - name: CentroDominio
+      collectors:
+        - type: directory
+          value: extensoes/centro/.*/src/Dominio/.*
+    - name: CentroAplicacao
+      collectors:
+        - type: directory
+          value: extensoes/centro/.*/src/Aplicacao/.*
+    - name: CentroInfra
+      collectors:
+        - type: directory
+          value: extensoes/centro/.*/src/Infra/.*
+    - name: CentroInterface
+      collectors:
+        - type: bool
+          must:
+            - type: directory
+              value: extensoes/centro/.*
+          must_not:
+            - type: directory
+              value: extensoes/centro/.*/src/(Dominio|Aplicacao|Infra)/.*
+    - name: AchadosDominio
+      collectors:
+        - type: directory
+          value: extensoes/achados/.*/src/Dominio/.*
+    - name: AchadosAplicacao
+      collectors:
+        - type: directory
+          value: extensoes/achados/.*/src/Aplicacao/.*
+    - name: AchadosInfra
+      collectors:
+        - type: directory
+          value: extensoes/achados/.*/src/Infra/.*
+    - name: AchadosInterface
+      collectors:
+        - type: bool
+          must:
+            - type: directory
+              value: extensoes/achados/.*
+          must_not:
+            - type: directory
+              value: extensoes/achados/.*/src/(Dominio|Aplicacao|Infra)/.*
+    - name: Externo
+      collectors:
+        - type: classNameRegex
+          value: '#^(?!Firjan\\|Blx\\)[A-Za-z0-9_]+\\#'
+  ruleset:
+    CentroDominio: ~
+    CentroAplicacao: [CentroDominio]
+    CentroInfra: [CentroDominio, CentroAplicacao, Externo]
+    CentroInterface: [CentroDominio, CentroAplicacao, CentroInfra, Externo]
+    AchadosDominio: ~
+    AchadosAplicacao: [AchadosDominio]
+    AchadosInfra: [AchadosDominio, AchadosAplicacao, Externo]
+    AchadosInterface: [AchadosDominio, AchadosAplicacao, AchadosInfra, Externo]
