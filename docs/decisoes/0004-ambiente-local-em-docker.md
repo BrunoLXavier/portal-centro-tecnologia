@@ -1,6 +1,6 @@
 # Registro de decisão de arquitetura (ADR) 0004: Protótipo local em Docker, com as ferramentas também em contêiner
 
-Data: 2026-12-03 · Situação: Proposto · Decidido por: Bruno Xavier (pendente da aprovação do plano)
+Data: 2026-12-03 · Situação: Aceito · Decidido por: Bruno Xavier, com a aprovação do plano
 
 ## Contexto
 

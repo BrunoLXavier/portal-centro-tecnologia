@@ -2,7 +2,7 @@
 
 Data: 2026-12-03 · Especificação: `docs/especificacoes/2026-12-03-site-centro-tecnologia-design.md` · Requisitos: `docs/requisitos/requisitos.md` · ADRs: 0001 a 0005
 
-> **Para agentes:** use `superpowers:subagent-driven-development` (ou `superpowers:executing-plans`, se o Bruno escolher execução sem subagentes) para executar este plano tarefa por tarefa. Os passos usam caixas (`- [ ]`) para acompanhar o andamento.
+> **Para agentes:** o Bruno escolheu execução sem subagentes: use `superpowers:executing-plans`, uma tarefa por conversa, com um revisor independente só no fim do ramo de cada tarefa. Os passos usam caixas (`- [ ]`) para acompanhar o andamento.
 
 **Objetivo:** o site completo da especificação rodando no PC do Bruno, com conteúdo fictício, pronto para a validação com a administração da unidade (especificação, seção 10).
 
@@ -381,7 +381,7 @@ Maior que as outras: dividir em três PRs, na ordem 12a, 12b, 12c.
 
 ## Andamento
 
-- [ ] Especificação e plano aprovados
+- [x] Especificação e plano aprovados (plano em 2026-12-03)
 - [ ] Tarefas 1 a 13 implementadas e conferidas pelos checks
 - [ ] Verificado pelo Bruno, tarefa a tarefa
 - [ ] Protótipo validado com a administração da unidade

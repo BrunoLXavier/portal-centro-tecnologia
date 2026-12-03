@@ -1,6 +1,6 @@
 # Registro de decisão de arquitetura (ADR) 0005: Extensões do site em dois pacotes, com camadas dentro de cada componente
 
-Data: 2026-12-03 · Situação: Proposto · Decidido por: Bruno Xavier (pendente da aprovação do plano)
+Data: 2026-12-03 · Situação: Aceito · Decidido por: Bruno Xavier, com a aprovação do plano
 
 ## Contexto
 
