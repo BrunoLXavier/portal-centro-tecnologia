@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "centro",
+  "version": "1.0.0",
+  "description": "Tema do site do Centro de Tecnologia: área de leitura e ourela (especificação, 7.3 e 7.4).",
+  "license": "GPL-2.0-or-later",
+  "assets": [
+    {
+      "name": "template.centro",
+      "type": "style",
+      "uri": "leitura.css",
+      "dependencies": ["template.centro.base", "template.centro.ourela"]
+    },
+    {
+      "name": "template.centro.base",
+      "type": "style",
+      "uri": "base.css",
+      "dependencies": ["bootstrap.css", "fontawesome"]
+    },
+    {
+      "name": "template.centro.ourela",
+      "type": "style",
+      "uri": "ourela.css"
+    },
+    {
+      "name": "template.centro.ourela",
+      "type": "script",
+      "uri": "ourela.js",
+      "attributes": {"defer": true}
+    }
+  ]
+}

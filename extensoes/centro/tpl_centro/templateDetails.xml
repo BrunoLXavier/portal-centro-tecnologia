@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="template" client="site" method="upgrade">
+    <name>centro</name>
+    <version>0.1.0</version>
+    <creationDate>2026-12</creationDate>
+    <author>Firjan SENAI SESI</author>
+    <description>TPL_CENTRO_XML_DESCRIPTION</description>
+    <!-- Com inheritable, o Joomla procura css/ e js/ em media/templates/site/centro. -->
+    <inheritable>1</inheritable>
+    <files>
+        <filename>error.php</filename>
+        <filename>index.php</filename>
+        <filename>joomla.asset.json</filename>
+        <filename>templateDetails.xml</filename>
+        <folder>html</folder>
+    </files>
+    <media destination="templates/site/centro" folder="media">
+        <folder>css</folder>
+        <folder>fonts</folder>
+        <folder>js</folder>
+    </media>
+    <positions>
+        <position>noticias</position>
+        <position>numeros</position>
+        <position>predio</position>
+        <position>projetos</position>
+        <position>participe</position>
+        <position>rodape</position>
+    </positions>
+    <languages folder="language">
+        <language tag="pt-BR">pt-BR/tpl_centro.ini</language>
+        <language tag="pt-BR">pt-BR/tpl_centro.sys.ini</language>
+    </languages>
+</extension>

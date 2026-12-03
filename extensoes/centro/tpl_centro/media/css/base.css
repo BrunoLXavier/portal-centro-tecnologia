@@ -1,0 +1,47 @@
+/* Fontes no próprio site (RN-82), licença SIL Open Font License ao lado dos arquivos. */
+@font-face{font-family:"Chakra Petch";font-weight:500;font-style:normal;font-display:swap;
+  src:url("../fonts/chakra-petch-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;
+  src:url("../fonts/barlow-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-style:normal;font-display:swap;
+  src:url("../fonts/barlow-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:500;font-style:normal;font-display:swap;
+  src:url("../fonts/barlow-condensed-latin-500-normal.woff2") format("woff2")}
+
+/* Cores aproximadas da especificação (7.5, PEN-003); o laranja-escuro de texto foi a #b85a00 porque #c25e00
+   dá 4,29:1 sobre branco, abaixo dos 4,5:1 da RN-83. */
+:root{
+  --azul:#2b3fa6;--azul-trama:#3d5bd9;--azul-trama-claro:#5f7cf0;
+  --laranja:#f28c28;--laranja-texto:#b85a00;--laranja-texto-escuro:#a3500a;
+  --noite:#050b18;--noite-clara:#0a1430;--grafite:#121b29;
+  --texto:#0d1a2b;--texto-secundario:#55657a;--fundo-leitura:#eef2f7;--borda:#d3dbe6;
+  --bs-body-font-family:"Barlow",system-ui,sans-serif;--bs-body-color:var(--texto);
+  --bs-body-bg:var(--fundo-leitura);--bs-link-color-rgb:43,63,166;--bs-link-hover-color-rgb:10,20,48;
+  --bs-secondary-color:var(--texto-secundario);--bs-border-radius:0;
+}
+body{font-family:"Barlow",system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--texto);
+  background:var(--fundo-leitura)}
+h1,h2,h3,.h1,.h2,.h3,.h4{font-family:"Chakra Petch",sans-serif;font-weight:500;color:var(--texto)}
+h1{font-size:1.6rem;line-height:1.2}
+h2,.h4{font-size:1.375rem;margin:2.1rem 0 .75rem}
+.small,small{font-size:.8125rem}
+.text-muted,.text-body-secondary{color:var(--texto-secundario)!important}
+
+/* Foco visível em toda a navegação por teclado (RN-83). */
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.barra :focus-visible{outline-color:#fff}
+
+.pular{position:absolute;left:-9999px;top:0;z-index:10;background:#fff;color:var(--azul);padding:8px 12px}
+.pular:focus{left:8px;top:8px}
+
+.btn{font-family:"Chakra Petch",sans-serif;font-size:15px;border-radius:0;padding:11px 14px}
+.btn-primary{--bs-btn-bg:var(--azul);--bs-btn-border-color:var(--azul);--bs-btn-hover-bg:#22328a;
+  --bs-btn-hover-border-color:#22328a;--bs-btn-active-bg:#1c2a75;--bs-btn-active-border-color:#1c2a75}
+.btn-outline-primary{--bs-btn-color:var(--azul);--bs-btn-border-color:var(--azul);--bs-btn-bg:#fff;
+  --bs-btn-hover-bg:var(--azul);--bs-btn-hover-border-color:var(--azul)}
+/* "Pedir visita" em laranja, com texto escuro para manter o contraste (7.3). */
+.btn-laranja{--bs-btn-bg:var(--laranja);--bs-btn-border-color:var(--laranja);--bs-btn-color:#1a0d00;
+  --bs-btn-hover-bg:#e07a14;--bs-btn-hover-border-color:#e07a14;--bs-btn-hover-color:#1a0d00}
+.form-control,.form-select{border-radius:0;border-color:#b9c5d4;background-color:#fff}
+
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}

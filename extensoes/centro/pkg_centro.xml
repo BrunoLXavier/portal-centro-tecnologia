@@ -13,5 +13,6 @@
         <file type="plugin" id="centro" group="console">plg_console_centro.zip</file>
         <file type="plugin" id="centro" group="fields">plg_fields_centro.zip</file>
         <file type="plugin" id="centro" group="task">plg_task_centro.zip</file>
+        <file type="template" id="centro" client="site">tpl_centro.zip</file>
     </files>
 </extension>

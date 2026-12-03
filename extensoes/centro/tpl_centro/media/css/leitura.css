@@ -1,0 +1,30 @@
+/* Área de leitura (especificação, 7.3 e 7.9): fundo claro, cartões brancos, coluna de até 720 px. */
+.barra{background:var(--noite-clara);color:#fff}
+.barra__conteudo{max-width:720px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;
+  align-items:center;gap:12px}
+.barra__nome{font-family:"Chakra Petch",sans-serif;font-size:15px}
+.barra form{margin:0}
+.barra__link{font:inherit;font-size:14px;color:#cfd9e6;text-decoration:underline;background:none;border:0;padding:0}
+.barra__link:hover{color:#fff}
+
+.leitura{display:block}
+.leitura:focus{outline:none}
+.leitura__coluna{position:relative;max-width:720px;margin:0 auto;padding:24px 16px 40px 44px}
+.leitura .card{background:#fff;border:1px solid var(--borda);border-radius:0;padding:12px 14px}
+.leitura .card.card-body{padding:12px 14px}
+.leitura .card .small{color:var(--texto-secundario)}
+.leitura p{max-width:65ch}
+
+.centro-conta__intro{color:var(--texto-secundario);font-size:15px}
+.centro-conta__aviso{background:#fff6ec!important;border-color:#f2c18f!important;margin-bottom:12px}
+
+.rodape{border-top:1px solid var(--borda);background:#e6ebf2;color:var(--texto-secundario);font-size:13px}
+.rodape>*{max-width:720px;margin:0 auto;padding:16px 16px 24px 44px}
+
+/* Agenda (tarefa 6): destaques só por cor e posição (7.3). */
+.centro-agenda__hora{font-family:"Barlow Condensed",sans-serif;font-weight:500;min-width:58px;line-height:1.1}
+.centro-agenda__agora{color:var(--laranja-texto)}
+.centro-agenda__a-seguir{color:var(--azul)}
+.centro-agenda__conflito{color:var(--laranja-texto-escuro)!important}
+.centro-agenda__realizada,.centro-agenda__realizada .small{color:var(--texto-secundario)}
+.centro-agenda>.card:first-of-type{border-color:var(--azul)}
