@@ -109,8 +109,8 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 
 - [x] **Passo 1:** escrever manifesto, provedor e `config.xml`; escrever os dois comandos, cada passo do `Configurar` num método próprio (`criarGrupos()`, `criarCategorias()`, `criarFluxoDePautas()`, `ajustarConfiguracaoGlobal()`), usando os modelos do Joomla, não SQL direto.
 - [x] **Passo 2:** `composer verificar` e `.\ferramentas\atualizar.ps1`; rodar `centro:configurar` duas vezes.
-- [ ] **Passo 3: verificação do Bruno.** No painel: os grupos, as categorias e o fluxo existem uma vez só; "Opções" do componente mostra os campos da tela 22; Configuração Global › Servidor › "Enviar e-mail" está em Não; Usuários › Opções › "Permitir cadastro" está em Não.
-- [ ] **Passo 4:** commit `feat: pacote do site e configuração reproduzível` e PR.
+- [x] **Passo 3: verificação do Bruno.** No painel: os grupos, as categorias e o fluxo existem uma vez só; "Opções" do componente mostra os campos da tela 22; Configuração Global › Servidor › "Enviar e-mail" está em Não; Usuários › Opções › "Permitir cadastro" está em Não.
+- [x] **Passo 4:** commit `feat: pacote do site e configuração reproduzível` e PR.
 
 **Testes (depois do ok):** nenhum de unidade; a idempotência fica coberta pelo passo 2 de cada tarefa.
 
