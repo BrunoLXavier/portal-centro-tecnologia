@@ -150,7 +150,7 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 - [x] **Passo 2:** tela 11 conforme o mockup (seletor de lista, colunas Ordem, Nome, Complemento, Situação, Usos; ordenar por arrastar; excluir só com zero usos) e tela 21 (sugestões pendentes com as três ações).
 - [x] **Passo 3:** `composer verificar`, `atualizar.ps1`.
 - [ ] **Passo 4: verificação do Bruno.** O campo de sala da visita só nasce na tarefa 4; aqui a prova usa o campo "Cargo" do perfil. Em Agenda de visitas › Listas de opções, criar a sala "Auditório" com complemento "térreo" e vê-la na lista, sem mudar código; criar o cargo "Pesquisador visitante", escolhê-lo no próprio perfil (Usuários › editar a conta › aba Campos) e ver "Usos 1" na lista de cargos, sem o botão Excluir; desativar esse cargo: some do campo Cargo de uma conta nova e continua na própria conta, marcado "(inativa)".
-- [ ] **Passo 5:** commit e PR.
+- [x] **Passo 5:** commit e PR (PR #6, mesclado com o ok do Bruno; o passo 4 foi conferido no painel com uma conta temporária autorizada por ele e continua pendente da verificação dele, que libera os testes).
 
 **Testes (depois do ok):**
 - `RN-02: opção com usos não pode ser excluída` (`podeSerExcluida(1)` é falso; `podeSerExcluida(0)` é verdadeiro).
