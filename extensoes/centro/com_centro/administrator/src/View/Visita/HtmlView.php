@@ -1,0 +1,79 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Firjan\Component\Centro\Administrator\View\Visita;
+
+use Firjan\Component\Centro\Administrator\Model\VisitaModel;
+use Joomla\CMS\Application\CMSApplication;
+use Joomla\CMS\Factory;
+use Joomla\CMS\Form\Form;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use Joomla\CMS\Toolbar\ToolbarHelper;
+use Joomla\CMS\User\UserFactoryInterface;
+
+\defined('_JEXEC') or die;
+
+/** Tela 10: registrar ou editar visita, com o aviso de conflito no topo, sem impedir o salvamento (RN-16). */
+final class HtmlView extends BaseHtmlView
+{
+    public Form $form;
+
+    public object $item;
+
+    /** @var list<object> */
+    public array $conflitos = [];
+
+    /** O último salvar parou no conflito: a tela oferece "Salvar mesmo assim". */
+    public bool $pedeConfirmacao = false;
+
+    public string $registradoPor = '';
+
+    public function display($tpl = null): void
+    {
+        $modelo = $this->getModel();
+        if (!$modelo instanceof VisitaModel) {
+            throw new \RuntimeException('Modelo de visita ausente.');
+        }
+        $item = $modelo->getItem();
+        if (!is_object($item)) {
+            throw new \RuntimeException('Visita não encontrada.', 404);
+        }
+        $this->form = $modelo->getForm();
+        $this->item = $item;
+        $this->conflitos = $modelo->conflitos($this->form->getData()->toArray());
+        $this->pedeConfirmacao = $this->lerEApagarConfirmacao() && $this->conflitos !== [];
+        if (!empty($item->id)) {
+            $modelo->marcarAberta((int) $item->id);
+        }
+        if (!empty($item->registrado_por)) {
+            $this->registradoPor = Factory::getContainer()->get(UserFactoryInterface::class)
+                ->loadUserById((int) $item->registrado_por)->name;
+        }
+        $this->montarBarra(empty($item->id));
+        parent::display($tpl);
+    }
+
+    private function lerEApagarConfirmacao(): bool
+    {
+        $aplicacao = Factory::getApplication();
+        if (!$aplicacao instanceof CMSApplication) {
+            return false;
+        }
+        $pede = (bool) $aplicacao->getUserState(VisitaModel::ESTADO_CONFLITO, false);
+        $aplicacao->setUserState(VisitaModel::ESTADO_CONFLITO, false);
+
+        return $pede;
+    }
+
+    private function montarBarra(bool $nova): void
+    {
+        Factory::getApplication()->getInput()->set('hidemainmenu', true);
+        ToolbarHelper::title(Text::_($nova ? 'COM_CENTRO_NOVA_VISITA' : 'COM_CENTRO_EDITAR_VISITA'));
+        ToolbarHelper::apply('visita.apply');
+        ToolbarHelper::save('visita.save');
+        ToolbarHelper::save2new('visita.save2new', 'COM_CENTRO_SALVAR_E_REGISTRAR_OUTRA');
+        ToolbarHelper::cancel('visita.cancel', 'COM_CENTRO_FECHAR_SEM_SALVAR');
+    }
+}

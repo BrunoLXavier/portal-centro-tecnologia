@@ -16,13 +16,15 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 \defined('_JEXEC') or die;
 
 /**
- * Apaga e recria só o conteúdo fictício: artigos com a nota "exemplo" e usuários "exemplo-…".
+ * Apaga e recria só o conteúdo fictício: artigos com a nota "exemplo", usuários "exemplo-…" e visitas com
+ * e-mail em exemplo.invalid.
  * Cada tarefa do plano acrescenta aqui a criação do seu conteúdo.
  */
 final class Exemplo extends AbstractCommand
 {
     use ComModelosDoJoomla;
     use ComListasDeOpcoes;
+    use ComVisitasDeExemplo;
 
     public const NOTA_DOS_ARTIGOS = 'exemplo';
     public const PREFIXO_DOS_USUARIOS = 'exemplo-';
@@ -59,9 +61,14 @@ final class Exemplo extends AbstractCommand
         parent::__construct();
     }
 
+    private function banco(): DatabaseInterface
+    {
+        return $this->banco;
+    }
+
     protected function configure(): void
     {
-        $this->setDescription('Apaga e recria o conteúdo fictício (artigos com nota "exemplo", usuários "exemplo-").');
+        $this->setDescription('Apaga e recria o conteúdo fictício (artigos, usuários e visitas de exemplo).');
     }
 
     protected function doExecute(InputInterface $input, OutputInterface $output): int
@@ -71,8 +78,11 @@ final class Exemplo extends AbstractCommand
         $usuarios = $this->apagarUsuariosDeExemplo();
         // Opção usada não se exclui (RN-02): as fictícias são garantidas, nunca apagadas.
         $this->garantirOpcoes(self::OPCOES_FICTICIAS);
+        $apagadas = $this->apagarVisitasDeExemplo();
+        $visitas = $this->criarVisitasDeExemplo();
         (new SymfonyStyle($input, $output))->success(
-            "Conteúdo fictício apagado: {$artigos} artigo(s) e {$usuarios} usuário(s). Listas fictícias garantidas."
+            "Conteúdo fictício apagado: {$artigos} artigo(s), {$usuarios} usuário(s) e {$apagadas} visita(s). "
+            . "Listas fictícias garantidas e {$visitas} visitas criadas na semana corrente."
         );
 
         return 0;
