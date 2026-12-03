@@ -126,8 +126,8 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 - O `com_centro` aparece no painel como "Agenda de visitas", e a tela de opções como "Opções do site", como nos mockups.
 
 - [x] **Passo 1:** `atualizar.ps1` duas vezes (a segunda reinstala sem duplicar) e `composer verificar`.
-- [ ] **Passo 2: verificação do Bruno.** A tela de entrada do painel e do site em português; no painel, menu e textos em português, "Agenda de visitas" em Componentes e "Opções do site" no título das opções do componente.
-- [ ] **Passo 3:** commit `feat: idioma pt-BR padrão no site e no painel` e PR.
+- [x] **Passo 2: verificação do Bruno.** A tela de entrada do painel e do site em português; no painel, menu e textos em português, "Agenda de visitas" em Componentes e "Opções do site" no título das opções do componente.
+- [x] **Passo 3:** commit `feat: idioma pt-BR padrão no site e no painel` e PR.
 
 **Testes (depois do ok):** nenhum de unidade.
 
