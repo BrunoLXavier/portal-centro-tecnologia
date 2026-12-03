@@ -1,0 +1,102 @@
+# Catálogo de requisitos
+
+Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-12-03-site-centro-tecnologia-design.md`. Este catálogo não acrescenta regra: cada linha aponta a seção de onde veio. Regra de negócio (RN) diz o que o sistema garante; requisito funcional (RF) diz qual tela ou função existe. Os testes citam estes IDs. Mudou a especificação, muda aqui no mesmo PR.
+
+## Formulários e listas de opções (6.0)
+
+| ID | Regra | Seção |
+| --- | --- | --- |
+| RN-01 | Campo que pode ser escolha é seleção. Nos formulários públicos, só nome, e-mail, título, texto, descrição da foto e o campo de "Não está na lista" aceitam texto livre. | 6.0, 12 |
+| RN-02 | Cada opção de lista tem nome, ordem e situação (ativa ou inativa). Opção já usada não é excluída, só desativada. | 6.0 |
+| RN-03 | Opção inativa some dos formulários e continua aparecendo nos registros antigos. Opção nova aparece nos formulários sem mudança de código. | 6.0, 12 |
+| RN-04 | "Não está na lista" abre um texto curto, que vira sugestão pendente. A administração a transforma em opção nova, associa a uma opção existente ou descarta; o texto continua no registro. | 6.0, 7.8 (21) |
+| RF-01 | Tela única de listas de opções, com ordem, situação e contagem de uso, para as nove listas iniciais. | 6.0, 7.8 (11) |
+| RF-02 | Opções do site: horário de funcionamento, dias com visitas, tipo de solicitação padrão, e-mail do setor, início da exibição da semana seguinte, prazo das pautas e limite de envios sem login. | 7.8 (22) |
+
+## Agenda de visitas (6.1)
+
+| ID | Regra | Seção |
+| --- | --- | --- |
+| RN-10 | Estados: solicitada → aprovada → realizada; solicitada → recusada; aprovada → cancelada. Nenhuma outra transição. | 6.1 |
+| RN-11 | Recusar ou cancelar exige um motivo da lista de motivos. | 6.1 |
+| RN-12 | Visita aprovada passa sozinha a realizada depois da hora de fim. | 6.1 |
+| RN-13 | Início e fim em intervalos de 30 minutos, dentro do horário de funcionamento e dos dias com visitas; o fim vem depois do início. | 6.1, 7.8 (22) |
+| RN-14 | Há conflito quando dois registros solicitados ou aprovados usam a mesma sala com horários que se sobrepõem. | 6.1 |
+| RN-15 | No pedido pelo site, o aviso de conflito considera só visitas aprovadas, e a pessoa pode enviar mesmo assim. | 6.1, 12 |
+| RN-16 | No registro pela administração, o aviso considera solicitadas e aprovadas, e a pessoa pode salvar mesmo assim. A lista destaca cada linha em conflito. | 6.1, 12 |
+| RN-17 | A agenda pública mostra só visitas aprovadas e realizadas. O conflito público só aparece entre visitas aprovadas. | 6.1, 12 |
+| RN-18 | Sem login, ninguém vê demandante, cargo, e-mail de contato, observações nem a existência de pedidos pendentes. | 6.1, 12 |
+| RN-19 | "Agora / A seguir" mostra a visita em andamento hoje e a próxima; sem visitas no dia, a próxima data com visita. | 6.1 |
+| RN-20 | A agenda da semana vai de segunda a sexta da semana corrente, com as realizadas esmaecidas; a partir do início configurado (padrão: sexta ao meio-dia), inclui a semana seguinte. | 6.1, 7.8 (22) |
+| RN-21 | O pedido pelo site entra como solicitada, com origem "Pedido pelo site", o tipo de solicitação padrão e "registrado por" igual à conta logada, se houver. | 6.1, 12 |
+| RN-22 | Para quem está logado, nome e e-mail (e cargo, se constar no perfil) vêm preenchidos e podem ser corrigidos. | 6.1, 12 |
+| RN-23 | O formulário sem login tem campo escondido contra robôs e limite de envios por intervalo, sem serviço externo. | 6.1 |
+| RN-24 | O e-mail de contato tem validação de formato. | 6.1 |
+| RF-10 | Lista de visitas na administração: filtros (período, sala, estado, origem, só com conflito, busca), ações em lote (aprovar, recusar, cancelar), pedidos novos em destaque até alguém abri-los. | 6.1, 7.8 (9) |
+| RF-11 | Registrar ou editar visita, com todos os campos de 6.1 e o aviso de conflito no topo. | 7.8 (10) |
+| RF-12 | Pedir visita e confirmação do pedido, com o e-mail do setor como alternativa. | 6.7, 7.8 (4, 5) |
+
+## Notícias e Conecta News (6.2, 6.3)
+
+| ID | Regra | Seção |
+| --- | --- | --- |
+| RN-30 | Só quem está logado envia pauta. A pauta entra como não publicada, no estágio Em revisão. | 6.2, 6.7 |
+| RN-31 | Foto é opcional. Com foto, a descrição (texto alternativo) é obrigatória, e a notícia só é publicada com autorização de uso de imagem. | 6.2, 12 |
+| RN-32 | O contribuidor vê as próprias pautas como Em revisão, Publicada ou Não publicada; na não publicada, vê o motivo escolhido na lista. | 6.2 |
+| RN-33 | A página inicial mostra as duas notícias mais recentes, a primeira em destaque, e como terceiro item a edição mais recente da Conecta News. | 6.2, 6.3 |
+| RN-34 | Cada edição é um artigo da categoria Conecta News. Sua página lista as notícias publicadas marcadas com aquela edição, agrupadas por categoria ou coluna. | 6.3 |
+| RN-35 | O formulário de pauta mostra o prazo configurável (padrão: dia 5) e oferece só as edições abertas. | 6.3 |
+| RN-36 | As fotos são reduzidas no envio; o recorte é pelo centro e a administração pode ajustá-lo. | 6.2 |
+| RF-30 | Página da notícia e "Todas as notícias" (filtro por categoria, carregar mais, lista de edições). | 7.8 (1, 2) |
+| RF-31 | Página da edição e "Copiar link da edição" na administração. | 7.8 (3, 25) |
+
+## Blocos da unidade (6.4 a 6.7)
+
+| ID | Regra | Seção |
+| --- | --- | --- |
+| RN-40 | Números (valor, rótulo, fonte, data da fonte) e "Quem está no prédio" (nome, tipo de unidade, competências) são editáveis pela administração. | 6.4, 6.5 |
+| RN-41 | Um case só aparece se estiver liberado para divulgação interna; o nível aparece como texto ("Siderurgia, TRL 7"). | 6.6, 12 |
+| RF-40 | Participe: "Pedir visita" sem login, com o e-mail do setor; "Enviar pauta" leva à entrada e depois ao formulário. | 6.7 |
+
+## Contas (6.8)
+
+| ID | Regra | Seção |
+| --- | --- | --- |
+| RN-50 | Cadastro aberto desligado; contas criadas pela administração, nos grupos Contribuidor ou Administração. | 6.8 |
+| RN-51 | Sem recuperação de senha por e-mail: a administração define senha provisória e exige a troca no próximo acesso. | 6.8 |
+| RN-52 | O site não envia e-mail. | 3, 9 |
+| RF-50 | Meus envios: pautas e visitas pedidas logado, com estado e motivo. | 6.8, 7.8 (8) |
+| RF-51 | Entrar, Esqueci minha senha, Trocar senha provisória e Página não encontrada. | 7.8 (6, 18, 19, 20) |
+
+## Achados (6.9)
+
+Prefixo próprio porque o componente é reutilizável (ADR 0003).
+
+| ID | Regra | Seção |
+| --- | --- | --- |
+| RN-ACH-01 | Só quem tem login registra e acompanha achados. Desligar o recurso esconde o botão e não apaga nada. | 6.9 |
+| RN-ACH-02 | Cada marcação é numerada, tem tipo (Erro, Atenção ou Sugestão) e comentário obrigatório; a tarja cobre por cima de tudo; o limite padrão é 9 marcações. | 6.9 |
+| RN-ACH-03 | A descrição geral só é obrigatória quando não há marcações. | 6.9 |
+| RN-ACH-04 | Vão junto: endereço, versão do site, perfis, navegador, tamanho da tela e até 20 erros do navegador cortados em 400 caracteres; a pessoa vê tudo antes de enviar. | 6.9 |
+| RN-ACH-05 | Senhas e campos com `data-captura="ocultar"` saem cobertos; a imagem original, sem marcações, não sai do navegador. | 6.9 |
+| RN-ACH-06 | Limite diário de achados por pessoa (zero = sem limite), que não vale para a administração. | 6.9 |
+| RN-ACH-07 | Estados: Aberto, Em análise, Aceito, Recusado, Em desenvolvimento, Implantado. A administração move para qualquer estado; Recusado e Implantado são encerrados. | 6.9 |
+| RN-ACH-08 | Toda mudança de estado entra no histórico (quem, quando, comentário), que não é editável. Não há exclusão de chamado. | 6.9 |
+| RN-ACH-09 | O demandante comenta a qualquer momento, inclusive depois de encerrado, sem mudar o estado. | 6.9 |
+| RN-ACH-10 | Respostas novas aparecem em "Meus achados" e como contagem no botão. | 6.9 |
+| RN-ACH-11 | A imagem é apagada N dias depois do encerramento (padrão 180), por rotina diária; o registro continua. | 6.9 |
+| RN-ACH-12 | As imagens ficam fora das pastas públicas e só saem por rota que confere a permissão (autor vê as próprias, administração vê todas). O servidor aceita só PNG ou JPEG até o tamanho máximo. | 6.9 |
+| RN-ACH-13 | O componente instala e funciona num Joomla limpo, com textos em português, inglês e espanhol, atalho configurável e pontos de extensão para parâmetros, listas e auditoria. | 6.9, 12 |
+| RF-ACH-01 | Relatar achado em dois passos (marcar, detalhar), também no celular. | 7.8 (12, 13) |
+| RF-ACH-02 | Meus achados e detalhe do demandante. | 7.8 (14, 15) |
+| RF-ACH-03 | Lista, detalhe e opções dos achados na administração. | 7.8 (16, 17, 30) |
+
+## Visual e plataforma (4, 7)
+
+| ID | Regra | Seção |
+| --- | --- | --- |
+| RN-80 | Na primeira visita do dia, o palco anima com a rolagem; nas seguintes, no mesmo navegador, abre como fachada, mais curto, com "Agora / A seguir" na primeira tela. Sem armazenamento no navegador, vale como visita seguinte. | 7.2, 12 |
+| RN-81 | Com "reduzir movimento", o palco aparece estático como fachada. | 7.7, 12 |
+| RN-82 | Fontes, scripts e imagens são servidos pelo próprio site; ele funciona sem internet. | 4, 12 |
+| RN-83 | Contraste mínimo de 4,5:1 no texto, navegação por teclado com foco visível. | 4 |
+| RN-84 | Movimento só no palco; a animação para quando o palco sai da tela; a rolagem é a nativa. | 7.7 |
