@@ -8,7 +8,7 @@ Este arquivo nasce do modelo `BrunoLXavier/padrao-projetos`. As seções marcada
 
 `[PROJETO]` Site interno do Centro de Tecnologia da Firjan SENAI SESI, no Parque Tecnológico da Universidade Federal do Rio de Janeiro (UFRJ), em Joomla 6.2. Para os colaboradores do prédio: agenda de visitas e eventos, notícias, a newsletter mensal Conecta News e a apresentação da unidade. A administração da unidade publica e gerencia tudo pelo painel do Joomla. Interface só em português do Brasil; o componente de achados traz também inglês e espanhol, porque será reaproveitado no Prometheus-Joomla (ADR 0003).
 
-Comece pela especificação `docs/especificacoes/2026-12-03-site-centro-tecnologia-design.md`, aprovada pelo Bruno em 03/12/2026, e pelos mockups em `docs/especificacoes/mockups/`. Estado: especificação e mockups aprovados; plano do protótipo local aprovado em `docs/planos/2026-12-03-prototipo-local.md`; tarefa 1 (ambiente local) feita; tarefa 2 (pacote do site e `centro:configurar`) feita; próximo passo, a tarefa 3. Requisitos com ID em `docs/requisitos/requisitos.md`.
+Comece pela especificação `docs/especificacoes/2026-12-03-site-centro-tecnologia-design.md`, aprovada pelo Bruno em 03/12/2026, e pelos mockups em `docs/especificacoes/mockups/`. Estado: especificação e mockups aprovados; plano do protótipo local aprovado em `docs/planos/2026-12-03-prototipo-local.md`; tarefa 1 (ambiente local) feita; tarefa 2 (pacote do site e `centro:configurar`) feita; tarefa 2b (idioma pt-BR, PEN-005) feita; próximo passo, a tarefa 3. Requisitos com ID em `docs/requisitos/requisitos.md`.
 
 Regra de merge: a (b), padrão do modelo (seção 10).
 
@@ -84,7 +84,7 @@ Clean Architecture e SOLID:
 - `docker compose run --rm ferramentas composer install`: instala as ferramentas (uma vez, e quando o `composer.lock` mudar).
 - `docker compose run --rm ferramentas composer verificar`: lint (phpcs), tipos (phpstan nível 6, com o Joomla do contêiner em `/joomla`; precisa que o site tenha subido ao menos uma vez), arquitetura (deptrac) e testes (phpunit), nessa ordem. Cada um roda sozinho com `composer lint`, `tipos`, `arquitetura` ou `testes`.
 - `docker compose run --rm ferramentas composer pacotes`: gera `_build/pkg_centro.zip` e `_build/pkg_achados.zip`; a versão vem de `extensoes/<pacote>/VERSAO`.
-- `.\ferramentas\atualizar.ps1`: empacota, instala os pacotes no site e roda `centro:configurar`.
+- `.\ferramentas\atualizar.ps1`: empacota, baixa na primeira vez o pacote oficial de idioma pt-BR (versão e SHA-256 fixados no script), instala o idioma e os pacotes no site e roda `centro:configurar`, que deixa o pt-BR como padrão no site e no painel.
 - `docker compose down`: para o site; `down -v` apaga também o banco e os arquivos do Joomla.
 
 Antes de dizer "pronto": rode lint, tipos, build, os testes existentes e os checks do projeto, e mostre a evidência. Nunca diga que passou sem ter rodado.
@@ -166,6 +166,8 @@ Ao fim de cada mudança, registre aqui uma linha com o aprendizado durável (com
 - O instalador não grava os padrões do `config.xml` de um componente: o `centro:configurar` grava os que faltam nas opções do `com_centro`, sem mexer no que a administração salvou.
 - Comandos de console que gravam pelos modelos do painel precisam de identidade: no console ela nasce vazia e os modelos recusam por permissão. O trait `ComModelosDoJoomla` entra como o primeiro superusuário.
 - Com o fluxo de trabalho ligado, o plugin "Fluxo de trabalho - Publicação" recusa mudar o estado de artigo fora de uma transição; o `centro:exemplo` marca os IDs em `plgWorkflowPublishing.com_content.article` antes de mandar para a lixeira e apagar.
+- Idioma pt-BR: o pacote oficial mais novo da série 6 é o 6.0.3.1 (vale de 6.0 a 6.4; textos criados depois da 6.0.3 podem sair em inglês). O `downloads.joomla.org` recusa o `Invoke-WebRequest` com 403; o `atualizar.ps1` baixa com `curl.exe`. Versão nova: troque nome, URL e SHA-256 no script pelos de `update.joomla.org/language/details6/pt-BR_details.xml`.
+- Os textos de componente ficam em `administrator/language/pt-BR/` dentro do próprio componente (`<folder>language</folder>` no manifesto): `COM_X` em `.sys.ini` e `.ini`, e `COM_X_CONFIGURATION` (título da tela de opções) no `.ini`.
 - `phpstan.neon` carrega as constantes `JPATH_*` de `/joomla/includes/defines.php` por `ferramentas/phpstan-constantes.php`.
 
 ## 16. Nunca

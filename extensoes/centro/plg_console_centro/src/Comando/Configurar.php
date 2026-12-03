@@ -30,6 +30,7 @@ final class Configurar extends AbstractCommand
     private const GRUPO_REGISTRADOS = 2;
     private const GRUPO_GERENTES = 6;
     private const FLUXO = 'com_content.article';
+    private const IDIOMA = 'pt-BR';
 
     /** Árvore de categorias de artigos: [título, apelido, filhas]. */
     private const CATEGORIAS = [
@@ -64,6 +65,7 @@ final class Configurar extends AbstractCommand
         $this->criarCategorias(self::CATEGORIAS, 1, '');
         $this->criarFluxoDePautas();
         $this->ajustarConfiguracaoGlobal($output);
+        $this->definirIdiomaPadrao();
         $this->preencherOpcoesDoSite();
         (new SymfonyStyle($input, $output))->success('Site configurado.');
 
@@ -174,6 +176,15 @@ final class Configurar extends AbstractCommand
         $this->gravar($estatisticas);
     }
 
+    /** Site e painel em pt-BR; o pacote de idioma é instalado antes pelo atualizar.ps1 (PEN-005). */
+    private function definirIdiomaPadrao(): void
+    {
+        foreach ([0, 1] as $cliente) {
+            $this->extensao(['type' => 'language', 'element' => self::IDIOMA, 'client_id' => $cliente]);
+        }
+        $this->ajustarParametros('com_languages', ['site' => self::IDIOMA, 'administrator' => self::IDIOMA]);
+    }
+
     /**
      * O instalador não grava os padrões do config.xml (tela 22); gravados aqui, quem lê as opções
      * não repete os padrões no código. Valor que a administração já salvou fica como está.
@@ -195,7 +206,7 @@ final class Configurar extends AbstractCommand
         $this->gravar($extensao);
     }
 
-    /** @param array<string, int> $parametros */
+    /** @param array<string, int|string> $parametros */
     private function ajustarParametros(string $componente, array $parametros): void
     {
         $extensao = $this->extensao(['type' => 'component', 'element' => $componente]);
@@ -203,7 +214,7 @@ final class Configurar extends AbstractCommand
         $this->gravar($extensao);
     }
 
-    /** @param array<string, string> $chave */
+    /** @param array<string, int|string> $chave */
     private function extensao(array $chave): Extension
     {
         $extensao = new Extension($this->banco);
