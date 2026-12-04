@@ -11,7 +11,7 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | RN-03 | Opção inativa some dos formulários e continua aparecendo nos registros antigos. Opção nova aparece nos formulários sem mudança de código. | 6.0, 12 |
 | RN-04 | "Não está na lista" abre um texto curto, que vira sugestão pendente. A administração a transforma em opção nova, associa a uma opção existente ou descarta; o texto continua no registro. | 6.0, 7.8 (21) |
 | RF-01 | Tela única de listas de opções, com ordem, situação e contagem de uso, para as nove listas iniciais. | 6.0, 7.8 (11) |
-| RF-02 | Opções do site: horário de funcionamento, dias com visitas, tipo de solicitação padrão, e-mail do setor, início da exibição da semana seguinte, prazo das pautas e limite de envios sem login. | 7.8 (22) |
+| RF-02 | Opções do site: horário de funcionamento, dias com visitas, tipo de solicitação já marcado no pedido, e-mail do setor, início da exibição da semana seguinte, prazo das pautas e limite de envios sem login. | 7.8 (22) |
 
 ## Agenda de visitas (6.1)
 
@@ -22,13 +22,13 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | RN-12 | Visita aprovada passa sozinha a realizada depois da hora de fim. | 6.1 |
 | RN-13 | Início e fim no intervalo das opções do site (15, 30 ou 60 minutos; padrão 30, chamado 19), dentro do horário de funcionamento e dos dias com visitas; o fim vem depois do início. | 6.1, 7.8 (22) |
 | RN-14 | Há conflito quando dois registros solicitados ou aprovados usam a mesma sala com horários que se sobrepõem. | 6.1 |
-| RN-15 | No pedido pelo site, o aviso de conflito considera só visitas aprovadas, e a pessoa pode enviar mesmo assim. | 6.1, 12 |
+| RN-15 | No pedido pelo site, o conflito considera só visitas aprovadas. A sala ocupada aparece marcada, com o horário que a ocupa, e só quem tem o cargo Gerente no perfil pode pedi-la; o gerente vê o aviso de conflito e pode enviar mesmo assim. | 6.1, 12 |
 | RN-16 | No registro pela administração, o aviso considera solicitadas e aprovadas, e a pessoa pode salvar mesmo assim. A lista destaca cada linha em conflito. | 6.1, 12 |
 | RN-17 | A agenda pública mostra só visitas aprovadas e realizadas. O conflito público só aparece entre visitas aprovadas. | 6.1, 12 |
 | RN-18 | Sem login, ninguém vê demandante, cargo, e-mail de contato, observações nem a existência de pedidos pendentes. | 6.1, 12 |
 | RN-19 | "Agora / A seguir" mostra a visita em andamento hoje e a próxima; sem visitas no dia, a próxima data com visita. | 6.1 |
 | RN-20 | A agenda da semana vai de segunda a sexta da semana corrente, com as realizadas esmaecidas; a partir do início configurado (padrão: sexta ao meio-dia), inclui a semana seguinte. | 6.1, 7.8 (22) |
-| RN-21 | O pedido pelo site entra como solicitada, com origem "Pedido pelo site", o tipo de solicitação padrão e "registrado por" igual à conta logada, se houver. | 6.1, 12 |
+| RN-21 | O pedido pelo site entra como solicitada, com origem "Pedido pelo site", o tipo de solicitação escolhido (o das opções do site já vem marcado) e "registrado por" igual à conta logada, se houver. | 6.1, 12 |
 | RN-22 | Para quem está logado, nome e e-mail (e cargo, se constar no perfil) vêm preenchidos e podem ser corrigidos. | 6.1, 12 |
 | RN-23 | O formulário sem login tem campo escondido contra robôs e limite de envios por intervalo, sem serviço externo. | 6.1 |
 | RN-24 | O e-mail de contato tem validação de formato. | 6.1 |

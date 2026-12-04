@@ -22,8 +22,8 @@
         </field>
         <field name="tipo_solicitacao_padrao" type="listacentro" lista="TiposSolicitacao" filter="integer" default=""
             addfieldprefix="Firjan\Component\Centro\Administrator\Field"
-            label="Tipo de solicitação dos pedidos do site"
-            description="Valor padrão; a administração pode trocar no registro."/>
+            label="Tipo de solicitação já marcado no pedido do site"
+            description="A pessoa pode escolher outro tipo no formulário; a administração pode trocar no registro."/>
         <field name="email_setor" type="email" validate="email" default="" label="E-mail do setor"
             description="Aparece em &quot;Pedir visita&quot;, em &quot;Participe&quot; e em &quot;Esqueci minha senha&quot;. Nunca um e-mail pessoal."/>
         <field name="semana_seguinte_dia" type="list" default="5" filter="integer"

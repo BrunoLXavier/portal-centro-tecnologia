@@ -33,7 +33,12 @@ final class Exemplo extends AbstractCommand
 
     /** Listas que o centro:configurar não preenche (especificação, 6.0). */
     private const OPCOES_FICTICIAS = [
-        'TiposSolicitacao' => [['Visita técnica', null], ['Reunião', null], ['Evento', null]],
+        // A definição de cada tipo aparece no pedido do site (chamado 20).
+        'TiposSolicitacao' => [
+            ['Visita técnica', 'Grupo de fora que vem conhecer a infraestrutura e as competências.'],
+            ['Reunião', 'Encontro de trabalho com uma equipe da casa.'],
+            ['Evento', 'Atividade com público, como workshop ou palestra.'],
+        ],
         'OrganizacoesVisitantes' => [
             ['Empresa do setor têxtil', null],
             ['Empresa do setor de energia', null],

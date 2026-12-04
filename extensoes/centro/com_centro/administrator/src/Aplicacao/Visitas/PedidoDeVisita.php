@@ -21,6 +21,7 @@ final readonly class PedidoDeVisita
     public string $inicio;
     public string $fim;
     public ?int $salaId;
+    public ?int $tipoId;
     public int $organizacaoId;
     public string $organizacaoTexto;
     public int $objetivoId;
@@ -38,6 +39,7 @@ final readonly class PedidoDeVisita
         $this->inicio = self::texto($campos, 'inicio');
         $this->fim = self::texto($campos, 'fim');
         $this->salaId = self::id($campos, 'sala_id');
+        $this->tipoId = self::id($campos, 'tipo_id');
         $this->organizacaoId = self::inteiro($campos, 'organizacao_id');
         $this->organizacaoTexto = self::texto($campos, 'organizacao_texto');
         $this->objetivoId = self::inteiro($campos, 'objetivo_id');
@@ -49,7 +51,7 @@ final readonly class PedidoDeVisita
         $this->caiuNaArmadilha = self::texto($campos, self::ARMADILHA) !== '';
     }
 
-    /** RN-21: entra como solicitada, com o tipo padrão e a conta que pediu, se houver. */
+    /** RN-21: entra como solicitada, com o tipo escolhido (chamado 20) e a conta que pediu, se houver. */
     public function paraDados(?int $tipoSolicitacao, ?Conta $conta): DadosDaVisita
     {
         return new DadosDaVisita([

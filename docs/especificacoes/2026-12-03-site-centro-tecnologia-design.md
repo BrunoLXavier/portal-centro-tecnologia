@@ -111,9 +111,9 @@ Cada módulo é uma entrega separada.
 - Hora de início e hora de fim (seleção em intervalos de 30 minutos, dentro do horário de funcionamento configurado pela administração)
 - Organização visitante ou evento (lista de organizações, com "Não está na lista")
 - Objetivo (lista, com "Não está na lista")
-- Tipo de solicitação (lista; preenchido só pela administração, com valor padrão nos pedidos do site)
+- Tipo de solicitação (lista, com a definição de cada tipo; no pedido pelo site, a pessoa escolhe, e o tipo das opções do site já vem marcado)
 - Unidade solicitante (lista)
-- Sala (lista de salas, com andar; no pedido pelo site é opcional, com a opção "Sem preferência")
+- Sala (lista de salas, com andar; no pedido pelo site é opcional, com a opção "Sem preferência", e a sala ocupada por visita aprovada no horário aparece marcada com o horário que a ocupa; só quem tem o cargo Gerente no perfil pode escolhê-la)
 - Nome do demandante (texto, porque não há alternativa). Não é uma conta do site, mesmo quando o pedido vem de alguém logado.
 - Cargo do demandante (lista)
 - E-mail de contato do demandante (campo de e-mail, com validação de formato)
@@ -362,12 +362,12 @@ Os tons finais devem vir do manual da marca Firjan SENAI SESI.
 
 ### 7.8 Telas além da página inicial
 
-A página inicial é a página única. As demais telas públicas usam o estilo da área de leitura (fundo claro, cartões, tipografia e ourela), sem o palco, com uma barra superior escura que leva de volta ao início. Essa decisão foi minha. Quem entrou vê a barra em todas as telas, inclusive na inicial, acima do palco, com "Relatar achado" e "Minha área" (Minhas visitas, Minhas pautas, Meus achados, Minha conta e Sair); quem não entrou vê "Entrar" e "Início". O logo da Firjan SENAI SESI é uma imagem só, trocada pela administração nas opções do tema, e aparece na barra e no rodapé. Mockup em [`mockups/2026-12-04-barra-e-logos.html`](mockups/2026-12-04-barra-e-logos.html) (achados 9 e 10, aprovado em 04/12/2026). Mockups em [`mockups/2026-12-03-telas-publicas.html`](mockups/2026-12-03-telas-publicas.html).
+A página inicial é a página única. As demais telas públicas usam o estilo da área de leitura (fundo claro, cartões, tipografia e ourela), sem o palco, com uma barra superior escura que leva de volta ao início. Essa decisão foi minha. A barra vale em todas as telas, inclusive na inicial, acima do palco (chamado 16). Quem entrou vê nela "Relatar achado" e "Minha área" (Minhas visitas, Minhas pautas, Meus achados, Minha conta e Sair); quem não entrou vê "Entrar" e "Início". O logo da Firjan SENAI SESI é uma imagem só, trocada pela administração nas opções do tema, e aparece na barra e no rodapé. Mockup em [`mockups/2026-12-04-barra-e-logos.html`](mockups/2026-12-04-barra-e-logos.html) (achados 9 e 10, aprovado em 04/12/2026). Mockups em [`mockups/2026-12-03-telas-publicas.html`](mockups/2026-12-03-telas-publicas.html).
 
 1. **Notícia:** foto no topo, categoria e data, título, texto, ligação para a edição da Conecta News de que faz parte e mais duas notícias.
 2. **Todas as notícias:** filtro por categoria, lista com miniaturas quando houver foto, carregamento de mais itens e lista de edições da Conecta News. Essa tela foi decisão minha, para que notícias antigas continuem acessíveis.
 3. **Edição da Conecta News:** título com mês e ano, data de publicação, apresentação curta e notícias agrupadas por categoria ou coluna, com ligação para a edição anterior e para todas as edições.
-4. **Pedir visita:** formulário com data, início, fim, organização ou evento, objetivo, sala desejada (opcional), unidade solicitante, nome, cargo e e-mail. Todos são de seleção, exceto nome e e-mail. Logado, nome e e-mail já vêm preenchidos. Mostra o aviso de conflito com visitas aprovadas e, no fim, o e-mail do setor como alternativa.
+4. **Pedir visita:** formulário com data, início, fim, tipo (escolha única, com a definição de cada um), organização, objetivo, sala desejada (opcional, em escolha única, com as salas ocupadas marcadas depois de data e horário), unidade solicitante, nome, cargo e e-mail. Todos são de seleção, exceto nome e e-mail. Logado, nome e e-mail já vêm preenchidos. Mostra o aviso de conflito com visitas aprovadas e, no fim, o e-mail do setor como alternativa. Mockup em [`mockups/2026-12-04-pedido-e-entrar.html`](mockups/2026-12-04-pedido-e-entrar.html) (chamados 16, 20 e 22, aprovado em 04/12/2026).
 5. **Pedido de visita enviado:** confirmação com o resumo do pedido e o aviso de que a administração responde pelo e-mail informado e de que a visita aparece na agenda quando for aprovada.
 6. **Entrar:** usuário e senha, a ligação "Esqueci minha senha" e o aviso de que as contas são criadas pela administração.
 7. **Enviar pauta:** título, texto, categoria sugerida (lista), edição da Conecta News (lista), foto opcional, descrição da foto (obrigatória se houver foto) e confirmação de autorização de uso de imagem. Mostra o prazo da próxima edição e os erros ao lado do campo.
@@ -382,7 +382,7 @@ A página inicial é a página única. As demais telas públicas usam o estilo d
 10. **Registrar ou editar visita:** formulário com todos os campos de 6.1, inclusive origem e e-mail de contato, e o aviso de conflito no topo, sem impedir o salvamento.
 11. **Listas de opções:** uma tela única para manter todas as listas de 6.0. A pessoa escolhe a lista, vê as opções com ordem, situação e quantas vezes cada uma foi usada, e pode criar, ordenar, ativar e desativar. Opção já usada não pode ser excluída. Os textos digitados em "Não está na lista" aparecem como sugestões pendentes, para virar opção nova ou ser associados a uma opção existente.
 21. **Sugestões de "Não está na lista":** cada texto digitado vira opção nova, é associado a uma opção existente ou é descartado (o texto continua no registro).
-22. **Opções do site:** horário de funcionamento, dias com visitas, tipo de solicitação padrão dos pedidos do site, e-mail do setor, início da exibição da semana seguinte, prazo das pautas e limite de envios do formulário sem login.
+22. **Opções do site:** horário de funcionamento, dias com visitas, tipo de solicitação já marcado nos pedidos do site, e-mail do setor, início da exibição da semana seguinte, prazo das pautas e limite de envios do formulário sem login.
 
 As telas de notícias, pautas, edições, blocos editáveis e contas são as nativas do Joomla. Os mockups mostram os campos e as escolhas deste projeto, no mesmo arquivo:
 

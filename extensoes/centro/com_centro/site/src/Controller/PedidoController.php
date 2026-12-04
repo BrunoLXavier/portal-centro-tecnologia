@@ -9,6 +9,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\PedidoDeVisita;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ResultadoDoPedido;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\ChaveDoEnvio;
+use Firjan\Component\Centro\Site\Helper\Formato;
 use Firjan\Component\Centro\Site\Model\PedidoModel;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Language\Text;
@@ -39,11 +40,42 @@ final class PedidoController extends BaseController
         $pedido = new PedidoDeVisita($dados);
         $resultado = CentroComponent::instancia()->pedirVisita()->executar(
             $pedido,
-            $this->conta(),
+            $this->conta($modelo),
             (int) ($dados['enviar_mesmo_assim'] ?? 0) === 1,
             $this->chaveDoEnvio()
         );
         $this->responder($modelo, $pedido, $dados, $resultado);
+    }
+
+    /**
+     * Chamado 22: as salas ocupadas por visitas aprovadas no horário escolhido, para o formulário marcar.
+     * Responde JSON {"<id da sala>": "ocupada das 14h30 às 17h"}; só sala e horário, como a agenda pública (RN-18).
+     */
+    public function ocupacao(): void
+    {
+        $ocupadas = [];
+        $visitas = CentroComponent::instancia()->consultarSalasOcupadas()->executar(
+            $this->input->getString('data', ''),
+            $this->input->getString('inicio', ''),
+            $this->input->getString('fim', '')
+        );
+        foreach ($visitas as $visita) {
+            $horario = Formato::horario(
+                $visita->intervalo->inicio->format('H:i'),
+                $visita->intervalo->fim->format('H:i')
+            );
+            $anterior = $ocupadas[(string) $visita->salaId] ?? '';
+            $ocupadas[(string) $visita->salaId] = $anterior === '' ? $horario : "{$anterior} e das {$horario}";
+        }
+        $textos = array_map(
+            static fn (string $horarios): string => Text::sprintf('COM_CENTRO_PEDIDO_SALA_OCUPADA', $horarios),
+            $ocupadas
+        );
+        $aplicacao = $this->aplicacao();
+        $aplicacao->setHeader('Content-Type', 'application/json; charset=utf-8');
+        $aplicacao->sendHeaders();
+        echo json_encode((object) $textos, JSON_UNESCAPED_UNICODE);
+        $aplicacao->close();
     }
 
     /** @param array<string, mixed> $dados */
@@ -94,11 +126,14 @@ final class PedidoController extends BaseController
         return $this->app;
     }
 
-    private function conta(): ?Conta
+    private function conta(PedidoModel $modelo): ?Conta
     {
         $usuario = $this->app->getIdentity();
+        if ($usuario === null || $usuario->guest) {
+            return null;
+        }
 
-        return $usuario === null || $usuario->guest ? null : new Conta((int) $usuario->id);
+        return new Conta((int) $usuario->id, $modelo->nomeDoCargo((int) $usuario->id));
     }
 
     /** Ponto de atenção 4: IP somado ao cookie do navegador, embaralhados com o segredo do site. */
