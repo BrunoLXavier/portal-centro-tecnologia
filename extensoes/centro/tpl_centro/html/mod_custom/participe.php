@@ -28,7 +28,7 @@ $manutencao = Route::_('index.php?option=com_centro&view=manutencao');
 // RF-40, RN-85: o acesso vem depois da manutenção (tela 8 do mockup da fase 3).
 $acesso = Route::_('index.php?option=com_centro&view=acesso');
 // RN-100: corrigir visitantes de um pedido já feito (tela 6 do mockup da fase 4).
- = Route::_('index.php?option=com_centro&view=visitantes');
+$corrigir = Route::_('index.php?option=com_centro&view=visitantes');
 $pauta = Noticia::linkDeEnviarPauta();
 ?>
 <section class="bloco-participe">
