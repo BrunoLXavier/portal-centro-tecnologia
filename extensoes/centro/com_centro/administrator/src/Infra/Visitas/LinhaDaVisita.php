@@ -13,7 +13,19 @@ final class LinhaDaVisita
 {
     public static function de(DadosDaVisita $dados): object
     {
-        return (object) [
+        $linha = (object) self::colunas($dados);
+        // A ciência é registrada uma vez, no envio pelo site (RN-48); o painel não a apaga ao editar.
+        if ($dados->detalhes->cienteEm === null) {
+            unset($linha->ciente_em);
+        }
+
+        return $linha;
+    }
+
+    /** @return array<string, mixed> */
+    private static function colunas(DadosDaVisita $dados): array
+    {
+        return [
             'natureza' => $dados->natureza->value,
             'inicio_em' => $dados->inicioEm,
             'fim_em' => $dados->fimEm,

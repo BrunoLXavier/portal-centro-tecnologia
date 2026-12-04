@@ -22,7 +22,9 @@ use Joomla\Database\QueryInterface;
 /**
  * Tela 9: visitas filtradas, com os conflitos de sala de cada linha (RN-16).
  *
- * @phpstan-type Filtros array{periodo: string, sala: int, estado: string, origem: string, conflito: int, busca: string}
+ * @phpstan-type Filtros array{
+ *     periodo: string, sala: int, estado: string, origem: string, natureza: string, conflito: int, busca: string
+ * }
  */
 final class VisitasModel extends BaseDatabaseModel
 {
@@ -38,6 +40,7 @@ final class VisitasModel extends BaseDatabaseModel
             'sala' => (int) $this->filtro('sala', 0),
             'estado' => (string) $this->filtro('estado', ''),
             'origem' => (string) $this->filtro('origem', ''),
+            'natureza' => (string) $this->filtro('natureza', ''),
             'conflito' => (int) $this->filtro('conflito', 0),
             'busca' => trim((string) $this->filtro('busca', '')),
         ];
@@ -48,7 +51,7 @@ final class VisitasModel extends BaseDatabaseModel
     {
         $filtros = $this->filtros();
         $linhas = $this->getDatabase()->setQuery($this->consultaFiltrada($filtros))->loadObjectList();
-        $conflitos = $this->conflitosDasDatas(array_unique(array_column($linhas, 'data')));
+        $conflitos = $this->conflitosDasLinhas($linhas);
         foreach ($linhas as $linha) {
             $linha->conflitos = $conflitos[(int) $linha->id] ?? [];
         }
@@ -75,24 +78,28 @@ final class VisitasModel extends BaseDatabaseModel
         return array_column($this->getDatabase()->setQuery($consulta)->loadObjectList(), null, 'id');
     }
 
-    /** "10h", "11h30": o formato de horário dos mockups. */
-    public static function horario(string $hora): string
+    /** RF-13: o período em uma linha, "qui 10/12 09:00 → 12:00" ou "qui 10/12 09:00 → 11/12 12:00". */
+    public static function periodoEmUmaLinha(object $linha): string
     {
-        [$h, $m] = array_map('intval', explode(':', $hora) + [1 => 0]);
+        $inicio = new DateTimeImmutable((string) $linha->inicio_em);
+        $fim = new DateTimeImmutable((string) $linha->fim_em);
+        $dia = mb_strtolower(Factory::getDate($inicio->format('Y-m-d') . ' 12:00')->format('D'));
+        $ate = $inicio->format('Y-m-d') === $fim->format('Y-m-d') ? $fim->format('H:i') : $fim->format('d/m H:i');
 
-        return $m === 0 ? "{$h}h" : sprintf('%dh%02d', $h, $m);
+        return "{$dia} {$inicio->format('d/m H:i')} → {$ate}";
     }
 
     /**
-     * @param list<string> $datas
-     * @return array<int, list<object>> por ID, as visitas que conflitam com ela
+     * @param list<object> $linhas
+     * @return array<int, list<object>> por ID, os pedidos que conflitam com ele, nos dias que as linhas tocam
      */
-    private function conflitosDasDatas(array $datas): array
+    private function conflitosDasLinhas(array $linhas): array
     {
-        if ($datas === []) {
+        if ($linhas === []) {
             return [];
         }
-        [$de, $ate] = [min($datas), max($datas)];
+        $de = min(array_map(static fn (object $linha): string => substr((string) $linha->inicio_em, 0, 10), $linhas));
+        $ate = max(array_map(static fn (object $linha): string => substr((string) $linha->fim_em, 0, 10), $linhas));
         $consulta = $this->consulta()
             ->where('DATE(v.inicio_em) <= :ate AND DATE(v.fim_em) >= :de')
             ->bind(':de', $de)
@@ -130,6 +137,9 @@ final class VisitasModel extends BaseDatabaseModel
         if ($filtros['origem'] !== '') {
             $consulta->where('v.origem = :origem')->bind(':origem', $filtros['origem']);
         }
+        if ($filtros['natureza'] !== '') {
+            $consulta->where('v.natureza = :natureza')->bind(':natureza', $filtros['natureza']);
+        }
         if ($filtros['busca'] !== '') {
             $busca = '%' . $filtros['busca'] . '%';
             $nomes = OrganizacoesDaVisita::nomesEmSql($this->getDatabase(), 'v');
@@ -166,9 +176,6 @@ final class VisitasModel extends BaseDatabaseModel
 
         return $banco->getQuery(true)
             ->select('v.*')
-            // Data e horas separadas para as telas, que ainda mostram pedidos de um dia (tarefa 5 da fase 1).
-            ->select("DATE(v.inicio_em) AS data, TIME_FORMAT(v.inicio_em, '%H:%i') AS inicio")
-            ->select("TIME_FORMAT(v.fim_em, '%H:%i') AS fim")
             ->select(OrganizacoesDaVisita::nomesEmSql($banco, 'v') . ' AS organizacao')
             ->select(['s.nome AS sala', 's.complemento AS andar', 'c.nome AS cargo'])
             ->from($banco->quoteName(RepositorioDeVisitasJoomla::TABELA, 'v'))

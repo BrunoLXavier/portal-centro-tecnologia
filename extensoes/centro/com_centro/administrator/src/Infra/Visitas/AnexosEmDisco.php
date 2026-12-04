@@ -67,7 +67,34 @@ final class AnexosEmDisco implements AnexosDoPedido
             ->bind(':id', $documentoId, ParameterType::INTEGER);
         $linha = $this->banco->setQuery($consulta)->loadObject();
 
-        return $linha === null ? null : new DocumentoGuardado(
+        return $linha === null ? null : self::paraDocumento($linha);
+    }
+
+    public function daVisita(int $visitaId): array
+    {
+        $consulta = $this->banco->getQuery(true)
+            ->select('*')
+            ->from($this->banco->quoteName(self::TABELA))
+            ->where('visita_id = :visita')
+            ->bind(':visita', $visitaId, ParameterType::INTEGER)
+            ->order('id');
+
+        return array_map(self::paraDocumento(...), $this->banco->setQuery($consulta)->loadObjectList());
+    }
+
+    public function caminho(DocumentoGuardado $documento): string
+    {
+        // O nome vem do banco, mas a conferência impede sair da pasta mesmo se ele for adulterado.
+        if (preg_match('#^\d{4}-\d{2}/[0-9a-f]{32}\.[a-z]{3,4}$#', $documento->arquivo) !== 1) {
+            throw new RuntimeException('Documento com caminho inválido.');
+        }
+
+        return self::PASTA . '/' . $documento->arquivo;
+    }
+
+    private static function paraDocumento(object $linha): DocumentoGuardado
+    {
+        return new DocumentoGuardado(
             (int) $linha->id,
             (int) $linha->visita_id,
             (string) $linha->nome_original,

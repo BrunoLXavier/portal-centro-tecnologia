@@ -1,16 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Tela 10: campos de 6.1. Origem, registrado por e as datas de recebimento e abertura são do sistema. -->
+<!-- Tela 10 e RF-13: campos de 6.1 e os do Microsoft Forms. Origem, registrado por, recebimento, abertura e ciência
+     são do sistema. Os blocos só da visita ou só do evento aparecem pela natureza. -->
 <form addfieldprefix="Firjan\Component\Centro\Administrator\Field">
     <fieldset name="visita">
         <field name="id" type="hidden" filter="integer"/>
         <field name="salvar_mesmo_assim" type="hidden" filter="integer" default="0"/>
         <!-- O texto de "Não está na lista" vem do site e volta ao salvar, para não se perder (RN-04). -->
         <field name="objetivo_texto" type="hidden" filter="string"/>
+        <field name="natureza" type="list" label="COM_CENTRO_VISITA_NATUREZA" default="visita">
+            <option value="visita">COM_CENTRO_NATUREZA_VISITA</option>
+            <option value="evento">COM_CENTRO_NATUREZA_EVENTO</option>
+        </field>
         <!-- Várias organizações por visita (RN-05, chamado 58): da lista e digitadas, uma por linha. -->
         <field name="organizacoes" type="listacentro" lista="OrganizacoesVisitantes" multiple="true"
-            filter="array" layout="joomla.form.field.list-fancy-select" label="COM_CENTRO_VISITA_ORGANIZACOES"/>
-        <field name="organizacoes_texto" type="textarea" rows="2" filter="string"
+            filter="array" layout="joomla.form.field.list-fancy-select" label="COM_CENTRO_VISITA_ORGANIZACOES"
+            showon="natureza:visita"/>
+        <field name="organizacoes_texto" type="textarea" rows="2" filter="string" showon="natureza:visita"
             label="COM_CENTRO_VISITA_ORGANIZACOES_TEXTO" description="COM_CENTRO_VISITA_ORGANIZACOES_TEXTO_DESC"/>
+        <field name="evento_nome" type="text" maxlength="255" filter="string" showon="natureza:evento"
+            label="COM_CENTRO_VISITA_EVENTO_NOME"/>
         <field name="estado" type="list" label="COM_CENTRO_VISITA_ESTADO" default="aprovada"
             description="COM_CENTRO_VISITA_ESTADO_DESC">
             <option value="solicitada">COM_CENTRO_ESTADO_SOLICITADA</option>
@@ -19,17 +27,18 @@
             <option value="recusada">COM_CENTRO_ESTADO_RECUSADA</option>
             <option value="cancelada">COM_CENTRO_ESTADO_CANCELADA</option>
         </field>
-        <field name="data" type="calendar" label="COM_CENTRO_VISITA_DATA" required="true" format="%Y-%m-%d"
-            translateformat="false" showtime="false" filter="raw"/>
-        <field name="inicio" type="horario" label="COM_CENTRO_VISITA_INICIO" required="true"/>
-        <field name="fim" type="horario" label="COM_CENTRO_VISITA_FIM" required="true"/>
+        <!-- RN-13: data e hora contínuas, no relógio de parede do prédio. -->
+        <field name="inicio_em" type="calendar" label="COM_CENTRO_VISITA_INICIO_EM" required="true"
+            format="%Y-%m-%d %H:%M" translateformat="false" showtime="true" timeformat="24" filter="raw"/>
+        <field name="fim_em" type="calendar" label="COM_CENTRO_VISITA_FIM_EM" required="true"
+            format="%Y-%m-%d %H:%M" translateformat="false" showtime="true" timeformat="24" filter="raw"/>
         <field name="sala_id" type="listacentro" lista="Salas" filter="integer" label="COM_CENTRO_VISITA_SALA">
             <option value="">COM_CENTRO_SEM_PREFERENCIA</option>
         </field>
         <field name="tipo_solicitacao_id" type="listacentro" lista="TiposSolicitacao" filter="integer"
-            label="COM_CENTRO_VISITA_TIPO"/>
+            label="COM_CENTRO_VISITA_TIPO" showon="natureza:visita"/>
         <field name="objetivo_id" type="listacentro" lista="ObjetivosVisita" filter="integer"
-            label="COM_CENTRO_VISITA_OBJETIVO"/>
+            label="COM_CENTRO_VISITA_OBJETIVO" showon="natureza:visita"/>
         <field name="motivo_id" type="listacentro" lista="MotivosRecusaCancelamento" filter="integer"
             label="COM_CENTRO_VISITA_MOTIVO">
             <option value="">COM_CENTRO_ESCOLHA_AO_RECUSAR</option>
@@ -41,7 +50,54 @@
         <field name="cargo_id" type="listacentro" lista="Cargos" filter="integer" label="COM_CENTRO_VISITA_CARGO"/>
         <field name="email" type="email" maxlength="150" label="COM_CENTRO_VISITA_EMAIL"
             description="COM_CENTRO_VISITA_EMAIL_DESC"/>
+        <field name="telefone" type="tel" maxlength="30" filter="string" label="COM_CENTRO_VISITA_TELEFONE"/>
         <field name="observacoes" type="textarea" rows="3" label="COM_CENTRO_VISITA_OBSERVACOES"
             description="COM_CENTRO_VISITA_OBSERVACOES_DESC"/>
+    </fieldset>
+    <!-- RN-26: só da visita. -->
+    <fieldset name="forms_visita" label="COM_CENTRO_VISITA_A_VISITA">
+        <field name="procedencia" type="list" filter="string" label="COM_CENTRO_VISITA_PROCEDENCIA"
+            showon="natureza:visita">
+            <option value="">JNONE</option>
+            <option value="nacional">COM_CENTRO_VISITA_NACIONAL</option>
+            <option value="internacional">COM_CENTRO_VISITA_INTERNACIONAL</option>
+        </field>
+        <field name="area_interesse_id" type="listacentro" lista="AreasInteresse" filter="integer"
+            label="COM_CENTRO_VISITA_AREA_INTERESSE" showon="natureza:visita">
+            <option value="">JNONE</option>
+        </field>
+        <field name="laboratorios" type="listacentro" lista="Laboratorios" multiple="true" filter="array"
+            layout="joomla.form.field.list-fancy-select" label="COM_CENTRO_VISITA_LABORATORIOS"
+            showon="natureza:visita"/>
+    </fieldset>
+    <!-- RN-27: só do evento. -->
+    <fieldset name="forms_evento" label="COM_CENTRO_VISITA_O_EVENTO">
+        <field name="evento_descricao" type="textarea" rows="3" filter="string" showon="natureza:evento"
+            label="COM_CENTRO_VISITA_EVENTO_DESCRICAO"/>
+        <field name="evento_cronograma" type="textarea" rows="3" filter="string" showon="natureza:evento"
+            label="COM_CENTRO_VISITA_EVENTO_CRONOGRAMA"/>
+        <field name="publicos" type="listacentro" lista="PublicosEvento" multiple="true" filter="array"
+            layout="joomla.form.field.list-fancy-select" label="COM_CENTRO_VISITA_PUBLICOS" showon="natureza:evento"/>
+        <field name="necessidades" type="listacentro" lista="NecessidadesEvento" multiple="true" filter="array"
+            layout="joomla.form.field.list-fancy-select" label="COM_CENTRO_VISITA_NECESSIDADES"
+            showon="natureza:evento"/>
+    </fieldset>
+    <!-- RN-26 a RN-28: comuns à visita e ao evento. -->
+    <fieldset name="forms_apoio" label="COM_CENTRO_VISITA_APOIO">
+        <field name="projeto" type="text" maxlength="255" filter="string" label="COM_CENTRO_VISITA_PROJETO"
+            description="COM_CENTRO_VISITA_PROJETO_DESC"/>
+        <field name="iniciativa" type="list" filter="string" label="COM_CENTRO_VISITA_INICIATIVA">
+            <option value="">JNONE</option>
+            <option value="interna">COM_CENTRO_VISITA_INTERNA</option>
+            <option value="cliente">COM_CENTRO_VISITA_CLIENTE</option>
+        </field>
+        <field name="pessoas" type="number" min="1" filter="integer" label="COM_CENTRO_VISITA_PESSOAS"/>
+        <field name="placas" type="textarea" rows="2" filter="string" label="COM_CENTRO_VISITA_PLACAS"/>
+        <field name="alimentacao_id" type="listacentro" lista="Alimentacao" filter="integer"
+            label="COM_CENTRO_VISITA_ALIMENTACAO">
+            <option value="">COM_CENTRO_VISITA_SEM_ALIMENTACAO</option>
+        </field>
+        <field name="dados_contabeis" type="textarea" rows="2" filter="string"
+            label="COM_CENTRO_VISITA_DADOS_CONTABEIS"/>
     </fieldset>
 </form>

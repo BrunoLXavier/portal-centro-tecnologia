@@ -35,13 +35,12 @@ $lista = $this->lista;
         <div class="card card-body mb-2">
             <span class="badge text-bg-light align-self-start">
                 <?php echo Text::_('COM_CENTRO_ESTADO_' . strtoupper((string) $visita->estado)); ?></span>
-            <?php $organizacoes = OrganizacoesDaVisita::juntar($visita->organizacao); ?>
+            <?php $organizacoes = $visita->natureza === 'evento'
+                ? (string) $visita->evento_nome : OrganizacoesDaVisita::juntar($visita->organizacao); ?>
             <div class="fw-medium mt-1"><?php echo $this->escape($organizacoes); ?></div>
-            <div class="small"><?php echo $this->escape(implode(', ', array_filter([
-                Formato::dia((string) $visita->data),
-                Formato::horario((string) $visita->inicio, (string) $visita->fim),
-                $lugar,
-            ]))); ?></div>
+            <?php $inicio = new \DateTimeImmutable((string) $visita->inicio_em); ?>
+            <?php $periodo = Formato::periodo($inicio, new \DateTimeImmutable((string) $visita->fim_em)); ?>
+            <div class="small"><?php echo $this->escape(implode(', ', array_filter([$periodo, $lugar]))); ?></div>
             <?php if (in_array($visita->estado, $exigeMotivo, true) && $visita->motivo !== null) : ?>
                 <?php $motivo = Text::sprintf('COM_CENTRO_MEUS_ENVIOS_MOTIVO', (string) $visita->motivo); ?>
                 <div class="small"><?php echo $this->escape($motivo); ?></div>
