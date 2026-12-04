@@ -2,7 +2,7 @@
 
 /**
  * Bloco Notícias da página inicial, depois dos destaques: as mais recentes fora do destaque, só em texto, na
- * quantidade do módulo, sem as de edições já publicadas da Conecta News (RN-33, chamado 31, resposta 2D).
+ * quantidade do módulo, inclusive as de edições já publicadas da Conecta News (RN-33, chamado 31).
  * No fim, "Todas as notícias" e o botão "Conecta News". O título do bloco vem do tema.
  */
 
@@ -21,7 +21,7 @@ use Joomla\CMS\Router\Route;
 $todas = (int) $params->get('todas_as_noticias', 0);
 ?>
 <div class="noticias-em-texto">
-    <?php foreach (Noticia::semAsDeEdicoesPublicadas(array_values($list ?? []), $params) as $item) : ?>
+    <?php foreach (array_values($list ?? []) as $item) : ?>
         <?php echo LayoutHelper::render('centro.noticia_item', ['imagem' => ''] + Noticia::paraLista($item)); ?>
     <?php endforeach; ?>
     <div class="d-flex flex-wrap gap-2 mt-1">

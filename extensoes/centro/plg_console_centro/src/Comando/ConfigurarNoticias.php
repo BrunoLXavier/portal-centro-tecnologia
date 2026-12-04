@@ -124,7 +124,7 @@ trait ConfigurarNoticias
         ]);
         $this->garantirModuloDeNoticias('Notícias', 2, $noticias, [
             'show_featured' => 'hide',
-            'count' => 2,
+            'count' => 3,
             'layout' => 'centro:noticias',
             'todas_as_noticias' => $todas,
         ]);

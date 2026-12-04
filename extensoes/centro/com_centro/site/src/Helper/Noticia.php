@@ -34,36 +34,6 @@ final class Noticia
     }
 
     /**
-     * Blocos de notícias da página inicial (RN-33, resposta 2D): sem as notícias de edições já publicadas da Conecta
-     * News. Quando alguma sai, refaz a consulta do próprio módulo excluindo essas, para manter a quantidade.
-     *
-     * @param list<object> $itens
-     * @return list<object>
-     */
-    public static function semAsDeEdicoesPublicadas(array $itens, Registry $params): array
-    {
-        $daRevista = CentroComponent::instancia()->edicoes()->noticiasDeEdicoesPublicadas();
-        $ids = array_map(static fn (object $item): int => (int) $item->id, $itens);
-        $aplicacao = Factory::getApplication();
-        if (array_intersect($ids, $daRevista) === [] || !$aplicacao instanceof SiteApplication) {
-            return $itens;
-        }
-        $semElas = clone $params;
-        $semElas->set('ex_or_include_articles', 0);
-        $semElas->set('excluded_articles', array_map(static fn (int $id): array => ['id' => $id], $daRevista));
-        $modulo = $aplicacao->bootModule('mod_articles', 'site');
-        if (!$modulo instanceof HelperFactoryInterface) {
-            return $itens;
-        }
-
-        // O mesmo ArticlesHelper do módulo, para repetir a consulta com as mesmas opções.
-        $consultar = [$modulo->getHelper('ArticlesHelper'), 'getArticles'];
-        $novos = is_callable($consultar) ? $consultar($semElas, $aplicacao) : null;
-
-        return is_array($novos) ? array_values($novos) : $itens;
-    }
-
-    /**
      * A foto da notícia e as "Mais fotos", na ordem do carrossel (RN-44, chamado 68).
      *
      * @param list<array{foto: string, descricao: string}> $maisFotos
