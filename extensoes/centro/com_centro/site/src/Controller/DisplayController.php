@@ -36,7 +36,7 @@ final class DisplayController extends BaseController
 
             return $this;
         }
-        if ($vista === 'pedido' || $vista === 'noticia') {
+        if (in_array($vista, ['pedido', 'noticia', 'manutencao'], true)) {
             $this->garantirCookieDoNavegador();
         }
 

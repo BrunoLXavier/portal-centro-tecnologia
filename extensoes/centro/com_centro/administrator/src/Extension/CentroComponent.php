@@ -203,6 +203,16 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
         return new OpcoesDoPedido($this->gradeDeHorarios(), (new DetalhesDaAlimentacao($banco))->quePedemContabeis());
     }
 
+    /** Formulários, fase 2: pedido, painel e acompanhamento da manutenção (RN-57 a RN-63). */
+    public function manutencao(): ComposicaoDaManutencao
+    {
+        return new ComposicaoDaManutencao(
+            Factory::getContainer()->get(DatabaseInterface::class),
+            $this->limitadorDeEnvios(),
+            $this->relogio
+        );
+    }
+
     /** RN-23: lido a cada uso, porque a administração muda o limite nas opções do site. */
     private function limitadorDeEnvios(): LimitadorDeEnvios
     {
