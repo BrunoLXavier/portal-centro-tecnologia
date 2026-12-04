@@ -6,11 +6,15 @@ namespace Firjan\Component\Centro\Administrator\Infra\Visitantes;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\CpfGuardado;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\CodigoGuardado;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\RepositorioDeVisitantes;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\VisitanteAvulso;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\VisitanteDoDia;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\VisitanteGravado;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
+use Joomla\Database\QueryInterface;
 
 \defined('_JEXEC') or die;
 
@@ -114,7 +118,6 @@ final class RepositorioDeVisitantesJoomla implements RepositorioDeVisitantes
         $this->banco->updateObject(self::VISITAS, $linha, 'id', true);
     }
 
-
     public function fimDoPedidoDaConta(int $visitaId, int $contaId): ?DateTimeImmutable
     {
         $consulta = $this->banco->getQuery(true)
@@ -127,6 +130,107 @@ final class RepositorioDeVisitantesJoomla implements RepositorioDeVisitantes
 
         return $fim === null ? null : new DateTimeImmutable((string) $fim);
     }
+
+    public function doDia(DateTimeImmutable $dia, string $busca): array
+    {
+        // Relógio de parede do prédio, como inicio_em e fim_em (seção 15 do AGENTS.md).
+        $inicio = $dia->format('Y-m-d 00:00:00');
+        $fim = $dia->modify('+1 day')->format('Y-m-d 00:00:00');
+        $linhas = [...$this->dosPedidos($inicio, $fim, $busca), ...$this->avulsos($inicio, $fim, $busca)];
+        $visitantes = array_map(fn (object $linha): VisitanteDoDia => $this->doDiaDaLinha($linha, $dia), $linhas);
+        usort(
+            $visitantes,
+            static fn (VisitanteDoDia $a, VisitanteDoDia $b): int => [$a->inicio, $a->pedido ?? PHP_INT_MAX]
+                <=> [$b->inicio, $b->pedido ?? PHP_INT_MAX]
+        );
+
+        return $visitantes;
+    }
+
+    public function gravarAvulso(VisitanteAvulso $visitante, CpfGuardado $cpf, DateTimeImmutable $quando): void
+    {
+        $linha = (object) [
+            'nome' => $visitante->nome,
+            'email' => $visitante->email === '' ? null : $visitante->email,
+            'empresa' => $visitante->empresa === '' ? null : $visitante->empresa,
+            'cpf_cifrado' => $cpf->cifrado,
+            'cpf_finais' => $cpf->finais,
+            'primeira_vez' => $visitante->primeiraVez === null ? null : (int) $visitante->primeiraVez,
+            'avulso_em' => $visitante->quando?->format('Y-m-d H:i:s'),
+            'avulso_ponto_focal' => $visitante->pontoFocal,
+            'criado_em' => self::utc($quando),
+        ];
+        $this->banco->insertObject(self::TABELA, $linha);
+    }
+
+    /** @return list<object> visitantes dos pedidos aprovados que ocupam ao menos parte do dia (RN-102) */
+    private function dosPedidos(string $inicio, string $fim, string $busca): array
+    {
+        $consulta = $this->banco->getQuery(true)
+            ->select(['t.nome', 't.email', 't.empresa', 't.cpf_cifrado', 't.cpf_finais', 't.primeira_vez'])
+            ->select(['v.id AS pedido', 'v.natureza', 'v.inicio_em AS quando', 'v.demandante AS ponto_focal'])
+            ->select('s.nome AS sala')
+            ->from($this->banco->quoteName(self::TABELA, 't'))
+            ->join('INNER', $this->banco->quoteName(self::VISITAS, 'v'), 'v.id = t.visita_id')
+            ->join('LEFT', $this->banco->quoteName('#__centro_opcoes', 's'), 's.id = v.sala_id')
+            ->where('v.estado = ' . $this->banco->quote('aprovada'))
+            ->where('v.inicio_em < :fim AND v.fim_em > :inicio')
+            ->bind(':fim', $fim)
+            ->bind(':inicio', $inicio)
+            ->order(['v.inicio_em', 'v.id', 't.ordem']);
+
+        return $this->comBusca($consulta, $busca);
+    }
+
+    /** @return list<object> os avulsos do dia (RN-103) */
+    private function avulsos(string $inicio, string $fim, string $busca): array
+    {
+        $consulta = $this->banco->getQuery(true)
+            ->select(['t.nome', 't.email', 't.empresa', 't.cpf_cifrado', 't.cpf_finais', 't.primeira_vez'])
+            ->select(['NULL AS pedido', "'' AS natureza", 't.avulso_em AS quando'])
+            ->select(['t.avulso_ponto_focal AS ponto_focal', "'' AS sala"])
+            ->from($this->banco->quoteName(self::TABELA, 't'))
+            ->where('t.visita_id IS NULL AND t.avulso_em >= :inicio AND t.avulso_em < :fim')
+            ->bind(':inicio', $inicio)
+            ->bind(':fim', $fim)
+            ->order(['t.avulso_em', 't.id']);
+
+        return $this->comBusca($consulta, $busca);
+    }
+
+    /** @return list<object> */
+    private function comBusca(QueryInterface $consulta, string $busca): array
+    {
+        if ($busca !== '') {
+            $termo = '%' . $busca . '%';
+            $consulta->where('(t.nome LIKE :busca OR t.empresa LIKE :busca2)')
+                ->bind(':busca', $termo)
+                ->bind(':busca2', $termo);
+        }
+
+        return array_values($this->banco->setQuery($consulta)->loadObjectList());
+    }
+
+    /** No segundo dia de um evento, o horário é o de início do pedido, nesse dia. */
+    private function doDiaDaLinha(object $linha, DateTimeImmutable $dia): VisitanteDoDia
+    {
+        $quando = new DateTimeImmutable((string) $linha->quando);
+
+        return new VisitanteDoDia(
+            $dia->setTime((int) $quando->format('H'), (int) $quando->format('i')),
+            (string) $linha->nome,
+            (string) $linha->email,
+            (string) $linha->empresa,
+            $linha->pedido === null ? null : (int) $linha->pedido,
+            (string) $linha->natureza,
+            (string) $linha->sala,
+            (string) $linha->ponto_focal,
+            $linha->primeira_vez === null ? null : (int) $linha->primeira_vez === 1,
+            $linha->cpf_cifrado === null ? null : (string) $linha->cpf_cifrado,
+            $linha->cpf_finais === null ? null : (string) $linha->cpf_finais,
+        );
+    }
+
     /** @return array<int, array{cifrado: ?string, finais: ?string}> */
     private function cpfsGuardados(int $visitaId): array
     {
