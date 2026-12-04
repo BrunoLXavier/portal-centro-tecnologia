@@ -11,11 +11,10 @@
         <!-- Tipo e sala aparecem como escolha única na tela (chamados 20 e 22); aqui ficam para a validação. -->
         <field name="tipo_id" type="listacentro" lista="TiposSolicitacao" filter="string" required="true"
             validate="options" label="COM_CENTRO_PEDIDO_TIPO"/>
-        <field name="organizacao_id" type="listacentro" lista="OrganizacoesVisitantes" naoestanalista="true"
-            filter="string" required="true" validate="options" label="COM_CENTRO_PEDIDO_ORGANIZACAO"
-            description="COM_CENTRO_PEDIDO_ORGANIZACAO_DICA"/>
-        <field name="organizacao_texto" type="text" maxlength="150" filter="string" showon="organizacao_id:-1"
-            label="COM_CENTRO_PEDIDO_ORGANIZACAO_TEXTO"/>
+        <!-- Várias organizações (RN-05, chamado 58): da lista, com "Incluir", e digitadas, uma por linha. -->
+        <field name="organizacoes" type="listacentro" lista="OrganizacoesVisitantes" multiple="true" filter="array"
+            validate="options" label="COM_CENTRO_PEDIDO_ORGANIZACOES"/>
+        <field name="organizacoes_texto" type="textarea" filter="string" label="COM_CENTRO_PEDIDO_ORGANIZACOES_TEXTO"/>
         <field name="objetivo_id" type="listacentro" lista="ObjetivosVisita" naoestanalista="true"
             filter="string" required="true" validate="options" label="COM_CENTRO_PEDIDO_OBJETIVO"/>
         <field name="objetivo_texto" type="text" maxlength="150" filter="string"

@@ -4,6 +4,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Infra\Visitas\OrganizacoesDaVisita;
 use Firjan\Component\Centro\Administrator\Model\VisitasModel;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
@@ -43,7 +44,7 @@ $origem = match (true) {
                     (string) $outra->estado,
                     VisitasModel::horario($outra->inicio),
                     VisitasModel::horario($outra->fim),
-                    (string) $outra->organizacao
+                    OrganizacoesDaVisita::juntar($outra->organizacao)
                 )); ?>
             <?php endforeach; ?>
             <?php echo Text::_('COM_CENTRO_CONFLITO_PODE_SALVAR'); ?>
@@ -59,7 +60,7 @@ $origem = match (true) {
     <?php endif; ?>
     <div class="card">
         <div class="card-body">
-            <?php echo $campo('organizacao_id') . $veioDaSugestao($item->organizacao_texto ?? null); ?>
+            <?php echo $campo('organizacoes') . $campo('organizacoes_texto'); ?>
             <?php echo $campo('estado') . $campo('data') . $emDuasColunas($campo('inicio'), $campo('fim')); ?>
             <?php echo $campo('sala_id') . $campo('tipo_solicitacao_id'); ?>
             <?php echo $campo('objetivo_id') . $veioDaSugestao($item->objetivo_texto ?? null); ?>
@@ -88,7 +89,7 @@ $origem = match (true) {
             <?php endif; ?>
         </div>
     </div>
-    <?php echo $campo('id') . $campo('salvar_mesmo_assim') . $campo('organizacao_texto') . $campo('objetivo_texto'); ?>
+    <?php echo $campo('id') . $campo('salvar_mesmo_assim') . $campo('objetivo_texto'); ?>
     <input type="hidden" name="task" value="">
     <?php echo HTMLHelper::_('form.token'); ?>
 </form>

@@ -5,10 +5,12 @@
         <field name="id" type="hidden" filter="integer"/>
         <field name="salvar_mesmo_assim" type="hidden" filter="integer" default="0"/>
         <!-- O texto de "Não está na lista" vem do site e volta ao salvar, para não se perder (RN-04). -->
-        <field name="organizacao_texto" type="hidden" filter="string"/>
         <field name="objetivo_texto" type="hidden" filter="string"/>
-        <field name="organizacao_id" type="listacentro" lista="OrganizacoesVisitantes" filter="integer"
-            label="COM_CENTRO_VISITA_ORGANIZACAO"/>
+        <!-- Várias organizações por visita (RN-05, chamado 58): da lista e digitadas, uma por linha. -->
+        <field name="organizacoes" type="listacentro" lista="OrganizacoesVisitantes" multiple="true"
+            filter="array" layout="joomla.form.field.list-fancy-select" label="COM_CENTRO_VISITA_ORGANIZACOES"/>
+        <field name="organizacoes_texto" type="textarea" rows="2" filter="string"
+            label="COM_CENTRO_VISITA_ORGANIZACOES_TEXTO" description="COM_CENTRO_VISITA_ORGANIZACOES_TEXTO_DESC"/>
         <field name="estado" type="list" label="COM_CENTRO_VISITA_ESTADO" default="aprovada"
             description="COM_CENTRO_VISITA_ESTADO_DESC">
             <option value="solicitada">COM_CENTRO_ESTADO_SOLICITADA</option>

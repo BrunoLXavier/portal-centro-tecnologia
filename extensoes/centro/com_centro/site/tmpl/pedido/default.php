@@ -39,6 +39,40 @@ document.addEventListener('DOMContentLoaded', () => {
     ajustar();
 });
 
+// Várias organizações (RN-05, chamado 58): com JavaScript, a lista vira "escolher e incluir", com × para tirar;
+// sem ele, a seleção envia uma organização e o texto as demais.
+document.addEventListener('DOMContentLoaded', () => {
+    const bloco = document.querySelector('[data-organizacoes]');
+    if (!bloco) {
+        return;
+    }
+    const lista = bloco.querySelector('select');
+    const incluir = bloco.querySelector('[data-incluir]');
+    const escolhidas = bloco.querySelector('[data-escolhidas]');
+    const tirar = (botao) => botao.addEventListener('click', () => botao.closest('li').remove());
+    lista.removeAttribute('name');
+    incluir.hidden = false;
+    escolhidas.querySelectorAll('[data-tirar]').forEach(tirar);
+    incluir.addEventListener('click', () => {
+        const opcao = lista.selectedOptions[0];
+        const ja = [...escolhidas.querySelectorAll('input')].some((campo) => campo.value === opcao?.value);
+        if (!opcao || opcao.value === '' || ja) {
+            return;
+        }
+        const item = document.createElement('li');
+        item.textContent = opcao.textContent.trim() + ' ';
+        const campo = Object.assign(document.createElement('input'), { type: 'hidden', value: opcao.value });
+        campo.name = 'jform[organizacoes][]';
+        const botao = Object.assign(document.createElement('button'), { type: 'button', textContent: '×' });
+        botao.setAttribute('aria-label', bloco.dataset.tirar || 'Tirar');
+        botao.dataset.tirar = '';
+        item.append(campo, botao);
+        escolhidas.append(item);
+        tirar(botao);
+        lista.value = '';
+    });
+});
+
 // Objetivo em linhas (chamado 64): o texto só aparece com "Não está na lista" (RN-04).
 document.addEventListener('DOMContentLoaded', () => {
     const texto = document.getElementById('jform_objetivo_texto')?.closest('.control-group');
@@ -154,7 +188,45 @@ $rotuloDaSala = static fn (Opcao $sala): string
             <div class="col-6"><?php echo $campo('fim'); ?></div>
         </div>
         <?php echo $escolha('tipo_id', 'COM_CENTRO_PEDIDO_TIPO', $this->tipos); ?>
-        <?php echo $campo('organizacao_id') . $campo('organizacao_texto'); ?>
+        <?php $escolhidas = array_map('intval', (array) $this->form->getValue('organizacoes', null, [])); ?>
+        <div class="control-group organizacoes" data-organizacoes
+            data-tirar="<?php echo Text::_('COM_CENTRO_PEDIDO_TIRAR'); ?>">
+            <label for="jform_organizacoes"><?php echo Text::_('COM_CENTRO_PEDIDO_ORGANIZACOES'); ?> *</label>
+            <div class="organizacoes__incluir">
+                <select class="form-select" id="jform_organizacoes" name="jform[organizacoes][]">
+                    <option value=""><?php echo Text::_('COM_CENTRO_PEDIDO_ESCOLHA_NA_LISTA'); ?></option>
+                    <?php foreach ($this->organizacoes as $organizacao) : ?>
+                        <option value="<?php echo (int) $organizacao->id; ?>">
+                            <?php echo $this->escape($organizacao->nome); ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <button type="button" class="btn btn-outline-primary" data-incluir hidden>
+                    <?php echo Text::_('COM_CENTRO_PEDIDO_INCLUIR'); ?></button>
+            </div>
+            <ul class="organizacoes__escolhidas" data-escolhidas>
+                <?php foreach ($this->organizacoes as $organizacao) : ?>
+                    <?php if (in_array((int) $organizacao->id, $escolhidas, true)) : ?>
+                        <li><?php echo $this->escape($organizacao->nome); ?>
+                            <input type="hidden" name="jform[organizacoes][]"
+                                value="<?php echo (int) $organizacao->id; ?>">
+                            <button type="button" data-tirar
+                                aria-label="<?php echo Text::_('COM_CENTRO_PEDIDO_TIRAR'); ?>">×</button>
+                        </li>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            </ul>
+            <?php echo $erro('organizacoes'); ?>
+        </div>
+        <div class="control-group">
+            <label for="jform_organizacoes_texto">
+                <?php echo Text::_('COM_CENTRO_PEDIDO_ORGANIZACOES_TEXTO'); ?></label>
+            <textarea class="form-control" id="jform_organizacoes_texto" name="jform[organizacoes_texto]" rows="2"
+                aria-describedby="organizacoes-dica"><?php
+                echo $this->escape((string) $this->form->getValue('organizacoes_texto')); ?></textarea>
+            <div class="form-text" id="organizacoes-dica">
+                <?php echo Text::_('COM_CENTRO_PEDIDO_ORGANIZACOES_DICA'); ?></div>
+            <?php echo $erro('organizacoes_texto'); ?>
+        </div>
         <?php echo $escolha('objetivo_id', 'COM_CENTRO_PEDIDO_OBJETIVO', $this->objetivos, true); ?>
         <?php echo $campo('objetivo_texto'); ?>
         <fieldset class="escolha">

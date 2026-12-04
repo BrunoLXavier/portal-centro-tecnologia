@@ -11,6 +11,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Visitas\EscopoDoConflito;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Visita;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
+use Firjan\Component\Centro\Administrator\Infra\Visitas\OrganizacoesDaVisita;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\RepositorioDeVisitasJoomla;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
@@ -102,6 +103,9 @@ final class VisitaModel extends AdminModel
             : [];
         if (!is_array($dados) || $dados === []) {
             $dados = (array) $this->getItem();
+            if (!empty($dados['id'])) {
+                $dados = (new OrganizacoesDaVisita($this->getDatabase()))->daVisita((int) $dados['id']) + $dados;
+            }
         }
         if (empty($dados['id']) && empty($dados['data'])) {
             $dados['data'] = CentroComponent::instancia()->relogio()->agora()->format('Y-m-d');

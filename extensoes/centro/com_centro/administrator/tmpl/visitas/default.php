@@ -5,6 +5,7 @@
 declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
+use Firjan\Component\Centro\Administrator\Infra\Visitas\OrganizacoesDaVisita;
 use Firjan\Component\Centro\Administrator\Model\VisitasModel;
 use Firjan\Component\Centro\Administrator\View\Visitas\HtmlView;
 use Joomla\CMS\Factory;
@@ -132,7 +133,8 @@ JS);
                     <tr class="<?php echo $classes; ?>">
                         <td class="text-center">
                             <?php
-                            echo HTMLHelper::_('grid.id', $i, $linha->id, false, 'cid', 'cb', $linha->organizacao);
+                            $nomes = OrganizacoesDaVisita::juntar($linha->organizacao);
+                            echo HTMLHelper::_('grid.id', $i, $linha->id, false, 'cid', 'cb', $nomes);
                             ?>
                         </td>
                         <td><?php echo Factory::getDate($linha->data)->format('D d/m'); ?></td>
@@ -144,15 +146,15 @@ JS);
                             <?php endif; ?>
                             <?php if ($this->podeGerir) : ?>
                                 <a href="<?php echo Route::_($editar . $linha->id); ?>">
-                                    <?php echo $this->escape((string) $linha->organizacao); ?></a>
+                                    <?php echo $this->escape($nomes); ?></a>
                             <?php else : ?>
-                                <?php echo $this->escape((string) $linha->organizacao); ?>
+                                <?php echo $this->escape($nomes); ?>
                             <?php endif; ?>
                             <?php foreach ($linha->conflitos as $outra) : ?>
                                 <div class="small text-danger-emphasis fw-semibold">
                                     <?php echo $this->escape(Text::sprintf(
                                         'COM_CENTRO_CONFLITO_COM',
-                                        (string) $outra->organizacao,
+                                        OrganizacoesDaVisita::juntar($outra->organizacao),
                                         $horario($outra)
                                     )); ?></div>
                             <?php endforeach; ?>

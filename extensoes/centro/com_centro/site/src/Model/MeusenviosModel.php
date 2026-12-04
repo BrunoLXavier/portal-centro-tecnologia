@@ -6,6 +6,7 @@ namespace Firjan\Component\Centro\Site\Model;
 
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\OrigemVisita;
 use Firjan\Component\Centro\Administrator\Infra\Noticias\RepositorioDeNoticiasEnviadasJoomla;
+use Firjan\Component\Centro\Administrator\Infra\Visitas\OrganizacoesDaVisita;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\RepositorioDeVisitasJoomla;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
@@ -26,9 +27,8 @@ final class MeusenviosModel extends BaseDatabaseModel
         $origem = OrigemVisita::Site->value;
         $consulta = $banco->getQuery(true)
             ->select(['v.id', 'v.data', 'v.inicio', 'v.fim', 'v.estado', 's.nome AS sala', 's.complemento AS andar'])
-            ->select(['COALESCE(o.nome, v.organizacao_texto) AS organizacao', 'm.nome AS motivo'])
+            ->select([OrganizacoesDaVisita::nomesEmSql($banco, 'v') . ' AS organizacao', 'm.nome AS motivo'])
             ->from($banco->quoteName(RepositorioDeVisitasJoomla::TABELA, 'v'))
-            ->join('LEFT', $banco->quoteName('#__centro_opcoes', 'o'), 'o.id = v.organizacao_id')
             ->join('LEFT', $banco->quoteName('#__centro_opcoes', 's'), 's.id = v.sala_id')
             ->join('LEFT', $banco->quoteName('#__centro_opcoes', 'm'), 'm.id = v.motivo_id')
             // A administração também grava "registrado por" no que registra; aqui entra só o que a conta pediu.
@@ -39,9 +39,9 @@ final class MeusenviosModel extends BaseDatabaseModel
             ->order(['v.data DESC', 'v.inicio DESC', 'v.id DESC']);
         if ($busca !== '') {
             $termo = '%' . $banco->escape($busca, true) . '%';
-            $consulta->where('(o.nome LIKE :termo OR v.organizacao_texto LIKE :termo2 OR s.nome LIKE :termo3)')
+            $nomes = OrganizacoesDaVisita::nomesEmSql($banco, 'v');
+            $consulta->where('(' . $nomes . ' LIKE :termo OR s.nome LIKE :termo3)')
                 ->bind(':termo', $termo)
-                ->bind(':termo2', $termo)
                 ->bind(':termo3', $termo);
         }
 

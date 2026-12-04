@@ -48,6 +48,9 @@ final class HtmlView extends BaseHtmlView
     /** @var list<Opcao> cargos ativos */
     public array $cargos = [];
 
+    /** @var list<Opcao> organizações visitantes ativas (RN-05) */
+    public array $organizacoes = [];
+
     /** @var list<Opcao> salas ativas, todas à vista (chamado 22) */
     public array $salas = [];
 
@@ -85,6 +88,7 @@ final class HtmlView extends BaseHtmlView
         $this->tipos = $opcoes->ativas(Lista::TiposSolicitacao);
         $this->objetivos = $opcoes->ativas(Lista::ObjetivosVisita);
         $this->cargos = $opcoes->ativas(Lista::Cargos);
+        $this->organizacoes = $opcoes->ativas(Lista::OrganizacoesVisitantes);
         $this->unidades = Unidades::paraEscolha();
         $this->salas = $opcoes->ativas(Lista::Salas);
         $usuario = Factory::getApplication()->getIdentity();

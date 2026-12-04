@@ -124,7 +124,7 @@ final class PedirVisita
     /** @param array<string, string> $erros */
     private function conferirCampos(PedidoDeVisita $pedido, array &$erros): void
     {
-        $this->conferirLista($pedido->organizacaoId, $pedido->organizacaoTexto, 'organizacao', $erros);
+        $this->conferirOrganizacoes($pedido, $erros);
         $this->conferirLista($pedido->objetivoId, $pedido->objetivoTexto, 'objetivo', $erros);
         $obrigatorios = [
             'tipo_id' => $pedido->tipoId === null,
@@ -144,6 +144,23 @@ final class PedirVisita
             || filter_var($pedido->email, FILTER_VALIDATE_EMAIL) === false
         ) {
             $erros['email'] = 'Informe um e-mail válido, como nome@exemplo.invalid.';
+        }
+    }
+
+    /**
+     * RN-05: ao menos uma organização, da lista ou digitada; cada nome digitado com até 150 caracteres.
+     *
+     * @param array<string, string> $erros
+     */
+    private function conferirOrganizacoes(PedidoDeVisita $pedido, array &$erros): void
+    {
+        if ($pedido->organizacoes === [] && $pedido->organizacoesTexto === []) {
+            $erros['organizacoes'] = 'Inclua ao menos uma organização, da lista ou digitada.';
+        }
+        foreach ($pedido->organizacoesTexto as $texto) {
+            if (mb_strlen($texto) > self::TAMANHO_MAXIMO) {
+                $erros['organizacoes_texto'] = 'Use até 150 caracteres em cada organização.';
+            }
         }
     }
 

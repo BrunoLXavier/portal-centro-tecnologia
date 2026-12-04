@@ -11,6 +11,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Listas\AcaoSugestao;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Sugestao;
+use Firjan\Component\Centro\Administrator\Infra\Visitas\OrganizacoesDaVisita;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Joomla\Database\QueryInterface;
@@ -20,15 +21,14 @@ final class RepositorioDeOpcoesJoomla implements RepositorioDeOpcoes
     private const OPCOES = '#__centro_opcoes';
     private const SUGESTOES = '#__centro_sugestoes';
 
-    /** Coluna da visita que guarda a opção de cada lista que aceita "Não está na lista". */
+    /** Coluna da visita que guarda a opção de cada lista que aceita "Não está na lista" (organizações: à parte). */
     private const COLUNA_DA_VISITA = [
-        Lista::OrganizacoesVisitantes->value => 'organizacao_id',
         Lista::ObjetivosVisita->value => 'objetivo_id',
     ];
 
     /** Colunas da visita que guardam IDs de opção; os IDs são únicos entre as listas. */
     private const COLUNAS_DE_OPCAO_DA_VISITA = [
-        'sala_id', 'organizacao_id', 'objetivo_id', 'tipo_solicitacao_id', 'motivo_id', 'cargo_id',
+        'sala_id', 'objetivo_id', 'tipo_solicitacao_id', 'motivo_id', 'cargo_id',
     ];
 
     public function __construct(private readonly DatabaseInterface $banco)
@@ -71,8 +71,15 @@ final class RepositorioDeOpcoesJoomla implements RepositorioDeOpcoes
             ->where(":opcao IN ({$colunas})")
             ->bind(':opcao', $opcaoId, ParameterType::INTEGER);
 
+        $organizacoes = $this->banco->getQuery(true)
+            ->select('COUNT(*)')
+            ->from($this->banco->quoteName(OrganizacoesDaVisita::TABELA))
+            ->where('organizacao_id = :organizacao')
+            ->bind(':organizacao', $opcaoId, ParameterType::INTEGER);
+
         return (int) $this->banco->setQuery($campos)->loadResult()
-            + (int) $this->banco->setQuery($visitas)->loadResult();
+            + (int) $this->banco->setQuery($visitas)->loadResult()
+            + (int) $this->banco->setQuery($organizacoes)->loadResult();
     }
 
     public function salvar(Opcao $opcao): int
@@ -134,6 +141,11 @@ final class RepositorioDeOpcoesJoomla implements RepositorioDeOpcoes
 
     private function apontarVisita(Sugestao $sugestao, int $opcaoId): void
     {
+        if ($sugestao->lista === Lista::OrganizacoesVisitantes) {
+            $this->apontarOrganizacao($sugestao, $opcaoId);
+
+            return;
+        }
         $coluna = self::COLUNA_DA_VISITA[$sugestao->lista->value]
             ?? throw new \DomainException('Esta lista não recebe sugestões.');
         $visita = $sugestao->visitaId;
@@ -143,6 +155,23 @@ final class RepositorioDeOpcoesJoomla implements RepositorioDeOpcoes
             ->where('id = :visita')
             ->bind(':opcao', $opcaoId, ParameterType::INTEGER)
             ->bind(':visita', $visita, ParameterType::INTEGER);
+        $this->banco->setQuery($consulta)->execute();
+    }
+
+    /** RN-05: a linha da organização digitada passa a apontar para a opção; o texto fica no registro. */
+    private function apontarOrganizacao(Sugestao $sugestao, int $opcaoId): void
+    {
+        $visita = $sugestao->visitaId;
+        $texto = $sugestao->texto;
+        $consulta = $this->banco->getQuery(true)
+            ->update($this->banco->quoteName(OrganizacoesDaVisita::TABELA))
+            ->set('organizacao_id = :opcao')
+            ->where('visita_id = :visita')
+            ->where('organizacao_id IS NULL')
+            ->where('texto = :texto')
+            ->bind(':opcao', $opcaoId, ParameterType::INTEGER)
+            ->bind(':visita', $visita, ParameterType::INTEGER)
+            ->bind(':texto', $texto);
         $this->banco->setQuery($consulta)->execute();
     }
 

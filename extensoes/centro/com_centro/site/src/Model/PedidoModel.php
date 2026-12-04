@@ -8,6 +8,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\PedidoDeVisita;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ResultadoDoPedido;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\VisitaPublica;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
+use Firjan\Component\Centro\Administrator\Infra\Visitas\OrganizacoesDaVisita;
 use Firjan\Component\Centro\Site\Helper\Formato;
 use Firjan\Component\Centro\Site\Helper\Perfil;
 use Joomla\CMS\Application\CMSApplication;
@@ -111,7 +112,10 @@ final class PedidoModel extends FormModel
             'email' => $pedido->email,
             'quando' => Formato::dia($pedido->data) . ', '
                 . Formato::horario($pedido->inicio, $pedido->fim),
-            'organizacao' => $this->nomeOuTexto($pedido->organizacaoId, $pedido->organizacaoTexto),
+            'organizacao' => OrganizacoesDaVisita::juntar(implode("\n", array_merge(
+                array_map(fn (int $id): string => $this->nomeOuTexto($id, ''), $pedido->organizacoes),
+                $pedido->organizacoesTexto
+            ))),
             'sala' => $pedido->salaId === null ? '' : $this->nomeOuTexto($pedido->salaId, ''),
             'objetivo' => $this->nomeOuTexto($pedido->objetivoId, $pedido->objetivoTexto),
             'conflito' => $resultado->conflitos !== [],

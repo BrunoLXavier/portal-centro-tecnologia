@@ -56,6 +56,13 @@ h2,.h4{font-size:1.375rem;margin:2.1rem 0 .75rem}
 .leitura form .form-text,.leitura form small.form-text{display:block;margin-top:4px}
 .leitura form .invalid-feedback{margin:4px 0 12px}
 .form-control-feedback{display:block;font-size:14px;color:var(--laranja-texto-escuro)}
+/* Várias organizações (chamado 58): escolher e incluir; as escolhidas em etiquetas com × para tirar. */
+.organizacoes__incluir{display:flex;gap:6px}
+.organizacoes__incluir .form-select{flex:1;min-width:0}
+.organizacoes__escolhidas{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.organizacoes__escolhidas li{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--azul);
+  padding:3px 4px 3px 8px;font-size:14px}
+.organizacoes__escolhidas button{border:0;background:none;color:var(--azul);font-size:16px;line-height:1;padding:0 4px}
 /* Busca das listas do site (RF-53): campo e botão colados; "Limpar a busca" logo abaixo. */
 .busca{display:flex;margin:4px 0 6px}
 .busca .form-control{flex:1;min-width:0}
