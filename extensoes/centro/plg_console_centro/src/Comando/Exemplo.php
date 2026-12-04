@@ -22,6 +22,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  */
 final class Exemplo extends AbstractCommand
 {
+    use ComAcessosDeExemplo;
     use ComAchadosDeExemplo;
     use ComCoordenadoresDeExemplo;
     use ComFormulariosDeExemplo;
@@ -90,17 +91,20 @@ final class Exemplo extends AbstractCommand
         $this->garantirOpcoes(self::OPCOES_FICTICIAS);
         $this->apagarFormulariosDeExemplo();
         $this->apagarManutencoesDeExemplo();
+        $this->apagarAcessosDeExemplo();
         $apagadas = $this->apagarVisitasDeExemplo();
         $visitas = $this->criarVisitasDeExemplo() + $this->criarFormulariosDeExemplo();
         $noticias = $this->criarNoticiasDeExemplo();
         $achados = $this->criarAchadosDeExemplo();
         $coordenadores = $this->criarCoordenadoresDeExemplo();
         $manutencoes = $this->criarManutencoesDeExemplo();
+        $acessos = $this->criarAcessosDeExemplo();
         (new SymfonyStyle($input, $output))->success(
             "Conteúdo fictício apagado: {$artigos} artigo(s), {$usuarios} usuário(s) e {$apagadas} visita(s). "
             . "Listas fictícias garantidas, {$visitas} pedidos criados na semana corrente, uma atividade externa, "
             . "{$noticias} notícias publicadas, duas edições da Conecta News, {$achados} achados, "
-            . "{$coordenadores} coordenadores e {$manutencoes} pedidos de manutenção, com a conta da equipe."
+            . "{$coordenadores} coordenadores, {$manutencoes} pedidos de manutenção e {$acessos} pedidos de acesso, "
+            . "com as contas das equipes."
         );
 
         return 0;
