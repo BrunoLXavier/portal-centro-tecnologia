@@ -21,8 +21,8 @@ final class HtmlView extends BaseHtmlView
     /** @var list<object> */
     public array $pautas = [];
 
-    /** @var array{visitas: ListaDaTela, noticias: ListaDaTela} busca e limite de cada lista (RF-53) */
-    public array $listas;
+    /** Busca e limite da lista desta página (RF-53) */
+    public ListaDaTela $lista;
 
     public function display($tpl = null): void
     {
@@ -31,13 +31,19 @@ final class HtmlView extends BaseHtmlView
         if (!$modelo instanceof MeusenviosModel || $usuario === null || $usuario->guest) {
             throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
         }
+        // Minhas visitas (layout default) e Minhas notícias (layout noticias), páginas separadas (achado 82).
         $entrada = Factory::getApplication()->getInput();
-        $visitas = ListaDaTela::ler($entrada, 'visitas');
-        $noticias = ListaDaTela::ler($entrada, 'noticias');
-        $this->listas = ['visitas' => $visitas, 'noticias' => $noticias];
-        $this->visitas = $visitas->cortar($modelo->visitas((int) $usuario->id, $visitas->busca, $visitas->limite));
-        $this->pautas = $noticias->cortar($modelo->pautas((int) $usuario->id, $noticias->busca, $noticias->limite));
-        $this->getDocument()->setTitle(Text::_('COM_CENTRO_MEUS_ENVIOS_TITULO'));
+        $deNoticias = $this->getLayout() === 'noticias';
+        $this->lista = ListaDaTela::ler($entrada, $deNoticias ? 'noticias' : 'visitas');
+        $busca = $this->lista->busca;
+        $limite = $this->lista->limite;
+        if ($deNoticias) {
+            $this->pautas = $this->lista->cortar($modelo->pautas((int) $usuario->id, $busca, $limite));
+        } else {
+            $this->visitas = $this->lista->cortar($modelo->visitas((int) $usuario->id, $busca, $limite));
+        }
+        $titulo = $deNoticias ? 'COM_CENTRO_MINHAS_NOTICIAS_TITULO' : 'COM_CENTRO_MINHAS_VISITAS_TITULO';
+        $this->getDocument()->setTitle(Text::_($titulo));
         parent::display($tpl);
     }
 }
