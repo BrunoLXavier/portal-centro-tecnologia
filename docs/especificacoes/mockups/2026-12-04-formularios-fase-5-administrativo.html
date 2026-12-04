@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: fase 5 dos formulários do Microsoft Forms no site (Administrativo)</title>
+<!-- Mockup de referência, como os de 2026-12-03. No site, as fontes ficam no próprio tema. Conteúdo fictício. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500&family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500&display=swap">
+<style>
+body{margin:0;background:#e9edf2;font-family:Barlow,Arial,sans-serif;color:#0d1a2b}
+.nota{max-width:760px;margin:20px auto 6px;font-size:14px;color:#3b4a5e;line-height:1.5;padding:0 10px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px 12px;max-width:1360px;margin:0 auto;padding:18px 6px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cap{font-size:14px;color:#1c2430;max-width:300px;text-align:center;line-height:1.4}
+.ph{width:300px;min-height:620px;border:7px solid #03080f;border-radius:24px;overflow:hidden;background:#eef2f7;position:relative;padding-bottom:14px}
+.hd{background:#0a1430;color:#fff;padding:9px 12px;display:flex;align-items:center;gap:10px}
+.logo{height:24px;width:80px;border:1px dashed #8da0bd;color:#cfd9e6;font-size:9px;display:flex;align-items:center;justify-content:center;text-align:center;flex:none}
+.hd .nome{flex:1}
+.hd a{font-size:13px;color:#fff;border:1px solid #3d5bd9;padding:3px 8px}
+.bd{padding:14px 14px 0 40px}
+.bd h1{font-family:'Chakra Petch';font-weight:500;font-size:21px;margin:0 0 8px}
+.bd h3{font-family:'Chakra Petch';font-weight:500;font-size:16px;margin:14px 0 6px}
+.c{background:#fff;border:1px solid #d3dbe6;padding:9px 11px;margin-bottom:7px;font-size:14px}
+.mt{font-size:12px;color:#55657a}
+.lb{font-size:13px;font-weight:500;margin:10px 0 4px}
+.in{border:1px solid #b9c5d4;background:#fff;padding:8px 10px;font-size:14px;min-height:18px}
+.in.area{min-height:52px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.radio{display:flex;gap:8px;align-items:flex-start;border:1px solid #b9c5d4;background:#fff;padding:8px 10px;margin-bottom:6px;font-size:14px}
+.radio.on{border-color:#2b3fa6;box-shadow:inset 3px 0 0 #2b3fa6}
+.radio i{flex:none;width:14px;height:14px;border:2px solid #55657a;border-radius:50%;margin-top:2px}
+.radio.on i{border-color:#2b3fa6;background:radial-gradient(#2b3fa6 40%,#fff 45%)}
+.radio.ck i{border-radius:2px}
+.radio.ck.on i{background:#2b3fa6;box-shadow:inset 0 0 0 2px #fff}
+.radio small{display:block;font-size:12px;color:#55657a;line-height:1.35}
+.revela{border-left:3px solid #f28c28;padding-left:9px;margin:4px 0 8px}
+.aviso{font-size:12px;color:#55657a;margin-top:4px;line-height:1.4}
+.prazo{background:#fff4e6;border:1px solid #e3b27a;color:#6b3a06;padding:8px 10px;font-size:13px;line-height:1.4;margin-bottom:8px}
+.bt{display:inline-block;background:#2b3fa6;color:#fff;padding:9px 14px;font-size:14px;margin-top:10px}
+.bt.sec{background:#fff;color:#2b3fa6;border:1px solid #2b3fa6}
+.arq{border:1px dashed #8da0bd;background:#fff;padding:10px;font-size:13px;color:#3b4a5e}
+.dia{display:flex;gap:10px;align-items:baseline;border-top:1px solid #d3dbe6;padding:7px 0}
+.dia b{font-family:'Barlow Condensed';font-weight:500;font-size:15px;width:58px;flex:none}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border:1px solid #2b3fa6;color:#2b3fa6;margin-left:4px}
+.lk{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #d3dbe6;padding:10px 11px;margin-bottom:7px;font-size:14px}
+.lk small{display:block;color:#55657a;font-size:12px}
+.lk em{font-style:normal;color:#2b3fa6;font-size:13px;white-space:nowrap}
+/* painel */
+.tela{width:min(1080px,96vw);margin:10px auto 34px;border:1px solid #c9d1dc;background:#fff;font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:14px;color:#1c2430}
+.top{background:#132f53;color:#fff;padding:10px 18px}
+.lay{display:flex;min-height:380px}
+.side{width:200px;background:#1c3d66;color:#dbe4ef;padding:14px 0;font-size:13px}
+.side div{padding:8px 18px}.side .on{background:#2a5185;color:#fff;font-weight:600}
+.main{flex:1;padding:18px 22px;background:#f4f6f9;overflow:auto}
+.main h1{font-size:20px;margin:0 0 12px;font-weight:600}
+.tb{display:flex;gap:6px;margin-bottom:12px}
+.b{border:1px solid #b7c2d0;background:#fff;padding:7px 12px;border-radius:4px;font-size:13px}
+.b.pri{background:#2a5185;color:#fff;border-color:#2a5185}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d6dde6;font-size:13px}
+th{background:#eef2f7;text-align:left;padding:9px 10px;font-weight:600;border-bottom:1px solid #d6dde6}
+td{padding:9px 10px;border-bottom:1px solid #e5eaf0;vertical-align:top}
+.st{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;background:#e9edfb;color:#24358f}
+.st.ok{background:#e3f1e6;color:#2f6b3b}
+.capd{width:min(1080px,96vw);margin:0 auto;font-weight:600;font-size:15px}
+.ag{display:flex;gap:10px}.ag b{font-family:'Barlow Condensed';font-weight:500;color:#55657a;flex:none;width:40px;line-height:1.2}
+.seta{font-size:10px;color:#55657a;margin-right:5px}
+.det{border-top:1px solid #e3e8ef;margin-top:8px;padding-top:6px;display:grid;grid-template-columns:78px 1fr;gap:3px 8px;font-size:13px}
+.det span:nth-child(odd){color:#55657a}
+.dias{display:inline-block;font-size:11px;padding:1px 6px;border:1px solid #2b3fa6;color:#2b3fa6;margin-top:3px}
+
+.st.and{background:#fff4e6;color:#6b3a06}
+.st.na{background:#f6e3e3;color:#7a2323}
+.pri-u{color:#9b1c1c;font-weight:600}
+.novo td{background:#f3f6ff}
+.novo td:first-child{box-shadow:inset 3px 0 0 #2b3fa6}
+.campo{display:grid;grid-template-columns:170px 1fr;gap:6px 14px;background:#fff;border:1px solid #d6dde6;padding:14px;margin-bottom:12px}
+.campo span:nth-child(odd){color:#5b6b80}
+.mail{width:min(620px,96vw);margin:10px auto 34px;background:#fff;border:1px solid #c9d1dc;font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:14px;color:#1c2430}
+.mail .cab{background:#eef2f7;padding:10px 16px;font-size:13px;line-height:1.6;border-bottom:1px solid #d6dde6}
+.mail .corpo{padding:16px 20px;line-height:1.5}
+.mail .corpo p{margin:0 0 10px}
+.mail .grade{display:grid;grid-template-columns:140px 1fr;gap:4px 10px;margin:8px 0 14px}
+.mail .grade span:nth-child(odd){color:#5b6b80}
+.mail a.bt{color:#fff;text-decoration:none}
+.minha{font-size:13px;margin:0 0 10px}
+.minha a{color:#2b3fa6;margin-right:10px}
+.st.cor{background:#fff4e6;color:#6b3a06;border:1px solid #e3b27a}
+</style>
+</head>
+<body>
+<p class="nota">Fase 5 dos formulários do Microsoft Forms no site: Administrativo. Respostas de 04/12/2026: 1A 2A 3A 4A 5A 6A 7B 8A 9B e "Perfil: A" no lugar da 10B. As marcadas "minha decisão" você confere aqui. Entregas: 5a (base, Correios, Malote, Cadastro de produto, Armazém, Compra direta e Abertura de SC), 5b (Pagamentos e Prestação de contas) e 5c (Viagens). Conteúdo fictício.</p>
+<div class="gal">
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h1>Pedido administrativo</h1>
+<div class="prazo">Compras, pagamentos, viagens, prestação de contas, almoxarifado, Correios e malote dos projetos. O financeiro trata cada pedido no sistema da Firjan.</div>
+<h3>Solicitante</h3>
+<div class="lb">Nome *</div><div class="in">Pessoa Fictícia</div>
+<div class="lb">Unidade solicitante *</div><div class="in">Instituto de Química Verde e Biossintéticos</div>
+<div class="lb">Plataforma *</div><div class="in">ISI Química Verde</div>
+<div class="lb">Cargo *</div><div class="in">Pesquisadora</div>
+<div class="lb">E-mail *</div><div class="in">pessoa@exemplo.invalid</div>
+</div>
+</div><div class="cap">1. Respostas 2A, 3A e 4A: uma página, aberta a todos, com o Solicitante do padrão e a Plataforma do Forms (lista editável) logo abaixo da unidade.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h3>O pedido</h3>
+<div class="lb">Tipo de solicitação *</div>
+<div class="radio on"><i></i><div>Abertura de SC</div></div>
+<div class="radio"><i></i><div>Cadastro de produto</div></div>
+<div class="radio"><i></i><div>Viagens</div></div>
+<div class="radio"><i></i><div>Pagamentos</div></div>
+<div class="radio"><i></i><div>Prestação de contas</div></div>
+<div class="radio"><i></i><div>Armazém (SA/almoxarifado)</div></div>
+<div class="radio"><i></i><div>Compra direta<small>Até R$ 920</small></div></div>
+<div class="radio"><i></i><div>Correios</div></div>
+<div class="radio"><i></i><div>Malote</div></div>
+<div class="aviso">O tipo escolhido abre só as seções dele, como no Forms.</div>
+</div>
+</div><div class="cap">2. Resposta 2A: o tipo escolhe o caminho. Os nove tipos e os desvios internos (CNPJ, tipo de despesa, forma de envio) ficam fixos (5A).</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h3>Abertura de SC</h3>
+<div class="lb">Código do produto e quantidade *</div><div class="in area">000000 · 2 unidades<br>000001 · 1 unidade</div>
+<div class="aviso">Ache o código na relação do Protheus.</div>
+<div class="lb">Rubrica *</div><div class="in">Consumíveis</div>
+<div class="lb">Anexos obrigatórios *</div>
+<div class="arq">Contrato do projeto, ficha do produto, TR, justificativa técnica, declaração de atesto de saldo e riscos, justificativa de preço. Até 10 arquivos de 10 MB, em PDF, imagem ou Office.<br><b>contrato.pdf</b> · <b>tr.docx</b></div>
+<h3>Entrega e dados contábeis</h3>
+<div class="lb">Local de entrega *</div><div class="in">Endereço fictício 1</div>
+<div class="duas"><div><div class="lb">Centro de custo *</div><div class="in">CC fictício</div></div><div><div class="lb">Item contábil *</div><div class="in">0000</div></div></div>
+<div class="lb">Classe de valor *</div><div class="in">0000</div>
+<div class="lb">Observações</div><div class="in area"></div>
+</div>
+</div><div class="cap">3. Resposta 6A: sem instrução de nome de arquivo; o site renomeia ao baixar. Rubrica, centro de custo e local de entrega vêm de listas editáveis (5A). Minha decisão: "Entrega e dados contábeis" é um bloco só, repetido nos tipos que o usam.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h3>Correios</h3>
+<div class="lb">Forma de envio *</div><div class="in">SEDEX</div>
+<div class="aviso">Caixa exige nota fiscal ou declaração de conteúdo.</div>
+<div class="lb">Enviado com AR? *</div><div class="duas"><div class="radio"><i></i><div>Sim</div></div><div class="radio on"><i></i><div>Não</div></div></div>
+<div class="lb">Seguro para postagem? *</div><div class="duas"><div class="radio on"><i></i><div>Sim</div></div><div class="radio"><i></i><div>Não</div></div></div>
+<div class="revela"><div class="lb">Valor do conteúdo *</div><div class="in">R$ 100,00</div><div class="lb">Remetente *</div><div class="in">Pessoa Fictícia</div><div class="lb">Destinatário *</div><div class="in">Destinatário fictício</div><div class="lb">CEP do destinatário *</div><div class="in">00000-000</div></div>
+<div class="lb">Breve descrição do item *</div><div class="in">Amostras fictícias</div>
+</div>
+</div><div class="cap">4. Entrega 5a: Correios e Malote seguem o Forms, sem dados contábeis. "Devolução" abre o número da autorização de postagem.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h3>Pagamentos</h3>
+<div class="lb">CNPJ de pagamento *</div><div class="in">FIRJAN SENAI</div>
+<div class="lb">Tipo de documento *</div><div class="in">Serviço</div>
+<div class="lb">Número do documento ou NF *</div><div class="in">0000</div>
+<div class="lb">Forma de pagamento *</div>
+<div class="radio on"><i></i><div>Dados bancários</div></div><div class="radio"><i></i><div>Boleto</div></div>
+<div class="revela"><div class="duas"><div><div class="lb">Banco *</div><div class="in">000</div></div><div><div class="lb">Agência *</div><div class="in">0000</div></div></div><div class="lb">Conta *</div><div class="in">00000-0</div><div class="aviso">Guardados cifrados; só o financeiro e a administração veem.</div></div>
+<div class="lb">Tipo de despesa *</div><div class="in">NF com pedido de compras</div>
+</div>
+</div><div class="cap">5. Entrega 5b: os dados bancários entram cifrados (ADR 0007). Minha decisão: banco, agência e conta em três campos, no lugar do texto livre do Forms, para conferir o formato.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h3>Viagem</h3>
+<div class="c" style="font-size:13px">Dados do viajante preenchidos com os <b>Dados para viagem</b> da sua conta. <a style="color:#2b3fa6">Corrigir em Minha conta</a></div>
+<div class="duas"><div><div class="lb">Nascimento *</div><div class="in">01/01/1990</div></div><div><div class="lb">RG *</div><div class="in">•••••789</div></div></div>
+<div class="lb">CPF *</div><div class="in">•••.•••.•••-09</div>
+<div class="lb">Seguro viagem? *</div><div class="duas"><div class="radio on"><i></i><div>Sim</div></div><div class="radio"><i></i><div>Não</div></div></div>
+<div class="revela"><div class="aviso">Passaporte, validade, telefone e endereço também vêm da conta.</div></div>
+<h3>Ida</h3>
+<div class="duas"><div><div class="lb">Data *</div><div class="in">10/02/2027</div></div><div><div class="lb">Meio *</div><div class="in">Aéreo</div></div></div>
+<div class="duas"><div><div class="lb">Origem *</div><div class="in">GIG</div></div><div><div class="lb">Destino *</div><div class="in">BSB</div></div></div>
+</div>
+</div><div class="cap">6. Entrega 5c, resposta "Perfil: A": quem entrou já tem os dados do viajante preenchidos e mascarados na tela. Minha decisão: o pedido mostra só os últimos dígitos e grava a cópia cifrada; para mudar, a pessoa corrige em Minha conta.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h1>Minha conta</h1>
+<div class="aviso" style="margin-top:0">Nome, e-mail, cargo e unidade como hoje.</div>
+<h3>Dados para viagem</h3>
+<div class="aviso" style="margin-top:0">Usados nos pedidos de viagem. Guardados cifrados; no pedido, só o financeiro e a administração veem (9B).</div>
+<div class="duas"><div><div class="lb">Nascimento</div><div class="in">01/01/1990</div></div><div><div class="lb">RG</div><div class="in">00.000.000-0</div></div></div>
+<div class="lb">CPF</div><div class="in">123.456.789-09</div>
+<div class="duas"><div><div class="lb">Passaporte</div><div class="in">XX000000</div></div><div><div class="lb">Validade</div><div class="in">01/01/2030</div></div></div>
+<div class="lb">CNH</div><div class="in">00000000000</div>
+<div class="lb">Endereço</div><div class="in area">Endereço fictício</div>
+<span class="bt">Salvar</span> <span class="bt sec">Apagar meus dados para viagem</span>
+</div>
+</div><div class="cap">7. Resposta "Perfil: A": seção própria em Minha conta, numa tabela cifrada. Minha decisão: todos os campos opcionais aqui, o botão "Apagar meus dados para viagem" e, na própria tela, os dados aparecem inteiros só para a dona da conta.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h1>Meus pedidos administrativos</h1>
+<div class="c"><b>Administrativo nº 41 · Abertura de SC</b><div class="mt">Consumíveis · enviado hoje</div><span class="st">recebido</span></div>
+<div class="c"><b>Administrativo nº 38 · Pagamentos</b><div class="mt">NF 0000 · 02/12</div><span class="st cor">aguardando correção</span><div class="aviso">Falta: NF atestada e assinada.</div><span class="bt sec" style="margin-top:6px">Enviar o que falta</span></div>
+<div class="c"><b>Administrativo nº 35 · Correios</b><div class="mt">SEDEX · 28/11</div><span class="st ok">concluído</span></div>
+</div>
+</div><div class="cap">8. Respostas 3A e 7B: o item "Meus pedidos administrativos" em Minha área (achado 92). "Aguardando correção" mostra o que falta e "Enviar o que falta", que acrescenta anexos e um comentário ao mesmo pedido.</div></div>
+
+</div>
+
+<p class="capd">9. Painel, Centro › Administrativo, visto pelo grupo Financeiro (respostas 7B e 9B)</p>
+<div class="tela">
+<div class="top"><b>Painel do Centro de Tecnologia</b></div>
+<div class="lay"><div class="side"><div class="on">Administrativo</div></div>
+<div class="main"><h1>Pedidos administrativos</h1>
+<div class="tb"><span class="b">Estado: abertos</span><span class="b">Tipo: todos</span><span class="b">Plataforma: todas</span><span class="b">Buscar</span></div>
+<table><tr><th>Nº</th><th>Enviado</th><th>Tipo</th><th>Solicitante</th><th>Plataforma</th><th>Estado</th></tr>
+<tr class="novo"><td>41</td><td>hoje 10:05</td><td>Abertura de SC</td><td>Pessoa Fictícia</td><td>ISI Química Verde</td><td><span class="st">recebido</span></td></tr>
+<tr><td>38</td><td>02/12</td><td>Pagamentos</td><td>Outra Pessoa</td><td>GPD</td><td><span class="st cor">aguardando correção</span></td></tr>
+</table>
+<p style="font-size:12px;color:#5b6b80">"Abertos" junta recebido, em andamento e aguardando correção. Pedido corrigido volta em destaque, como novo.</p>
+</div></div></div>
+
+<p class="capd">10. Painel, pedido aberto (respostas 6A, 7B e 9B)</p>
+<div class="tela">
+<div class="top"><b>Painel do Centro de Tecnologia</b></div>
+<div class="lay"><div class="side"><div class="on">Administrativo</div></div>
+<div class="main"><h1>Pedido administrativo nº 38: Pagamentos</h1>
+<div class="campo"><span>Solicitante</span><span>Outra Pessoa, GPD, Analista · outra@exemplo.invalid</span><span>CNPJ</span><span>FIRJAN SENAI</span><span>Documento</span><span>Serviço, NF 0000</span><span>Forma</span><span>Dados bancários: banco 000, agência 0000, conta 00000-0</span><span>Anexos</span><span><a>Adm-38-NF-1.pdf</a> · <a>Adm-38-boleto-1.pdf</a></span></div>
+<div class="lb">Estado</div>
+<div class="tb"><span class="b">Recebido</span><span class="b">Em andamento</span><span class="b pri">Aguardando correção</span><span class="b">Concluído</span><span class="b">Não atendido</span></div>
+<div class="lb">O que falta, que quem pediu vai ler *</div><div class="in area" style="max-width:520px">NF atestada e assinada.</div>
+<div class="tb" style="margin-top:12px"><span class="b pri">Salvar</span></div>
+<p style="font-size:12px;color:#5b6b80">Resposta 6A: os anexos baixam com o nome no padrão "Adm-nº-campo-ordem". Resposta 9B: Financeiro e Administração veem os dados bancários e mudam o estado.</p>
+</div></div></div>
+
+<p class="capd">11. Painel, Centro › Opções › Avisos por e-mail (resposta 8A)</p>
+<div class="tela">
+<div class="top"><b>Painel do Centro de Tecnologia</b></div>
+<div class="lay"><div class="side"><div class="on">Opções</div></div>
+<div class="main"><h1>Opções: avisos por e-mail</h1>
+<div class="lb">E-mail do financeiro (geral)</div><div class="in" style="max-width:420px">financeiro@exemplo.invalid</div>
+<div class="lb">Abertura de SC, Cadastro de produto, Armazém, Compra direta</div><div class="in" style="max-width:420px;color:#8796aa">vazio: usa o geral</div>
+<div class="lb">Pagamentos e Prestação de contas</div><div class="in" style="max-width:420px;color:#8796aa">vazio: usa o geral</div>
+<div class="lb">Viagens</div><div class="in" style="max-width:420px;color:#8796aa">vazio: usa o geral</div>
+<div class="lb">Correios e Malote</div><div class="in" style="max-width:420px">protocolo@exemplo.invalid</div>
+<div class="lb">Pedidos administrativos › Apagar dados sensíveis depois de (dias)</div><div class="in" style="max-width:420px;color:#8796aa">vazio: nunca apaga</div>
+<p style="font-size:12px;color:#5b6b80;margin-top:12px">Minha decisão: um endereço por tipo seriam nove campos; agrupei os tipos que vão para a mesma equipe no Forms de hoje (compras, pagamentos, viagens, protocolo). O prazo de exclusão segue o do acesso (ADR 0007).</p>
+</div></div></div>
+
+<p class="capd">12. E-mail de aviso ao financeiro (resposta 8A)</p>
+<div class="mail">
+<div class="cab">De: Site do Centro de Tecnologia<br>Para: financeiro@exemplo.invalid<br>Assunto: <b>Pedido administrativo nº 41: Abertura de SC, ISI Química Verde</b></div>
+<div class="corpo">
+<p>Chegou um pedido administrativo pelo site.</p>
+<div class="grade"><span>Tipo</span><span>Abertura de SC</span><span>Plataforma</span><span>ISI Química Verde</span><span>Unidade</span><span>Instituto de Química Verde e Biossintéticos</span><span>Enviado</span><span>04/12/2026, 10:05</span></div>
+<a class="bt">Abrir o pedido no painel</a>
+<p style="font-size:12px;color:#5b6b80;margin-top:14px">Sem nome, sem dados sensíveis e sem anexos (resposta 8A); tudo fica no painel. Pedido corrigido em "Enviar o que falta" manda outro aviso, com "corrigido" no assunto.</p>
+</div></div>
+
+</body>
+</html>
