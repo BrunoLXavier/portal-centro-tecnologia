@@ -7,10 +7,10 @@ namespace Firjan\Component\Centro\Administrator\Dominio\Visitas;
 use DateTimeImmutable;
 use InvalidArgumentException;
 
-/** RN-13: horários de 30 em 30 minutos, dentro do funcionamento e dos dias com visitas (opções do site, RF-02). */
+/** RN-13: horários no intervalo das opções do site (padrão 30 minutos), dentro do funcionamento e dos dias com visitas (RF-02). */
 final readonly class GradeDeHorarios
 {
-    private const PASSO_MIN = 30;
+    public const PASSO_PADRAO = 30;
 
     private int $abertura;
     private int $fechamento;
@@ -18,9 +18,17 @@ final readonly class GradeDeHorarios
     /**
      * @param string $abertura e $fechamento no formato HH:MM
      * @param list<int> $dias da semana pela ISO 8601: 1 = segunda, 7 = domingo
+     * @param int $passo minutos entre um horário e o seguinte
      */
-    public function __construct(string $abertura, string $fechamento, private array $dias)
-    {
+    public function __construct(
+        string $abertura,
+        string $fechamento,
+        private array $dias,
+        private int $passo = self::PASSO_PADRAO
+    ) {
+        if ($passo <= 0) {
+            throw new InvalidArgumentException('O intervalo dos horários precisa ser positivo.');
+        }
         $this->abertura = self::minutos($abertura);
         $this->fechamento = self::minutos($fechamento);
         if ($this->fechamento <= $this->abertura) {
@@ -32,8 +40,8 @@ final readonly class GradeDeHorarios
     public function opcoes(): array
     {
         $opcoes = [];
-        $inicio = intdiv($this->abertura + self::PASSO_MIN - 1, self::PASSO_MIN) * self::PASSO_MIN;
-        for ($minuto = $inicio; $minuto <= $this->fechamento; $minuto += self::PASSO_MIN) {
+        $inicio = intdiv($this->abertura + $this->passo - 1, $this->passo) * $this->passo;
+        for ($minuto = $inicio; $minuto <= $this->fechamento; $minuto += $this->passo) {
             $opcoes[] = sprintf('%02d:%02d', intdiv($minuto, 60), $minuto % 60);
         }
 
@@ -58,7 +66,7 @@ final readonly class GradeDeHorarios
         $minuto = self::minutos($instante->format('H:i'));
 
         return $instante->format('s') === '00'
-            && $minuto % self::PASSO_MIN === 0
+            && $minuto % $this->passo === 0
             && $minuto >= $this->abertura
             && $minuto <= $this->fechamento;
     }

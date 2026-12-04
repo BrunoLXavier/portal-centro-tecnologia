@@ -27,7 +27,13 @@ trait ConfigurarListas
             ['Sala GRT', null],
             ['Inovateca', null],
         ],
-        'UnidadesSolicitantes' => [['Firjan Parque Tecnológico', null], ['Firjan Sede', null]],
+        // As unidades do prédio, nos nomes que o Bruno passou (chamado 23).
+        'UnidadesSolicitantes' => [
+            ['Instituto de Química Verde e Biossintéticos', null],
+            ['Instituto de Fibras e Integridade de Materiais', null],
+            ['Instituto de Sistemas Virtuais de Produção', null],
+            ['Centro de Inovação em Saúde Ocupacional', null],
+        ],
         'ObjetivosVisita' => [
             ['Visitar e conhecer a infraestrutura e as competências', null],
             ['Reunião de projeto', null],

@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Site\Helper\Noticia;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
@@ -44,7 +45,19 @@ $destino = 'index.php?option=com_content&a_id=' . (int) $this->item->id
         method="post" name="adminForm" id="adminForm" class="form-validate" enctype="multipart/form-data">
         <?php echo $this->form->renderField('title'); ?>
         <?php echo $this->form->renderField('articletext'); ?>
-        <?php echo $this->form->renderField('catid'); ?>
+        <?php // Lista simples das categorias de Notícias, sem o seletor com busca do Joomla (chamados 24 e 25). ?>
+        <div class="control-group">
+            <label class="form-label" for="jform_catid"><?php echo Text::_('TPL_CENTRO_PAUTA_CATEGORIA'); ?> *</label>
+            <select class="form-select required" id="jform_catid" name="jform[catid]" required>
+                <option value=""><?php echo Text::_('TPL_CENTRO_SELECIONE'); ?></option>
+                <?php foreach (Noticia::categoriasDaPauta() as $categoria) : ?>
+                    <?php $marcada = (int) $categoria->id === (int) $this->form->getValue('catid'); ?>
+                    <?php $nome = str_repeat('– ', max(0, (int) $categoria->level - 2)) . $categoria->title; ?>
+                    <option value="<?php echo (int) $categoria->id; ?>"<?php echo $marcada ? ' selected' : ''; ?>>
+                        <?php echo $this->escape($nome); ?></option>
+                <?php endforeach; ?>
+            </select>
+        </div>
         <?php echo $this->form->renderField('edicao-conecta', 'com_fields'); ?>
         <div class="control-group">
             <label class="form-label" for="jform_foto"><?php echo Text::_('TPL_CENTRO_PAUTA_FOTO'); ?></label>

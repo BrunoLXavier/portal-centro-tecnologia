@@ -20,7 +20,7 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | RN-10 | Estados: solicitada → aprovada → realizada; solicitada → recusada; aprovada → cancelada. Nenhuma outra transição. | 6.1 |
 | RN-11 | Recusar ou cancelar exige um motivo da lista de motivos. | 6.1 |
 | RN-12 | Visita aprovada passa sozinha a realizada depois da hora de fim. | 6.1 |
-| RN-13 | Início e fim em intervalos de 30 minutos, dentro do horário de funcionamento e dos dias com visitas; o fim vem depois do início. | 6.1, 7.8 (22) |
+| RN-13 | Início e fim no intervalo das opções do site (15, 30 ou 60 minutos; padrão 30, chamado 19), dentro do horário de funcionamento e dos dias com visitas; o fim vem depois do início. | 6.1, 7.8 (22) |
 | RN-14 | Há conflito quando dois registros solicitados ou aprovados usam a mesma sala com horários que se sobrepõem. | 6.1 |
 | RN-15 | No pedido pelo site, o aviso de conflito considera só visitas aprovadas, e a pessoa pode enviar mesmo assim. | 6.1, 12 |
 | RN-16 | No registro pela administração, o aviso considera solicitadas e aprovadas, e a pessoa pode salvar mesmo assim. A lista destaca cada linha em conflito. | 6.1, 12 |

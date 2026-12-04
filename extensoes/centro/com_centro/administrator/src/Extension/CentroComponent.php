@@ -96,7 +96,8 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
         return new GradeDeHorarios(
             (string) $opcoes->get('abertura', '08:00'),
             (string) $opcoes->get('fechamento', '18:00'),
-            array_values(array_map('intval', is_array($dias) ? $dias : explode(',', (string) $dias)))
+            array_values(array_map('intval', is_array($dias) ? $dias : explode(',', (string) $dias))),
+            max(5, (int) $opcoes->get('intervalo_minutos', GradeDeHorarios::PASSO_PADRAO))
         );
     }
 
