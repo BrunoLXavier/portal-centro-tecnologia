@@ -19,6 +19,8 @@ trait ConfigurarMenus
     /** @var list<array{string, string, string, int}> título, apelido, link e nível de acesso */
     private static array $itensDeMenu = [
         ['Pedir visita', 'pedir-visita', 'index.php?option=com_centro&view=pedido', self::ACESSO_PUBLICO],
+        // RN-25: o evento tem página própria.
+        ['Pedir evento', 'pedir-evento', 'index.php?option=com_centro&view=evento', self::ACESSO_PUBLICO],
         // Só quem entrou vê as próprias visitas e notícias (RF-50).
         ['Minhas visitas', 'minhas-visitas', 'index.php?option=com_centro&view=meusenvios', self::ACESSO_REGISTRADOS],
         [

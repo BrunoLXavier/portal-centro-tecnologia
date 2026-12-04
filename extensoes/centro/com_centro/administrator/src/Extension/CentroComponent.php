@@ -11,12 +11,14 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\EnviarNoticia;
 use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\RepositorioDeNoticiasEnviadas;
 use Firjan\Component\Centro\Administrator\Aplicacao\Predio\ConsultarQuemEstaNoPredio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Predio\RepositorioDoPredio;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\AnexosDoPedido;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ConsultarAgendaPublica;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ConsultarSalasOcupadas;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\LimitadorDeEnvios;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\MarcarRealizadas;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\MudarEstadoDeVisitas;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\OpcoesDoPedido;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\PedirEvento;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\PedirVisita;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RegistrarVisita;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RegistroDeEnvios;
@@ -27,6 +29,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Visitas\DetectorDeConflito;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\GradeDeHorarios;
 use Firjan\Component\Centro\Administrator\Infra\Listas\DetalhesDaAlimentacao;
 use Firjan\Component\Centro\Administrator\Infra\Noticias\EdicoesDaConecta;
+use Firjan\Component\Centro\Administrator\Infra\Visitas\AnexosEmDisco;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Component\Router\RouterServiceInterface;
 use Joomla\CMS\Component\Router\RouterServiceTrait;
@@ -169,6 +172,23 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
             $this->relogio,
             $this->opcoesDoPedido()
         );
+    }
+
+    /** RN-27, RN-49: como o pedido de visita, mais o depósito dos documentos fora da pasta pública. */
+    public function pedirEvento(): PedirEvento
+    {
+        return new PedirEvento(
+            $this->repositorioDeVisitas,
+            $this->limitadorDeEnvios(),
+            $this->relogio,
+            $this->opcoesDoPedido(),
+            $this->anexosDoPedido()
+        );
+    }
+
+    public function anexosDoPedido(): AnexosDoPedido
+    {
+        return new AnexosEmDisco(Factory::getContainer()->get(DatabaseInterface::class));
     }
 
     /** Grade e alimentações que pedem dados contábeis, lidas a cada uso (RF-02, RN-28). */

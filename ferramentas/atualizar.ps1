@@ -43,7 +43,7 @@ foreach ($pacote in $pacotes) {
 }
 
 # As capturas dos achados ficam num volume fora da raiz do site, que nasce do root (RN-ACH-12).
-Invoke-Passo 'Preparar a pasta das capturas' { docker compose exec -T joomla chown www-data:www-data /var/www/achados-capturas }
+Invoke-Passo 'Preparar as pastas das capturas e dos documentos' { docker compose exec -T joomla chown www-data:www-data /var/www/achados-capturas /var/www/centro-documentos }
 
 if ($pacotes.Name -contains 'pkg_centro.zip') {
     Invoke-Passo 'Configurar o site' { docker compose exec -T -u www-data joomla php cli/joomla.php centro:configurar }

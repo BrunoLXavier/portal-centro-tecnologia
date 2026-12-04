@@ -4,13 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 
-use DateTimeZone;
-use Firjan\Component\Centro\Administrator\Dominio\Visitas\DetectorDeConflito;
-use Firjan\Component\Centro\Administrator\Dominio\Visitas\EscopoDoConflito;
-use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
-use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\OrigemVisita;
-use Firjan\Component\Centro\Administrator\Dominio\Visitas\Visita;
 
 /**
  * Tela 4: qualquer pessoa pede uma visita pelo site. O aviso de conflito considera só visitas aprovadas,
@@ -21,18 +15,17 @@ final class PedirVisita
 {
     private const TAMANHO_MAXIMO = 150;
     private const PROCEDENCIAS = ['nacional', 'internacional'];
-    private const INICIATIVAS = ['interna', 'cliente'];
 
-    private readonly DetectorDeConflito $detector;
+    private readonly PassosDoEnvio $passos;
     private readonly ConferenciasDoPedido $conferencias;
 
     public function __construct(
         private readonly RepositorioDeVisitas $repositorio,
-        private readonly LimitadorDeEnvios $limitador,
+        LimitadorDeEnvios $limitador,
         private readonly Relogio $relogio,
-        private readonly OpcoesDoPedido $opcoes,
+        OpcoesDoPedido $opcoes,
     ) {
-        $this->detector = new DetectorDeConflito();
+        $this->passos = new PassosDoEnvio($repositorio, $limitador);
         $this->conferencias = new ConferenciasDoPedido($opcoes);
     }
 
@@ -42,13 +35,10 @@ final class PedirVisita
         bool $enviarMesmoComConflito,
         string $chaveDoEnvio
     ): ResultadoDoPedido {
-        // O robô recebe a mesma confirmação de quem enviou, para não aprender a desviar (RN-23).
-        if ($pedido->caiuNaArmadilha) {
-            return ResultadoDoPedido::enviado(null, []);
-        }
         $agora = $this->relogio->agora();
-        if ($conta === null && !$this->limitador->permite($chaveDoEnvio, $agora)) {
-            return ResultadoDoPedido::bloqueado();
+        $barrado = $this->passos->barrar($pedido->caiuNaArmadilha, $conta, $chaveDoEnvio, $agora);
+        if ($barrado !== null) {
+            return $barrado;
         }
         $erros = [];
         $intervalo = $this->conferencias->periodo($pedido->inicioEm, $pedido->fimEm, $agora, $erros);
@@ -56,43 +46,16 @@ final class PedirVisita
         if ($erros !== [] || $intervalo === null) {
             return ResultadoDoPedido::invalido($erros);
         }
-        $conflitos = $this->conflitosComAprovadas($intervalo, $pedido->salaId);
-        // Chamado 22: sala ocupada por visita aprovada só o gerente pede; a administração decide.
-        if ($conflitos !== [] && $conta?->ehGerente !== true) {
-            return ResultadoDoPedido::invalido(['sala_id' => 'Esta sala está ocupada nesse horário. '
-                . 'Escolha outra sala ou outro horário.']);
+        $conflitos = $this->passos->conflitosComAprovadas($intervalo, $pedido->salaId);
+        $parado = $this->passos->pararPelaSala($conflitos, $conta, $enviarMesmoComConflito);
+        if ($parado !== null) {
+            return $parado;
         }
-        if ($conflitos !== [] && !$enviarMesmoComConflito) {
-            return ResultadoDoPedido::conflito($conflitos);
-        }
-        // RN-48: o registro guarda o instante da ciência, em UTC como os outros instantes do registro.
-        $cienteEm = $agora->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i:s');
-        $id = $this->repositorio->registrar($pedido->paraDados($pedido->tipoId, $conta, $cienteEm), OrigemVisita::Site);
-        if ($conta === null) {
-            $this->limitador->registrar($chaveDoEnvio, $agora);
-        }
+        $dados = $pedido->paraDados($pedido->tipoId, $conta, $this->passos->cienteEm($agora));
+        $id = $this->repositorio->registrar($dados, OrigemVisita::Site);
+        $this->passos->registrarEnvio($conta, $chaveDoEnvio, $agora);
 
         return ResultadoDoPedido::enviado($id, $conflitos);
-    }
-
-    /** @return list<VisitaPublica> */
-    private function conflitosComAprovadas(Intervalo $intervalo, ?int $salaId): array
-    {
-        $alvo = new Visita(null, $intervalo, $salaId, EstadoVisita::Solicitada);
-        $conflitos = $this->detector->conflitos(
-            $alvo,
-            $this->repositorio->sobrepostas($intervalo),
-            EscopoDoConflito::SoAprovadas
-        );
-        if ($conflitos === []) {
-            return [];
-        }
-        $ids = array_map(static fn (Visita $visita): int => (int) $visita->id, $conflitos);
-
-        return array_values(array_map(
-            static fn (VisitaPublica $visita): VisitaPublica => $visita->comConflito(),
-            $this->repositorio->publicas($ids)
-        ));
     }
 
     /** @param array<string, string> $erros */
@@ -110,7 +73,7 @@ final class PedirVisita
     }
 
     /**
-     * RN-26: origem e iniciativa são escolhas fixas; "Qual projeto?" só com Sim.
+     * RN-26: origem é escolha fixa; área de interesse, da lista.
      *
      * @param array<string, string> $erros
      */
@@ -122,12 +85,7 @@ final class PedirVisita
         if ($pedido->areaInteresseId === null) {
             $erros['area_interesse_id'] = 'Escolha a área de interesse.';
         }
-        if ($pedido->deProjeto === true && ($pedido->projeto === '' || mb_strlen($pedido->projeto) > 255)) {
-            $erros['projeto'] = 'Diga qual projeto, com até 255 caracteres.';
-        }
-        if (!in_array($pedido->iniciativa, self::INICIATIVAS, true)) {
-            $erros['iniciativa'] = 'Escolha de quem foi a iniciativa.';
-        }
+        $this->conferencias->projetoEIniciativa($pedido->deProjeto, $pedido->projeto, $pedido->iniciativa, $erros);
     }
 
     /**

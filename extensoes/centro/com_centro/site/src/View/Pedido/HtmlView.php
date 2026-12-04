@@ -23,9 +23,13 @@ use Joomla\Database\DatabaseInterface;
 
 \defined('_JEXEC') or die;
 
-/** Tela 4 (layout default) e tela 5 (layout enviado). */
-final class HtmlView extends BaseHtmlView
+/** Tela 4 (layout default) e tela 5 (layout enviado); a página do evento herda os blocos comuns. */
+class HtmlView extends BaseHtmlView
 {
+    protected const VIEW = 'pedido';
+    protected const TITULO = 'COM_CENTRO_PEDIDO_TITULO';
+    protected const ESTADO_ENVIADO = PedidoModel::ESTADO_ENVIADO;
+
     public Form $form;
 
     /** @var array<string, string> mensagem por nome de campo */
@@ -91,12 +95,12 @@ final class HtmlView extends BaseHtmlView
             $this->getDocument()->setTitle(Text::_('COM_CENTRO_ENVIADO_TITULO'));
         } else {
             $this->prepararFormulario();
-            $this->getDocument()->setTitle(Text::_('COM_CENTRO_PEDIDO_TITULO'));
+            $this->getDocument()->setTitle(Text::_(static::TITULO));
         }
         parent::display($tpl);
     }
 
-    private function prepararFormulario(): void
+    protected function prepararFormulario(): void
     {
         $modelo = $this->getModel();
         if (!$modelo instanceof PedidoModel) {
@@ -132,7 +136,7 @@ final class HtmlView extends BaseHtmlView
         $this->tela = new TelaDoPedido($this->form, $this->erros);
     }
 
-    /** RN-48: o prazo das opções e, quando o formulário volta com início, a distância até ele, no relógio de parede. */
+    /** RN-48: o prazo das opções e, quando o formulário volta com início, os dias até ele (relógio de parede). */
     private function prepararPrazo(): void
     {
         $this->prazoDias = max(1, (int) ComponentHelper::getParams('com_centro')->get('prazo_complexo_dias', 40));
@@ -152,10 +156,10 @@ final class HtmlView extends BaseHtmlView
         if (!$aplicacao instanceof CMSApplication) {
             return;
         }
-        $resumo = $aplicacao->getUserState(PedidoModel::ESTADO_ENVIADO);
-        $aplicacao->setUserState(PedidoModel::ESTADO_ENVIADO, null);
+        $resumo = $aplicacao->getUserState(static::ESTADO_ENVIADO);
+        $aplicacao->setUserState(static::ESTADO_ENVIADO, null);
         if (!is_array($resumo) || $resumo === []) {
-            $aplicacao->redirect(Route::_('index.php?option=com_centro&view=pedido', false));
+            $aplicacao->redirect(Route::_('index.php?option=com_centro&view=' . static::VIEW, false));
         }
         /** @var array<string, string|bool> $resumo */
         $this->resumo = $resumo;
