@@ -230,12 +230,12 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 - `ConsultarAgendaPublica::executar(): AgendaPublica` com o cartão, os dias da janela e, por visita, `realizada: bool` e `conflito: ?string` só entre aprovadas (RN-17); devolve só `VisitaPublica`.
 - `MarcarRealizadas::executar(DateTimeImmutable $agora): int`, chamada pela tarefa agendada a cada 15 minutos (RN-12). A consulta pública também trata aprovada com fim no passado como realizada, para não depender do horário da tarefa.
 
-- [ ] **Passo 1:** domínio e casos de uso.
-- [ ] **Passo 2:** view `agenda` do `com_centro`, que é o item de menu da página inicial: cartão "Agora / A seguir" e agenda da semana, com o HTML do mockup (`Agora` em laranja-escuro, `A seguir` em azul, realizadas esmaecidas, conflito em texto laranja-escuro). Estilo final vem do tema (tarefa 7).
-- [ ] **Passo 3:** tarefa agendada criada pelo `centro:configurar`, com o agendador preguiçoso ligado.
-- [ ] **Passo 4:** `composer verificar`, `atualizar.ps1`.
+- [x] **Passo 1:** domínio e casos de uso.
+- [x] **Passo 2:** view `agenda` do `com_centro`, que é o item de menu da página inicial: cartão "Agora / A seguir" e agenda da semana, com o HTML do mockup (`Agora` em laranja-escuro, `A seguir` em azul, realizadas esmaecidas, conflito em texto laranja-escuro). Estilo final vem do tema (tarefa 7).
+- [x] **Passo 3:** tarefa agendada criada pelo `centro:configurar`, com o agendador preguiçoso ligado.
+- [x] **Passo 4:** `composer verificar`, `atualizar.ps1`.
 - [ ] **Passo 5: verificação do Bruno** (critério 5). Aprovar uma visita: aparece; recusar outra: some, e o aviso de conflito com ela também. Mudar a hora de uma aprovada para terminar no passado: aparece esmaecida e, em até 15 minutos, consta como realizada no painel.
-- [ ] **Passo 6:** commit e PR.
+- [x] **Passo 6:** commit e PR. Os testes abaixo já estão escritos e passando no PC do Bruno, fora do Git até a verificação dele.
 
 **Testes (depois do ok):**
 - `RN-19: às 14:30, visita das 14:00 às 15:00 é agora e a das 16:00 é a seguir`; `RN-19: dia sem visitas mostra a primeira da próxima data`.

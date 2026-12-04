@@ -23,6 +23,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 final class Configurar extends AbstractCommand
 {
     use ComModelosDoJoomla;
+    use ConfigurarAgenda;
     use ConfigurarListas;
     use ConfigurarMenus;
 
@@ -73,6 +74,8 @@ final class Configurar extends AbstractCommand
         $this->preencherOpcoesDoSite();
         $this->configurarListas();
         $this->criarMenus();
+        $this->definirAgendaComoInicial();
+        $this->criarTarefaDasRealizadas();
         (new SymfonyStyle($input, $output))->success('Site configurado.');
 
         return 0;

@@ -1,0 +1,42 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Firjan\Component\Centro\Administrator\Dominio\Visitas;
+
+use DateTimeImmutable;
+
+/**
+ * RN-19: o cartão da página inicial mostra a visita em andamento e a próxima a começar,
+ * hoje ou, sem mais visitas no dia, na próxima data com visita.
+ */
+final readonly class AgoraASeguir
+{
+    private function __construct(public ?Visita $agora, public ?Visita $aSeguir)
+    {
+    }
+
+    /** @param list<Visita> $publicas as que já podem aparecer no site; as outras são ignoradas */
+    public static function calcular(array $publicas, DateTimeImmutable $agora): self
+    {
+        $emAndamento = null;
+        $proxima = null;
+        foreach ($publicas as $visita) {
+            if (!$visita->estado()->ehPublico()) {
+                continue;
+            }
+            if ($visita->intervalo->contem($agora)) {
+                $emAndamento = self::aPrimeira($emAndamento, $visita);
+            } elseif ($visita->intervalo->inicio > $agora) {
+                $proxima = self::aPrimeira($proxima, $visita);
+            }
+        }
+
+        return new self($emAndamento, $proxima);
+    }
+
+    private static function aPrimeira(?Visita $atual, Visita $candidata): Visita
+    {
+        return $atual === null || $candidata->intervalo->inicio < $atual->intervalo->inicio ? $candidata : $atual;
+    }
+}

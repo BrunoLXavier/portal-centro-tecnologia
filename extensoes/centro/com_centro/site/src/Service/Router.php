@@ -19,6 +19,7 @@ final class Router extends RouterView
 {
     public function __construct(SiteApplication $app, AbstractMenu $menu)
     {
+        $this->registerView(new RouterViewConfiguration('agenda'));
         $this->registerView(new RouterViewConfiguration('pedido'));
         $this->registerView(new RouterViewConfiguration('meusenvios'));
         parent::__construct($app, $menu);

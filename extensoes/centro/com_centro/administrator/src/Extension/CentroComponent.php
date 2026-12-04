@@ -7,7 +7,9 @@ namespace Firjan\Component\Centro\Administrator\Extension;
 use Firjan\Component\Centro\Administrator\Aplicacao\Listas\ManterOpcao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Listas\RepositorioDeOpcoes;
 use Firjan\Component\Centro\Administrator\Aplicacao\Listas\ResolverSugestao;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ConsultarAgendaPublica;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\LimitadorDeEnvios;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\MarcarRealizadas;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\MudarEstadoDeVisitas;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\OpcoesDoPedido;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\PedirVisita;
@@ -127,5 +129,23 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
     public function mudarEstadoDeVisitas(): MudarEstadoDeVisitas
     {
         return new MudarEstadoDeVisitas($this->repositorioDeVisitas);
+    }
+
+    /** Dia e hora em que a semana seguinte entra na agenda, lidos a cada uso (tela 22, RN-20). */
+    public function consultarAgendaPublica(): ConsultarAgendaPublica
+    {
+        $opcoes = ComponentHelper::getParams('com_centro');
+
+        return new ConsultarAgendaPublica(
+            $this->repositorioDeVisitas,
+            $this->relogio,
+            (int) $opcoes->get('semana_seguinte_dia', 5),
+            (string) $opcoes->get('semana_seguinte_hora', '12:00')
+        );
+    }
+
+    public function marcarRealizadas(): MarcarRealizadas
+    {
+        return new MarcarRealizadas($this->repositorioDeVisitas);
     }
 }

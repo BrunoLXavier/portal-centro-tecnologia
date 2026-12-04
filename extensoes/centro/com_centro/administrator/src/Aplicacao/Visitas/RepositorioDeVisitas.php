@@ -25,9 +25,18 @@ interface RepositorioDeVisitas
      * As visitas na forma que telas públicas podem mostrar (RN-18), sem conflito marcado.
      *
      * @param list<int> $ids
-     * @return list<VisitaPublica>
+     * @return array<int, VisitaPublica> por ID, em ordem de data e início
      */
     public function publicas(array $ids): array;
+
+    /** @return list<Visita> as aprovadas e realizadas entre as datas, inclusive, em ordem de data e início */
+    public function publicasEntre(DateTimeImmutable $primeiroDia, DateTimeImmutable $ultimoDia): array;
+
+    /** A primeira aprovada que começa depois do instante local (RN-19). */
+    public function proximaAprovadaDepois(DateTimeImmutable $instante): ?Visita;
+
+    /** @return list<Visita> as aprovadas cujo fim, no horário local, já chegou (RN-12) */
+    public function aprovadasTerminadasAte(DateTimeImmutable $instante): array;
 
     /** Grava o estado e o motivo da visita. */
     public function gravarEstado(Visita $visita): void;
