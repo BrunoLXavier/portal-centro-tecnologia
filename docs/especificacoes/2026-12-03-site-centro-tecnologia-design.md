@@ -297,7 +297,7 @@ A escala TRL é inspiração. Ela não aparece como régua, rótulo ou contador 
 - **Demais visitas no mesmo dia** (no mesmo navegador): a página abre com o palco já no estado de fachada, sem animar, e mais curto, de modo que o cartão "Agora / A seguir" já apareça no fim da primeira tela. O controle é feito pela data da última visita, guardada no próprio navegador. Se o navegador não permitir guardar, a página se comporta como visita seguinte, ou seja, sem a animação.
 - **Fibra (inspirada nos TRL 1 a 3):** fios curtos, tracejados e levemente tortos, que se alinham.
 - **Trama (TRL 4 a 6):** os fios ficam contínuos e se entrelaçam por cima e por baixo, e a trama se fecha.
-- **Fachada (TRL 7 a 9):** os fios clareiam para branco como aletas, com borda colorida acesa. Os losangos crescem à proporção da fachada (altura cerca de 1,4 vez a largura), e surgem dois painéis em losango, um azul (SENAI) e um laranja (SESI).
+- **Fachada (TRL 7 a 9):** os fios clareiam para branco como aletas, com borda colorida acesa. Os losangos crescem à proporção da fachada (altura cerca de 1,4 vez a largura), e surgem dois painéis em losango, em dois azuis, como na fachada real do prédio (achado 80). O texto do palco fica fixo enquanto a trama anima e sai junto com o fim do palco.
 - **Cores dos fios:** três azuis do SENAI para cada fio laranja do SESI, nas duas direções da trama.
 - **Texto do palco:** editável nas opções do tema, como o nome na barra (chamado 63); o logo das opções do tema acima do título, dentro da placa escura (chamado 27); "Centro de Tecnologia", com a linha "Firjan SENAI SESI, Parque Tecnológico da UFRJ" e o convite "Role para tecer".
 - **Fundo:** azul-noite profundo, clareando levemente na fase de fachada.

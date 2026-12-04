@@ -8,6 +8,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Conta;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
+use Firjan\Component\Centro\Administrator\Infra\Listas\DetalhesDaSala;
 use Firjan\Component\Centro\Site\Helper\Unidades;
 use Firjan\Component\Centro\Site\Model\PedidoModel;
 use Joomla\CMS\Application\CMSApplication;
@@ -17,6 +18,7 @@ use Joomla\CMS\Form\Form;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Router\Route;
+use Joomla\Database\DatabaseInterface;
 
 \defined('_JEXEC') or die;
 
@@ -53,6 +55,9 @@ final class HtmlView extends BaseHtmlView
 
     /** @var list<Opcao> salas ativas, todas à vista (chamado 22) */
     public array $salas = [];
+
+    /** @var array<int, array{area: ?int, lugares: ?int, endereco: string}> ficha de cada sala (RN-47) */
+    public array $detalhesDasSalas = [];
 
     /** Gerente pode escolher sala ocupada (chamado 22). */
     public bool $ehGerente = false;
@@ -91,6 +96,7 @@ final class HtmlView extends BaseHtmlView
         $this->organizacoes = $opcoes->ativas(Lista::OrganizacoesVisitantes);
         $this->unidades = Unidades::paraEscolha();
         $this->salas = $opcoes->ativas(Lista::Salas);
+        $this->detalhesDasSalas = (new DetalhesDaSala(Factory::getContainer()->get(DatabaseInterface::class)))->todas();
         $usuario = Factory::getApplication()->getIdentity();
         $this->ehGerente = $usuario !== null && !$usuario->guest
             && (new Conta((int) $usuario->id, $modelo->nomeDoCargo((int) $usuario->id)))->ehGerente;

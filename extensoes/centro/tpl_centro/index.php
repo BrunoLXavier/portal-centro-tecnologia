@@ -53,7 +53,8 @@ $linkedin = trim((string) $this->params->get('linkedin', $linkedinPadrao));
     <?php echo LayoutHelper::render('centro.barra', $marca); ?>
     <?php if ($inicial) : ?>
         <div class="palco" data-palco>
-            <div class="palco__tela"><canvas aria-hidden="true"></canvas></div>
+            <?php // O texto fica dentro da tela fixa: só a trama anima ao rolar (achado do palco, 04/12). ?>
+            <div class="palco__tela"><canvas aria-hidden="true"></canvas>
             <div class="palco__texto">
                 <div class="palco__placa">
                     <?php // Logo das opções do tema na placa, onde o contraste é garantido (chamado 27). ?>
@@ -69,6 +70,7 @@ $linkedin = trim((string) $this->params->get('linkedin', $linkedinPadrao));
                     <div class="palco__convite" aria-hidden="true">
                         <?php echo htmlspecialchars($texto('palco_convite', 'TPL_CENTRO_PALCO_CONVITE')); ?></div>
                 </div>
+            </div>
             </div>
         </div>
     <?php endif; ?>
