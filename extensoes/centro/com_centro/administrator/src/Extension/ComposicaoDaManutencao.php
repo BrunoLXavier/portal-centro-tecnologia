@@ -25,7 +25,12 @@ final class ComposicaoDaManutencao
 
     public function pedir(): PedirManutencao
     {
-        return new PedirManutencao($this->repositorio(), $this->limitador, $this->relogio);
+        return new PedirManutencao(
+            $this->repositorio(),
+            $this->limitador,
+            $this->relogio,
+            ComposicaoDosAvisos::manutencao()
+        );
     }
 
     public function repositorio(): RepositorioDeManutencao

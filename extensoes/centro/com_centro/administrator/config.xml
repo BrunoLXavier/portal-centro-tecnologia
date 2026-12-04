@@ -50,6 +50,17 @@
             label="Seções com texto inteiro"
             description="Na página da edição, as notícias destas seções aparecem inteiras, com fotos e botão; nas demais, foto, resumo e &quot;Ler a notícia&quot;. A ordem das seções é a da lista &quot;Seções da Conecta News&quot;."/>
     </fieldset>
+    <fieldset name="avisos" label="Avisos por e-mail"
+        description="A cada pedido novo feito pelo site, o site avisa por e-mail quem atende. Campo vazio: o pedido é gravado e aparece no painel, sem aviso.">
+        <field name="email_manutencao_predial" type="email" validate="email" default=""
+            label="E-mail da manutenção predial" description="Recebe os pedidos de manutenção predial."/>
+        <field name="email_manutencao_laboratorio" type="email" validate="email" default=""
+            label="E-mail da manutenção de laboratório"
+            description="Recebe os pedidos de equipamento de laboratório. Vazio: usa o da manutenção predial."/>
+        <field name="email_administracao" type="email" validate="email" default=""
+            label="E-mail da administração (visitas e eventos)"
+            description="Recebe os pedidos de visita e de evento feitos pelo site."/>
+    </fieldset>
     <fieldset name="protecao" label="Proteção do formulário">
         <field name="limite_envios" type="number" min="1" filter="integer" default="10"
             label="Envios permitidos por navegador"

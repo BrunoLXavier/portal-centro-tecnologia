@@ -1,0 +1,54 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Firjan\Component\Centro\Administrator\Extension;
+
+use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarAdministracao;
+use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarManutencao;
+use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\EnderecosDosAvisos;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RepositorioDeVisitas;
+use Firjan\Component\Centro\Administrator\Infra\Avisos\AvisoPeloJoomla;
+use Firjan\Component\Centro\Site\Helper\Formato;
+use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Factory;
+use Joomla\CMS\Mail\MailerFactoryInterface;
+use Joomla\Database\DatabaseInterface;
+
+\defined('_JEXEC') or die;
+
+/** Os avisos por e-mail (ADR 0006, RN-61, RN-62), com os endereços lidos a cada uso das opções do site. */
+final class ComposicaoDosAvisos
+{
+    public static function manutencao(): AvisarManutencao
+    {
+        return new AvisarManutencao(self::email(), self::enderecos());
+    }
+
+    public static function administracao(RepositorioDeVisitas $visitas): AvisarAdministracao
+    {
+        return new AvisarAdministracao(self::email(), self::enderecos(), $visitas);
+    }
+
+    private static function email(): AvisoPeloJoomla
+    {
+        $container = Factory::getContainer();
+
+        return new AvisoPeloJoomla(
+            $container->get(DatabaseInterface::class),
+            $container->get(MailerFactoryInterface::class),
+            Formato::periodo(...)
+        );
+    }
+
+    private static function enderecos(): EnderecosDosAvisos
+    {
+        $opcoes = ComponentHelper::getParams('com_centro');
+
+        return new EnderecosDosAvisos(
+            (string) $opcoes->get('email_manutencao_predial', ''),
+            (string) $opcoes->get('email_manutencao_laboratorio', ''),
+            (string) $opcoes->get('email_administracao', '')
+        );
+    }
+}

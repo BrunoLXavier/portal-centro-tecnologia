@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Manutencao;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarManutencao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Conta;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\LimitadorDeEnvios;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
@@ -11,7 +12,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ResultadoDoPedido;
 
 /**
  * "Pedir manutenção" (RN-57 a RN-59): aberto a todos, com a armadilha e o limite de envios sem login de RN-23,
- * grava o pedido como "recebido" e devolve o número.
+ * grava o pedido como "recebido", avisa a equipe por e-mail (RN-61) e devolve o número.
  */
 final class PedirManutencao
 {
@@ -19,6 +20,7 @@ final class PedirManutencao
         private readonly RepositorioDeManutencao $repositorio,
         private readonly LimitadorDeEnvios $limitador,
         private readonly Relogio $relogio,
+        private readonly AvisarManutencao $aviso,
     ) {
     }
 
@@ -39,6 +41,9 @@ final class PedirManutencao
         $numero = $this->repositorio->gravar($pedido, $conta?->id, $agora);
         if ($conta === null) {
             $this->limitador->registrar($chaveDoEnvio, $agora);
+        }
+        if ($pedido->tipo !== null) {
+            $this->aviso->avisar($numero, $pedido->tipo);
         }
 
         return ResultadoDoPedido::enviado($numero, []);

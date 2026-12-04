@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarAdministracao;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\OrigemVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\RegraDosDocumentos;
 
@@ -23,6 +24,7 @@ final class PedirEvento
         LimitadorDeEnvios $limitador,
         private readonly Relogio $relogio,
         OpcoesDoPedido $opcoes,
+        private readonly AvisarAdministracao $aviso,
         private readonly AnexosDoPedido $anexos,
     ) {
         $this->passos = new PassosDoEnvio($repositorio, $limitador);
@@ -63,6 +65,8 @@ final class PedirEvento
             $this->anexos->guardar($id, $documento);
         }
         $this->passos->registrarEnvio($conta, $envio->chave, $agora);
+        // RN-62: o pedido do site avisa a administração.
+        $this->aviso->avisar($id);
 
         return ResultadoDoPedido::enviado($id, $conflitos);
     }
