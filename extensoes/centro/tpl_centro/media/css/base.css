@@ -79,6 +79,9 @@ h2,.h4{font-size:1.375rem;margin:2.1rem 0 .75rem}
 .escolha__texto{flex:1}
 .escolha__definicao{display:block;font-size:14px;color:var(--texto-secundario);line-height:1.35}
 .escolha__ocupada{font-size:14px;color:var(--laranja-texto-escuro);text-align:right}
+/* Ficha da sala (RN-47): só na sala escolhida. */
+.sala__ficha{display:none;font-size:14px;color:var(--texto-secundario);line-height:1.35;margin-top:2px}
+.escolha__item:has(input:checked) .sala__ficha{display:block}
 .mais-fotos{border:0;padding:0;margin:0 0 1rem}
 .mais-fotos legend{font-size:1rem;font-weight:400;margin-bottom:.25rem}
 .mais-fotos__linha{display:grid;gap:6px;padding:8px;margin-bottom:6px;border:1px solid #b9c5d4;background:#fff}

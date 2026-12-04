@@ -172,6 +172,18 @@ $escolha = function (string $nome, string $rotulo, array $opcoes, bool $outra = 
 
     return Escolha::campo($nome, Text::_($rotulo), $linhas, (string) $this->form->getValue($nome), '', $erro($nome));
 };
+// Ficha da sala (RN-47): área e lugares; o endereço só quando a sala fica fora do Parque. Aparece na escolhida.
+$fichaDaSala = function (int $sala): string {
+    $detalhes = $this->detalhesDasSalas[$sala] ?? ['area' => null, 'lugares' => null, 'endereco' => ''];
+    $medidas = array_filter([
+        $detalhes['area'] === null ? '' : Text::sprintf('COM_CENTRO_SALA_AREA', $detalhes['area']),
+        $detalhes['lugares'] === null ? '' : Text::plural('COM_CENTRO_SALA_LUGARES', $detalhes['lugares']),
+    ]);
+    $linhas = array_filter([implode(' · ', $medidas), $detalhes['endereco']]);
+
+    return $linhas === [] ? '' : '<small class="sala__ficha">'
+        . implode('<br>', array_map($this->escape(...), $linhas)) . '</small>';
+};
 $rotuloDaSala = static fn (Opcao $sala): string
     => $sala->complemento === null ? $sala->nome : "{$sala->nome}, {$sala->complemento}";
 ?>
@@ -240,7 +252,8 @@ $rotuloDaSala = static fn (Opcao $sala): string
                 <label class="escolha__item">
                     <input type="radio" name="jform[sala_id]" value="<?php echo (int) $sala->id; ?>"
                         <?php echo $marcado('sala_id', (string) $sala->id); ?>>
-                    <span class="escolha__texto escolha__nome"><?php echo $this->escape($rotuloDaSala($sala)); ?></span>
+                    <span class="escolha__texto escolha__nome"><?php echo $this->escape($rotuloDaSala($sala)); ?>
+                        <?php echo $fichaDaSala((int) $sala->id); ?></span>
                     <span class="escolha__ocupada"></span>
                 </label>
             <?php endforeach; ?>

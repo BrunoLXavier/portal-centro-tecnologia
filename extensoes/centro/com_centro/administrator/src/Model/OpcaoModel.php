@@ -8,6 +8,7 @@ use DomainException;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
+use Firjan\Component\Centro\Administrator\Infra\Listas\DetalhesDaSala;
 use InvalidArgumentException;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
@@ -44,10 +45,29 @@ final class OpcaoModel extends AdminModel
 
             return false;
         }
+        if (($data['lista'] ?? '') === Lista::Salas->value) {
+            $this->gravarDetalhesDaSala($id, $data);
+        }
         $this->setState($this->getName() . '.id', $id);
         $this->setState($this->getName() . '.new', $novo);
 
         return true;
+    }
+
+    /**
+     * Área, lugares e endereço da sala (RN-47); vazio vira nulo.
+     *
+     * @param array<string, mixed> $data
+     */
+    private function gravarDetalhesDaSala(int $id, array $data): void
+    {
+        $numero = static fn (string $campo): ?int => ($data[$campo] ?? '') === '' ? null : (int) $data[$campo];
+        (new DetalhesDaSala($this->getDatabase()))->gravar(
+            $id,
+            $numero('area_m2'),
+            $numero('lugares'),
+            (string) ($data['endereco'] ?? ''),
+        );
     }
 
     /** @param array<int|string> $pks */
