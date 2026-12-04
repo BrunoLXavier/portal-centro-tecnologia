@@ -37,7 +37,7 @@ final class BotaoDeAchados extends CMSPlugin implements SubscriberInterface
         . 'window.addEventListener("unhandledrejection",function(e){g(e.reason)});var c=console.error;'
         . 'console.error=function(){g(Array.prototype.join.call(arguments," "));c.apply(console,arguments)};})();';
 
-    private const TEXTOS = ['RELATAR', 'RESPOSTAS_NOVAS', 'FECHAR', 'PASSO1', 'PASSO2', 'AREA_MARCACAO',
+    private const TEXTOS = ['RELATAR', 'DICA', 'RESPOSTAS_NOVAS', 'FECHAR', 'PASSO1', 'PASSO2', 'AREA_MARCACAO',
         'FERRAMENTAS', 'CONTINUAR', 'DESFAZER', 'DICA_MARCAR', 'TARJA_COBRE', 'COMENTARIO_DICA', 'DESCRICAO_DICA',
         'DESCRICAO', 'DESCRICAO_OPCIONAL', 'VOLTAR', 'ENVIAR', 'MARCACOES', 'NO', 'TEC_TELA', 'TEC_VERSAO',
         'TEC_PERFIL', 'TEC_NAVEGADOR', 'TEC_ERROS', 'NENHUM', 'VAI_JUNTO', 'ERRO_COMENTARIO', 'ERRO_DESCRICAO',

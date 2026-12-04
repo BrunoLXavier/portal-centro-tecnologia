@@ -2,14 +2,12 @@
 
 /**
  * Tela 2: todas as notícias (RF-30), com filtro por categoria, busca no título (filtro nativo "filter-search",
- * RF-53) e "Ver mais", que mostra mais itens na mesma página e funciona sem JavaScript. Fora da árvore de
- * Notícias, vale a lista nativa.
+ * RF-53) e "Ver mais", que mostra mais itens na mesma página e funciona sem JavaScript. Na categoria Conecta
+ * News, a lista das edições (default_conecta.php, RN-45). Fora dessas, vale a lista nativa.
  */
 
 declare(strict_types=1);
 
-use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
-use Firjan\Component\Centro\Administrator\Infra\Noticias\EdicoesDaConecta;
 use Firjan\Component\Centro\Site\Helper\Noticia;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
@@ -22,6 +20,11 @@ use Joomla\Component\Content\Site\Helper\RouteHelper;
 /** @var \Joomla\Component\Content\Site\View\Category\HtmlView $this */
 
 $caminho = (string) $this->category->path;
+if ($caminho === 'conecta-news') {
+    echo $this->loadTemplate('conecta');
+
+    return;
+}
 if ($caminho !== 'noticias' && !str_starts_with($caminho, 'noticias/')) {
     require JPATH_SITE . '/components/com_content/tmpl/category/default.php';
 
@@ -74,15 +77,4 @@ $limpar->setVar('filter-search', '');
         <a class="btn btn-outline-primary w-100 mt-2" href="<?php echo $this->escape($mais->toString()); ?>">
             <?php echo Text::_('TPL_CENTRO_NOTICIAS_MAIS'); ?></a>
     <?php endif; ?>
-    <?php $edicoes = CentroComponent::instancia()->edicoes(); ?>
-    <?php $quantas = $edicoes->quantasPublicadas(); ?>
-    <h2 id="edicoes"><?php echo Text::_('TPL_CENTRO_EDICOES_TITULO'); ?></h2>
-    <?php foreach ($edicoes->publicadas() as $edicao) : ?>
-        <div class="card card-body mb-2 d-flex flex-row justify-content-between gap-3">
-            <a class="noticia__titulo" href="<?php echo Noticia::link($edicao); ?>">
-                <?php echo $this->escape(EdicoesDaConecta::rotulo($edicao)); ?></a>
-            <?php $total = $quantas[(int) $edicao->id] ?? 0; ?>
-            <span class="small"><?php echo Text::plural('TPL_CENTRO_EDICOES_N_NOTICIAS', $total); ?></span>
-        </div>
-    <?php endforeach; ?>
 </div>

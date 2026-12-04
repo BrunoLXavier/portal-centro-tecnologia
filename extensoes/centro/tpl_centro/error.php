@@ -22,7 +22,7 @@ $naoEncontrada = $codigo === 404;
 $caminhos = $naoEncontrada ? [
     'TPL_CENTRO_AGENDA' => Uri::root(),
     'TPL_CENTRO_NOTICIAS' => Noticia::linkDeTodas(),
-    'TPL_CENTRO_EDICOES' => Noticia::linkDeTodas('edicoes'),
+    'TPL_CENTRO_EDICOES' => Noticia::linkDaConecta(),
 ] : [];
 $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
 $favicon = (string) $this->params->get('favicon', '');

@@ -31,4 +31,5 @@
 /* Com a barra (fixa no topo, chamados 11 e 16), a trama prende logo abaixo dela. */
 /* Só na primeira visita, em que a trama fica presa; na visita seguinte, o deslocamento abria uma faixa escura entre
    a barra e a trama (chamado 29). */
-.primeira-visita .barra ~ .palco .palco__tela{top:52px;height:calc(100vh - 52px);height:calc(100svh - 52px)}
+.primeira-visita .barra ~ .palco .palco__tela{top:var(--altura-barra,52px);height:calc(100vh - var(--altura-barra,52px));
+  height:calc(100svh - var(--altura-barra,52px))}

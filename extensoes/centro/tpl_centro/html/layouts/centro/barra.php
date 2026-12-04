@@ -4,7 +4,8 @@
  * Barra superior escura (especificação, 7.8; achados 9 e 10, mockup 2026-12-04-barra-e-logos): logo das opções do
  * tema, "Relatar achado" e "Minha área" (Minhas visitas, Minhas pautas, Meus achados, Minha conta, Sair) para quem
  * entrou; só "Entrar" para quem não entrou, porque o logo já leva ao início (chamado 37). Com senha provisória,
- * só "Sair" (tela 19).
+ * só "Sair" (tela 19). Menu do site (RN-45, achado 72): no computador, numa linha abaixo da barra; no celular,
+ * no botão "Menu".
  */
 
 declare(strict_types=1);
@@ -34,6 +35,25 @@ $area = array_filter([
         ? Route::_('index.php?option=com_achados&view=meusachados') : '',
     'TPL_CENTRO_MINHA_CONTA' => Route::_('index.php?option=com_users&view=profile'),
 ]);
+// Os itens do menu principal pelo alias, na ordem do mockup 2026-12-04-achados-70-a-73.
+$itensDoMenu = ['inicio' => 'TPL_CENTRO_MENU_AGENDA', 'noticias' => 'TPL_CENTRO_MENU_NOTICIAS',
+    'conecta-news' => 'TPL_CENTRO_MENU_CONECTA', 'pedir-visita' => 'TPL_CENTRO_MENU_PEDIR_VISITA',
+    'enviar-noticia' => 'TPL_CENTRO_MENU_ENVIAR_NOTICIA'];
+$menuDoSite = Factory::getApplication()->getMenu();
+$ativo = (int) $menuDoSite->getActive()?->id;
+$menu = [];
+foreach ($itensDoMenu as $alias => $chave) {
+    $item = $menuDoSite->getItems(['menutype', 'alias'], ['mainmenu', $alias], true);
+    if (is_object($item)) {
+        $menu[] = ['texto' => Text::_($chave), 'link' => Route::_('index.php?Itemid=' . (int) $item->id),
+            'atual' => (int) $item->id === $ativo];
+    }
+}
+$links = static fn (string $classe): string => implode('', array_map(
+    static fn (array $item): string => '<a class="' . $classe . '" href="' . htmlspecialchars($item['link']) . '"'
+        . ($item['atual'] ? ' aria-current="page"' : '') . '>' . htmlspecialchars($item['texto']) . '</a>',
+    $menu
+));
 $sair = static fn (string $classe): string => '<form action="' . Route::_('index.php?option=com_users&task=user.logout')
     . '" method="post"><button type="submit" class="' . $classe . '">' . Text::_('TPL_CENTRO_SAIR') . '</button>'
     . HTMLHelper::_('form.token') . '</form>';
@@ -47,6 +67,13 @@ $sair = static fn (string $classe): string => '<form action="' . Route::_('index
             <?php endif; ?>
             <span class="barra__nome"><?php echo htmlspecialchars($nome); ?></span>
         </a>
+        <?php if ($menu !== []) : ?>
+            <details class="barra__area barra__menu-celular">
+                <summary><?php echo Text::_('TPL_CENTRO_MENU'); ?></summary>
+                <nav class="barra__menu" aria-label="<?php echo Text::_('TPL_CENTRO_MENU'); ?>">
+                    <?php echo $links('barra__item'); ?></nav>
+            </details>
+        <?php endif; ?>
         <?php // Lugar do botão "Relatar achado" do plg_system_achados; sem login, fica vazio. ?>
         <span class="barra__achados" data-achados-lugar></span>
         <?php if ($senhaProvisoria) : ?>
@@ -67,4 +94,9 @@ $sair = static fn (string $classe): string => '<form action="' . Route::_('index
                 <?php echo Text::_('TPL_CENTRO_ENTRAR_BOTAO'); ?></a>
         <?php endif; ?>
     </div>
+    <?php if ($menu !== []) : ?>
+        <nav class="barra__navegacao" aria-label="<?php echo Text::_('TPL_CENTRO_MENU'); ?>">
+            <div class="barra__links"><?php echo $links('barra__nav-item'); ?></div>
+        </nav>
+    <?php endif; ?>
 </header>

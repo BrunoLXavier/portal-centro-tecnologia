@@ -170,11 +170,11 @@ Cada módulo é uma entrega separada.
 
 Decisões minhas nesta seção:
 
-- **Edição:** cada edição é um artigo próprio na categoria "Conecta News". A página imita o e-mail atual da Conecta News: faixa azul com o logo, o banner da edição (a foto do artigo) e o mês; seções da lista "Seções da Conecta News", na ordem da lista, cada uma com a faixa azul; nas seções marcadas nas opções do site, as notícias aparecem inteiras, com fotos em carrossel e botão; nas demais, foto, resumo e "Ler a notícia" (chamado 68, mockup `mockups/2026-12-04-chamados-66-a-69.html`).
+- **Edição:** cada edição é um artigo próprio na categoria "Conecta News". A página imita o e-mail atual da Conecta News: faixa azul com o logo, o banner da edição (a foto do artigo) e o mês; seções da lista "Seções da Conecta News", na ordem da lista, cada uma com o título no estilo dos blocos da página inicial (achado 70); nas seções marcadas nas opções do site, as notícias aparecem inteiras, com fotos em carrossel e botão; nas demais, foto, resumo e "Ler a notícia" (chamado 68, mockup `mockups/2026-12-04-chamados-66-a-69.html`).
 - **Na notícia:** campo "Seção da Conecta News" (lista), "Mais fotos" (até 10, cada uma com descrição) e "Botão" (texto e endereço), opcionais, no envio pelo site e no painel.
 - **Marcação:** cada notícia tem um campo personalizado "Edição da Conecta News" (mês e ano, opcional). A página da edição lista as notícias publicadas que têm aquele mês nesse campo.
 - **Publicação das notícias:** elas seguem o próprio fluxo e aparecem no site quando publicadas, sem esperar a edição sair. A edição é a compilação mensal, não uma porta de entrada.
-- **Página inicial:** a Conecta News não aparece na lista, só no botão "Conecta News" ao lado de "Todas as notícias"; as edições ficam também em "Todas as notícias" (seção "Conecta News", no fim da página) e em /conecta-news. Quando a edição é publicada, as notícias dela saem dos blocos de notícias da página inicial: a página inicial é o dia a dia, a edição é a revista do mês (ver 6.2).
+- **Página inicial:** a Conecta News não aparece na lista, só no botão "Conecta News" ao lado de "Todas as notícias"; as edições ficam na lista da Conecta News (/conecta-news), no padrão de "Todas as notícias": filtro por ano, busca e "Ver mais", com o banner, o mês e as três primeiras notícias de cada edição (RN-45). "Todas as notícias" não lista mais as edições (achado 71). Quando a edição é publicada, as notícias dela saem dos blocos de notícias da página inicial: a página inicial é o dia a dia, a edição é a revista do mês (ver 6.2).
 - O prazo de envio (dia 5) fica configurável e aparece no formulário "Enviar notícia".
 - A administração publica a edição, copia o link e envia o e-mail pelo Outlook.
 
