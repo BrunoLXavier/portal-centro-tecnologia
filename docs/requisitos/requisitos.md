@@ -26,7 +26,7 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | RN-14 | Há conflito quando dois registros solicitados ou aprovados usam a mesma sala com horários que se sobrepõem. | 6.1 |
 | RN-15 | No pedido pelo site, o conflito considera só visitas aprovadas. A sala ocupada aparece marcada, com o horário que a ocupa, e só quem tem o cargo Gerente no perfil pode pedi-la; o gerente vê o aviso de conflito e pode enviar mesmo assim. | 6.1, 12 |
 | RN-16 | No registro pela administração, o aviso considera solicitadas e aprovadas, e a pessoa pode salvar mesmo assim. A lista destaca cada linha em conflito. | 6.1, 12 |
-| RN-17 | A agenda pública mostra só visitas aprovadas e realizadas. O conflito público só aparece entre visitas aprovadas. | 6.1, 12 |
+| RN-17 | A agenda pública mostra só visitas aprovadas e realizadas. O conflito público só aparece entre visitas aprovadas. Ao tocar numa visita, o cartão se abre com horário completo, todas as organizações (uma por linha), tipo, objetivo e unidade solicitante, sem dado de quem pediu (chamado 66). | 6.1, 12 |
 | RN-18 | Sem login, ninguém vê demandante, cargo, e-mail de contato, observações nem a existência de pedidos pendentes. | 6.1, 12 |
 | RN-19 | "Agora / A seguir" mostra a visita em andamento hoje e a próxima; sem visitas no dia, a próxima data com visita. | 6.1 |
 | RN-20 | A agenda da semana vai de segunda a sexta da semana corrente, com as realizadas esmaecidas; a partir do início configurado (padrão: sexta ao meio-dia), inclui a semana seguinte. | 6.1, 7.8 (22) |
@@ -49,7 +49,8 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | RN-31 | Foto é opcional. Com foto, a descrição (texto alternativo) é obrigatória, e a notícia só é publicada com autorização de uso de imagem. | 6.2, 12 |
 | RN-32 | O contribuidor vê as próprias notícias enviadas como Em revisão, Publicada ou Não publicada; na não publicada, vê o motivo escolhido na lista. | 6.2 |
 | RN-33 | A página inicial mostra, com foto, as notícias marcadas "Em destaque" no Joomla e, só em texto, as mais recentes seguintes, na quantidade configurada no módulo Notícias; como último item, a edição mais recente da Conecta News (chamado 31). | 6.2, 6.3 |
-| RN-34 | Cada edição é um artigo da categoria Conecta News. Sua página lista as notícias publicadas marcadas com aquela edição, agrupadas por categoria ou coluna. | 6.3 |
+| RN-34 | Cada edição é um artigo da categoria Conecta News. Sua página abre com a faixa azul, o logo, o banner (a foto do artigo da edição) e o mês; depois, as notícias publicadas marcadas com a edição, agrupadas pela "Seção da Conecta News" de cada uma, na ordem da lista, cada seção com a faixa azul do e-mail. Nas seções marcadas nas opções do site, a notícia aparece inteira; nas demais, foto, resumo e "Ler a notícia" (chamado 68). | 6.3 |
+| RN-44 | A notícia pode ter "Mais fotos" (até 10, cada uma com descrição) e um "Botão" opcional (texto e endereço). Com mais de uma foto, a edição e a página da notícia mostram um carrossel; o botão aparece no fim da notícia, nas duas (chamado 68). | 6.2, 6.3 |
 | RN-35 | O formulário "Enviar notícia" mostra o prazo configurável (padrão: dia 5) e oferece só as edições abertas. | 6.3 |
 | RN-36 | As fotos são reduzidas no envio; o recorte é pelo centro e a administração pode ajustá-lo. | 6.2 |
 | RF-30 | Página da notícia e "Todas as notícias" (filtro por categoria, busca por texto, "Ver mais", lista de edições). | 7.8 (1, 2) |

@@ -14,6 +14,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\OrigemVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Visita;
+use Firjan\Component\Centro\Administrator\Infra\Predio\RepositorioDoPredioJoomla;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Joomla\Database\QueryInterface;
@@ -83,26 +84,40 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
         }
         $consulta = $this->banco->getQuery(true)
             ->select(['v.id', 'v.data', 'v.inicio', 'v.fim', 's.nome AS sala', 's.complemento AS andar'])
+            ->select(['t.nome AS tipo', 'COALESCE(o.nome, v.objetivo_texto) AS objetivo'])
+            ->select('COALESCE(u.nome, v.unidade_nome) AS unidade')
             ->select(OrganizacoesDaVisita::nomesEmSql($this->banco, 'v') . ' AS organizacoes')
             ->from($this->banco->quoteName(self::TABELA, 'v'))
             ->join('LEFT', $this->banco->quoteName(self::OPCOES, 's'), 's.id = v.sala_id')
+            ->join('LEFT', $this->banco->quoteName(self::OPCOES, 't'), 't.id = v.tipo_solicitacao_id')
+            ->join('LEFT', $this->banco->quoteName(self::OPCOES, 'o'), 'o.id = v.objetivo_id')
+            ->join('LEFT', $this->banco->quoteName(RepositorioDoPredioJoomla::UNIDADES, 'u'), 'u.id = v.unidade_id')
             ->whereIn('v.id', array_map('intval', $ids))
             ->order(['v.data', 'v.inicio']);
 
         $publicas = [];
         foreach ($this->banco->setQuery($consulta)->loadObjectList() as $linha) {
-            $publicas[(int) $linha->id] = new VisitaPublica(
-                new Intervalo(
-                    new DateTimeImmutable("{$linha->data} {$linha->inicio}"),
-                    new DateTimeImmutable("{$linha->data} {$linha->fim}")
-                ),
-                OrganizacoesDaVisita::juntar($linha->organizacoes),
-                $linha->sala === null ? null : implode(', ', array_filter([$linha->sala, $linha->andar])),
-                false
-            );
+            $publicas[(int) $linha->id] = self::paraPublica($linha);
         }
 
         return $publicas;
+    }
+
+    private static function paraPublica(object $linha): VisitaPublica
+    {
+        return new VisitaPublica(
+            new Intervalo(
+                new DateTimeImmutable("{$linha->data} {$linha->inicio}"),
+                new DateTimeImmutable("{$linha->data} {$linha->fim}")
+            ),
+            OrganizacoesDaVisita::juntar($linha->organizacoes),
+            $linha->sala === null ? null : implode(', ', array_filter([$linha->sala, $linha->andar])),
+            false,
+            OrganizacoesDaVisita::separar($linha->organizacoes),
+            (string) $linha->tipo,
+            (string) $linha->objetivo,
+            (string) $linha->unidade,
+        );
     }
 
     public function publicasEntre(DateTimeImmutable $primeiroDia, DateTimeImmutable $ultimoDia): array

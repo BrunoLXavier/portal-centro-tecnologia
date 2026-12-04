@@ -19,6 +19,8 @@ $agenda = $this->agenda;
 $hoje = $agenda->agora->format('Y-m-d');
 $diaDe = static fn (ItemDaAgenda $item): string => $item->visita->intervalo->inicio->format('Y-m-d');
 $hora = static fn (\DateTimeImmutable $instante): string => Formato::hora($instante->format('H:i'));
+$linha = fn (string $rotulo, string $valor): string => $valor === '' ? ''
+    : '<dt>' . Text::_($rotulo) . '</dt><dd>' . $this->escape($valor) . '</dd>';
 ?>
 <div class="centro-agenda">
     <h1 class="visually-hidden"><?php echo Text::_('COM_CENTRO_AGENDA_TITULO'); ?></h1>
@@ -67,7 +69,9 @@ $hora = static fn (\DateTimeImmutable $instante): string => Formato::hora($insta
         <?php $visita = $item->visita; ?>
         <?php $deHoje = $diaDe($item) === $hoje; ?>
         <?php $realizada = $item->realizada ? ' centro-agenda__realizada' : ''; ?>
-        <div class="card card-body mb-2 d-flex flex-row gap-3<?php echo $realizada; ?>">
+        <?php // Chamado 66: o cartão se abre ali mesmo; só dados de VisitaPublica, nada de quem pediu (RN-18). ?>
+        <details class="card card-body mb-2 centro-agenda__visita<?php echo $realizada; ?>">
+            <summary class="d-flex gap-3">
             <div class="centro-agenda__hora fs-5">
                 <?php echo $this->escape($deHoje
                     ? $hora($visita->intervalo->inicio) : Formato::diaCurto($diaDe($item))); ?><br>
@@ -87,6 +91,22 @@ $hora = static fn (\DateTimeImmutable $instante): string => Formato::hora($insta
                     <div class="small mt-1 centro-agenda__conflito"><?php echo $this->escape($conflito); ?></div>
                 <?php endif; ?>
             </div>
-        </div>
+            </summary>
+            <dl class="centro-agenda__detalhes">
+                <?php echo $linha('COM_CENTRO_AGENDA_HORARIO', Text::sprintf(
+                    'COM_CENTRO_AGENDA_DIA_HORARIO',
+                    Formato::dia($diaDe($item)),
+                    $hora($visita->intervalo->inicio),
+                    $hora($visita->intervalo->fim)
+                )); ?>
+                <?php if ($visita->organizacoes !== []) : ?>
+                    <dt><?php echo Text::_('COM_CENTRO_AGENDA_ORGANIZACOES'); ?></dt>
+                    <dd><?php echo implode('<br>', array_map($this->escape(...), $visita->organizacoes)); ?></dd>
+                <?php endif; ?>
+                <?php echo $linha('COM_CENTRO_AGENDA_TIPO', $visita->tipo)
+                    . $linha('COM_CENTRO_AGENDA_OBJETIVO', $visita->objetivo)
+                    . $linha('COM_CENTRO_AGENDA_UNIDADE', $visita->unidade); ?>
+            </dl>
+        </details>
     <?php endforeach; ?>
 </div>

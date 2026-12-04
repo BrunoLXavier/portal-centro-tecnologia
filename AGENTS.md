@@ -212,6 +212,7 @@ Ao fim de cada mudança, registre aqui uma linha com o aprendizado durável (com
 - Unidade solicitante (chamado 59): campo `unidadedopredio`, com as unidades de `#__centro_unidades`. A lista de opções "Unidades solicitantes" saiu na 1.10.0; as visitas antigas guardam o nome em `unidade_nome`.
 - Listas do site (RN-06): `Site\Helper\Escolha::campo` mostra em linhas até 8 opções e em seleção acima disso.
 - Organizações da visita (RN-05, chamado 58): tabela `#__centro_visitas_organizacoes` (opção ou texto digitado, com ordem); as colunas `organizacao_id` e `organizacao_texto` da visita saíram na 1.11.0. Os nomes saem de `OrganizacoesDaVisita::nomesEmSql` e viram "A, B e C" com `juntar`. Sugestão de organização associada atualiza a linha do texto.
+- Agenda da semana (chamado 66): cada visita é um `details`; o cartão aberto mostra só campos de `VisitaPublica` (organizações em lista com `OrganizacoesDaVisita::separar`, tipo, objetivo e unidade com o texto digitado como reserva).
 
 ## 16. Nunca
 
