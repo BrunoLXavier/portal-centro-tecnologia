@@ -103,14 +103,14 @@
     }
   }
 
-  /** Os dois painéis em losango da fachada, um azul (SENAI) e um laranja (SESI). */
+  /** Os dois painéis em losango da fachada, em dois azuis, como na fachada real do prédio (achado 80). */
   function paineis(ctx, f, tela) {
     const { t3, largura, altura } = f;
     if (t3 <= 0) {
       return;
     }
     const y = tela.altura / 2 - altura;
-    [[-1, AZUIS[0]], [0, LARANJA]].forEach(([k, cor]) => {
+    [[-1, AZUIS[0]], [0, AZUIS[1]]].forEach(([k, cor]) => {
       const x = tela.largura / 2 + k * largura + largura / 2;
       ctx.beginPath();
       ctx.moveTo(x - largura / 2, y);
