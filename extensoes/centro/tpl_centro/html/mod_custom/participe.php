@@ -8,6 +8,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Site\Helper\Noticia;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -19,7 +20,7 @@ use Joomla\CMS\Router\Route;
 $email = htmlspecialchars((string) ComponentHelper::getParams('com_centro')->get('email_setor', ''));
 $ligacao = '<a href="mailto:' . $email . '">' . $email . '</a>';
 $pedido = Route::_('index.php?option=com_centro&view=pedido');
-$pauta = Route::_('index.php?option=com_content&view=form&layout=edit');
+$pauta = Noticia::linkDeEnviarPauta();
 ?>
 <section class="bloco-participe">
     <h2><?php echo Text::_('TPL_CENTRO_PARTICIPE_TITULO'); ?></h2>

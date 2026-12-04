@@ -149,7 +149,7 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 - [x] **Passo 1:** domínio e casos de uso; adaptador com o `DatabaseInterface`; contagem de usos soma os `#__fields_values` dos campos `listacentro` (as visitas entram na contagem na tarefa 4, que cria a tabela). Cada sugestão guarda a visita de origem (`visita_id`); criar opção ou associar grava a opção em `#__centro_visitas.organizacao_id` ou `objetivo_id`.
 - [x] **Passo 2:** tela 11 conforme o mockup (seletor de lista, colunas Ordem, Nome, Complemento, Situação, Usos; ordenar por arrastar; excluir só com zero usos) e tela 21 (sugestões pendentes com as três ações).
 - [x] **Passo 3:** `composer verificar`, `atualizar.ps1`.
-- [ ] **Passo 4: verificação do Bruno.** O campo de sala da visita só nasce na tarefa 4; aqui a prova usa o campo "Cargo" do perfil. Em Agenda de visitas › Listas de opções, criar a sala "Auditório" com complemento "térreo" e vê-la na lista, sem mudar código; criar o cargo "Pesquisador visitante", escolhê-lo no próprio perfil (Usuários › editar a conta › aba Campos) e ver "Usos 1" na lista de cargos, sem o botão Excluir; desativar esse cargo: some do campo Cargo de uma conta nova e continua na própria conta, marcado "(inativa)".
+- [x] **Passo 4: verificação do Bruno.** O campo de sala da visita só nasce na tarefa 4; aqui a prova usa o campo "Cargo" do perfil. Em Agenda de visitas › Listas de opções, criar a sala "Auditório" com complemento "térreo" e vê-la na lista, sem mudar código; criar o cargo "Pesquisador visitante", escolhê-lo no próprio perfil (Usuários › editar a conta › aba Campos) e ver "Usos 1" na lista de cargos, sem o botão Excluir; desativar esse cargo: some do campo Cargo de uma conta nova e continua na própria conta, marcado "(inativa)".
 - [x] **Passo 5:** commit e PR (PR #6, mesclado com o ok do Bruno; o passo 4 foi conferido no painel com uma conta temporária autorizada por ele e continua pendente da verificação dele, que libera os testes).
 
 **Testes (depois do ok):**
@@ -178,7 +178,7 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 - [x] **Passo 2:** tabela com `data DATE`, `inicio TIME`, `fim TIME`, chaves das listas (`organizacao_id` e `objetivo_id` com esses nomes, porque a tarefa 3 grava neles ao resolver uma sugestão), `*_texto` para "Não está na lista", `estado`, `motivo_id`, `origem`, `registrado_por`, `observacoes`, `criada_em` (o "Recebido em" da tela 10, em UTC), `aberta_em` (nula até alguém abrir; já preenchida no registro pela administração), índices `(data, sala_id)` e `(estado)`. O `usos()` do `RepositorioDeOpcoesJoomla` passa a somar as visitas que apontam para a opção. Antes, consultar `supabase:supabase-postgres-best-practices` para tipos e índices (vale para MariaDB no que for genérico).
 - [x] **Passo 3:** tela 9 conforme o mockup: filtros (período, sala, estado, origem, só com conflito, busca), lote aprovar, recusar e cancelar (motivo pedido numa janela), coluna de origem, linha em negrito enquanto `aberta_em` for nula, conflito destacado em cada linha envolvida. Tela 10: todos os campos de 6.1 e o aviso de conflito no topo; ao salvar com conflito, a tela volta com o aviso e o botão "Salvar mesmo assim". Como no mockup, a tela 9 tem também "Excluir" (com confirmação) e a tela 10 não tem "Não está na lista": mostra o texto que veio do site, com o caminho para as sugestões. Visita nova entra como solicitada ou aprovada (6.1, Fluxo); a sala aceita "Sem preferência", que nunca conflita.
 - [x] **Passo 4:** `composer verificar`, `atualizar.ps1`; `centro:exemplo` cria 12 visitas fictícias na semana corrente, com dois conflitos (um entre aprovadas, um entre aprovada e solicitada). As visitas fictícias são as de e-mail em `exemplo.invalid`.
-- [ ] **Passo 5: verificação do Bruno** (critério de aceite 3). Registrar uma visita na Sala do Conselho no horário de outra: ver o aviso, salvar mesmo assim, ver as duas linhas destacadas. Recusar sem motivo: a tela pede o motivo. Abrir um pedido novo: o destaque some.
+- [x] **Passo 5: verificação do Bruno** (critério de aceite 3). Registrar uma visita na Sala do Conselho no horário de outra: ver o aviso, salvar mesmo assim, ver as duas linhas destacadas. Recusar sem motivo: a tela pede o motivo. Abrir um pedido novo: o destaque some.
 - [x] **Passo 6:** commit e PR. Os testes abaixo já estão escritos e passando no PC do Bruno, fora do Git até a verificação dele.
 
 **Testes (depois do ok):**
@@ -208,7 +208,7 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 - [x] **Passo 3:** "Meus envios" (tela 8, RF-50), parte das visitas: só logado; visitas com `registrado_por` igual à conta, com estado e motivo. A parte das pautas entra na tarefa 9.
 - [x] **Passo 4:** item de menu "Pedir visita" e "Meus envios" pelo `centro:configurar`.
 - [x] **Passo 5:** `composer verificar`, `atualizar.ps1`.
-- [ ] **Passo 6: verificação do Bruno** (critérios 1, 2 e 6). Sem login, pedir na sala e hora de uma visita aprovada: aviso, enviar mesmo assim; no painel, o pedido está como solicitada, origem "Pedido pelo site", com conflito destacado. Pedir na sala e hora de uma visita só solicitada: nenhum aviso. Logado como `exemplo-contribuidor`, nome e e-mail vêm preenchidos. Inspecionar o código-fonte da página com conflito: nenhum nome ou e-mail de demandante.
+- [x] **Passo 6: verificação do Bruno** (critérios 1, 2 e 6). Sem login, pedir na sala e hora de uma visita aprovada: aviso, enviar mesmo assim; no painel, o pedido está como solicitada, origem "Pedido pelo site", com conflito destacado. Pedir na sala e hora de uma visita só solicitada: nenhum aviso. Logado como `exemplo-contribuidor`, nome e e-mail vêm preenchidos. Inspecionar o código-fonte da página com conflito: nenhum nome ou e-mail de demandante.
 - [ ] **Passo 7:** commit e PR.
 
 **Testes (depois do ok):**
@@ -234,7 +234,7 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 - [x] **Passo 2:** view `agenda` do `com_centro`, que é o item de menu da página inicial: cartão "Agora / A seguir" e agenda da semana, com o HTML do mockup (`Agora` em laranja-escuro, `A seguir` em azul, realizadas esmaecidas, conflito em texto laranja-escuro). Estilo final vem do tema (tarefa 7).
 - [x] **Passo 3:** tarefa agendada criada pelo `centro:configurar`, com o agendador preguiçoso ligado.
 - [x] **Passo 4:** `composer verificar`, `atualizar.ps1`.
-- [ ] **Passo 5: verificação do Bruno** (critério 5). Aprovar uma visita: aparece; recusar outra: some, e o aviso de conflito com ela também. Mudar a hora de uma aprovada para terminar no passado: aparece esmaecida e, em até 15 minutos, consta como realizada no painel.
+- [x] **Passo 5: verificação do Bruno** (critério 5). Aprovar uma visita: aparece; recusar outra: some, e o aviso de conflito com ela também. Mudar a hora de uma aprovada para terminar no passado: aparece esmaecida e, em até 15 minutos, consta como realizada no painel.
 - [x] **Passo 6:** commit e PR. Os testes abaixo já estão escritos e passando no PC do Bruno, fora do Git até a verificação dele.
 
 **Testes (depois do ok):**
@@ -257,7 +257,7 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 - [x] **Passo 3:** ourela em SVG desenhada por `ourela.js` a partir da altura da coluna (refeita no redimensionamento): faixa de 28 px, do topo do primeiro cartão ao fim dos botões de Participe, com arremates; traço passando de esboço a projeto e a operação, escurecendo só na metade final; losango laranja alinhado a cada `h2`; indicador azul fixo no meio da tela, visível só com a faixa na tela (7.4). Nada se move sozinho (RN-84).
 - [x] **Passo 4:** telas Entrar (6), Esqueci minha senha (18, sobreposição de `reset` e `remind` com o texto e o e-mail do setor, sem formulário), Trocar senha provisória (19, recurso nativo "exigir troca de senha") e Página não encontrada (20, `error.php`, com caminhos para agenda, notícias e edições; o botão de achados entra pela tarefa 12b e é conferido também nesta página), conforme o mockup (RN-51, RF-51).
 - [x] **Passo 5:** `composer verificar`, `atualizar.ps1`; `centro:configurar` passa a definir o `tpl_centro` como padrão.
-- [ ] **Passo 6: verificação do Bruno** no navegador do PC e no celular (DevTools com um aparelho de tela de 390 px): ourela começa e termina nos pontos certos, marcadores alinhados, foco visível em toda a navegação por Tab, contraste conferido com a extensão de acessibilidade do navegador. Criar uma conta com troca obrigatória e entrar com ela.
+- [x] **Passo 6: verificação do Bruno** no navegador do PC e no celular (DevTools com um aparelho de tela de 390 px): ourela começa e termina nos pontos certos, marcadores alinhados, foco visível em toda a navegação por Tab, contraste conferido com a extensão de acessibilidade do navegador. Criar uma conta com troca obrigatória e entrar com ela.
 - [x] **Passo 7:** commit e PR. Os testes ficam para depois da verificação do Bruno, com os da tarefa 13.
 
 **Testes (depois do ok):** verificação de acessibilidade automatizada (axe-core local, sem CDN) nas telas públicas, citando `RN-83`, junto com os testes de ponta a ponta da tarefa 13.
@@ -274,7 +274,7 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 - [x] **Passo 2:** desenho em `canvas`, com a trama calculada por progresso `p` de 0 a 1 ao longo dos primeiros ~600 px de rolagem: fibra (0 a 0,33), trama (0,33 a 0,66), fachada (0,66 a 1), com três azuis para cada laranja nas duas direções, losangos chegando a altura ≈ 1,4 × largura e os dois painéis azul e laranja (7.2). Texto "Centro de Tecnologia", "Firjan SENAI SESI, Parque Tecnológico da UFRJ" e "Role para tecer" sobre área escura que garante 4,5:1.
 - [x] **Passo 3:** desempenho: redesenho só em `requestAnimationFrame` disparado pela rolagem, `IntersectionObserver` para parar quando o palco sai da tela, nenhum `preventDefault` em rolagem (RN-84).
 - [x] **Passo 4:** visita seguinte e reduzir movimento: palco já como fachada, sem animar; na visita seguinte, mais curto, de modo que o cartão "Agora / A seguir" apareça no fim da primeira tela (RN-80, RN-81).
-- [ ] **Passo 5: verificação do Bruno** (critérios 4 e 14). Primeira visita anima; recarregar mostra a fachada e o cartão na primeira tela; janela anônima com armazenamento bloqueado abre como visita seguinte; com "reduzir movimento" ligado no Windows, palco estático. No celular intermediário (ou DevTools com CPU 4× mais lenta), rolagem sem travar.
+- [x] **Passo 5: verificação do Bruno** (critérios 4 e 14). Primeira visita anima; recarregar mostra a fachada e o cartão na primeira tela; janela anônima com armazenamento bloqueado abre como visita seguinte; com "reduzir movimento" ligado no Windows, palco estático. No celular intermediário (ou DevTools com CPU 4× mais lenta), rolagem sem travar.
 - [x] **Passo 6:** commit e PR.
 
 **Testes (depois do ok):** de ponta a ponta na tarefa 13: `RN-80: segunda carga do dia abre como fachada`, `RN-81: com prefers-reduced-motion o canvas não redesenha na rolagem`.
@@ -298,7 +298,7 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 - [x] **Passo 3:** página da notícia (tela 1) e "Todas as notícias" (tela 2), com foto 16:9 por `object-fit: cover` centrado (o recorte da administração é o editor nativo de imagens) e miniatura quadrada de 72 px; bloco Notícias da página inicial com a primeira em destaque (RN-33, RN-36).
 - [x] **Passo 4:** "Meus envios" lista as pautas da conta com o estágio e, na Não publicada, o motivo (RN-32).
 - [x] **Passo 5:** `composer verificar`, `atualizar.ps1`.
-- [ ] **Passo 6: verificação do Bruno** (critério 13). Enviar pauta como contribuidor: entra Em revisão e aparece em Meus envios. Tentar publicar com foto sem texto alternativo: recusado. Mover para Não publicada sem motivo: recusado; com motivo, o contribuidor vê o motivo. Notícias com e sem foto alinhadas na lista. Enviar uma foto HEIC: erro ao lado do campo, texto preservado.
+- [x] **Passo 6: verificação do Bruno** (critério 13). Enviar pauta como contribuidor: entra Em revisão e aparece em Meus envios. Tentar publicar com foto sem texto alternativo: recusado. Mover para Não publicada sem motivo: recusado; com motivo, o contribuidor vê o motivo. Notícias com e sem foto alinhadas na lista. Enviar uma foto HEIC: erro ao lado do campo, texto preservado.
 - [x] **Passo 7:** commit e PR.
 
 **Testes (depois do ok):** `RN-31: publicar com foto sem texto alternativo é recusado`; `RN-31: publicar com foto sem autorização é recusado`; `RN-31: notícia sem foto passa`; `RN-41: case não liberado não é publicado`; `RN-32: Não publicada sem motivo é recusada`.
@@ -317,7 +317,7 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 
 - [x] **Passo 1:** campo, sobreposições e acréscimos ao `centro:configurar` e ao `centro:exemplo` (duas edições, uma publicada e uma aberta).
 - [x] **Passo 2:** `composer verificar`, `atualizar.ps1`.
-- [ ] **Passo 3: verificação do Bruno.** Marcar duas notícias com a edição aberta, publicar a edição: a página agrupa as duas, a página inicial mostra a edição como terceiro item, "Copiar link" copia o endereço; no formulário de pauta, a edição publicada sai da lista.
+- [x] **Passo 3: verificação do Bruno.** Marcar duas notícias com a edição aberta, publicar a edição: a página agrupa as duas, a página inicial mostra a edição como terceiro item, "Copiar link" copia o endereço; no formulário de pauta, a edição publicada sai da lista.
 - [x] **Passo 4:** commit e PR.
 
 **Testes (depois do ok):** `RN-34: notícia não publicada não aparece na edição`; `RN-35: no site, o campo só oferece edições abertas`.
@@ -337,7 +337,7 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 
 - [x] **Passo 1:** campos, módulos e sobreposições.
 - [x] **Passo 2:** `composer verificar`, `atualizar.ps1`.
-- [ ] **Passo 3: verificação do Bruno** (critério 12). Editar um número no painel e vê-lo na página; desmarcar a liberação de um case publicado: recusado; um case não liberado não aparece. Clicar "Enviar pauta" sem login: Entrar e depois o formulário.
+- [x] **Passo 3: verificação do Bruno** (critério 12). Editar um número no painel e vê-lo na página; desmarcar a liberação de um case publicado: recusado; um case não liberado não aparece. Clicar "Enviar pauta" sem login: Entrar e depois o formulário.
 - [x] **Passo 4:** commit e PR.
 
 **Testes (depois do ok):** cobertos pela `RegraDoCase` (tarefa 9) e pelos testes de ponta a ponta (tarefa 13): `RN-40: número editado aparece na página inicial`.
@@ -362,8 +362,8 @@ Maior que as outras: dividir em três PRs, na ordem 12a, 12b, 12c.
 
 - [x] **12a, domínio, dados e administração:** domínio, casos de uso, tabelas, telas 16, 17 e 30 (opções em `config.xml` e listas protegidas de estados e tipos com nomes editáveis), idiomas pt-BR, en-GB e es-ES. Verificação do Bruno: com achados criados por `centro:exemplo`, filtrar, responder e mudar estado; o histórico registra quem e quando e não tem botão de editar ou excluir.
 - [x] **12b, captura e registro:** `plg_system_achados` põe o botão "Relatar achado" com a contagem de respostas novas no cabeçalho do site e do painel, só para quem tem login (RN-ACH-01, RN-ACH-10), e o atalho configurável (padrão Ctrl+Alt+R), sem fechar menus abertos. `media/com_achados/js/captura.js` usa `html2canvas` 1.4.1 local, cobre campos `password` e `[data-captura="ocultar"]` antes de capturar, desenha as marcações com mouse ou dedo, pinta a tarja por último e envia só a imagem composta, nunca a original (RN-ACH-05). Passo 1 (marcar) e passo 2 (detalhar) como no mockup (telas 12 e 13), com os dados técnicos visíveis antes do envio; a mensagem de confirmação aparece depois de a janela fechar. Telas 14 e 15. Verificação do Bruno (critérios 9 e 10): registrar um achado com um Erro, uma Sugestão e uma tarja sobre um campo; a imagem gravada mostra as três; o chamado aparece como Aberto; a administração responde e muda para Em análise; o botão mostra "1". Repetir no celular.
-- [ ] **12c, retenção e instalação limpa:** `plg_task_achados` diário com `ApagarImagensVencidas`. Verificação do Bruno (critério 11): num segundo projeto do Compose (`docker compose -p achados-limpo`), Joomla 6.2 sem o `pkg_centro`, instalar só o `pkg_achados` e registrar um achado; trocar o idioma do usuário para inglês e espanhol e ver os textos.
-- [ ] Em cada uma: `composer verificar` (com a regra do Deptrac que proíbe `Achados` de importar `Centro`), `atualizar.ps1`, commit e PR.
+- [x] **12c, retenção e instalação limpa:** `plg_task_achados` diário com `ApagarImagensVencidas`. Verificação do Bruno (critério 11): num segundo projeto do Compose (`docker compose -p achados-limpo`), Joomla 6.2 sem o `pkg_centro`, instalar só o `pkg_achados` e registrar um achado; trocar o idioma do usuário para inglês e espanhol e ver os textos.
+- [x] Em cada uma: `composer verificar` (com a regra do Deptrac que proíbe `Achados` de importar `Centro`), `atualizar.ps1`, commit e PR.
 
 **Testes (depois do ok):** `RN-ACH-02: marcação sem comentário é recusada`; `RN-ACH-02: décima marcação com limite 9 é recusada`; `RN-ACH-03: sem marcações e sem descrição é recusado; com marcação, descrição vazia passa`; `RN-ACH-04: 25 erros viram 20, e um de 500 caracteres vira 400`; `RN-ACH-06: limite 0 sempre permite; administração passa do limite`; `RN-ACH-07: administração volta Implantado para Em desenvolvimento`; `RN-ACH-07: Recusado e Implantado são encerrados`; `RN-ACH-08: cada mudança acrescenta uma entrada no histórico`; `RN-ACH-09: comentário depois de encerrado não muda o estado`; `RN-ACH-11: 180 dias após o encerramento a imagem vence; aberto nunca vence`; `RN-ACH-12: arquivo GIF renomeado para .png é recusado`; `RN-ACH-12: outro usuário sem permissão recebe 403 na imagem`.
 
@@ -400,6 +400,6 @@ Maior que as outras: dividir em três PRs, na ordem 12a, 12b, 12c.
 
 - [x] Especificação e plano aprovados (plano em 2026-12-03)
 - [ ] Tarefas 1 a 13 implementadas e conferidas pelos checks
-- [ ] Verificado pelo Bruno, tarefa a tarefa
+- [x] Verificado pelo Bruno, tarefa a tarefa (tarefas 3 a 12, em 04/12/2026)
 - [ ] Protótipo validado com a administração da unidade
 - [ ] Merge

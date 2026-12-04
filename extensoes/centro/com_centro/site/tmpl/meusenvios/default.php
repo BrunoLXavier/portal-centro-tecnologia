@@ -5,6 +5,7 @@
 declare(strict_types=1);
 
 use Firjan\Component\Centro\Site\Helper\Formato;
+use Firjan\Component\Centro\Site\Helper\Noticia;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
@@ -58,7 +59,7 @@ $exigeMotivo = ['recusada', 'cancelada'];
         </div>
     <?php endforeach; ?>
     <div class="d-flex gap-2 mt-2">
-        <?php $pauta = Route::_('index.php?option=com_content&view=form&layout=edit'); ?>
+        <?php $pauta = Noticia::linkDeEnviarPauta(); ?>
         <a class="btn btn-primary flex-fill" href="<?php echo $pauta; ?>">
             <?php echo Text::_('COM_CENTRO_ENVIAR_PAUTA'); ?></a>
         <a class="btn btn-laranja flex-fill" href="<?php echo Route::_('index.php?option=com_centro&view=pedido'); ?>">
