@@ -30,8 +30,6 @@ CREATE TABLE IF NOT EXISTS `#__centro_visitas` (
   `fim` TIME NOT NULL,
   `estado` VARCHAR(20) NOT NULL DEFAULT 'solicitada',
   `sala_id` INT UNSIGNED NULL DEFAULT NULL,
-  `organizacao_id` INT UNSIGNED NULL DEFAULT NULL,
-  `organizacao_texto` VARCHAR(150) NULL DEFAULT NULL,
   `objetivo_id` INT UNSIGNED NULL DEFAULT NULL,
   `objetivo_texto` VARCHAR(150) NULL DEFAULT NULL,
   `tipo_solicitacao_id` INT UNSIGNED NULL DEFAULT NULL,
@@ -108,4 +106,16 @@ CREATE TABLE IF NOT EXISTS `#__centro_noticias_enviadas` (
   PRIMARY KEY (`id`),
   KEY `idx_estado_criada` (`estado`, `criada_em`),
   KEY `idx_conta` (`conta_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
+
+-- Várias organizações por visita (RN-05, chamado 58): opção da lista ou nome digitado, que vira sugestão (RN-04).
+CREATE TABLE IF NOT EXISTS `#__centro_visitas_organizacoes` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `visita_id` INT UNSIGNED NOT NULL,
+  `organizacao_id` INT UNSIGNED NULL DEFAULT NULL,
+  `texto` VARCHAR(150) NULL DEFAULT NULL,
+  `ordem` INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `idx_visita` (`visita_id`, `ordem`),
+  KEY `idx_organizacao` (`organizacao_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;

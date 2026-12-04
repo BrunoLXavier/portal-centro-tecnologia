@@ -101,8 +101,8 @@ final class RegistrarVisita
     /** @param array<string, string> $erros */
     private function conferirCampos(DadosDaVisita $dados, array &$erros): void
     {
-        if ($dados->organizacaoId === null && $dados->organizacaoTexto === null) {
-            $erros['organizacao_id'] = 'Escolha a organização visitante ou o evento.';
+        if ($dados->organizacoes === [] && $dados->organizacoesTexto === []) {
+            $erros['organizacoes'] = 'Inclua ao menos uma organização visitante (RN-05).';
         }
         if ($dados->email !== '' && filter_var($dados->email, FILTER_VALIDATE_EMAIL) === false) {
             $erros['email'] = 'O e-mail de contato não parece válido.';

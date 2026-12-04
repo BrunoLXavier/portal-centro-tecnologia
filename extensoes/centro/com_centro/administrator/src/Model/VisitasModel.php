@@ -9,6 +9,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Visitas\DetectorDeConflito;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EscopoDoConflito;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Visita;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
+use Firjan\Component\Centro\Administrator\Infra\Visitas\OrganizacoesDaVisita;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\RepositorioDeVisitasJoomla;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
@@ -125,7 +126,8 @@ final class VisitasModel extends BaseDatabaseModel
         }
         if ($filtros['busca'] !== '') {
             $busca = '%' . $filtros['busca'] . '%';
-            $consulta->where('(COALESCE(o.nome, v.organizacao_texto) LIKE :busca OR v.demandante LIKE :busca2)')
+            $nomes = OrganizacoesDaVisita::nomesEmSql($this->getDatabase(), 'v');
+            $consulta->where('(' . $nomes . ' LIKE :busca OR v.demandante LIKE :busca2)')
                 ->bind(':busca', $busca)->bind(':busca2', $busca);
         }
 
@@ -158,10 +160,9 @@ final class VisitasModel extends BaseDatabaseModel
 
         return $banco->getQuery(true)
             ->select('v.*')
-            ->select('COALESCE(o.nome, v.organizacao_texto) AS organizacao')
+            ->select(OrganizacoesDaVisita::nomesEmSql($banco, 'v') . ' AS organizacao')
             ->select(['s.nome AS sala', 's.complemento AS andar', 'c.nome AS cargo'])
             ->from($banco->quoteName(RepositorioDeVisitasJoomla::TABELA, 'v'))
-            ->join('LEFT', $banco->quoteName('#__centro_opcoes', 'o'), 'o.id = v.organizacao_id')
             ->join('LEFT', $banco->quoteName('#__centro_opcoes', 's'), 's.id = v.sala_id')
             ->join('LEFT', $banco->quoteName('#__centro_opcoes', 'c'), 'c.id = v.cargo_id');
     }

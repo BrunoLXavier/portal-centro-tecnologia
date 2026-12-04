@@ -19,8 +19,10 @@ final readonly class DadosDaVisita
     public string $fim;
     public EstadoVisita $estado;
     public ?int $salaId;
-    public ?int $organizacaoId;
-    public ?string $organizacaoTexto;
+    /** @var list<int> organizações escolhidas na lista (RN-05, chamado 58) */
+    public array $organizacoes;
+    /** @var list<string> organizações digitadas, uma por linha, que viram sugestões (RN-04) */
+    public array $organizacoesTexto;
     public ?int $objetivoId;
     public ?string $objetivoTexto;
     public ?int $tipoSolicitacaoId;
@@ -41,8 +43,8 @@ final readonly class DadosDaVisita
         $this->fim = self::texto($campos, 'fim');
         $this->estado = EstadoVisita::tryFrom(self::texto($campos, 'estado')) ?? EstadoVisita::Solicitada;
         $this->salaId = self::id($campos, 'sala_id');
-        $this->organizacaoId = self::id($campos, 'organizacao_id');
-        $this->organizacaoTexto = self::textoOuNulo($campos, 'organizacao_texto');
+        $this->organizacoes = self::ids($campos['organizacoes'] ?? []);
+        $this->organizacoesTexto = self::linhas($campos['organizacoes_texto'] ?? '');
         $this->objetivoId = self::id($campos, 'objetivo_id');
         $this->objetivoTexto = self::textoOuNulo($campos, 'objetivo_texto');
         $this->tipoSolicitacaoId = self::id($campos, 'tipo_solicitacao_id');
@@ -65,6 +67,29 @@ final readonly class DadosDaVisita
         }
 
         return [$inicio, $fim];
+    }
+
+    /** @return list<int> IDs positivos, sem repetir, na ordem em que vieram */
+    public static function ids(mixed $valores): array
+    {
+        $ids = array_filter(
+            array_map('intval', is_array($valores) ? array_values($valores) : [$valores]),
+            static fn (int $id): bool => $id > 0
+        );
+
+        return array_values(array_unique($ids));
+    }
+
+    /** @return list<string> uma por linha (ou por item), sem vazias nem repetidas */
+    public static function linhas(mixed $texto): array
+    {
+        $linhas = is_array($texto) ? $texto : preg_split('/\R/', is_scalar($texto) ? (string) $texto : '');
+        $limpas = array_filter(array_map(
+            static fn ($linha): string => is_scalar($linha) ? trim((string) $linha) : '',
+            $linhas ?: []
+        ), static fn (string $linha): bool => $linha !== '');
+
+        return array_values(array_unique($limpas));
     }
 
     /** @param array<string, mixed> $campos */

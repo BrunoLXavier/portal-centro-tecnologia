@@ -118,7 +118,7 @@ trait ComVisitasDeExemplo
                 'fim' => $fim,
                 'estado' => $estado,
                 'sala_id' => $sala === null ? null : $this->idDaOpcao(Lista::Salas, $sala),
-                'organizacao_id' => $this->idDaOpcao(Lista::OrganizacoesVisitantes, $organizacao),
+                'organizacoes' => [$this->idDaOpcao(Lista::OrganizacoesVisitantes, $organizacao)],
                 'objetivo_id' => $this->idDaOpcao(Lista::ObjetivosVisita, 'Reunião de projeto'),
                 'tipo_solicitacao_id' => $this->idDaOpcao(Lista::TiposSolicitacao, 'Visita técnica'),
                 'unidade_id' => $this->primeiraUnidade(),

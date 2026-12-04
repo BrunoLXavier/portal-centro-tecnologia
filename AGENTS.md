@@ -211,6 +211,7 @@ Ao fim de cada mudança, registre aqui uma linha com o aprendizado durável (com
 - Calendário do Joomla com `format="%d/%m/%Y"` envia a data como aparece (dd/mm/aaaa); o `PedidoDeVisita` converte para aaaa-mm-dd. Campo com `showon` não acompanha rádios desenhados à mão no leiaute: use um script próprio.
 - Unidade solicitante (chamado 59): campo `unidadedopredio`, com as unidades de `#__centro_unidades`. A lista de opções "Unidades solicitantes" saiu na 1.10.0; as visitas antigas guardam o nome em `unidade_nome`.
 - Listas do site (RN-06): `Site\Helper\Escolha::campo` mostra em linhas até 8 opções e em seleção acima disso.
+- Organizações da visita (RN-05, chamado 58): tabela `#__centro_visitas_organizacoes` (opção ou texto digitado, com ordem); as colunas `organizacao_id` e `organizacao_texto` da visita saíram na 1.11.0. Os nomes saem de `OrganizacoesDaVisita::nomesEmSql` e viram "A, B e C" com `juntar`. Sugestão de organização associada atualiza a linha do texto.
 
 ## 16. Nunca
 

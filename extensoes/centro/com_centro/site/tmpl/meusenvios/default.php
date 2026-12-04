@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Infra\Visitas\OrganizacoesDaVisita;
 use Firjan\Component\Centro\Site\Helper\Formato;
 use Firjan\Component\Centro\Site\Helper\ListaDaTela;
 use Firjan\Component\Centro\Site\Helper\Noticia;
@@ -52,7 +53,8 @@ $vazio = static fn (ListaDaTela $lista, string $semNada): string => $lista->busc
         <div class="card card-body mb-2">
             <span class="badge text-bg-light align-self-start">
                 <?php echo Text::_('COM_CENTRO_ESTADO_' . strtoupper((string) $visita->estado)); ?></span>
-            <div class="fw-medium mt-1"><?php echo $this->escape((string) $visita->organizacao); ?></div>
+            <?php $organizacoes = OrganizacoesDaVisita::juntar($visita->organizacao); ?>
+            <div class="fw-medium mt-1"><?php echo $this->escape($organizacoes); ?></div>
             <div class="small"><?php echo $this->escape(implode(', ', array_filter([
                 Formato::dia((string) $visita->data),
                 Formato::horario((string) $visita->inicio, (string) $visita->fim),

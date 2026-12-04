@@ -48,9 +48,11 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
     public function registrar(DadosDaVisita $dados, OrigemVisita $origem): int
     {
         $linha = $this->paraLinha($dados);
+        $organizacoes = new OrganizacoesDaVisita($this->banco);
         if ($dados->id !== null) {
             $linha->id = $dados->id;
             $this->banco->updateObject(self::TABELA, $linha, 'id', true);
+            $organizacoes->gravar($dados->id, $dados->organizacoes, $dados->organizacoesTexto);
 
             return $dados->id;
         }
@@ -63,6 +65,7 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
         $this->banco->transactionStart();
         try {
             $this->banco->insertObject(self::TABELA, $linha, 'id');
+            $organizacoes->gravar((int) $linha->id, $dados->organizacoes, $dados->organizacoesTexto);
             $this->registrarSugestoes($dados, (int) $linha->id, $agora);
             $this->banco->transactionCommit();
         } catch (\Throwable $erro) {
@@ -80,9 +83,8 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
         }
         $consulta = $this->banco->getQuery(true)
             ->select(['v.id', 'v.data', 'v.inicio', 'v.fim', 's.nome AS sala', 's.complemento AS andar'])
-            ->select('COALESCE(o.nome, v.organizacao_texto) AS organizacao')
+            ->select(OrganizacoesDaVisita::nomesEmSql($this->banco, 'v') . ' AS organizacoes')
             ->from($this->banco->quoteName(self::TABELA, 'v'))
-            ->join('LEFT', $this->banco->quoteName(self::OPCOES, 'o'), 'o.id = v.organizacao_id')
             ->join('LEFT', $this->banco->quoteName(self::OPCOES, 's'), 's.id = v.sala_id')
             ->whereIn('v.id', array_map('intval', $ids))
             ->order(['v.data', 'v.inicio']);
@@ -94,7 +96,7 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
                     new DateTimeImmutable("{$linha->data} {$linha->inicio}"),
                     new DateTimeImmutable("{$linha->data} {$linha->fim}")
                 ),
-                (string) $linha->organizacao,
+                OrganizacoesDaVisita::juntar($linha->organizacoes),
                 $linha->sala === null ? null : implode(', ', array_filter([$linha->sala, $linha->andar])),
                 false
             );
@@ -145,14 +147,17 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
         return array_map(self::paraVisita(...), $this->banco->setQuery($consulta)->loadObjectList());
     }
 
-    /** RN-04: o texto de "Não está na lista" fica no registro e vira sugestão pendente. */
+    /** RN-04: o texto de "Não está na lista" fica no registro e vira sugestão pendente; um por organização. */
     private function registrarSugestoes(DadosDaVisita $dados, int $visitaId, string $agora): void
     {
-        $textos = [
-            Lista::OrganizacoesVisitantes->value => $dados->organizacaoTexto,
-            Lista::ObjetivosVisita->value => $dados->objetivoTexto,
-        ];
-        foreach (array_filter($textos) as $lista => $texto) {
+        $textos = array_map(
+            static fn (string $texto): array => [Lista::OrganizacoesVisitantes->value, $texto],
+            $dados->organizacoesTexto
+        );
+        if ($dados->objetivoTexto !== null) {
+            $textos[] = [Lista::ObjetivosVisita->value, $dados->objetivoTexto];
+        }
+        foreach ($textos as [$lista, $texto]) {
             $sugestao = (object) [
                 'lista' => $lista,
                 'texto' => $texto,
@@ -195,8 +200,6 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
             'fim' => $dados->fim,
             'estado' => $dados->estado->value,
             'sala_id' => $dados->salaId,
-            'organizacao_id' => $dados->organizacaoId,
-            'organizacao_texto' => $dados->organizacaoTexto,
             'objetivo_id' => $dados->objetivoId,
             'objetivo_texto' => $dados->objetivoTexto,
             'tipo_solicitacao_id' => $dados->tipoSolicitacaoId,

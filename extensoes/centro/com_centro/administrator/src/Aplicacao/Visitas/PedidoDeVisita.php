@@ -7,8 +7,8 @@ namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
 
 /**
- * Os campos do formulário "Pedir visita" (tela 4) como vêm do site. Organização e objetivo valem
- * NAO_ESTA_NA_LISTA quando a pessoa escolhe "Não está na lista" e digita o texto (RN-04).
+ * Os campos do formulário "Pedir visita" (tela 4) como vêm do site. Organizações: as escolhidas na lista e as
+ * digitadas, uma por linha (RN-05). Objetivo vale NAO_ESTA_NA_LISTA quando a pessoa digita o texto (RN-04).
  */
 final readonly class PedidoDeVisita
 {
@@ -22,8 +22,10 @@ final readonly class PedidoDeVisita
     public string $fim;
     public ?int $salaId;
     public ?int $tipoId;
-    public int $organizacaoId;
-    public string $organizacaoTexto;
+    /** @var list<int> */
+    public array $organizacoes;
+    /** @var list<string> */
+    public array $organizacoesTexto;
     public int $objetivoId;
     public string $objetivoTexto;
     public ?int $unidadeId;
@@ -40,8 +42,8 @@ final readonly class PedidoDeVisita
         $this->fim = self::texto($campos, 'fim');
         $this->salaId = self::id($campos, 'sala_id');
         $this->tipoId = self::id($campos, 'tipo_id');
-        $this->organizacaoId = self::inteiro($campos, 'organizacao_id');
-        $this->organizacaoTexto = self::texto($campos, 'organizacao_texto');
+        $this->organizacoes = DadosDaVisita::ids($campos['organizacoes'] ?? []);
+        $this->organizacoesTexto = DadosDaVisita::linhas($campos['organizacoes_texto'] ?? '');
         $this->objetivoId = self::inteiro($campos, 'objetivo_id');
         $this->objetivoTexto = self::texto($campos, 'objetivo_texto');
         $this->unidadeId = self::id($campos, 'unidade_id');
@@ -60,8 +62,8 @@ final readonly class PedidoDeVisita
             'fim' => $this->fim,
             'estado' => EstadoVisita::Solicitada->value,
             'sala_id' => $this->salaId,
-            'organizacao_id' => $this->organizacaoId,
-            'organizacao_texto' => $this->organizacaoId === self::NAO_ESTA_NA_LISTA ? $this->organizacaoTexto : null,
+            'organizacoes' => $this->organizacoes,
+            'organizacoes_texto' => $this->organizacoesTexto,
             'objetivo_id' => $this->objetivoId,
             'objetivo_texto' => $this->objetivoId === self::NAO_ESTA_NA_LISTA ? $this->objetivoTexto : null,
             'tipo_solicitacao_id' => $tipoSolicitacao,
