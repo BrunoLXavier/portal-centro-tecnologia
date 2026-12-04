@@ -7,6 +7,8 @@ namespace Firjan\Component\Centro\Administrator\Extension;
 use Firjan\Component\Centro\Administrator\Aplicacao\Listas\ManterOpcao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Listas\RepositorioDeOpcoes;
 use Firjan\Component\Centro\Administrator\Aplicacao\Listas\ResolverSugestao;
+use Firjan\Component\Centro\Administrator\Aplicacao\Predio\ConsultarQuemEstaNoPredio;
+use Firjan\Component\Centro\Administrator\Aplicacao\Predio\RepositorioDoPredio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ConsultarAgendaPublica;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ConsultarSalasOcupadas;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\LimitadorDeEnvios;
@@ -40,6 +42,7 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
     private Relogio $relogio;
     private RegistroDeEnvios $registroDeEnvios;
     private EdicoesDaConecta $edicoes;
+    private RepositorioDoPredio $predio;
 
     /** Para quem está fora do componente, como o campo listacentro num formulário de outro componente. */
     public static function instancia(): self
@@ -105,6 +108,17 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
     public function registrarVisita(): RegistrarVisita
     {
         return new RegistrarVisita($this->repositorioDeVisitas, $this->gradeDeHorarios(), new DetectorDeConflito());
+    }
+
+    public function ligarPredio(RepositorioDoPredio $predio): void
+    {
+        $this->predio = $predio;
+    }
+
+    /** Bloco "Quem está no prédio" da página inicial (6.5, chamado 33). */
+    public function consultarQuemEstaNoPredio(): ConsultarQuemEstaNoPredio
+    {
+        return new ConsultarQuemEstaNoPredio($this->predio);
     }
 
     public function ligarEdicoes(EdicoesDaConecta $edicoes): void

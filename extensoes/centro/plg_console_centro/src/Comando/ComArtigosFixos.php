@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace Firjan\Plugin\Console\Centro\Comando;
 
+use Firjan\Component\Centro\Administrator\Dominio\Predio\TipoDeUnidade;
+use Firjan\Component\Centro\Administrator\Infra\Predio\RepositorioDoPredioJoomla;
 use Joomla\CMS\Factory;
 use Joomla\Component\Content\Administrator\Model\ArticleModel;
+use Joomla\Database\DatabaseInterface;
 use RuntimeException;
 
 \defined('_JEXEC') or die;
@@ -16,7 +19,7 @@ use RuntimeException;
  */
 trait ComArtigosFixos
 {
-    private const TEXTO_PARTICIPE = '<p>Tem uma visita para marcar ou uma pauta para a Conecta News? '
+    private const TEXTO_PARTICIPE = '<p>Tem uma visita para marcar ou uma notícia para a Conecta News? '
         . 'Mande pelo site e a administração cuida do resto.</p>';
     private const TEXTO_RODAPE = '<p>Centro de Tecnologia da Firjan SENAI SESI. Rua Fernando de Souza Barros, 120, '
         . 'Parque Tecnológico da UFRJ, Ilha do Fundão.</p>';
@@ -29,15 +32,19 @@ trait ComArtigosFixos
         ['+100', 'projetos na carteira'],
     ];
 
-    /** Nome, tipo e competências (6.5, tela 27). As competências são provisórias, a revisar com a administração. */
+    /**
+     * Unidades iniciais de "Quem está no prédio" (6.5, RN-42): nome, tipo e competências. As competências são
+     * provisórias, a revisar com a administração.
+     */
     private const UNIDADES = [
-        ['Instituto SENAI de Inovação em Química Verde e Biossintéticos', 'Instituto SENAI',
+        ['Instituto SENAI de Inovação em Química Verde e Biossintéticos', TipoDeUnidade::InstitutoSenai->value,
             'Bioprocessos e química de renováveis'],
-        ['Instituto SENAI de Inovação em Fibras e Integridade de Materiais', 'Instituto SENAI',
+        ['Instituto SENAI de Inovação em Fibras e Integridade de Materiais', TipoDeUnidade::InstitutoSenai->value,
             'Fibras, compósitos e ensaios de materiais'],
-        ['Instituto SENAI de Inovação em Sistemas Virtuais de Produção', 'Instituto SENAI',
+        ['Instituto SENAI de Inovação em Sistemas Virtuais de Produção', TipoDeUnidade::InstitutoSenai->value,
             'Simulação, gêmeos digitais e realidade estendida'],
-        ['Centro de Inovação SESI em Saúde Ocupacional', 'Centro SESI', 'Ergonomia e saúde no trabalho'],
+        ['Centro de Inovação SESI em Saúde Ocupacional', TipoDeUnidade::CentroSesi->value,
+            'Ergonomia e saúde no trabalho'],
     ];
 
     private function criarArtigosFixos(): void
@@ -46,10 +53,27 @@ trait ComArtigosFixos
             ['numero-valor', 'numero-rotulo'],
             self::NUMEROS,
         ]);
-        $this->criarArtigoFixo('Quem está no prédio', 'blocos-da-pagina-inicial/quem-esta-no-predio', 'unidades', [
-            ['unidade-nome', 'unidade-tipo', 'unidade-competencias'],
-            self::UNIDADES,
-        ]);
+    }
+
+    /** As unidades só nascem com a tabela vazia; depois, são da administração (chamado 33). */
+    private function garantirUnidadesIniciais(): void
+    {
+        $banco = Factory::getContainer()->get(DatabaseInterface::class);
+        $tabela = RepositorioDoPredioJoomla::UNIDADES;
+        $contagem = $banco->getQuery(true)->select('COUNT(*)')->from($banco->quoteName($tabela));
+        if ((int) $banco->setQuery($contagem)->loadResult() > 0) {
+            return;
+        }
+        foreach (self::UNIDADES as $ordem => [$nome, $tipo, $competencias]) {
+            $linha = (object) [
+                'nome' => $nome,
+                'tipo' => $tipo,
+                'competencias' => $competencias,
+                'ordem' => $ordem + 1,
+                'publicada' => 1,
+            ];
+            $banco->insertObject($tabela, $linha);
+        }
     }
 
     /** @param array{list<string>, list<list<string>>} $linhas nomes dos campos filhos e valores de cada linha */
