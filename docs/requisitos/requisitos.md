@@ -1,6 +1,6 @@
 # Catálogo de requisitos
 
-Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-12-03-site-centro-tecnologia-design.md`. Este catálogo não acrescenta regra: cada linha aponta a seção de onde veio. Regra de negócio (RN) diz o que o sistema garante; requisito funcional (RF) diz qual tela ou função existe. Os testes citam estes IDs. Mudou a especificação, muda aqui no mesmo PR.
+Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-12-03-site-centro-tecnologia-design.md` e, onde a coluna diz "form. fase 1", de `docs/especificacoes/2026-12-04-formularios-fase-1.md`. Este catálogo não acrescenta regra: cada linha aponta a seção de onde veio. Regra de negócio (RN) diz o que o sistema garante; requisito funcional (RF) diz qual tela ou função existe. Os testes citam estes IDs. Mudou a especificação, muda aqui no mesmo PR.
 
 ## Formulários e listas de opções (6.0)
 
@@ -22,14 +22,14 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | RN-10 | Estados: solicitada → aprovada → realizada; solicitada → recusada; aprovada → cancelada. Nenhuma outra transição. | 6.1 |
 | RN-11 | Recusar ou cancelar exige um motivo da lista de motivos. | 6.1 |
 | RN-12 | Visita aprovada passa sozinha a realizada depois da hora de fim. | 6.1 |
-| RN-13 | Início e fim no intervalo das opções do site (15, 30 ou 60 minutos; padrão 30, chamado 19), dentro do horário de funcionamento e dos dias com visitas; o fim vem depois do início. | 6.1, 7.8 (22) |
-| RN-14 | Há conflito quando dois registros solicitados ou aprovados usam a mesma sala com horários que se sobrepõem. | 6.1 |
+| RN-13 | Início e fim são data e hora e podem atravessar dias (resposta 5D, 04/12/2026). Cada um cai num dia com visitas, dentro do horário de funcionamento e no intervalo das opções do site (15, 30 ou 60 minutos; padrão 30, chamado 19); o fim vem depois do início. | 6.1, 7.8 (22), form. fase 1 |
+| RN-14 | Há conflito quando dois registros solicitados ou aprovados usam a mesma sala com horários que se sobrepõem, comparando os intervalos inteiros, mesmo os que atravessam dias. | 6.1, form. fase 1 |
 | RN-15 | No pedido pelo site, o conflito considera só visitas aprovadas. A sala ocupada aparece marcada, com o horário que a ocupa, e só quem tem o cargo Gerente no perfil pode pedi-la; o gerente vê o aviso de conflito e pode enviar mesmo assim. | 6.1, 12 |
 | RN-16 | No registro pela administração, o aviso considera solicitadas e aprovadas, e a pessoa pode salvar mesmo assim. A lista destaca cada linha em conflito. | 6.1, 12 |
-| RN-17 | A agenda pública mostra só visitas aprovadas e realizadas. O conflito público só aparece entre visitas aprovadas. Ao tocar numa visita, o cartão se abre com horário completo, todas as organizações (uma por linha), tipo, objetivo e unidade solicitante, sem dado de quem pediu (chamado 66). | 6.1, 12 |
+| RN-17 | A agenda pública mostra só visitas aprovadas e realizadas. O conflito público só aparece entre visitas aprovadas. Ao tocar numa visita, o cartão se abre com horário completo, todas as organizações (uma por linha), tipo, objetivo e unidade solicitante, sem dado de quem pediu (chamado 66). O cartão mostra também o período inteiro, a área de interesse e os laboratórios; no evento, o nome e o público (Bruno, 04/12/2026). | 6.1, 12, form. fase 1 |
 | RN-18 | Sem login, ninguém vê demandante, cargo, e-mail de contato, observações nem a existência de pedidos pendentes. | 6.1, 12 |
 | RN-19 | "Agora / A seguir" mostra a visita em andamento hoje e a próxima; sem visitas no dia, a próxima data com visita. | 6.1 |
-| RN-20 | A agenda da semana vai de segunda a sexta da semana corrente, com as realizadas esmaecidas; a partir do início configurado (padrão: sexta ao meio-dia), inclui a semana seguinte. | 6.1, 7.8 (22) |
+| RN-20 | A agenda da semana vai de segunda a sexta da semana corrente, com as realizadas esmaecidas; a partir do início configurado (padrão: sexta ao meio-dia), inclui a semana seguinte. Pedido que atravessa dias aparece em cada dia que toca, com a marca "2 dias, até sex 12h" no primeiro e "2º dia de 2" nos seguintes. | 6.1, 7.8 (22), form. fase 1 |
 | RN-21 | O pedido pelo site entra como solicitada, com origem "Pedido pelo site", o tipo de solicitação escolhido (o das opções do site já vem marcado) e "registrado por" igual à conta logada, se houver. | 6.1, 12 |
 | RN-22 | Para quem está logado, nome e e-mail (e cargo, se constar no perfil) vêm preenchidos e podem ser corrigidos. | 6.1, 12 |
 | RN-23 | O formulário sem login tem campo escondido contra robôs e limite de envios por intervalo, sem serviço externo. | 6.1 |
@@ -37,6 +37,14 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | RF-10 | Lista de visitas na administração: filtros (período, sala, estado, origem, só com conflito, busca), ações em lote (aprovar, recusar, cancelar), pedidos novos em destaque até alguém abri-los. | 6.1, 7.8 (9) |
 | RF-11 | Registrar ou editar visita, com todos os campos de 6.1 e o aviso de conflito no topo. | 7.8 (10) |
 | RF-12 | Pedir visita e confirmação do pedido, com o e-mail do setor como alternativa. | 6.7, 7.8 (4, 5) |
+| RN-25 | "Pedir visita" e "Pedir evento" são páginas separadas, com itens de menu próprios; o registro guarda a natureza (visita ou evento) e o tipo de solicitação fica só na visita, sem a opção Evento. | form. fase 1 |
+| RN-26 | A visita pede também telefone (opcional), origem (Nacional ou Internacional), área de interesse, laboratórios (vários, opcional), projeto em andamento (Sim abre "Qual projeto?") e iniciativa (Interna ou Cliente). | form. fase 1 |
+| RN-27 | O evento pede nome, como vai ser, cronograma, público (vários), necessidades (várias, opcional), documentos (opcional), projeto, iniciativa, telefone, unidade, nome, cargo e e-mail. | form. fase 1 |
+| RN-28 | Visita e evento têm o bloco "Apoio do prédio": sala, pessoas previstas, estacionamento (Sim abre placas e modelos) e alimentação, que aparece com ou sem sala; a opção marcada "pede dados contábeis" exige os dados contábeis. | form. fase 1 |
+| RN-29 | Listas novas: Áreas de interesse, Laboratórios, Alimentação, Públicos do evento, Necessidades do evento, Formatos de evento externo e Participações, criadas com as opções do Microsoft Forms. | form. fase 1 |
+| RN-48 | O pedido mostra o prazo de 40 dias (configurável) para o que pede contratação ou peças de comunicação, avisa quando o início fica antes dele, sem impedir, e exige a ciência dos prazos, cujo instante fica guardado. | form. fase 1 |
+| RN-49 | Documentos do evento: até 5 arquivos de 10 MB (PDF, JPEG, PNG, WebP, DOCX, XLSX, PPTX), fora da pasta pública; só a administração os abre, pelo painel. | form. fase 1 |
+| RF-13 | O painel de visitas mostra e edita os campos novos, filtra por natureza e abre os documentos. | form. fase 1 |
 
 ## Notícias e Conecta News (6.2, 6.3)
 
@@ -51,13 +59,15 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | RN-33 | A página inicial mostra, com foto, as notícias marcadas "Em destaque" no Joomla e, só em texto, as mais recentes seguintes, na quantidade configurada no módulo Notícias (chamado 31). A Conecta News não aparece na lista da página inicial, só num botão "Conecta News" ao lado de "Todas as notícias", que leva às edições; elas ficam na lista da Conecta News (/conecta-news), aberta também pelo menu, e não mais em "Todas as notícias" (achado 71); notícias de edições já publicadas aparecem nos dois blocos da página inicial como as demais (Bruno, 04/12/2026, no lugar da resposta 2D). | 6.2, 6.3 |
 | RN-34 | Cada edição é um artigo da categoria Conecta News. Sua página abre com a faixa azul, o logo, o banner (a foto do artigo da edição) e o mês; depois, as notícias publicadas marcadas com a edição, agrupadas pela "Seção da Conecta News" de cada uma, na ordem da lista, cada seção com o título no mesmo estilo dos blocos da página inicial (achado 70). Nas seções marcadas nas opções do site, a notícia aparece inteira; nas demais, foto, resumo e "Ler a notícia" (chamado 68). | 6.3 |
 | RN-44 | A notícia pode ter "Mais fotos" (até 10, cada uma com descrição) e um "Botão" opcional (texto e endereço). Com mais de uma foto, a edição e a página da notícia mostram um carrossel; o botão aparece no fim da notícia, nas duas (chamado 68). | 6.2, 6.3 |
-| RN-45 | O site tem um menu com Agenda, Notícias, Conecta News, Pedir visita e Enviar notícia: no computador, numa linha logo abaixo da barra, com a página atual marcada; no celular, no botão "Menu" da barra. A lista da Conecta News segue o padrão de "Todas as notícias": filtro por ano, busca no nome da edição e nos títulos das notícias e "Ver mais"; cada edição mostra o banner, o mês e as três primeiras notícias, com a seção (achados 71 e 72). | 6.3, 7.8 |
+| RN-45 | O site tem um menu com Agenda, Notícias, Conecta News, Pedir visita, Pedir evento (formulários, fase 1) e Enviar notícia: no computador, numa linha logo abaixo da barra, com a página atual marcada; no celular, no botão "Menu" da barra. A lista da Conecta News segue o padrão de "Todas as notícias": filtro por ano, busca no nome da edição e nos títulos das notícias e "Ver mais"; cada edição mostra o banner, o mês e as três primeiras notícias, com a seção (achados 71 e 72). | 6.3, 7.8 |
 | RN-46 | Rodapé com o ícone do LinkedIn, que abre a página da unidade (endereço nas opções do tema; vazio, some). Os números de "A unidade em números" contam de 0 até o valor, uma vez, quando o bloco aparece. O losango do título de Agenda da semana e de Notícias fica laranja quando a seção tem visita aprovada que entrou nos últimos 7 dias ou notícia publicada nesse prazo, e pulsa três vezes ao abrir a página (achados 75, 76 e 77, respostas 1A 2A 3B 4A). | 6.2, 7.4, 7.7 |
 | RN-47 | Cada sala pode ter área (m²), lugares e endereço, opcionais, na edição da lista Salas. No pedido de visita, abaixo da seleção, a ficha da sala escolhida mostra andar, área e lugares; o endereço só aparece quando preenchido, porque vazio quer dizer que a sala fica no prédio do Parque (achados 78 e 79, respostas 1A 2A 3A). | 6.0, 6.1 |
 | RN-35 | O formulário "Enviar notícia" mostra o prazo configurável (padrão: dia 5) e oferece só as edições abertas. | 6.3 |
 | RN-36 | As fotos são reduzidas no envio; o recorte é pelo centro e a administração pode ajustá-lo. | 6.2 |
 | RF-30 | Página da notícia e "Todas as notícias" (filtro por categoria, busca por texto, "Ver mais", lista de edições). | 7.8 (1, 2) |
 | RF-31 | Página da edição e "Copiar link da edição" na administração. | 7.8 (3, 25) |
+| RN-53 | O "Enviar notícia" pergunta "Sobre o quê?": visita ou evento no prédio (entre os próprios pedidos realizados), atividade fora do prédio (tipo, data, instituição ou evento, formato, participação, contatos, empresas) ou outro assunto. Os campos da atividade ficam guardados mesmo com a sugestão descartada. | form. fase 1 |
+| RN-54 | Pedido de quem entrou, ao passar a realizado, mostra "Contar como foi" em Minha área e em Minhas visitas, que abre o envio já ligado a ele; some ao enviar a notícia ligada ou ao dispensar. Sem e-mail. | form. fase 1 |
 
 ## Blocos da unidade (6.4 a 6.7)
 
@@ -67,7 +77,7 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | RN-42 | O bloco "Fale com as nossas equipes" (antes "Quem está no prédio", achado 83) vem de duas listas do painel: Unidades (nome, tipo: Instituto SENAI, Centro SESI ou Área; competências; ordem) e Coordenadores (nome, e-mail institucional, ramal, celular, WhatsApp, unidade), com vários coordenadores por unidade (chamados 33 e 56). As unidades são também a lista "Unidade solicitante" do pedido de visita e do envio de notícia (chamados 59 e 65). | 6.5 |
 | RN-43 | Nome, e-mail institucional, celular e WhatsApp (com link para conversa) dos coordenadores aparecem para todos; o ramal, só para quem entrou (chamados 33 e 56). | 6.5 |
 | RN-41 | Retirada com a seção "Projetos da casa" (chamado 34). | 6.6 |
-| RF-40 | Participe: "Pedir visita" sem login, com o e-mail do setor; "Enviar notícia" também sem login. | 6.7 |
+| RF-40 | Participe: "Pedir visita" e "Pedir evento" sem login, com o e-mail do setor; "Enviar notícia" também sem login. | 6.7 |
 
 ## Contas (6.8)
 
@@ -75,7 +85,7 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | --- | --- | --- |
 | RN-50 | Cadastro aberto desligado; contas criadas pela administração, nos grupos Contribuidor ou Administração. | 6.8 |
 | RN-51 | Sem recuperação de senha por e-mail: a administração define senha provisória e exige a troca no próximo acesso. | 6.8 |
-| RN-52 | O site não envia e-mail. | 3, 9 |
+| RN-52 | O site só envia o aviso de pedido novo à equipe que atende (ADR 0006, a partir da fase 2 dos formulários). Não envia e-mail a quem pede, a visitantes nem para recuperar senha. | 3, 9, ADR 0006 |
 | RF-50 | Minhas visitas e Minhas notícias, cada uma na sua página (achado 82): visitas pedidas e notícias enviadas logado, com estado e motivo. O endereço antigo "Meus envios" leva a Minhas visitas. | 6.8, 7.8 (8) |
 | RF-51 | Entrar, Esqueci minha senha, Trocar senha provisória e Página não encontrada. | 7.8 (6, 18, 19, 20) |
 | RF-52 | Minha conta no estilo do site: nome, usuário, e-mail e cargo, com "Editar"; sem as configurações técnicas do Joomla (chamado 26). | 7.8 (30) |

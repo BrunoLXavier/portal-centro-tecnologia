@@ -40,7 +40,7 @@ O visual traduz a identidade do prédio. A treliça da fachada é lida como tram
 
 **Não objetivos**
 - Público externo. O site é interno.
-- Envio de e-mail pelo site. O e-mail da Conecta News continua saindo do Outlook, só com o link da edição.
+- Envio de e-mail pelo site, com uma exceção: o aviso de pedido novo à equipe que atende (ADR 0006, a partir da fase 2 dos formulários). O e-mail da Conecta News continua saindo do Outlook, só com o link da edição.
 - Reserva de salas com bloqueio. O site avisa o conflito, mas não impede.
 - Importar o histórico de 2026. O e-mail serviu só para levantar requisitos.
 - Integração com o Outlook ou com o Microsoft 365.
@@ -457,7 +457,8 @@ A ida para a rede interna fica fora deste plano e terá um plano próprio, depoi
 ## 13. Fora do escopo desta versão
 
 - Integração com o calendário do Outlook ou com as salas do Microsoft 365.
-- Envio de e-mail, notificações automáticas e newsletter enviada pelo site.
+- Envio de e-mail, notificações automáticas e newsletter enviada pelo site, fora o aviso às equipes do ADR 0006.
+- Os formulários do Microsoft Forms da unidade entram no site em cinco fases, cada uma com especificação própria; a primeira é `2026-12-04-formularios-fase-1.md`.
 - Busca, comentários e versão em inglês.
 
 ## 14. Riscos e pendências

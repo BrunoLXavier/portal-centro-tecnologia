@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: fase 1 dos formulários do Microsoft Forms no site (pedir visita, pedir evento, atividade externa e lembrete)</title>
+<!-- Mockup de referência, como os de 2026-12-03. No site, as fontes ficam no próprio tema. Conteúdo fictício. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500&family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500&display=swap">
+<style>
+body{margin:0;background:#e9edf2;font-family:Barlow,Arial,sans-serif;color:#0d1a2b}
+.nota{max-width:760px;margin:20px auto 6px;font-size:14px;color:#3b4a5e;line-height:1.5;padding:0 10px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px 12px;max-width:1360px;margin:0 auto;padding:18px 6px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cap{font-size:14px;color:#1c2430;max-width:300px;text-align:center;line-height:1.4}
+.ph{width:300px;min-height:620px;border:7px solid #03080f;border-radius:24px;overflow:hidden;background:#eef2f7;position:relative;padding-bottom:14px}
+.hd{background:#0a1430;color:#fff;padding:9px 12px;display:flex;align-items:center;gap:10px}
+.logo{height:24px;width:80px;border:1px dashed #8da0bd;color:#cfd9e6;font-size:9px;display:flex;align-items:center;justify-content:center;text-align:center;flex:none}
+.hd .nome{flex:1}
+.hd a{font-size:13px;color:#fff;border:1px solid #3d5bd9;padding:3px 8px}
+.bd{padding:14px 14px 0 40px}
+.bd h1{font-family:'Chakra Petch';font-weight:500;font-size:21px;margin:0 0 8px}
+.bd h3{font-family:'Chakra Petch';font-weight:500;font-size:16px;margin:14px 0 6px}
+.c{background:#fff;border:1px solid #d3dbe6;padding:9px 11px;margin-bottom:7px;font-size:14px}
+.mt{font-size:12px;color:#55657a}
+.lb{font-size:13px;font-weight:500;margin:10px 0 4px}
+.in{border:1px solid #b9c5d4;background:#fff;padding:8px 10px;font-size:14px;min-height:18px}
+.in.area{min-height:52px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.radio{display:flex;gap:8px;align-items:flex-start;border:1px solid #b9c5d4;background:#fff;padding:8px 10px;margin-bottom:6px;font-size:14px}
+.radio.on{border-color:#2b3fa6;box-shadow:inset 3px 0 0 #2b3fa6}
+.radio i{flex:none;width:14px;height:14px;border:2px solid #55657a;border-radius:50%;margin-top:2px}
+.radio.on i{border-color:#2b3fa6;background:radial-gradient(#2b3fa6 40%,#fff 45%)}
+.radio.ck i{border-radius:2px}
+.radio.ck.on i{background:#2b3fa6;box-shadow:inset 0 0 0 2px #fff}
+.radio small{display:block;font-size:12px;color:#55657a;line-height:1.35}
+.revela{border-left:3px solid #f28c28;padding-left:9px;margin:4px 0 8px}
+.aviso{font-size:12px;color:#55657a;margin-top:4px;line-height:1.4}
+.prazo{background:#fff4e6;border:1px solid #e3b27a;color:#6b3a06;padding:8px 10px;font-size:13px;line-height:1.4;margin-bottom:8px}
+.bt{display:inline-block;background:#2b3fa6;color:#fff;padding:9px 14px;font-size:14px;margin-top:10px}
+.bt.sec{background:#fff;color:#2b3fa6;border:1px solid #2b3fa6}
+.arq{border:1px dashed #8da0bd;background:#fff;padding:10px;font-size:13px;color:#3b4a5e}
+.dia{display:flex;gap:10px;align-items:baseline;border-top:1px solid #d3dbe6;padding:7px 0}
+.dia b{font-family:'Barlow Condensed';font-weight:500;font-size:15px;width:58px;flex:none}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border:1px solid #2b3fa6;color:#2b3fa6;margin-left:4px}
+.lk{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #d3dbe6;padding:10px 11px;margin-bottom:7px;font-size:14px}
+.lk small{display:block;color:#55657a;font-size:12px}
+.lk em{font-style:normal;color:#2b3fa6;font-size:13px;white-space:nowrap}
+/* painel */
+.tela{width:min(1080px,96vw);margin:10px auto 34px;border:1px solid #c9d1dc;background:#fff;font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:14px;color:#1c2430}
+.top{background:#132f53;color:#fff;padding:10px 18px}
+.lay{display:flex;min-height:380px}
+.side{width:200px;background:#1c3d66;color:#dbe4ef;padding:14px 0;font-size:13px}
+.side div{padding:8px 18px}.side .on{background:#2a5185;color:#fff;font-weight:600}
+.main{flex:1;padding:18px 22px;background:#f4f6f9;overflow:auto}
+.main h1{font-size:20px;margin:0 0 12px;font-weight:600}
+.tb{display:flex;gap:6px;margin-bottom:12px}
+.b{border:1px solid #b7c2d0;background:#fff;padding:7px 12px;border-radius:4px;font-size:13px}
+.b.pri{background:#2a5185;color:#fff;border-color:#2a5185}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d6dde6;font-size:13px}
+th{background:#eef2f7;text-align:left;padding:9px 10px;font-weight:600;border-bottom:1px solid #d6dde6}
+td{padding:9px 10px;border-bottom:1px solid #e5eaf0;vertical-align:top}
+.st{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;background:#e9edfb;color:#24358f}
+.st.ok{background:#e3f1e6;color:#2f6b3b}
+.capd{width:min(1080px,96vw);margin:0 auto;font-weight:600;font-size:15px}
+.ag{display:flex;gap:10px}.ag b{font-family:'Barlow Condensed';font-weight:500;color:#55657a;flex:none;width:40px;line-height:1.2}
+.seta{font-size:10px;color:#55657a;margin-right:5px}
+.det{border-top:1px solid #e3e8ef;margin-top:8px;padding-top:6px;display:grid;grid-template-columns:78px 1fr;gap:3px 8px;font-size:13px}
+.det span:nth-child(odd){color:#55657a}
+.dias{display:inline-block;font-size:11px;padding:1px 6px;border:1px solid #2b3fa6;color:#2b3fa6;margin-top:3px}
+</style>
+</head>
+<body>
+<p class="nota">Fase 1 dos formulários do Microsoft Forms no site: Pedir visita, Pedir evento, atividade externa no Enviar notícia e lembrete. Respostas 1C 2B 3B 4A 5D 6A 7C 8A 9C 10B 11A 12A 13A+B 14B 15A. A tela 4 é da fase 4 (visitantes) e está aqui só para mostrar onde ela entra. Conteúdo fictício.</p>
+<div class="gal">
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h1>Pedir visita</h1>
+<div class="prazo">Visitas são combinadas com a administração. Se precisar de contratação ou de peças de comunicação, o prazo é de 40 dias.</div>
+<div class="lb">Quem pede</div>
+<div class="in">Pessoa Fictícia</div>
+<div class="duas" style="margin-top:6px"><div class="in">Pesquisador</div><div class="in">(21) 0000-0000</div></div>
+<div class="in" style="margin-top:6px">pessoa@exemplo.invalid</div>
+<div class="lb">Unidade solicitante *</div><div class="in">Química Verde</div>
+<h3>Quando</h3>
+<div class="duas"><div><div class="lb">Começa *</div><div class="in">10/12 09:00</div></div><div><div class="lb">Termina *</div><div class="in">11/12 12:00</div></div></div>
+<div class="aviso">Data e hora de início e de fim. Pode atravessar dias.</div>
+</div>
+</div><div class="cap">1. Respostas 2B, 5D e 10B: página própria para a visita. Início e fim são data e hora. A unidade vem da lista que o site já usa. O telefone é opcional.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h3>A visita</h3>
+<div class="lb">Organizações visitantes *</div><div class="in">Empresa do setor de energia</div>
+<div class="duas"><div><div class="lb">Origem *</div><div class="in">Nacional</div></div><div><div class="lb">Área de interesse *</div><div class="in">Óleo e gás</div></div></div>
+<div class="lb">Objetivo *</div><div class="in">Visita técnica</div>
+<div class="lb">Laboratórios que vão visitar</div>
+<div class="radio ck on"><i></i><div>3º andar: Processos Químicos</div></div>
+<div class="radio ck"><i></i><div>4º andar: Biotecnologia</div></div>
+<div class="aviso">Mais três opções. Nenhuma marcada: fica na sala.</div>
+<div class="lb">É de um projeto em andamento?</div>
+<div class="duas"><div class="radio on"><i></i><div>Sim</div></div><div class="radio"><i></i><div>Não</div></div></div>
+<div class="revela"><div class="lb">Qual projeto? *</div><div class="in">Projeto fictício de fibras</div></div>
+<div class="lb">De quem foi a iniciativa? *</div><div class="in">Interna</div>
+</div>
+</div><div class="cap">2. Resposta 4A: área de interesse, origem e laboratórios vêm de listas que a administração mantém no painel. "Qual projeto?" só se abre com Sim.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h3>Apoio do prédio</h3>
+<div class="lb">Sala</div><div class="in">Sala do Conselho, 5º andar</div>
+<div class="lb">Pessoas previstas *</div><div class="in">12</div>
+<div class="lb">Vagas no estacionamento</div>
+<div class="duas"><div class="radio on"><i></i><div>Sim</div></div><div class="radio"><i></i><div>Não</div></div></div>
+<div class="revela"><div class="lb">Placa e modelo, um por linha *</div><div class="in area">ABC1D23, carro fictício</div><div class="aviso">No máximo 3 vagas no Parque e 5 no Hub+.</div></div>
+<div class="lb">Alimentação</div>
+<div class="in">Coffee break</div>
+<div class="revela"><div class="lb">Dados contábeis *</div><div class="in">Centro de custo, item contábil, classe de valor</div></div>
+</div>
+</div><div class="cap">3. Resposta 4A, bloco igual em visita e evento: a sala mantém o aviso de conflito, agora sobre o intervalo inteiro. A alimentação aparece mesmo sem sala.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h3>Visitantes</h3>
+<div class="mt" style="margin-bottom:6px">A recepção libera a entrada com estes dados. Peça-os a cada visitante antes do envio.</div>
+<div class="c"><b>Visitante 1</b>
+<div class="lb">Nome *</div><div class="in">Visitante Fictício</div>
+<div class="duas"><div><div class="lb">CPF</div><div class="in">000.000.000-00</div></div><div><div class="lb">Cargo</div><div class="in">Engenheiro</div></div></div>
+<div class="duas"><div><div class="lb">Telefone</div><div class="in">(21) 0000-0000</div></div><div><div class="lb">Primeira vez?</div><div class="in">Sim</div></div></div>
+<div class="lb">E-mail *</div><div class="in">visitante@exemplo.invalid</div></div>
+<div class="bt sec">Adicionar visitante</div>
+<div class="radio ck on" style="margin-top:8px"><i></i><div>Os visitantes sabem que estes dados servem para liberar a entrada. *</div></div>
+</div>
+</div><div class="cap">4. Fase 4, respostas 9C, 14B e 15A: quem pede preenche os visitantes, porque o visitante de fora não alcança a rede interna. Só nome e e-mail são obrigatórios (Bruno, 04/12); o CPF, quando informado, fica cifrado no banco.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h1>Pedir evento</h1>
+<div class="prazo">Eventos que pedem contratação ou peças de comunicação precisam de 40 dias.</div>
+<div class="lb">Nome do evento *</div><div class="in">Encontro fictício de inovação</div>
+<div class="duas"><div><div class="lb">Começa *</div><div class="in">11/12 14:00</div></div><div><div class="lb">Termina *</div><div class="in">11/12 17:00</div></div></div>
+<div class="lb">Como vai ser *</div><div class="in area">Formato, objetivo, convidados…</div>
+<div class="lb">Cronograma *</div><div class="in area">14h abertura<br>15h apresentação</div>
+<div class="lb">Público</div>
+<div class="radio ck on"><i></i><div>Clientes</div></div>
+<div class="radio ck on"><i></i><div>Parceiros externos</div></div>
+<div class="lb">Do que o evento precisa</div>
+<div class="radio ck on"><i></i><div>Transmissão</div></div>
+<div class="aviso">Mais seis opções, da lista "Necessidades do evento".</div>
+<div class="lb">Documentos</div><div class="arq">Até 5 arquivos de 10 MB (PDF, imagem, Word, Excel, PowerPoint)</div>
+</div>
+</div><div class="cap">5. Respostas 2B e 6A: página própria para o evento. Depois vêm projeto, iniciativa, o apoio do prédio (tela 3) e a ciência (tela 6); na fase 4, também os visitantes (tela 4).</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h3>Antes de enviar</h3>
+<div class="prazo" style="background:#fff">Começa em 6 dias. Se o pedido precisar de contratação ou de peças de comunicação, o prazo é de 40 dias.</div>
+<div class="radio ck on"><i></i><div>Li os prazos e sei que mudanças de véspera podem inviabilizar a preparação. *</div></div>
+<div class="bt">Enviar pedido</div>
+<h1 style="margin-top:22px">Pedido enviado</h1>
+<div class="c">Visita de quinta, 10, às 9h, a sexta, 11 de dezembro, às 12h. A administração confirma pelo seu e-mail.</div>
+<div class="aviso">Depois da visita, Minha área lembra você de contar como foi.</div>
+<div class="bt sec">Ver em Minhas visitas</div>
+</div>
+</div><div class="cap">6. Respostas 7C e 8A: a ciência é obrigatória em visita e evento. O aviso extra só aparece com a data perto. O pedido não pergunta sobre divulgação.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h1>Agenda da semana</h1>
+<div class="c"><div class="ag"><b>Qui<br>9h</b><div style="flex:1"><span class="seta">▲</span>Empresa do setor de energia<div class="mt">Sala do Conselho, 5º andar</div><span class="dias">2 dias, até sex 12h</span></div></div>
+<div class="det"><span>Horário</span><span>De quinta, 10 de dezembro, às 9h, a sexta, 11 de dezembro, às 12h</span><span>Tipo</span><span>Visita técnica</span><span>Objetivo</span><span>Conhecer a infraestrutura</span><span>Interesse</span><span>Óleo e gás</span><span>Laboratórios</span><span>3º andar: Processos Químicos</span><span>Unidade</span><span>Química Verde</span></div></div>
+<div class="c"><div class="ag"><b>Sex<br>até 12h</b><div style="flex:1"><span class="seta">▼</span>Empresa do setor de energia<div class="mt">Sala do Conselho, 5º andar</div><span class="dias">2º dia de 2</span></div></div></div>
+<div class="c"><div class="ag"><b>Sex<br>14h</b><div style="flex:1"><span class="seta">▲</span>Encontro fictício de inovação<div class="mt">Evento, Inovateca</div></div></div>
+<div class="det"><span>Horário</span><span>Sexta, 11 de dezembro, das 14h às 17h</span><span>Público</span><span>Clientes<br>Parceiros externos</span><span>Unidade</span><span>Fibras</span></div></div>
+</div>
+</div><div class="cap">7. Resposta 5D, no padrão da agenda de hoje (chamado 66): cada dia tocado ganha um cartão, com a marca de quantos dias. Aberto, o cartão mostra o período inteiro e os campos novos sem dado pessoal; o evento mostra nome e público.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h1>Minha área</h1>
+<div class="c" style="border-color:#f28c28;box-shadow:inset 3px 0 0 #f28c28"><b>Como foi a visita da Empresa do setor de energia?</b><div class="mt">Realizada em 11 de dezembro</div><div class="bt" style="margin-top:8px">Contar como foi</div> <span class="mt" style="margin-left:8px;text-decoration:underline">Dispensar</span></div>
+<div class="lk"><div>Minhas visitas<small>2 pedidos</small></div><em>Abrir</em></div>
+<div class="lk"><div>Minhas notícias<small>1 enviada</small></div><em>Abrir</em></div>
+<div class="aviso">O lembrete aparece quando a visita ou o evento passa a realizado e some ao enviar a notícia ou ao dispensar. Também aparece em Minhas visitas.</div>
+</div>
+</div><div class="cap">8. Respostas 7C e 12A: o lembrete fica no site, sem e-mail. "Contar como foi" abre o Enviar notícia já ligado à visita.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h1>Enviar notícia</h1>
+<div class="lb">Sobre o quê? *</div>
+<div class="radio"><i></i><div>Visita ou evento no prédio<small>Escolha na lista dos seus pedidos realizados.</small></div></div>
+<div class="radio on"><i></i><div>Atividade fora do prédio<small>Visita a outra instituição ou participação em evento.</small></div></div>
+<div class="radio"><i></i><div>Outro assunto</div></div>
+<div class="revela">
+<div class="duas"><div><div class="lb">Tipo *</div><div class="in">Evento</div></div><div><div class="lb">Data *</div><div class="in">02/12/2026</div></div></div>
+<div class="lb">Evento *</div><div class="in">Feira fictícia de química</div>
+<div class="duas"><div><div class="lb">Formato *</div><div class="in">Feira</div></div><div><div class="lb">Participação *</div><div class="in">Expositor</div></div></div>
+<div class="duas"><div><div class="lb">Contatos *</div><div class="in">14</div></div><div><div class="lb">Empresas</div><div class="in">3 empresas</div></div></div>
+</div>
+<div class="lb">Título *</div><div class="in">Título fictício</div>
+<div class="aviso">Depois seguem texto, foto e "Mais fotos", como hoje.</div>
+</div>
+</div><div class="cap">9. Resposta 3B: o registro de atividade externa entra no Enviar notícia, com campos extras que só aparecem em "Atividade fora do prédio". Com "Visita a outra instituição", troca evento, formato e participação por "Instituição visitada".</div></div>
+
+</div>
+
+<p class="capd">10. Painel, Centro › Notícias enviadas, com o filtro de atividades externas (resposta 3B)</p>
+<div class="tela">
+<div class="top"><b>Painel do Centro de Tecnologia</b></div>
+<div class="lay"><div class="side"><div>Visitas</div><div class="on">Notícias enviadas</div><div>Listas de opções</div></div>
+<div class="main"><h1>Notícias enviadas</h1>
+<div class="tb"><span class="b">Sobre: atividade fora do prédio</span><span class="b">Período: dezembro</span><span class="b pri">Transformar em notícia</span></div>
+<table><tr><th></th><th>Enviada</th><th>Título</th><th>Sobre</th><th>Contatos</th><th>Situação</th></tr>
+<tr><td>☐</td><td>03/12</td><td>Título fictício<br><small>Feira fictícia de química, expositor</small></td><td>Atividade fora do prédio</td><td>14</td><td><span class="st">nova</span></td></tr>
+<tr><td>☐</td><td>29/11</td><td>Outro título fictício<br><small>Laboratório universitário parceiro</small></td><td>Atividade fora do prédio</td><td>—</td><td><span class="st ok">virou notícia</span></td></tr>
+</table>
+<p style="font-size:12px;color:#5b6b80">Os campos da atividade continuam guardados mesmo quando a sugestão não vira notícia, para servir de registro da unidade.</p>
+</div></div></div>
+
+</body>
+</html>
