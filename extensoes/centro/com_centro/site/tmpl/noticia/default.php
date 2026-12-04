@@ -2,13 +2,15 @@
 
 /**
  * Tela 7: enviar notícia, com ou sem login (RN-30, RN-31, RN-35, RN-37, RN-38), no padrão do pedido de visita:
- * "A notícia" primeiro, "Quem envia" no fim (mockup 2026-12-04-noticia-sem-login). Categoria opcional, sem
- * edição nem seção da Conecta News, e um campo só de fotos, cada uma com a sua autorização (achados 84 a 86).
+ * o bloco "Solicitante" primeiro (RN-55) e depois "A notícia" (mockup da fase 2 dos formulários). Categoria
+ * opcional, sem edição nem seção da Conecta News, e um campo só de fotos, cada uma com a sua autorização
+ * (achados 84 a 86).
  */
 
 declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\NoticiaEnviada;
+use Firjan\Component\Centro\Site\Helper\BlocoSolicitante;
 use Firjan\Component\Centro\Site\Helper\Escolha;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
@@ -19,7 +21,7 @@ use Joomla\CMS\Uri\Uri;
 
 /** @var \Firjan\Component\Centro\Site\View\Noticia\HtmlView $this */
 
-$this->getDocument()->getWebAssetManager()->useScript('form.validate');
+$recursos = $this->getDocument()->getWebAssetManager()->useScript('form.validate');
 $valor = fn (string $nome): string => $this->escape((string) ($this->dados[$nome] ?? ''));
 $erro = fn (string $nome): string => isset($this->erros[$nome])
     ? '<div class="invalid-feedback d-block" id="erro-' . $nome . '">' . $this->escape($this->erros[$nome]) . '</div>'
@@ -42,6 +44,11 @@ $lista = fn (string $nome, string $rotulo, array $opcoes, string $vazio = ''): s
     $vazio === '' ? '' : Text::_($vazio),
     $erro($nome)
 );
+$campos = ['nome', 'unidade_id', 'unidade_nome', 'cargo_id', 'email', 'telefone'];
+$solicitante = new BlocoSolicitante(
+    array_map(fn (string $nome): string => (string) ($this->dados[$nome] ?? ''), array_combine($campos, $campos)),
+    $this->erros
+);
 $opcional = fn (string $nome, string $chave, string $extra): string => '<div class="control-group">'
     . $rotulo('jform_' . $nome, $chave) . '<input class="' . $classe($nome, 'form-control') . '" type="text" id="jform_'
     . $nome . '" name="jform[' . $nome . ']" value="' . $valor($nome) . '" ' . $extra . '>' . $erro($nome) . '</div>';
@@ -51,6 +58,7 @@ $opcional = fn (string $nome, string $chave, string $extra): string => '<div cla
     <p><?php echo Text::_('COM_CENTRO_NOTICIA_INTRO'); ?> <?php echo $this->escape($this->prazo); ?></p>
     <form action="<?php echo Route::_('index.php?option=com_centro&task=noticia.enviar'); ?>" method="post"
         id="centro-noticia" class="form-validate" enctype="multipart/form-data" novalidate>
+        <?php echo $solicitante->html($this->unidades, $this->cargos, $recursos); ?>
         <h2><?php echo Text::_('COM_CENTRO_NOTICIA_A_NOTICIA'); ?></h2>
         <?php echo $this->loadTemplate('sobre'); ?>
         <?php echo $texto('titulo', 'COM_CENTRO_NOTICIA_CAMPO_TITULO', 'maxlength="200"'); ?>
@@ -69,13 +77,6 @@ $opcional = fn (string $nome, string $chave, string $extra): string => '<div cla
         <?php echo $opcional('botao_texto', 'COM_CENTRO_NOTICIA_BOTAO_TEXTO', 'maxlength="60"'); ?>
         <?php $endereco = 'maxlength="255" inputmode="url"'; ?>
         <?php echo $opcional('botao_endereco', 'COM_CENTRO_NOTICIA_BOTAO_ENDERECO', $endereco); ?>
-
-        <h2><?php echo Text::_('COM_CENTRO_NOTICIA_QUEM_ENVIA'); ?></h2>
-        <?php echo $texto('nome', 'COM_CENTRO_PEDIDO_NOME', 'maxlength="150" autocomplete="name"'); ?>
-        <?php echo $lista('unidade_id', 'COM_CENTRO_PEDIDO_UNIDADE', $this->unidades); ?>
-        <?php echo $lista('cargo_id', 'COM_CENTRO_PEDIDO_CARGO', $this->cargos); ?>
-        <?php echo $texto('email', 'COM_CENTRO_PEDIDO_EMAIL', 'maxlength="150" autocomplete="email"'); ?>
-        <p class="small"><?php echo Text::_('COM_CENTRO_PEDIDO_DADOS_SO_ADMINISTRACAO'); ?></p>
 
         <?php // Armadilha para robôs (RN-23, RN-38): fora da tela, fora do Tab e fora do leitor de tela. ?>
         <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">

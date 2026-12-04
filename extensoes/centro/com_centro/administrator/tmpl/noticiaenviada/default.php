@@ -22,10 +22,13 @@ $editarArtigo = 'index.php?option=com_content&task=article.edit&id=';
 $conta = Text::_((int) $item->conta_id > 0 ? 'COM_CENTRO_NOTICIA_COM_CONTA' : 'COM_CENTRO_NOTICIA_SEM_CONTA');
 $autorizacao = ['sem-pessoas' => 'COM_CENTRO_NOTICIA_SEM_PESSOAS', 'autorizada' => 'COM_CENTRO_NOTICIA_AUTORIZADA'];
 $linhas = [
-    'COM_CENTRO_NOTICIA_ENVIADA_POR' => $this->escape(
-        implode(', ', array_filter([$item->nome, (string) $item->cargo, (string) $item->unidade, $item->email]))
-            . ' (' . $conta . ')'
-    ),
+    'COM_CENTRO_SOLICITANTE' => $this->escape(implode(', ', array_filter([
+        $item->nome,
+        (string) $item->unidade,
+        (string) $item->cargo,
+        $item->email,
+        (string) $item->telefone,
+    ])) . ' (' . $conta . ')'),
     'COM_CENTRO_ENVIADA_SOBRE' => Text::_('COM_CENTRO_ENVIADA_SOBRE_' . strtoupper((string) $item->sobre)),
     'COM_CENTRO_NOTICIA_TITULO_COLUNA' => $this->escape($item->titulo),
     'COM_CENTRO_NOTICIA_TEXTO' => nl2br($this->escape($item->texto)),

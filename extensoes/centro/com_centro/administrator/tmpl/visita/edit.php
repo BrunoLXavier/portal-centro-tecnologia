@@ -60,20 +60,22 @@ $origem = match (true) {
     <?php endif; ?>
     <div class="card">
         <div class="card-body">
-            <?php echo $campo('natureza') . $campo('organizacoes') . $campo('organizacoes_texto')
-                . $campo('evento_nome'); ?>
-            <?php echo $campo('estado') . $emDuasColunas($campo('inicio_em'), $campo('fim_em')); ?>
-            <?php echo $campo('sala_id') . $campo('tipo_solicitacao_id'); ?>
-            <?php echo $campo('objetivo_id') . $veioDaSugestao($item->objetivo_texto ?? null); ?>
-            <?php echo $campo('motivo_id') . $campo('unidade_id'); ?>
-            <?php // Visita gravada antes da lista de unidades mudar (chamado 59): o nome antigo fica à vista. ?>
+            <h3 class="h5"><?php echo Text::_('COM_CENTRO_SOLICITANTE'); ?></h3>
+            <?php echo $campo('demandante') . $campo('unidade_id'); ?>
+            <?php // Unidade "Outra" (RN-56) ou gravada antes da lista mudar (chamado 59): o nome fica à vista. ?>
             <?php $unidadeAnterior = (string) ($this->item->unidade_nome ?? ''); ?>
             <?php if ($unidadeAnterior !== '' && (int) ($this->item->unidade_id ?? 0) === 0) : ?>
                 <?php $anterior = Text::sprintf('COM_CENTRO_VISITA_UNIDADE_ANTERIOR', $unidadeAnterior); ?>
                 <p class="small text-muted"><?php echo $this->escape($anterior); ?></p>
             <?php endif; ?>
-            <?php echo $emDuasColunas($campo('demandante'), $campo('cargo_id'))
-                . $emDuasColunas($campo('email'), $campo('telefone')); ?>
+            <?php echo $campo('cargo_id') . $emDuasColunas($campo('email'), $campo('telefone')); ?>
+            <hr>
+            <?php echo $campo('natureza') . $campo('organizacoes') . $campo('organizacoes_texto')
+                . $campo('evento_nome'); ?>
+            <?php echo $campo('estado') . $emDuasColunas($campo('inicio_em'), $campo('fim_em')); ?>
+            <?php echo $campo('sala_id') . $campo('tipo_solicitacao_id'); ?>
+            <?php echo $campo('objetivo_id') . $veioDaSugestao($item->objetivo_texto ?? null); ?>
+            <?php echo $campo('motivo_id'); ?>
             <div class="control-group">
                 <div class="control-label">
                     <span class="form-label"><?php echo Text::_('COM_CENTRO_VISITA_ORIGEM'); ?></span>

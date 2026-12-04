@@ -84,7 +84,7 @@ final class NoticiaModel extends BaseDatabaseModel
     {
 
         return [
-            'email' => $noticia->email,
+            'email' => $noticia->solicitante->email,
             'titulo' => $noticia->titulo,
             'categoria' => $noticia->categoriaId === null ? Text::_('COM_CENTRO_NOTICIA_SEM_CATEGORIA')
                 : $this->nomeDaCategoria($noticia->categoriaId),

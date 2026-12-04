@@ -28,6 +28,8 @@ final readonly class DadosDaVisita
     public ?string $objetivoTexto;
     public ?int $tipoSolicitacaoId;
     public ?int $unidadeId;
+    /** "Outra" com o nome digitado (RN-56); nulo quando a unidade é da lista. */
+    public ?string $unidadeNome;
     public ?int $motivoId;
     public string $demandante;
     public ?int $cargoId;
@@ -52,6 +54,7 @@ final readonly class DadosDaVisita
         $this->objetivoTexto = self::textoOuNulo($campos, 'objetivo_texto');
         $this->tipoSolicitacaoId = self::id($campos, 'tipo_solicitacao_id');
         $this->unidadeId = self::id($campos, 'unidade_id');
+        $this->unidadeNome = self::textoOuNulo($campos, 'unidade_nome');
         $this->motivoId = self::id($campos, 'motivo_id');
         $this->demandante = self::texto($campos, 'demandante');
         $this->cargoId = self::id($campos, 'cargo_id');

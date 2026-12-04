@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\NaturezaPedido;
 
@@ -23,7 +24,7 @@ final readonly class PedidoDeEvento
     public ?bool $deProjeto;
     public string $projeto;
     public string $iniciativa;
-    public QuemPede $quem;
+    public Solicitante $quem;
     public ApoioDoPredio $apoio;
     public bool $ciente;
     public bool $caiuNaArmadilha;
@@ -42,7 +43,7 @@ final readonly class PedidoDeEvento
         $this->deProjeto = CamposDoFormulario::simOuNao($campos, 'de_projeto');
         $this->projeto = $this->deProjeto === true ? CamposDoFormulario::texto($campos, 'projeto') : '';
         $this->iniciativa = CamposDoFormulario::texto($campos, 'iniciativa');
-        $this->quem = new QuemPede($campos);
+        $this->quem = new Solicitante($campos, 'demandante');
         $this->apoio = new ApoioDoPredio($campos);
         $this->ciente = CamposDoFormulario::texto($campos, 'ciente') === PedidoDeVisita::SIM;
         $this->caiuNaArmadilha = CamposDoFormulario::texto($campos, PedidoDeVisita::ARMADILHA) !== '';

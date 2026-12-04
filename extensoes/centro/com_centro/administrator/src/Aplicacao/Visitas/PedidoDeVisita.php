@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
 
 /**
@@ -30,7 +31,7 @@ final readonly class PedidoDeVisita
     public array $organizacoesTexto;
     public int $objetivoId;
     public string $objetivoTexto;
-    public QuemPede $quem;
+    public Solicitante $quem;
     public string $procedencia;
     public ?int $areaInteresseId;
     /** @var list<int> */
@@ -53,7 +54,7 @@ final readonly class PedidoDeVisita
         $this->organizacoesTexto = DadosDaVisita::linhas($campos['organizacoes_texto'] ?? '');
         $this->objetivoId = CamposDoFormulario::inteiro($campos, 'objetivo_id');
         $this->objetivoTexto = CamposDoFormulario::texto($campos, 'objetivo_texto');
-        $this->quem = new QuemPede($campos);
+        $this->quem = new Solicitante($campos, 'demandante');
         $this->procedencia = CamposDoFormulario::texto($campos, 'procedencia');
         $this->areaInteresseId = CamposDoFormulario::id($campos, 'area_interesse_id');
         $this->laboratorios = DadosDaVisita::ids($campos['laboratorios'] ?? []);

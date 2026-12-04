@@ -32,7 +32,7 @@ final class RepositorioDeNoticiasEnviadasJoomla implements RepositorioDeNoticias
     public function registrar(NoticiaEnviada $noticia, array $fotos, ?int $contaId, DateTimeImmutable $quando): int
     {
         $capa = $fotos[0] ?? ['foto' => '', 'descricao' => '', 'autorizacao' => ''];
-        $linha = (object) [
+        $linha = (object) ($noticia->solicitante->paraColunas() + [
             'titulo' => $noticia->titulo,
             'texto' => $noticia->texto,
             'sobre' => $noticia->sobre,
@@ -45,14 +45,10 @@ final class RepositorioDeNoticiasEnviadasJoomla implements RepositorioDeNoticias
             'mais_fotos' => json_encode(array_slice($fotos, 1), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
             'botao_texto' => $noticia->botaoTexto,
             'botao_endereco' => $noticia->botaoEndereco,
-            'nome' => $noticia->nome,
-            'email' => $noticia->email,
-            'cargo_id' => $noticia->cargoId,
-            'unidade_id' => $noticia->unidadeId,
             'conta_id' => $contaId,
             'estado' => self::RECEBIDA,
             'criada_em' => $quando->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i:s'),
-        ];
+        ]);
         $this->banco->insertObject(self::TABELA, $linha, 'id');
         if ($noticia->atividade !== null) {
             (new AtividadesExternas($this->banco))->gravar((int) $linha->id, $noticia->atividade);
