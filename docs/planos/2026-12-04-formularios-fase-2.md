@@ -107,7 +107,7 @@ Data: 2026-12-04 · Especificação: `docs/especificacoes/2026-12-04-formularios
 
 ## Andamento
 
-- [ ] Especificação e plano aprovados
+- [x] Especificação e plano aprovados (Bruno, 04/12/2026)
 - [ ] Implementado e conferido pelos checks
 - [ ] Verificado pelo Bruno
 - [ ] Merge

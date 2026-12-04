@@ -1,6 +1,6 @@
 # Formulários do Microsoft Forms no site, fase 2 (manutenção e padrão dos formulários): especificação
 
-Data: 2026-12-04 · Pedido por: Bruno Xavier · Situação: em aprovação
+Data: 2026-12-04 · Pedido por: Bruno Xavier · Situação: aprovada (Bruno, 04/12/2026)
 
 ## Objetivo
 
