@@ -6,6 +6,7 @@ namespace Firjan\Component\Centro\Administrator\Extension;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\ApagarSensiveisVencidos;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\ConsultarMeusAdministrativos;
+use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\DadosDeViagemDaConta;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\EnviarOQueFalta;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\GuardaDoAdministrativo;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\MudarEstadoDoAdministrativo;
@@ -24,6 +25,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\Pagame
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\PrestacaoDeContas;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\RegistroDeCaminhos;
 use Firjan\Component\Centro\Administrator\Infra\Administrativo\AnexosDoAdministrativoEmDisco;
+use Firjan\Component\Centro\Administrator\Infra\Administrativo\DadosDeViagemJoomla;
 use Firjan\Component\Centro\Administrator\Infra\Administrativo\RepositorioDeAdministrativosJoomla;
 use Firjan\Component\Centro\Administrator\Infra\Administrativo\TextosDosTiposJoomla;
 use Firjan\Component\Centro\Administrator\Infra\Cifra\CifraSodium;
@@ -63,6 +65,11 @@ final class ComposicaoDoAdministrativo
     public function enviarOQueFalta(): EnviarOQueFalta
     {
         return new EnviarOQueFalta($this->guarda(), $this->relogio, ComposicaoDosAvisos::financeiro());
+    }
+
+    public function dadosDeViagem(): DadosDeViagemDaConta
+    {
+        return new DadosDeViagemDaConta(new DadosDeViagemJoomla($this->banco), new CifraSodium(), $this->relogio);
     }
 
     public function apagarSensiveis(): ApagarSensiveisVencidos
