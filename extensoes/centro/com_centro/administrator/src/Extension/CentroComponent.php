@@ -232,6 +232,12 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
         return new ComposicaoDosVisitantes(Factory::getContainer()->get(DatabaseInterface::class), $this->relogio);
     }
 
+    /** Formulários, fase 5: pedido administrativo (RN-105 a RN-113). */
+    public function administrativo(): ComposicaoDoAdministrativo
+    {
+        return new ComposicaoDoAdministrativo(Factory::getContainer()->get(DatabaseInterface::class));
+    }
+
     /** RN-23: lido a cada uso, porque a administração muda o limite nas opções do site. */
     private function limitadorDeEnvios(): LimitadorDeEnvios
     {

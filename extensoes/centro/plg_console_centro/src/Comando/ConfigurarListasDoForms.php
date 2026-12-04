@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Plugin\Console\Centro\Comando;
 
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\TipoAdministrativo;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
@@ -68,6 +69,36 @@ trait ConfigurarListasDoForms
             ['Biotecnologia', null], ['Depósito de reagentes', null], ['Os dois', null],
             ['Acesso de bombeiro', null], [self::NENHUMA_AREA, null],
         ],
+        // Formulários, fase 5 (RN-108): as listas do administrativo. Centros de custo nascem vazios: o Forms não
+        // mostra os nomes e o financeiro os cadastra.
+        'Plataformas' => [
+            ['CBT - Coord. de Biotecnologia', null], ['CIF - Coord. Inovação em Fibras', null],
+            ['CPQ - Plataforma de Processos Químicos', null], ['CIN - Plataforma de Inteligência de Negócios', null],
+            ['ISI - Química Verde', null], ['ISI II - Inspeção e Integridade', null],
+            ['ISI - Sistema Virtual de Produção', null], ['CIS - Centro de Inovação SESI de Saúde Ocupacional', null],
+            ['GPD - Gestão', null], ['COS - Coord. Operações de Sustentabilidade', null],
+        ],
+        'Rubricas' => [
+            ['Consumíveis', null], ['Serviços tecnológicos/terceiros', null],
+            ['Equipamento/material permanente (investimento)', null], ['Atividades de PD&I', null],
+        ],
+        'LocaisEntrega' => [
+            ['Rua Morais e Silva, 53, Maracanã', null],
+            ['Rua Fernando de Souza Barros, 120, Cidade Universitária', null],
+        ],
+    ];
+
+    /** @var array<string, string> o texto breve de cada tipo do administrativo (RN-106) */
+    private static array $textosDosTipos = [
+        'abertura_sc' => 'Compra de material ou serviço do projeto pelo setor de compras.',
+        'cadastro_produto' => 'Item que ainda não existe no Protheus.',
+        'viagens' => 'Passagens, hotel, seguro e locação de carro.',
+        'pagamentos' => 'Notas fiscais, reembolsos, taxas e boletos.',
+        'prestacao_contas' => 'Comprovantes de um adiantamento ou de despesas.',
+        'armazem' => 'Retirada de item que já está no almoxarifado.',
+        'compra_direta' => 'Compras de até R$ 920, com orçamento e de acordo.',
+        'correios' => 'Envio por SEDEX, PAC ou carta, e devoluções.',
+        'malote' => 'Documentos entre unidades da Firjan.',
     ];
 
     /** RN-88: opção que nasce marcada "já tem acesso" no Hub+ e nas áreas comuns. */
@@ -97,6 +128,19 @@ trait ConfigurarListasDoForms
                     (new DetalhesDaAlimentacao($this->banco))->gravar($id, true);
                 }
                 $this->marcarOpcaoDoAcesso($lista, $id, $nome);
+            }
+        }
+        $this->garantirTextosDosTipos();
+    }
+
+    /** RN-106: o texto breve com que cada tipo nasce (tela 2 do mockup da fase 5); texto já gravado fica. */
+    private function garantirTextosDosTipos(): void
+    {
+        $textos = CentroComponent::instancia()->administrativo()->textos();
+        $gravados = $textos->todos();
+        foreach (self::$textosDosTipos as $valor => $texto) {
+            if (!isset($gravados[$valor])) {
+                $textos->gravar(TipoAdministrativo::from($valor), $texto);
             }
         }
     }

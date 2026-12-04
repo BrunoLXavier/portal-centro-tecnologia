@@ -344,3 +344,10 @@ CREATE TABLE IF NOT EXISTS `#__centro_administrativos_correcoes` (
   PRIMARY KEY (`id`),
   KEY `idx_administrativo` (`administrativo_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
+
+-- O texto breve de cada tipo do pedido administrativo, que a administração muda no painel (RN-106).
+CREATE TABLE IF NOT EXISTS `#__centro_administrativos_tipos` (
+  `tipo` VARCHAR(20) NOT NULL,
+  `texto` VARCHAR(255) NOT NULL DEFAULT '',
+  PRIMARY KEY (`tipo`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
