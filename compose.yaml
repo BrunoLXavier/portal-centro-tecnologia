@@ -44,7 +44,9 @@ services:
     volumes:
       - joomla_html:/var/www/html
       - achados_capturas:/var/www/achados-capturas
+      - centro_documentos:/var/www/centro-documentos
       - ./_build:/pacotes:ro
+      - ./ferramentas/php-envios.ini:/usr/local/etc/php/conf.d/centro-envios.ini:ro
 
   # Só para lint, tipos, arquitetura, testes e empacotamento; não sobe com o site.
   ferramentas:
@@ -60,4 +62,5 @@ volumes:
   banco_dados:
   joomla_html:
   achados_capturas:
+  centro_documentos:
   composer_cache:

@@ -1,0 +1,39 @@
+<?php
+
+/** Pedido de evento enviado (RN-27): o resumo vale uma vez. */
+
+declare(strict_types=1);
+
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Router\Route;
+use Joomla\CMS\Uri\Uri;
+
+\defined('_JEXEC') or die;
+
+/** @var \Firjan\Component\Centro\Site\View\Evento\HtmlView $this */
+
+$resumo = $this->resumo;
+$texto = fn (string $chave): string => $this->escape((string) ($resumo[$chave] ?? ''));
+?>
+<div class="centro-pedido-enviado">
+    <h1><?php echo Text::_('COM_CENTRO_ENVIADO_TITULO'); ?></h1>
+    <p><?php echo Text::sprintf('COM_CENTRO_EVENTO_ENVIADO_RESPOSTA', $texto('email')); ?></p>
+    <h2><?php echo Text::_('COM_CENTRO_ENVIADO_RESUMO'); ?></h2>
+    <div class="card card-body">
+        <div class="small"><?php echo $texto('quando'); ?></div>
+        <div class="fw-medium"><?php echo $texto('nome'); ?></div>
+        <div class="small"><?php echo $resumo['sala'] === ''
+            ? Text::_('COM_CENTRO_SEM_PREFERENCIA') : $texto('sala'); ?></div>
+        <?php if ($resumo['conflito'] === true) : ?>
+            <div class="small text-warning-emphasis mt-1">
+                <?php echo Text::_('COM_CENTRO_ENVIADO_COM_CONFLITO'); ?></div>
+        <?php endif; ?>
+    </div>
+    <p class="mt-3"><?php echo Text::_('COM_CENTRO_EVENTO_ENVIADO_AGENDA'); ?></p>
+    <div class="d-flex gap-2">
+        <a class="btn btn-primary flex-fill" href="<?php echo Uri::root(); ?>">
+            <?php echo Text::_('COM_CENTRO_VOLTAR_AO_INICIO'); ?></a>
+        <a class="btn btn-outline-primary" href="<?php echo Route::_('index.php?option=com_centro&view=evento'); ?>">
+            <?php echo Text::_('COM_CENTRO_EVENTO_TITULO'); ?></a>
+    </div>
+</div>

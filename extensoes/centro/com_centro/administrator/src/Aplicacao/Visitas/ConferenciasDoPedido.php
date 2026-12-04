@@ -17,6 +17,8 @@ final class ConferenciasDoPedido
     private const TAMANHO_MAXIMO = 150;
     private const TELEFONE_MAXIMO = 30;
     private const PESSOAS_MAXIMO = 65535;
+    private const PROJETO_MAXIMO = 255;
+    private const INICIATIVAS = ['interna', 'cliente'];
 
     public function __construct(private readonly OpcoesDoPedido $opcoes)
     {
@@ -91,6 +93,21 @@ final class ConferenciasDoPedido
         }
         if ($this->opcoes->pedeContabeis($apoio->alimentacaoId) && $apoio->dadosContabeis === '') {
             $erros['dados_contabeis'] = 'Informe os dados contábeis para esta alimentação.';
+        }
+    }
+
+    /**
+     * RN-26, RN-27: "Qual projeto?" só com Sim; a iniciativa é escolha fixa.
+     *
+     * @param array<string, string> $erros
+     */
+    public function projetoEIniciativa(?bool $deProjeto, string $projeto, string $iniciativa, array &$erros): void
+    {
+        if ($deProjeto === true && ($projeto === '' || mb_strlen($projeto) > self::PROJETO_MAXIMO)) {
+            $erros['projeto'] = 'Diga qual projeto, com até 255 caracteres.';
+        }
+        if (!in_array($iniciativa, self::INICIATIVAS, true)) {
+            $erros['iniciativa'] = 'Escolha de quem foi a iniciativa.';
         }
     }
 

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tela 5 do mockup dos formulários: os campos só do evento (RN-27); os comuns vêm de pedido_comum.xml. -->
+<form addfieldprefix="Firjan\Component\Centro\Administrator\Field">
+    <fieldset name="evento">
+        <field name="evento_nome" type="text" maxlength="255" filter="string" required="true"
+            label="COM_CENTRO_EVENTO_NOME"/>
+        <field name="evento_descricao" type="textarea" rows="4" filter="string" required="true"
+            label="COM_CENTRO_EVENTO_DESCRICAO" hint="COM_CENTRO_EVENTO_DESCRICAO_DICA"/>
+        <field name="evento_cronograma" type="textarea" rows="4" filter="string" required="true"
+            label="COM_CENTRO_EVENTO_CRONOGRAMA" hint="COM_CENTRO_EVENTO_CRONOGRAMA_DICA"/>
+        <field name="publicos" type="listacentro" lista="PublicosEvento" multiple="true" filter="array"
+            validate="options" label="COM_CENTRO_EVENTO_PUBLICO"/>
+        <field name="necessidades" type="listacentro" lista="NecessidadesEvento" multiple="true" filter="array"
+            validate="options" label="COM_CENTRO_EVENTO_NECESSIDADES"/>
+        <field name="de_projeto" type="radio" filter="string" label="COM_CENTRO_PEDIDO_DE_PROJETO">
+            <option value="1">COM_CENTRO_PEDIDO_SIM</option>
+            <option value="0">COM_CENTRO_PEDIDO_NAO</option>
+        </field>
+        <field name="projeto" type="text" maxlength="255" filter="string" label="COM_CENTRO_PEDIDO_PROJETO"/>
+        <field name="iniciativa" type="radio" filter="string" required="true" label="COM_CENTRO_PEDIDO_INICIATIVA">
+            <option value="interna">COM_CENTRO_PEDIDO_INTERNA</option>
+            <option value="cliente">COM_CENTRO_PEDIDO_CLIENTE</option>
+        </field>
+    </fieldset>
+</form>

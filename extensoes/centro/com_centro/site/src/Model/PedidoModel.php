@@ -22,8 +22,9 @@ use Joomla\Database\ParameterType;
 \defined('_JEXEC') or die;
 
 /** Tela 4 e 5: o formulário, o que volta para ele depois do envio e o resumo da confirmação. */
-final class PedidoModel extends FormModel
+class PedidoModel extends FormModel
 {
+    public const FORMULARIO = 'pedido';
     public const ESTADO_FORMULARIO = 'com_centro.pedido.formulario';
     public const ESTADO_ENVIADO = 'com_centro.pedido.enviado';
 
@@ -33,7 +34,11 @@ final class PedidoModel extends FormModel
     /** @param array<string, mixed> $data */
     public function getForm($data = [], $loadData = true): Form
     {
-        return $this->loadForm('com_centro.pedido', 'pedido', ['control' => 'jform', 'load_data' => $loadData]);
+        return $this->loadForm(
+            'com_centro.' . static::FORMULARIO,
+            static::FORMULARIO,
+            ['control' => 'jform', 'load_data' => $loadData]
+        );
     }
 
     /**
@@ -79,8 +84,8 @@ final class PedidoModel extends FormModel
             if (!$aplicacao instanceof CMSApplication) {
                 return [];
             }
-            $guardado = $aplicacao->getUserState(self::ESTADO_FORMULARIO, []);
-            $aplicacao->setUserState(self::ESTADO_FORMULARIO, null);
+            $guardado = $aplicacao->getUserState(static::ESTADO_FORMULARIO, []);
+            $aplicacao->setUserState(static::ESTADO_FORMULARIO, null);
             $this->guardado = is_array($guardado) ? $guardado : [];
         }
 
