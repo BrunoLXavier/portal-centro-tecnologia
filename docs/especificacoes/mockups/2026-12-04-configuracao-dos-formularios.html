@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: configuração dos formulários pelo painel</title>
+<!-- Mockup de referência, como os de 2026-12-04. Conteúdo fictício. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500&family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500&display=swap">
+<style>
+body{margin:0;background:#e9edf2;font-family:Barlow,Arial,sans-serif;color:#0d1a2b}
+.nota{max-width:760px;margin:20px auto 6px;font-size:14px;color:#3b4a5e;line-height:1.5;padding:0 10px}
+.nota h1{font-family:'Chakra Petch';font-weight:500;font-size:24px;color:#0d1a2b;margin:0 0 6px}
+.capd{width:min(1080px,96vw);margin:26px auto 0;font-weight:600;font-size:15px}
+.capd small{display:block;font-weight:400;color:#3b4a5e;font-size:13px;margin-top:2px;max-width:760px;line-height:1.45}
+/* painel */
+.tela{width:min(1080px,96vw);margin:10px auto 10px;border:1px solid #c9d1dc;background:#fff;font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:14px;color:#1c2430}
+.top{background:#132f53;color:#fff;padding:10px 18px}
+.lay{display:flex;min-height:300px}
+.side{width:200px;flex:none;background:#1c3d66;color:#dbe4ef;padding:14px 0;font-size:13px}
+.side div{padding:8px 18px}.side .on{background:#2a5185;color:#fff;font-weight:600}
+.main{flex:1;padding:18px 22px;background:#f4f6f9;overflow:auto;min-width:0}
+.main h1{font-size:20px;margin:0 0 12px;font-weight:600}
+.main h2{font-size:15px;margin:18px 0 8px;font-weight:600;display:flex;align-items:center;gap:8px}
+.tb{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.b{border:1px solid #b7c2d0;background:#fff;padding:7px 12px;border-radius:4px;font-size:13px}
+.b.pri{background:#2a5185;color:#fff;border-color:#2a5185}
+.b.mini{padding:3px 8px;font-size:12px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d6dde6;font-size:13px}
+th{background:#eef2f7;text-align:left;padding:9px 10px;font-weight:600;border-bottom:1px solid #d6dde6}
+td{padding:8px 10px;border-bottom:1px solid #e5eaf0;vertical-align:middle}
+td small,.sub{display:block;color:#5b6b80;font-size:12px}
+a{color:#24358f}
+.alca{color:#8a97a8;cursor:grab;font-size:15px;width:18px;letter-spacing:-3px}
+.mudou td:nth-child(2){box-shadow:inset 3px 0 0 #f28c28}
+.padrao{color:#8a5a14;font-size:12px}
+.sw{display:inline-block;width:32px;height:18px;border-radius:9px;background:#b7c2d0;position:relative;vertical-align:middle}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.sw.on{background:#2a5185}.sw.on::after{left:16px}
+.sw.trava{background:#9fb0c6;opacity:.75}
+.cad{display:inline-block;font-size:11px;padding:1px 6px;border:1px solid #6b7a90;color:#3b4a5e;border-radius:3px;margin-left:6px;white-space:nowrap}
+.dep{font-size:12px;color:#5b6b80;padding-left:16px}
+.blococ{background:#fff;border:1px solid #d6dde6;padding:10px 12px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#5b6b80;margin:10px 0 0}
+.leg span::before{content:"";display:inline-block;width:3px;height:12px;background:#f28c28;margin-right:6px;vertical-align:-2px}
+.leg span.l2::before{display:none}
+.oculto td{color:#8a97a8}
+/* modal */
+.fundo{background:rgba(19,47,83,.35);padding:30px 20px;display:flex;justify-content:center}
+.modal{background:#fff;width:min(560px,100%);border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.modal .mh{padding:14px 18px;border-bottom:1px solid #e1e6ed;font-weight:600;font-size:16px}
+.modal .mh small{display:block;font-weight:400;color:#5b6b80;font-size:12px}
+.modal .mb{padding:14px 18px;display:grid;grid-template-columns:150px 1fr;gap:12px 14px;align-items:center}
+.modal label{color:#3b4a5e;font-size:13px}
+.inp{border:1px solid #b9c5d4;padding:7px 9px;border-radius:3px;font-size:13px;background:#fff}
+.inp.area{min-height:46px}
+.inp.num{width:70px;display:inline-block}
+.teto{font-size:12px;color:#5b6b80;margin-left:8px}
+.conta{grid-column:1/-1;background:#eef7ef;border:1px solid #bcd9c0;color:#2f6b3b;font-size:12px;padding:7px 10px}
+.modal .mf{padding:12px 18px;border-top:1px solid #e1e6ed;display:flex;gap:6px;justify-content:space-between}
+/* celular */
+.par{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin:10px auto}
+.cell{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cap{font-size:14px;color:#1c2430;max-width:300px;text-align:center;line-height:1.4}
+.ph{width:300px;min-height:540px;border:7px solid #03080f;border-radius:24px;overflow:hidden;background:#eef2f7;padding-bottom:14px}
+.hd{background:#0a1430;color:#fff;padding:9px 12px;font-size:14px}
+.bd{padding:14px}
+.bd h1{font-family:'Chakra Petch';font-weight:500;font-size:20px;margin:0 0 6px}
+.bd h3{font-family:'Chakra Petch';font-weight:500;font-size:16px;margin:12px 0 6px}
+.lb{font-size:13px;font-weight:500;margin:10px 0 4px}
+.lb.novo{color:#9a4f00}
+.in{border:1px solid #b9c5d4;background:#fff;padding:8px 10px;font-size:14px;min-height:18px}
+.aj{font-size:12px;color:#55657a;margin-top:3px;line-height:1.35}
+.campo{display:grid;grid-template-columns:170px 1fr;gap:6px 14px;background:#fff;border:1px solid #d6dde6;padding:14px;font-size:13px}
+.campo span:nth-child(odd){color:#5b6b80}
+.desl{background:#f6f7f9;border-left:3px solid #9fb0c6;padding:2px 8px}
+@media (max-width:700px){.side{display:none}.modal .mb{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="nota">
+<h1>Configuração dos formulários pelo painel</h1>
+A administração muda, em cada campo, o nome, o texto de ajuda, os limites, se aparece, se é obrigatório e a ordem (respostas 1A a 7A de 04/12/2026). Os textos e limites de hoje continuam como padrão: a tela guarda só o que mudou, e "Voltar ao padrão" desfaz. Campos de que uma regra depende ficam travados. A tela 6 traz a lista dos travados que proponho.
+</div>
+
+<!-- Tela 1 -->
+<div class="capd">1. Centro › Formulários
+<small>Um formulário por linha. "Blocos comuns" configura uma vez o que aparece em vários formulários, para o Solicitante não ficar diferente em cada um (minha proposta). A borda laranja nas telas seguintes marca o que a administração mudou.</small></div>
+<div class="tela">
+<div class="top">Centro de Tecnologia · Painel</div>
+<div class="lay">
+<div class="side"><div>Agenda de visitas</div><div>Manutenção</div><div>Notícias enviadas</div><div>Listas de opções</div><div class="on">Formulários</div><div>Quem está no prédio</div></div>
+<div class="main">
+<h1>Formulários</h1>
+<table>
+<tr><th>Formulário</th><th>Campos</th><th>Mudados</th><th>Última mudança</th></tr>
+<tr><td><a href="#t2">Pedir visita</a></td><td>22</td><td>3</td><td>05/12/2026, por Ana Souza</td></tr>
+<tr><td><a>Pedir evento</a></td><td>24</td><td>1</td><td>05/12/2026, por Ana Souza</td></tr>
+<tr><td><a>Solicitar manutenção</a></td><td>9</td><td>0</td><td>Nenhuma</td></tr>
+<tr><td><a>Pedir acesso</a></td><td>14</td><td>0</td><td>Nenhuma</td></tr>
+<tr><td><a>Pedido administrativo</a><small>9 tipos; os campos aparecem agrupados por tipo</small></td><td>85</td><td>0</td><td>Nenhuma</td></tr>
+<tr><td><a>Enviar notícia</a></td><td>12</td><td>0</td><td>Nenhuma</td></tr>
+<tr><th colspan="4">Blocos comuns</th></tr>
+<tr><td><a>Solicitante</a><small>Em todos os formulários</small></td><td>6</td><td>0</td><td>Nenhuma</td></tr>
+<tr><td><a>Visitantes</a><small>Em Pedir visita e Pedir evento</small></td><td>7</td><td>0</td><td>Nenhuma</td></tr>
+</table>
+</div></div></div>
+
+<!-- Tela 2 -->
+<div class="capd" id="t2">2. Pedir visita
+<small>Arraste pela alça (⋮⋮) para mudar a ordem dentro do bloco, ou o título do bloco para mudar a ordem dos blocos. O Solicitante fica sempre primeiro e a ciência dos prazos sempre por último, antes de Enviar (minha proposta). Um campo não passa de um bloco para outro.</small></div>
+<div class="tela">
+<div class="top">Centro de Tecnologia · Painel</div>
+<div class="lay">
+<div class="side"><div>Agenda de visitas</div><div>Manutenção</div><div>Notícias enviadas</div><div>Listas de opções</div><div class="on">Formulários</div><div>Quem está no prédio</div></div>
+<div class="main">
+<h1>Formulários: Pedir visita</h1>
+<div class="tb"><span class="b pri">Salvar</span><span class="b">Salvar e fechar</span><span class="b">Fechar</span><span class="b">Ver no site</span></div>
+
+<div class="blococ"><span><b>Solicitante</b> · bloco comum, sempre o primeiro</span><a>Configurar o bloco comum</a></div>
+
+<h2><span class="alca">⋮⋮</span> A visita</h2>
+<table>
+<tr><th style="width:18px"></th><th>Campo</th><th>Aparece</th><th>Obrigatório</th><th>Limite</th><th></th></tr>
+<tr><td class="alca">⋮⋮</td><td>Tipo <span class="cad">Travado: agenda pública</span></td><td><span class="sw on trava"></span></td><td><span class="sw on trava"></span></td><td>Lista "Tipos de visita"</td><td><span class="b mini">Editar</span></td></tr>
+<tr><td class="alca">⋮⋮</td><td>Organizações</td><td><span class="sw on"></span></td><td><span class="sw"></span></td><td>Lista "Organizações"</td><td><span class="b mini">Editar</span></td></tr>
+<tr class="mudou"><td class="alca">⋮⋮</td><td>Laboratórios do roteiro<small class="padrao">Padrão: "Laboratórios que vão visitar". Subiu duas posições.</small></td><td><span class="sw on"></span></td><td><span class="sw"></span></td><td>Lista "Laboratórios"</td><td><span class="b mini">Editar</span></td></tr>
+<tr><td class="alca">⋮⋮</td><td>Origem</td><td><span class="sw on"></span></td><td><span class="sw on"></span></td><td>Nacional ou internacional</td><td><span class="b mini">Editar</span></td></tr>
+<tr><td class="alca">⋮⋮</td><td>Área de interesse</td><td><span class="sw on"></span></td><td><span class="sw on"></span></td><td>Lista "Áreas de interesse"</td><td><span class="b mini">Editar</span></td></tr>
+<tr><td class="alca">⋮⋮</td><td>Objetivo</td><td><span class="sw on"></span></td><td><span class="sw on"></span></td><td>Lista "Objetivos"</td><td><span class="b mini">Editar</span></td></tr>
+<tr><td class="alca">⋮⋮</td><td>É de um projeto em andamento?<div class="dep">↳ Qual projeto? · até 255 caracteres · some junto se o de cima for desligado</div></td><td><span class="sw on"></span></td><td><span class="sw"></span></td><td>Sim ou Não</td><td><span class="b mini">Editar</span></td></tr>
+<tr><td class="alca">⋮⋮</td><td>De quem foi a iniciativa?</td><td><span class="sw on"></span></td><td><span class="sw on"></span></td><td>Lista "Iniciativas"</td><td><span class="b mini">Editar</span></td></tr>
+</table>
+
+<h2><span class="alca">⋮⋮</span> Período</h2>
+<table>
+<tr><th style="width:18px"></th><th>Campo</th><th>Aparece</th><th>Obrigatório</th><th>Limite</th><th></th></tr>
+<tr><td class="alca">⋮⋮</td><td>Começa <span class="cad" title="A agenda confere conflito de sala com estas datas">Travado: conflito de sala</span></td><td><span class="sw on trava"></span></td><td><span class="sw on trava"></span></td><td>Horários das opções (8h às 18h, de 30 em 30 min)</td><td><span class="b mini">Editar</span></td></tr>
+<tr><td class="alca">⋮⋮</td><td>Termina <span class="cad">Travado: conflito de sala</span></td><td><span class="sw on trava"></span></td><td><span class="sw on trava"></span></td><td>Idem</td><td><span class="b mini">Editar</span></td></tr>
+</table>
+
+<h2><span class="alca">⋮⋮</span> Apoio do prédio</h2>
+<table>
+<tr><th style="width:18px"></th><th>Campo</th><th>Aparece</th><th>Obrigatório</th><th>Limite</th><th></th></tr>
+<tr><td class="alca">⋮⋮</td><td>Sala desejada <span class="cad">Travado: aparece sempre</span></td><td><span class="sw on trava"></span></td><td><span class="sw"></span></td><td>Lista "Salas"</td><td><span class="b mini">Editar</span></td></tr>
+<tr class="mudou"><td class="alca">⋮⋮</td><td>Pessoas previstas<small class="padrao">Padrão: até 65.535</small></td><td><span class="sw on"></span></td><td><span class="sw on"></span></td><td>De 1 a 200</td><td><span class="b mini">Editar</span></td></tr>
+<tr><td class="alca">⋮⋮</td><td>Vagas no estacionamento<div class="dep">↳ Placa e modelo, um por linha · até 2.000 caracteres</div></td><td><span class="sw on"></span></td><td><span class="sw"></span></td><td>Sim ou Não</td><td><span class="b mini">Editar</span></td></tr>
+<tr><td class="alca">⋮⋮</td><td>Alimentação</td><td><span class="sw on"></span></td><td><span class="sw"></span></td><td>Lista "Alimentação"</td><td><span class="b mini">Editar</span></td></tr>
+<tr class="mudou oculto"><td class="alca">⋮⋮</td><td>Dados contábeis<small class="padrao">Padrão: aparece. Desligado em 05/12/2026.</small></td><td><span class="sw"></span></td><td><span class="sw"></span></td><td>Até 1.000 caracteres</td><td><span class="b mini">Editar</span></td></tr>
+</table>
+
+<h2>Ciência dos prazos <span class="sub" style="display:inline">· sempre a última</span></h2>
+<table>
+<tr><th style="width:18px"></th><th>Campo</th><th>Aparece</th><th>Obrigatório</th><th>Limite</th><th></th></tr>
+<tr><td></td><td>Li os prazos e sei que mudanças de véspera podem inviabilizar a preparação. <span class="cad">Travado: aviso de prazo</span></td><td><span class="sw on trava"></span></td><td><span class="sw on trava"></span></td><td>Caixa de marcar</td><td><span class="b mini">Editar</span></td></tr>
+</table>
+<div class="leg"><span>Mudado pela administração</span><span class="l2"><span class="cad" style="margin:0">Travado</span> a chave não muda; nome e ajuda continuam editáveis</span></div>
+</div></div></div>
+
+<!-- Tela 3 -->
+<div class="capd">3. Editar campo
+<small>O mesmo diálogo para todo campo; mostra só os limites que o tipo do campo tem. Nos anexos, a tela confere a conta contra o teto do servidor (resposta 7A) antes de salvar.</small></div>
+<div class="tela" style="background:transparent;border:none">
+<div class="fundo">
+<div class="modal">
+<div class="mh">Documentos do evento<small>Pedir evento · bloco "O evento" · anexo</small></div>
+<div class="mb">
+<label>Nome</label><div class="inp">Programação e materiais do evento</div>
+<label>Texto de ajuda</label><div class="inp area">PDF, imagem ou Office. Mande a programação e, se houver, a lista de convidados.</div>
+<label>Aparece</label><div><span class="sw on"></span></div>
+<label>Obrigatório</label><div><span class="sw"></span></div>
+<label>Arquivos por envio</label><div><span class="inp num">5</span><span class="teto">padrão 5</span></div>
+<label>Tamanho de cada arquivo</label><div><span class="inp num">10</span> MB<span class="teto">padrão 10 MB · teto do servidor 11 MB</span></div>
+<div class="conta">5 arquivos de até 10 MB somam 50 MB, dentro dos 60 MB que o servidor aceita por envio.</div>
+</div>
+<div class="mf"><span class="b">Voltar ao padrão</span><span><span class="b">Cancelar</span> <span class="b pri">Aplicar</span></span></div>
+</div></div></div>
+<div class="capd" style="margin-top:6px"><small>Se a conta passar do teto, "Aplicar" fica desligado e a faixa fica vermelha: "7 arquivos de até 10 MB somam 70 MB, acima dos 60 MB que o servidor aceita por envio. Diminua um dos dois." "Aplicar" fecha o diálogo; nada vale no site até "Salvar" na tela 2.</small></div>
+
+<!-- Tela 4 -->
+<div class="capd">4. O efeito no site
+<small>Pedir visita, bloco "A visita", antes e depois das mudanças da tela 2.</small></div>
+<div class="par">
+<div class="cell"><div class="ph"><div class="hd">Centro de Tecnologia</div><div class="bd">
+<h1>Pedir visita</h1><h3>A visita</h3>
+<div class="lb">Tipo</div><div class="in">Institucional</div>
+<div class="lb">Organizações</div><div class="in">Empresa Exemplo</div>
+<div class="lb">Origem</div><div class="in">Nacional</div>
+<div class="lb">Área de interesse</div><div class="in">Energia</div>
+<div class="lb">Objetivo</div><div class="in">Conhecer a unidade</div>
+<div class="lb">Laboratórios que vão visitar</div><div class="in">Escolha</div>
+</div></div><div class="cap">Antes: a ordem e os nomes padrão.</div></div>
+<div class="cell"><div class="ph"><div class="hd">Centro de Tecnologia</div><div class="bd">
+<h1>Pedir visita</h1><h3>A visita</h3>
+<div class="lb">Tipo</div><div class="in">Institucional</div>
+<div class="lb">Organizações</div><div class="in">Empresa Exemplo</div>
+<div class="lb novo">Laboratórios do roteiro</div><div class="in">Escolha</div>
+<div class="lb">Origem</div><div class="in">Nacional</div>
+<div class="lb">Área de interesse</div><div class="in">Energia</div>
+<div class="lb">Objetivo</div><div class="in">Conhecer a unidade</div>
+</div></div><div class="cap">Depois: o campo renomeado subiu duas posições. No Apoio do prédio, "Dados contábeis" some. O destaque laranja é só deste mockup.</div></div>
+</div>
+
+<!-- Tela 5 -->
+<div class="capd">5. Ficha de um pedido antigo no painel
+<small>O nome vem sempre o atual (5A). Um campo desligado continua aparecendo nos pedidos que o preencheram (6A), com a marca "campo desligado".</small></div>
+<div class="tela"><div class="top">Centro de Tecnologia · Painel</div><div class="lay"><div class="side"><div class="on">Agenda de visitas</div><div>Formulários</div></div>
+<div class="main"><h1>Visita nº 104</h1>
+<div class="campo">
+<span>Laboratórios do roteiro</span><span>Laboratório de Exemplo A, Laboratório de Exemplo B</span>
+<span>Pessoas previstas</span><span>25</span>
+<span>Alimentação</span><span>Coffee break</span>
+<span>Dados contábeis</span><span class="desl">Centro de custo 0000 · <i>campo desligado em 05/12/2026</i></span>
+</div></div></div></div>
+
+<!-- Tela 6 -->
+<div class="capd">6. Campos travados que proponho (resposta 3A)
+<small>Travado quer dizer: sempre aparece e, se for obrigatório hoje, continua obrigatório. Nome, ajuda e limites seguem editáveis dentro do teto. Nas fases 3 a 5, a lista final sai do código que for mesclado; aqui vai o que as especificações aprovadas já pedem.</small></div>
+<div class="tela"><div class="main" style="background:#fff">
+<table>
+<tr><th>Formulário ou bloco</th><th>Campos travados</th><th>Por quê</th></tr>
+<tr><td>Solicitante</td><td>Nome, E-mail, Unidade solicitante</td><td>Avisos por e-mail, Minhas solicitações e a unidade da agenda dependem deles (RN-55)</td></tr>
+<tr><td>Pedir visita</td><td>Tipo, Começa, Termina, Sala desejada (aparece), Ciência dos prazos</td><td>Agenda pública, conflito de sala e aviso de prazo</td></tr>
+<tr><td>Pedir evento</td><td>Os da visita, mais Nome do evento</td><td>O nome é o título na agenda</td></tr>
+<tr><td>Solicitar manutenção</td><td>Tipo de manutenção (predial ou laboratório), Descrição</td><td>O tipo decide qual equipe recebe o aviso</td></tr>
+<tr><td>Pedir acesso</td><td>Quem recebe: nome e CPF; período do acesso</td><td>Cifra do CPF (ADR 0007) e aviso à segurança</td></tr>
+<tr><td>Visitantes</td><td>Nome, E-mail</td><td>Obrigatórios pela RN-98; a lista da recepção depende deles</td></tr>
+<tr><td>Pedido administrativo</td><td>Plataforma, Tipo de solicitação e as perguntas que abrem caminho</td><td>Os desvios e o e-mail de cada equipe dependem deles (RN-105 a RN-107)</td></tr>
+<tr><td>Enviar notícia</td><td>Título, Texto</td><td>"Transformar em notícia" cria o artigo com eles</td></tr>
+</table>
+</div></div>
+
+<div class="nota" style="margin-bottom:40px">Fora deste mockup: criar campos novos (resposta D, não escolhida) e as listas de opções, que continuam em "Listas de opções".</div>
+</body>
+</html>
