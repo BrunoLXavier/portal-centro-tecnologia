@@ -14,7 +14,7 @@ body{margin:0;background:#e9edf2;font-family:Barlow,Arial,sans-serif;color:#0d1a
 .cell.largo{grid-column:span 2}
 .cap{font-size:14px;color:#1c2430;max-width:300px;text-align:center;line-height:1.4}
 .largo .cap{max-width:620px}
-.ph{width:300px;height:680px;border:7px solid #03080f;border-radius:24px;overflow:hidden;background:#eef2f7;position:relative}
+.ph{width:300px;height:820px;border:7px solid #03080f;border-radius:24px;overflow:hidden;background:#eef2f7;position:relative}
 .hd{background:#0a1430;color:#fff;padding:9px 12px;display:flex;align-items:center;gap:10px}
 .logo{height:24px;width:80px;border:1px dashed #8da0bd;color:#cfd9e6;font-size:9px;display:flex;align-items:center;justify-content:center;flex:none}
 .hd .nome{flex:1}
@@ -30,6 +30,8 @@ body{margin:0;background:#e9edf2;font-family:Barlow,Arial,sans-serif;color:#0d1a
 .c{background:#fff;border:1px solid #d3dbe6;padding:9px 11px;margin-bottom:7px;font-size:14px}
 .aviso{background:#fff6ec;border:1px solid #f2c18f;padding:8px 10px;font-size:13px;margin:6px 0 4px}
 .bt{border:0;padding:10px 12px;font-family:'Chakra Petch';font-size:14px;width:100%;margin-top:10px}
+.bd h2{font-family:'Chakra Petch';font-weight:500;font-size:17px;margin:12px 0 4px}
+.dupla{display:flex;gap:8px}.dupla .bt{flex:1}.dupla .bt.f{flex:none;width:auto;background:#fff;color:#2b3fa6;border:1px solid #2b3fa6}
 .est{font-size:12px;font-family:'Barlow Condensed';font-weight:500}
 .adm{width:640px;height:440px;border:1px solid #9aa7b8;background:#f4f6f9;font-family:Arial,sans-serif;font-size:13px;color:#22262a;overflow:hidden}
 .adm .top{background:#132f53;color:#fff;padding:8px 12px;font-size:14px}
@@ -53,30 +55,35 @@ body{margin:0;background:#e9edf2;font-family:Barlow,Arial,sans-serif;color:#0d1a
 <div class="hd"><div class="logo">logo</div><span class="nome"></span><a>Entrar</a></div>
 <div class="bd">
 <h1>Enviar notícia</h1>
-<div class="mt">A administração revisa antes de publicar. Notícias para a Conecta News de dezembro até 5 de dezembro.</div>
-<div class="lb">Seu nome *</div><div class="in">&nbsp;</div>
-<div class="lb">Seu e-mail *</div><div class="in">&nbsp;</div>
+<div class="mt">A administração revisa antes de publicar e responde pelo e-mail que você informar. Notícias para a Conecta News de dezembro até 5 de dezembro.</div>
+<h2>A notícia</h2>
 <div class="lb">Título *</div><div class="in">&nbsp;</div>
 <div class="lb">Texto *</div><div class="in alto">&nbsp;</div>
 <div class="lb">Categoria sugerida *</div><div class="in">Selecione ▾</div>
 <div class="lb">Edição da Conecta News</div><div class="in">Dezembro de 2026 ▾</div>
 <div class="lb">Foto (opcional)</div><div class="in">Escolher arquivo</div>
 <div class="mt">JPEG, PNG ou WebP, até 5 MB. A foto é reduzida no envio.</div>
-<button class="bt" style="background:#2b3fa6;color:#fff">Enviar notícia</button>
+<h2>Quem envia</h2>
+<div class="lb">Nome *</div><div class="in">&nbsp;</div>
+<div class="lb">E-mail *</div><div class="in">&nbsp;</div>
+<div class="mt">Seus dados aparecem só para a administração.</div>
+<div class="dupla"><button class="bt" style="background:#2b3fa6;color:#fff">Enviar notícia</button><button class="bt f">Cancelar</button></div>
 </div>
-</div><div class="cap">1. Sem login: o formulário abre direto, com nome e e-mail obrigatórios no topo. Descrição e autorização da foto aparecem quando há foto. Armadilha e limite de envios ficam invisíveis.</div></div>
+</div><div class="cap">1. Sem login: o formulário abre direto e segue o "Pedir visita": "A notícia" primeiro, "Quem envia" (nome e e-mail obrigatórios) no fim, e "Enviar" ao lado de "Cancelar". Descrição e autorização da foto aparecem quando há foto. Armadilha e limite de envios ficam invisíveis.</div></div>
 
 <div class="cell"><div class="ph">
 <div class="hd"><div class="logo">logo</div><span class="nome"></span><a class="minha">Minha área</a></div>
 <div class="bd">
 <h1>Enviar notícia</h1>
-<div class="lb">Seu nome *</div><div class="in">Ana Exemplo</div>
-<div class="lb">Seu e-mail *</div><div class="in">ana@exemplo.invalid</div>
+<h2>A notícia</h2>
 <div class="lb">Título *</div><div class="in">Novo equipamento no laboratório</div>
 <div class="lb">Foto (opcional)</div><div class="in">laboratorio.jpg</div>
 <div class="lb">Descrição da foto *</div><div class="in">Equipamento de ensaio na bancada</div>
 <div class="lb">Autorização de uso de imagem *</div><div class="in">Não há pessoas na foto ▾</div>
-<button class="bt" style="background:#2b3fa6;color:#fff">Enviar notícia</button>
+<h2>Quem envia</h2>
+<div class="lb">Nome *</div><div class="in">Ana Exemplo</div>
+<div class="lb">E-mail *</div><div class="in">ana@exemplo.invalid</div>
+<div class="dupla"><button class="bt" style="background:#2b3fa6;color:#fff">Enviar notícia</button><button class="bt f">Cancelar</button></div>
 </div>
 </div><div class="cap">2. Quem entrou: nome e e-mail já vêm da conta e podem ser corrigidos. Com foto, a descrição e a autorização ficam obrigatórias (RN-31).</div></div>
 
@@ -84,16 +91,18 @@ body{margin:0;background:#e9edf2;font-family:Barlow,Arial,sans-serif;color:#0d1a
 <div class="hd"><div class="logo">logo</div><span class="nome"></span><a>Entrar</a></div>
 <div class="bd">
 <h1>Notícia enviada</h1>
+<p style="font-size:14px;margin:0 0 6px">A administração vai revisar e, se tiver dúvida, escrever para pessoa.f@exemplo.invalid.</p>
+<h2>Resumo da notícia</h2>
 <div class="c">
 <div class="mt">Título</div>Semana de portas abertas recebe escolas
 <div class="mt" style="margin-top:6px">Categoria sugerida</div>Eventos
 <div class="mt" style="margin-top:6px">Conecta News</div>Dezembro de 2026
 <div class="mt" style="margin-top:6px">Foto</div>Enviada
 </div>
-<div class="mt" style="font-size:13px">A administração revisa e, se tiver dúvida, escreve para pessoa.f@exemplo.invalid. Quem entra com uma conta acompanha os envios em "Minhas notícias".</div>
-<button class="bt" style="background:#fff;color:#2b3fa6;border:1px solid #2b3fa6">Enviar outra notícia</button>
+<p style="font-size:14px">Quem entra com uma conta acompanha os envios em "Minhas notícias".</p>
+<div class="dupla"><button class="bt" style="background:#2b3fa6;color:#fff">Voltar ao início</button><button class="bt f">Enviar outra</button></div>
 </div>
-</div><div class="cap">3. Confirmação, para todos: o resumo do que foi enviado. Sem login, não há acompanhamento depois.</div></div>
+</div><div class="cap">3. Confirmação, como a do pedido de visita: para quem a administração responde, o resumo e "Voltar ao início" ao lado de "Enviar outra". Sem login, não há acompanhamento depois.</div></div>
 
 <div class="cell"><div class="ph">
 <div class="hd"><div class="logo">logo</div><span class="nome"></span><a class="minha">Minha área</a></div>
