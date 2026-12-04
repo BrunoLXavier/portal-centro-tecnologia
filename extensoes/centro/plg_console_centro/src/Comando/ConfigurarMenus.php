@@ -21,12 +21,21 @@ trait ConfigurarMenus
         ['Pedir visita', 'pedir-visita', 'index.php?option=com_centro&view=pedido', self::ACESSO_PUBLICO],
         // RN-25: o evento tem página própria.
         ['Pedir evento', 'pedir-evento', 'index.php?option=com_centro&view=evento', self::ACESSO_PUBLICO],
+        // RN-57: aberto a todos, como a visita.
+        ['Pedir manutenção', 'pedir-manutencao', 'index.php?option=com_centro&view=manutencao', self::ACESSO_PUBLICO],
         // Só quem entrou vê as próprias visitas e notícias (RF-50).
         ['Minhas visitas', 'minhas-visitas', 'index.php?option=com_centro&view=meusenvios', self::ACESSO_REGISTRADOS],
         [
             'Minhas notícias',
             'minhas-noticias',
             'index.php?option=com_centro&view=meusenvios&layout=noticias',
+            self::ACESSO_REGISTRADOS,
+        ],
+        // RN-63: os pedidos às equipes, a começar pela manutenção.
+        [
+            'Minhas solicitações',
+            'minhas-solicitacoes',
+            'index.php?option=com_centro&view=meusenvios&layout=solicitacoes',
             self::ACESSO_REGISTRADOS,
         ],
     ];

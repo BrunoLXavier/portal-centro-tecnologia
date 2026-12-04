@@ -62,7 +62,7 @@ $acao = Route::_('index.php?option=com_centro&id=' . (int) $item->id);
     <div class="form-text" id="motivo-dica"><?php echo Text::_('COM_CENTRO_MANUTENCAO_MOTIVO_DICA'); ?></div>
     <div class="mt-3">
         <button type="submit" class="btn btn-primary" name="task" value="manutencao.mudar">
-            <?php echo Text::_('JSAVE'); ?></button>
+            <?php echo Text::_('COM_CENTRO_MANUTENCAO_GRAVAR_ESTADO'); ?></button>
     </div>
     <?php echo HTMLHelper::_('form.token'); ?>
 </form>

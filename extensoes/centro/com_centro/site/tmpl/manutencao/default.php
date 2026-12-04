@@ -93,7 +93,7 @@ JS);
         <h2><?php echo Text::_('COM_CENTRO_SITE_MANUTENCAO_PRIORIDADE'); ?></h2>
         <?php echo Escolha::campo(
             'prioridade',
-            Text::_('COM_CENTRO_SITE_MANUTENCAO_PRIORIDADE'),
+            Text::_('COM_CENTRO_SITE_MANUTENCAO_NIVEL'),
             $prioridades,
             $this->dados['prioridade'] ?? '',
             '',

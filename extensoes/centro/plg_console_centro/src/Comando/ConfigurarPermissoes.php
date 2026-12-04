@@ -7,6 +7,7 @@ namespace Firjan\Plugin\Console\Centro\Comando;
 use Joomla\CMS\Access\Rules;
 use Joomla\CMS\Table\Asset;
 use Joomla\CMS\Table\Extension;
+use Joomla\Database\ParameterType;
 use Joomla\Registry\Registry;
 use RuntimeException;
 
@@ -20,6 +21,8 @@ use RuntimeException;
  */
 trait ConfigurarPermissoes
 {
+    private const NIVEL_ESPECIAL = 3;
+
     /** @var array<string, list<string>> */
     private static array $permissoesDaAdministracao = [
         'com_centro' => [
@@ -65,6 +68,33 @@ trait ConfigurarPermissoes
         $manutencao = $this->grupo('Manutenção');
         $this->permitir('root.1', ['core.login.admin'], $manutencao);
         $this->permitir('com_centro', ['core.manage', 'centro.manutencao.gerir'], $manutencao);
+        $this->abrirMolduraDoPainel($manutencao);
+    }
+
+    /**
+     * Menu, título, barra de ferramentas e "Menu do usuário" do painel são do nível Special, que o grupo Manutenção
+     * não tem. Pô-lo no Special abriria também os painéis de entrada (usuários conectados, artigos recentes): estes
+     * quatro módulos passam a um nível próprio, Special mais a Manutenção. Módulo que a administração já mudou de
+     * nível fica como está.
+     */
+    private function abrirMolduraDoPainel(int $manutencao): void
+    {
+        $especial = $this->modelo('com_users', 'Level')->getTable();
+        if (!$especial->load(self::NIVEL_ESPECIAL)) {
+            throw new RuntimeException('Nível de acesso Special não encontrado.');
+        }
+        $grupos = array_map('intval', (array) json_decode((string) $especial->get('rules'), true));
+        $nivel = $this->garantir($this->modelo('com_users', 'Level'), ['title' => 'Painel do Centro'], [
+            'title' => 'Painel do Centro',
+            'rules' => array_values(array_unique([...$grupos, $manutencao])),
+        ]);
+        $consulta = $this->banco->getQuery(true)
+            ->update($this->banco->quoteName('#__modules'))
+            ->set('access = ' . $nivel)
+            ->where('client_id = 1')
+            ->where('access = ' . self::NIVEL_ESPECIAL)
+            ->whereIn('module', ['mod_menu', 'mod_title', 'mod_toolbar', 'mod_user'], ParameterType::STRING);
+        $this->banco->setQuery($consulta)->execute();
     }
 
     /** @param list<string> $acoes */

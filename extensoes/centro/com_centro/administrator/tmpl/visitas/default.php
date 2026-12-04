@@ -64,9 +64,9 @@ JS);
     <div class="d-flex flex-wrap gap-2 mb-3" role="search">
         <label class="visually-hidden" for="filtro-periodo"><?php echo Text::_('COM_CENTRO_FILTRO_PERIODO'); ?></label>
         <select id="filtro-periodo" name="periodo" class="form-select w-auto" onchange="this.form.submit()">
-            <?php foreach (VisitasModel::PERIODOS as $periodo) : ?>
-                <option value="<?php echo $periodo; ?>"<?php echo $selecionado('periodo', $periodo); ?>>
-                    <?php echo Text::_('COM_CENTRO_PERIODO_' . strtoupper($periodo)); ?></option>
+            <?php foreach (VisitasModel::PERIODOS as $umPeriodo) : ?>
+                <option value="<?php echo $umPeriodo; ?>"<?php echo $selecionado('periodo', $umPeriodo); ?>>
+                    <?php echo Text::_('COM_CENTRO_PERIODO_' . strtoupper($umPeriodo)); ?></option>
             <?php endforeach; ?>
         </select>
         <label class="visually-hidden" for="filtro-sala"><?php echo Text::_('COM_CENTRO_VISITA_SALA'); ?></label>

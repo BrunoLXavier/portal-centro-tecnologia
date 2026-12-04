@@ -32,11 +32,16 @@ final class MenuDoPainel extends CMSPlugin implements SubscriberInterface
         if ($evento->getContext() !== 'com_menus.administrator.module' || !$usuario instanceof User) {
             return;
         }
-        $itens = array_filter(
-            $evento->getItems(),
-            static fn (MenuItem $item): bool => self::visivel($item, $usuario)
-        );
-        $evento->setArgument('subject', array_values($itens));
+        $visiveis = [];
+        foreach ($evento->getItems() as $item) {
+            if (self::visivel($item, $usuario)) {
+                $visiveis[] = $item;
+            } elseif ($item instanceof AdministratorMenuItem) {
+                // O menu se desenha pela árvore: tirar só da lista do evento deixaria o item na tela.
+                $item->getParent()->removeChild($item);
+            }
+        }
+        $evento->setArgument('subject', $visiveis);
     }
 
     private static function visivel(MenuItem $item, User $usuario): bool

@@ -57,7 +57,7 @@ final class AvisoPeloJoomla implements AvisoPorEmail
             Text::_('COM_CENTRO_SITE_AVISO_MANUTENCAO_CHEGOU'),
             [
                 'COM_CENTRO_SITE_MANUTENCAO_PRIORIDADE' => Text::_($prioridade) . ' ('
-                    . mb_strtolower(Text::_($prioridade . '_DICA')) . ')',
+                    . Text::_('COM_CENTRO_SITE_AVISO_PRAZO_' . strtoupper((string) $pedido->prioridade)) . ')',
                 'COM_CENTRO_SITE_MANUTENCAO_TIPO' => $tipo,
                 'COM_CENTRO_PEDIDO_UNIDADE' => (string) $pedido->unidade,
                 'COM_CENTRO_SITE_AVISO_ENVIADO' => (string) HTMLHelper::_('date', $pedido->criado_em, 'd/m/Y, H:i'),
@@ -84,7 +84,8 @@ final class AvisoPeloJoomla implements AvisoPorEmail
         $inicio = new DateTimeImmutable((string) $visita->inicio_em);
         $fim = new DateTimeImmutable((string) $visita->fim_em);
         $natureza = strtoupper((string) $visita->natureza);
-        $quando = $inicio->format('d/m') . ' a ' . $fim->format('d/m');
+        $quando = $inicio->format('d/m') === $fim->format('d/m') ? $inicio->format('d/m')
+            : $inicio->format('d/m') . ' a ' . $fim->format('d/m');
         $sala = (string) ($visita->sala ?? '');
         $this->enviar(new MensagemDoAviso(
             $para,
