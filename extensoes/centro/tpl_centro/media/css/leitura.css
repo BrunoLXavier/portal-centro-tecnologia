@@ -74,6 +74,7 @@
 .centro-agenda__conflito{color:var(--laranja-texto-escuro)!important}
 .centro-agenda__realizada,.centro-agenda__realizada .small{color:var(--texto-secundario)}
 .centro-agenda>.card:first-of-type{border-color:var(--azul)}
+.centro-agenda{scroll-margin-top:calc(var(--altura-barra,52px) + 12px)}
 .centro-agenda__visita>summary{list-style:none;cursor:pointer}
 .centro-agenda__visita>summary::-webkit-details-marker{display:none}
 .centro-agenda__visita>summary::after{content:"";flex:none;width:8px;height:8px;margin:6px 4px 0 auto;
@@ -150,3 +151,8 @@
 .conecta-lista__noticias{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
 .conecta-lista__noticias li{padding:4px 0;border-top:1px solid #eef2f7}
 .conecta-lista__secao{display:block;font-size:12px;color:var(--texto-secundario)}
+/* LinkedIn no rodapé (RN-46, achado 75). */
+.rodape__rede{flex:none;margin-left:auto;display:flex;align-items:center;justify-content:center;width:36px;height:36px;
+  border:1px solid rgba(255,255,255,.6);color:#fff}
+.rodape__rede:hover{background:rgba(255,255,255,.15)}
+.numero__valor{font-variant-numeric:tabular-nums}

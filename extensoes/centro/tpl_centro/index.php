@@ -8,6 +8,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Site\Helper\Novidades;
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
@@ -33,8 +34,12 @@ if ($favicon !== '') {
 }
 $ativos = $this->getWebAssetManager()->useStyle('template.centro')->useScript('template.centro.ourela');
 if ($inicial) {
-    $ativos->useStyle('template.centro.palco')->useScript('template.centro.palco');
+    $ativos->useStyle('template.centro.palco')->useScript('template.centro.palco')
+        ->useScript('template.centro.numeros');
 }
+// Rodapé com o LinkedIn da unidade (RN-46, achado 75); opção vazia tira o ícone.
+$linkedinPadrao = 'https://www.linkedin.com/company/firjansenaisesitecnologia/posts/';
+$linkedin = trim((string) $this->params->get('linkedin', $linkedinPadrao));
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo $this->language; ?>">
@@ -75,7 +80,8 @@ if ($inicial) {
                 <?php // Notícias: destaques com foto e as demais em texto, sob um título só (chamado 31). ?>
                 <?php if ($this->countModules('noticias')) : ?>
                     <section class="bloco-noticias">
-                        <h2><?php echo Text::_('TPL_CENTRO_NOTICIAS_TITULO'); ?></h2>
+                        <h2<?php echo Novidades::nasNoticias() ? ' data-novidade' : ''; ?>>
+                            <?php echo Text::_('TPL_CENTRO_NOTICIAS_TITULO'); ?></h2>
                         <jdoc:include type="modules" name="noticias" style="none" />
                     </section>
                 <?php endif; ?>
@@ -95,6 +101,17 @@ if ($inicial) {
                         alt="<?php echo htmlspecialchars($marca['logoAlt']); ?>">
                 <?php endif; ?>
                 <jdoc:include type="modules" name="rodape" style="none" />
+                <?php if (preg_match('#^https://#i', $linkedin) === 1) : ?>
+                    <a class="rodape__rede" href="<?php echo htmlspecialchars($linkedin); ?>" target="_blank"
+                        rel="noopener" aria-label="<?php echo Text::_('TPL_CENTRO_LINKEDIN'); ?>"
+                        title="<?php echo Text::_('TPL_CENTRO_LINKEDIN'); ?>">
+                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                            <path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z
+                                M3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77
+                                6.1V21h-4v-5.1c0-1.22 -.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96
+                                2.7V21h-4z"/>
+                        </svg></a>
+                <?php endif; ?>
             </div>
         </footer>
     <?php endif; ?>

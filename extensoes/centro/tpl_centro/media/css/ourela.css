@@ -1,2 +1,7 @@
 /* Ourela (especificação, 7.4): desenhada pelo ourela.js, sem nada que acompanhe a rolagem (chamado 12). */
 .ourela{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+/* Seção com novidade (RN-46, achado 77): losango laranja que brilha e pulsa três vezes ao abrir a página. */
+.ourela__novidade{filter:drop-shadow(0 0 3px rgba(242,140,40,.8));transform-box:fill-box;transform-origin:center;
+  animation:ourela-pulso 1.2s ease-in-out 3}
+@keyframes ourela-pulso{50%{transform:scale(1.6);filter:drop-shadow(0 0 7px rgba(242,140,40,.95))}}
+@media (prefers-reduced-motion:reduce){.ourela__novidade{animation:none}}

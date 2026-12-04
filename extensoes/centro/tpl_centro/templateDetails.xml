@@ -44,6 +44,9 @@
                     filter="string" label="TPL_CENTRO_OPCAO_PALCO_LINHA" description="TPL_CENTRO_OPCAO_PALCO_LINHA_DESC"/>
                 <field name="palco_convite" type="text" default="Role para tecer" filter="string"
                     label="TPL_CENTRO_OPCAO_PALCO_CONVITE" description="TPL_CENTRO_OPCAO_PALCO_CONVITE_DESC"/>
+                <field name="linkedin" type="url" default="https://www.linkedin.com/company/firjansenaisesitecnologia/posts/" filter="url"
+                    validate="url" scheme="https" label="TPL_CENTRO_OPCAO_LINKEDIN"
+                    description="TPL_CENTRO_OPCAO_LINKEDIN_DESC"/>
             </fieldset>
         </fields>
     </config>

@@ -4,12 +4,14 @@
  * os botões de Participe), com arremates.
  * O traço amadurece de esboço a projeto e a operação; o fundo só escurece na metade final; um losango azul
  * pequeno, fora da faixa, marca cada h2. Refeita quando a coluna muda de tamanho. Nada se move (RN-84). Losangos azuis e sem o indicador
- * que acompanhava a rolagem, a pedido do Bruno (chamado 12).
+ * que acompanhava a rolagem, a pedido do Bruno (chamado 12). O h2 com data-novidade ganha o losango laranja, que
+ * pulsa três vezes pelo ourela.css (RN-46, achado 77).
  */
 (() => {
   const LARGURA = 28;
   const PASSO = 30;
   const MARCADOR = '#2b3fa6';
+  const NOVIDADE = '#f28c28';
   const SVG = 'http://www.w3.org/2000/svg';
 
   const limitar = (v) => Math.max(0, Math.min(1, v));
@@ -91,6 +93,9 @@
       // Losango pequeno no vão entre a faixa e o título, sem cobrir a faixa (chamado 35).
       const x = LARGURA + 8;
       const d = `M${x} ${y - 5} L${x + 5} ${y} L${x} ${y + 5} L${x - 5} ${y} Z`;
+      if (h.hasAttribute('data-novidade')) {
+        return `<path class="ourela__novidade" d="${d}" fill="${NOVIDADE}" stroke="${NOVIDADE}" stroke-width="1.4"/>`;
+      }
       return `<path d="${d}" fill="${MARCADOR}" fill-opacity="${suave(0.3, 0.8, t).toFixed(2)}" stroke="${MARCADOR}"`
         + ` stroke-width="1.4" ${tracejado}/>`;
     }).join('');

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ItemDaAgenda;
 use Firjan\Component\Centro\Site\Helper\Formato;
+use Firjan\Component\Centro\Site\Helper\Novidades;
 use Joomla\CMS\Language\Text;
 
 \defined('_JEXEC') or die;
@@ -22,7 +23,7 @@ $hora = static fn (\DateTimeImmutable $instante): string => Formato::hora($insta
 $linha = fn (string $rotulo, string $valor): string => $valor === '' ? ''
     : '<dt>' . Text::_($rotulo) . '</dt><dd>' . $this->escape($valor) . '</dd>';
 ?>
-<div class="centro-agenda">
+<div class="centro-agenda" id="agenda">
     <h1 class="visually-hidden"><?php echo Text::_('COM_CENTRO_AGENDA_TITULO'); ?></h1>
     <div class="card card-body mb-3" data-ourela-inicio>
         <div class="small"><?php echo $this->escape(Formato::dia($hoje)); ?></div>
@@ -61,7 +62,9 @@ $linha = fn (string $rotulo, string $valor): string => $valor === '' ? ''
         <?php endif; ?>
     </div>
 
-    <h2 class="h4"><?php echo Text::_('COM_CENTRO_AGENDA_DA_SEMANA'); ?></h2>
+    <?php // Losango laranja na ourela com visita nova nos últimos 7 dias (RN-46, achado 77). ?>
+    <h2 class="h4"<?php echo Novidades::naAgenda() ? ' data-novidade' : ''; ?>>
+        <?php echo Text::_('COM_CENTRO_AGENDA_DA_SEMANA'); ?></h2>
     <?php if ($agenda->visitas === []) : ?>
         <p><?php echo Text::_('COM_CENTRO_AGENDA_SEMANA_VAZIA'); ?></p>
     <?php endif; ?>

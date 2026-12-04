@@ -35,9 +35,11 @@
     const lugar = document.querySelector('[data-achados-lugar]');
     const b = el('button', { type: 'button', class: lugar ? 'achados-botao' : 'achados-botao achados-botao--flutuante',
       'data-achados-botao': '', texto: rotulo });
-    // Dica ao passar o mouse e descrição para o leitor de tela (achado 73).
-    b.title = T('DICA');
-    b.setAttribute('aria-description', T('DICA'));
+    // Dica ao passar o mouse e descrição para o leitor de tela, com a tecla de atalho (achado 73).
+    const dica = cfg.atalho ? `${T('DICA')} ${T('ATALHO').replace('%s', cfg.atalho)}` : T('DICA');
+    b.title = dica;
+    b.setAttribute('aria-description', dica);
+    b.setAttribute('aria-keyshortcuts', String(cfg.atalho || '').replace(/Ctrl/g, 'Control'));
     if (cfg.novas > 0) {
       b.setAttribute('aria-label', `${T('RELATAR')}, ${cfg.novas} ${T('RESPOSTAS_NOVAS')}`);
     }
