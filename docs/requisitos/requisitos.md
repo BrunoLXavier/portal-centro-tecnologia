@@ -15,6 +15,21 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | RF-01 | Tela única de listas de opções, com ordem, situação e contagem de uso, para as nove listas iniciais. | 6.0, 7.8 (11) |
 | RF-02 | Opções do site: horário de funcionamento, dias com visitas, tipo de solicitação já marcado no pedido, e-mail do setor, início da exibição da semana seguinte, prazo das pautas e limite de envios sem login. | 7.8 (22) |
 
+### Configuração dos formulários pelo painel
+
+Da especificação `docs/especificacoes/2026-12-04-configuracao-dos-formularios.md` (ADR 0008). Implementação depois das fases 3 a 5 dos formulários.
+
+| ID | Regra | Seção |
+| --- | --- | --- |
+| RN-114 | Em cada campo, a administração muda nome, ajuda, se aparece, se é obrigatório, os limites do tipo do campo e a ordem dentro do bloco; muda também a ordem dos blocos. Os textos e limites de hoje são o padrão; só o que mudou fica guardado, e "Voltar ao padrão" desfaz. | config. form. |
+| RN-115 | Campo de que uma regra depende fica travado: aparece sempre e continua obrigatório se o é no padrão; nome, ajuda e limites seguem editáveis dentro do teto. A tela mostra o motivo. | config. form. |
+| RN-116 | O Solicitante é sempre o primeiro bloco e a ciência dos prazos sempre a última; um campo não muda de bloco. Solicitante e Visitantes se configuram uma vez e valem em todos os formulários que os usam. | config. form. |
+| RN-117 | Campo dependente acompanha o de cima: some quando ele é desligado e só é exigido quando ele o abre. | config. form. |
+| RN-118 | Limites livres até o teto que a tela mostra: a coluna e a regra do domínio para texto e número; o PHP do servidor para anexos, com arquivos vezes tamanho até o limite por envio. | config. form. |
+| RN-119 | Envios antigos mostram o nome atual dos campos; campo desligado com valor continua na ficha do painel, marcado "campo desligado em <data>". | config. form. |
+| RN-120 | O servidor confere obrigatório e limites pela configuração salva na hora do envio. | config. form. |
+| RF-63 | Tela Centro › Formulários (lista, formulário, editar campo), só para a Administração, com quem mudou por último e quando. | config. form. |
+
 ## Agenda de visitas (6.1)
 
 | ID | Regra | Seção |
