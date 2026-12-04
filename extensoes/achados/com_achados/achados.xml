@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="component" method="upgrade">
+    <name>com_achados</name>
+    <version>0.1.0</version>
+    <creationDate>2026-12</creationDate>
+    <author>Bruno Lopes Xavier</author>
+    <description>COM_ACHADOS_XML_DESCRIPTION</description>
+    <namespace path="src">Blx\Component\Achados</namespace>
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install.mysql.sql</file>
+        </sql>
+    </install>
+    <update>
+        <schemas>
+            <schemapath type="mysql">sql/updates/mysql</schemapath>
+        </schemas>
+    </update>
+    <administration>
+        <menu>COM_ACHADOS</menu>
+        <submenu>
+            <menu link="option=com_achados&amp;view=achados">COM_ACHADOS_MENU_ACHADOS</menu>
+            <menu link="option=com_config&amp;view=component&amp;component=com_achados">COM_ACHADOS_MENU_OPCOES</menu>
+        </submenu>
+        <files folder="administrator">
+            <filename>access.xml</filename>
+            <filename>config.xml</filename>
+            <folder>language</folder>
+            <folder>layouts</folder>
+            <folder>services</folder>
+            <folder>sql</folder>
+            <folder>src</folder>
+            <folder>tmpl</folder>
+        </files>
+    </administration>
+</extension>

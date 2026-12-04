@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="package" method="upgrade">
+    <name>Achados</name>
+    <packagename>achados</packagename>
+    <version>0.1.0</version>
+    <creationDate>2026-12</creationDate>
+    <author>Bruno Lopes Xavier</author>
+    <description>Registro de achados (erros, sugestões e pontos de atenção) com captura da tela marcada (ADR 0003).</description>
+    <blockChildUninstall>true</blockChildUninstall>
+    <files>
+        <file type="component" id="com_achados">com_achados.zip</file>
+    </files>
+</extension>
