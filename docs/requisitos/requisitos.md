@@ -73,6 +73,7 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | RF-50 | Meus envios: notícias enviadas e visitas pedidas logado, com estado e motivo. | 6.8, 7.8 (8) |
 | RF-51 | Entrar, Esqueci minha senha, Trocar senha provisória e Página não encontrada. | 7.8 (6, 18, 19, 20) |
 | RF-52 | Minha conta no estilo do site: nome, usuário, e-mail e cargo, com "Editar"; sem as configurações técnicas do Joomla (chamado 26). | 7.8 (30) |
+| RF-54 | Favicon do site e do painel nas opções dos temas; entrada do painel sem "Precisa de ajuda?" e com o título "Acesso ao Administrador" (pedido do Bruno, 04/12/2026). | 7.8 |
 | RF-53 | Listas do site (Meus achados, Meus envios, Todas as notícias) têm busca por texto no servidor e "Ver mais", de 10 em 10 (chamados 28 e 38). | 7.8 (2, 8, 14) |
 
 ## Achados (6.9)

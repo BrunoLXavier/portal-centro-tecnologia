@@ -18,12 +18,13 @@ use Joomla\CMS\Uri\Uri;
 
 \defined('_JEXEC') or die;
 
-/** @var array{logo?: string, logoAlt?: string} $displayData */
+/** @var array{logo?: string, logoAlt?: string, nome?: string} $displayData */
 
 $usuario = Factory::getApplication()->getIdentity();
 $entrou = $usuario !== null && !$usuario->guest;
 $senhaProvisoria = $entrou && (bool) $usuario->requireReset;
 $logo = (string) ($displayData['logo'] ?? '');
+$nome = (string) ($displayData['nome'] ?? Text::_('TPL_CENTRO_SITE'));
 $imagem = $logo === '' ? '' : HTMLHelper::_('cleanImageURL', $logo)->url;
 $envios = Route::_('index.php?option=com_centro&view=meusenvios');
 $area = array_filter([
@@ -44,7 +45,7 @@ $sair = static fn (string $classe): string => '<form action="' . Route::_('index
                 <img class="barra__logo" src="<?php echo htmlspecialchars($imagem); ?>"
                     alt="<?php echo htmlspecialchars((string) ($displayData['logoAlt'] ?? '')); ?>">
             <?php endif; ?>
-            <span class="barra__nome"><?php echo Text::_('TPL_CENTRO_SITE'); ?></span>
+            <span class="barra__nome"><?php echo htmlspecialchars($nome); ?></span>
         </a>
         <?php // Lugar do botão "Relatar achado" do plg_system_achados; sem login, fica vazio. ?>
         <span class="barra__achados" data-achados-lugar></span>

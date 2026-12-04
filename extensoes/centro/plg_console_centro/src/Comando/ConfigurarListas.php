@@ -34,11 +34,15 @@ trait ConfigurarListas
             ['Instituto de Sistemas Virtuais de Produção', null],
             ['Centro de Inovação em Saúde Ocupacional', null],
         ],
+        // A explicação de cada objetivo aparece no pedido; provisória, a revisar com a administração (chamado 64).
         'ObjetivosVisita' => [
-            ['Visitar e conhecer a infraestrutura e as competências', null],
-            ['Reunião de projeto', null],
-            ['Reunião de prospecção', null],
-            ['Workshop', null],
+            [
+                'Visitar e conhecer a infraestrutura e as competências',
+                'Apresentação da casa e passeio pelos laboratórios.',
+            ],
+            ['Reunião de projeto', 'Acompanhamento de um projeto em andamento com o cliente ou o parceiro.'],
+            ['Reunião de prospecção', 'Conversa com quem pode virar cliente ou parceiro.'],
+            ['Workshop', 'Atividade prática com um grupo, conduzida por uma equipe da casa.'],
         ],
     ];
 

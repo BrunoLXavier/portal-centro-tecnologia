@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\PedidoDeVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
@@ -35,6 +36,20 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     inicio.addEventListener('change', ajustar);
     ajustar();
+});
+
+// Objetivo em linhas (chamado 64): o texto só aparece com "Não está na lista" (RN-04).
+document.addEventListener('DOMContentLoaded', () => {
+    const texto = document.getElementById('jform_objetivo_texto')?.closest('.control-group');
+    const opcoes = [...document.querySelectorAll('input[name="jform[objetivo_id]"]')];
+    if (!texto || opcoes.length === 0) {
+        return;
+    }
+    const mostrar = () => {
+        texto.classList.toggle('hidden', !opcoes.some((opcao) => opcao.checked && opcao.value === '-1'));
+    };
+    opcoes.forEach((opcao) => opcao.addEventListener('change', mostrar));
+    mostrar();
 });
 
 // Chamado 22: marca as salas que visitas aprovadas ocupam no horário; só o gerente pode escolhê-las.
@@ -103,6 +118,27 @@ $erro = fn (string $nome): string => isset($this->erros[$nome])
 $campo = fn (string $nome): string => $this->form->renderField($nome) . $erro($nome);
 $marcado = fn (string $nome, string $valor): string
     => (string) $this->form->getValue($nome) === $valor ? ' checked' : '';
+/**
+ * Escolha única em linhas, com a definição de cada opção (o complemento da lista, editável no painel): Tipo e
+ * Objetivo (chamados 20 e 64). Com $outra, termina com "Não está na lista" (RN-04).
+ *
+ * @param list<Opcao> $opcoes
+ */
+$escolha = function (string $nome, string $legenda, array $opcoes, bool $outra = false) use ($marcado, $erro): string {
+    $linhas = $outra ? array_merge($opcoes, [null]) : $opcoes;
+    $html = '<fieldset class="escolha"><legend>' . Text::_($legenda) . ' *</legend>';
+    foreach ($linhas as $opcao) {
+        $valor = $opcao === null ? (string) PedidoDeVisita::NAO_ESTA_NA_LISTA : (string) $opcao->id;
+        $texto = $opcao === null ? Text::_('COM_CENTRO_NAO_ESTA_NA_LISTA') : $this->escape($opcao->nome);
+        $definicao = $opcao?->complemento === null ? ''
+            : '<small class="escolha__definicao">' . $this->escape($opcao->complemento) . '</small>';
+        $html .= '<label class="escolha__item"><input type="radio" name="jform[' . $nome . ']" value="' . $valor
+            . '" required' . $marcado($nome, $valor) . '><span class="escolha__texto">' . $texto . $definicao
+            . '</span></label>';
+    }
+
+    return $html . $erro($nome) . '</fieldset>';
+};
 $rotuloDaSala = static fn (Opcao $sala): string
     => $sala->complemento === null ? $sala->nome : "{$sala->nome}, {$sala->complemento}";
 ?>
@@ -118,23 +154,10 @@ $rotuloDaSala = static fn (Opcao $sala): string
             <div class="col-6"><?php echo $campo('inicio'); ?></div>
             <div class="col-6"><?php echo $campo('fim'); ?></div>
         </div>
-        <fieldset class="escolha">
-            <legend><?php echo Text::_('COM_CENTRO_PEDIDO_TIPO'); ?> *</legend>
-            <?php foreach ($this->tipos as $tipo) : ?>
-                <label class="escolha__item">
-                    <input type="radio" name="jform[tipo_id]" value="<?php echo (int) $tipo->id; ?>" required
-                        <?php echo $marcado('tipo_id', (string) $tipo->id); ?>>
-                    <span class="escolha__texto"><?php echo $this->escape($tipo->nome); ?>
-                        <?php if ($tipo->complemento !== null) : ?>
-                            <small class="escolha__definicao"><?php echo $this->escape($tipo->complemento); ?></small>
-                        <?php endif; ?>
-                    </span>
-                </label>
-            <?php endforeach; ?>
-            <?php echo $erro('tipo_id'); ?>
-        </fieldset>
+        <?php echo $escolha('tipo_id', 'COM_CENTRO_PEDIDO_TIPO', $this->tipos); ?>
         <?php echo $campo('organizacao_id') . $campo('organizacao_texto'); ?>
-        <?php echo $campo('objetivo_id') . $campo('objetivo_texto'); ?>
+        <?php echo $escolha('objetivo_id', 'COM_CENTRO_PEDIDO_OBJETIVO', $this->objetivos, true); ?>
+        <?php echo $campo('objetivo_texto'); ?>
         <fieldset class="escolha">
             <legend><?php echo Text::_('COM_CENTRO_PEDIDO_SALA'); ?></legend>
             <label class="escolha__item">

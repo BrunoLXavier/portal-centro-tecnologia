@@ -8,6 +8,11 @@
     <inheritable>0</inheritable>
     <parent>atum</parent>
     <files>
+        <filename>component.php</filename>
+        <filename>cpanel.php</filename>
+        <filename>favicon.php</filename>
+        <filename>index.php</filename>
+        <filename>login.php</filename>
         <filename>templateDetails.xml</filename>
         <folder>html</folder>
     </files>
@@ -16,6 +21,11 @@
     <config>
         <fields name="params">
             <fieldset name="images" label="TPL_ATUM_IMAGE_SETTINGS_LABEL">
+                <!-- Num grupo próprio, como os logos: campo solto no grupo "images" não aparece na tela do estilo. -->
+                <fieldset name="favicon" label="TPL_ATUM_CENTRO_FAVICON" description="TPL_ATUM_CENTRO_FAVICON_DESC">
+                    <field name="favicon" type="media" types="images" preview="tooltip"
+                        label="TPL_ATUM_IMAGE_LABEL"/>
+                </fieldset>
                 <fieldset
                     name="loginLogo"
                     label="TPL_ATUM_LOGIN_LOGO_LABEL"

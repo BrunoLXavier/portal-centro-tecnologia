@@ -37,6 +37,14 @@ final class CoordenadorModel extends AdminModel
         return ['unidade_id = ' . (int) $table->get('unidade_id')];
     }
 
+    /** Coordenador novo entra no fim da sua unidade (chamado 55). */
+    protected function prepareTable($table): void
+    {
+        if ((int) $table->get('id') === 0 && (int) $table->get('ordem') === 0) {
+            $table->set('ordem', $table->getNextOrder('unidade_id = ' . (int) $table->get('unidade_id')));
+        }
+    }
+
     /** @return array<string, mixed> */
     protected function loadFormData(): array
     {

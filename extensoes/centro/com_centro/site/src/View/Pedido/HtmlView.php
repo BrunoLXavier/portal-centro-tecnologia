@@ -38,6 +38,9 @@ final class HtmlView extends BaseHtmlView
     /** @var list<Opcao> tipos de solicitação ativos, com a definição em "complemento" (chamado 20) */
     public array $tipos = [];
 
+    /** @var list<Opcao> objetivos ativos, com a explicação em "complemento" (chamado 64) */
+    public array $objetivos = [];
+
     /** @var list<Opcao> salas ativas, todas à vista (chamado 22) */
     public array $salas = [];
 
@@ -73,6 +76,7 @@ final class HtmlView extends BaseHtmlView
         $this->conflitos = $conflitos;
         $opcoes = CentroComponent::instancia()->repositorioDeOpcoes();
         $this->tipos = $opcoes->ativas(Lista::TiposSolicitacao);
+        $this->objetivos = $opcoes->ativas(Lista::ObjetivosVisita);
         $this->salas = $opcoes->ativas(Lista::Salas);
         $usuario = Factory::getApplication()->getIdentity();
         $this->ehGerente = $usuario !== null && !$usuario->guest
