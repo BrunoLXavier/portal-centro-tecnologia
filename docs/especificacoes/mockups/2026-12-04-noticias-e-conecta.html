@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: Notícias e Conecta News na página inicial</title>
+<!-- Mockup de referência, como os de 2026-12-04. No site, as fontes ficam no próprio tema. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500&family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500&display=swap">
+<style>
+body{margin:0;background:#e9edf2;font-family:Barlow,Arial,sans-serif;color:#0d1a2b}
+.nota{max-width:780px;margin:20px auto 6px;font-size:14px;color:#3b4a5e;line-height:1.5;padding:0 10px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px 12px;max-width:1040px;margin:0 auto;padding:18px 6px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cap{font-size:14px;color:#1c2430;max-width:300px;text-align:center;line-height:1.4}
+.ph{width:300px;height:640px;border:7px solid #03080f;border-radius:24px;overflow:hidden;background:#eef2f7}
+.hd{background:#0a1430;color:#fff;padding:9px 12px;display:flex;align-items:center;gap:10px}
+.logo{height:24px;width:80px;border:1px dashed #8da0bd;color:#cfd9e6;font-size:9px;display:flex;align-items:center;justify-content:center}
+.hd .nome{flex:1}.hd a{font-size:13px;color:#cfd9e6;text-decoration:underline}
+.bd{padding:14px 14px 0 40px}
+.bd h2{font-family:'Chakra Petch';font-weight:500;font-size:17px;margin:4px 0 8px}
+.c{background:#fff;border:1px solid #d3dbe6;margin-bottom:7px;font-size:14px}
+.c .t{padding:9px 11px}
+.meta{font-size:12px;color:#2b3fa6}
+.foto{height:120px;background:linear-gradient(135deg,#c9d6e6,#8da0bd)}
+.min{display:flex;gap:8px;padding:9px 11px}.min .q{width:44px;height:44px;flex:none;background:linear-gradient(135deg,#c9d6e6,#8da0bd)}
+.btn{display:block;text-align:center;border:1px solid #2b3fa6;color:#2b3fa6;font-family:'Chakra Petch';font-size:13px;padding:8px;margin:8px 0}
+.sai{opacity:.45;position:relative}
+.sai::after{content:"sai da página inicial";position:absolute;right:6px;top:6px;font-size:11px;background:#a3500a;color:#fff;padding:2px 6px}
+.ed{display:flex;justify-content:space-between;padding:9px 11px}.ed span{font-size:12px;color:#55657a}
+</style>
+</head>
+<body>
+<p class="nota">Respostas 1C 2D. A página inicial é o dia a dia; a Conecta News é a revista do mês. Conteúdo fictício.</p>
+<div class="gal">
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo</div><span class="nome"></span><a>Entrar</a></div>
+<div class="bd">
+<h2>Notícias</h2>
+<div class="c"><div class="foto"></div><div class="t"><div class="meta">Projetos, 3 dez</div>Novo ensaio acreditado no laboratório de materiais</div></div>
+<div class="c"><div class="t"><div class="meta">Avisos, 2 dez</div>Manutenção predial programada de fim de ano</div></div>
+<div class="c sai"><div class="t"><div class="meta">Projetos, 1 dez</div>Notícia da edição de novembro, já publicada</div></div>
+<div class="c"><div class="t"><div class="meta">Eventos, 28 nov</div>Workshop sobre materiais compósitos reúne parceiros</div></div>
+<div style="display:flex;gap:6px"><span class="btn" style="flex:1">Todas as notícias</span><span class="btn" style="flex:1">Conecta News</span></div>
+</div>
+</div><div class="cap">1. No fim do bloco, os botões "Todas as notícias" e "Conecta News", que abre a lista das edições. Página inicial: sem o item da Conecta News no fim do bloco. A notícia de uma edição já publicada sai dos blocos de notícias e a seguinte toma o lugar, mantendo a quantidade configurada (resposta 2D).</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo</div><span class="nome"></span><a>Entrar</a></div>
+<div class="bd">
+<h2>Todas as notícias</h2>
+<div class="c"><div class="min"><div class="q"></div><div><div class="meta">Projetos, 1 dez</div>Notícia da edição de novembro, já publicada</div></div></div>
+<div class="c"><div class="min"><div class="q"></div><div><div class="meta">Avisos, 2 dez</div>Manutenção predial programada</div></div></div>
+<span class="btn">Ver mais</span>
+<h2>Conecta News</h2>
+<div class="c ed">Dezembro de 2026<span>5 notícias</span></div>
+<div class="c ed">Novembro de 2026<span>7 notícias</span></div>
+</div>
+</div><div class="cap">2. "Todas as notícias", como já é hoje: todas as notícias continuam aqui, inclusive as das edições, e as edições ficam na seção "Conecta News", no fim. É por aqui, e por /conecta-news, que se chega à revista (resposta 1C).</div></div>
+
+</div>
+</body>
+</html>
