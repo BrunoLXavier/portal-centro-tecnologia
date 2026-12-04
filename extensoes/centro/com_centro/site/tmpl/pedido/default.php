@@ -119,6 +119,7 @@ $fixa = static function (string $nome, string $rotulo, array $valores) use ($tel
             'cliente' => 'COM_CENTRO_PEDIDO_CLIENTE',
         ]); ?>
 
+        <?php include __DIR__ . '/default_visitantes.php'; ?>
         <?php echo $this->loadTemplate('apoio') . $this->loadTemplate('ciencia'); ?>
 
         <div class="d-flex gap-2 mt-3">

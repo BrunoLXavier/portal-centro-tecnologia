@@ -33,6 +33,7 @@ $texto = fn (string $chave): string => $this->escape((string) ($resumo[$chave] ?
                 <?php echo Text::_('COM_CENTRO_ENVIADO_COM_CONFLITO'); ?></div>
         <?php endif; ?>
     </div>
+    <?php include JPATH_COMPONENT . '/tmpl/pedido/enviado_codigo.php'; ?>
     <p class="mt-3"><?php echo Text::_('COM_CENTRO_ENVIADO_AGENDA'); ?></p>
     <?php // RN-54: o lembrete vale só para quem pediu com a conta. ?>
     <?php if (!(Factory::getApplication()->getIdentity()?->guest ?? true)) : ?>

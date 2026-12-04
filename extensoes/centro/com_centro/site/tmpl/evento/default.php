@@ -60,6 +60,7 @@ $aceitos = implode(',', array_keys(RegraDosDocumentos::TIPOS));
             $tela->erro('iniciativa')
         ); ?>
 
+        <?php include $blocos . 'default_visitantes.php'; ?>
         <?php include $blocos . 'default_apoio.php'; ?>
         <?php include $blocos . 'default_ciencia.php'; ?>
 

@@ -1,0 +1,82 @@
+<?php
+
+/**
+ * Bloco "Visitantes" do Pedir visita e do Pedir evento (RN-98, RN-99; telas 1 e 2 do mockup da fase 4): cartões
+ * com nome e e-mail obrigatórios e os opcionais, "Adicionar visitante", "Colar lista" e a ciência, exigida só
+ * quando há visitantes. Os cartões novos saem do <template>, pelo script do fim.
+ */
+
+declare(strict_types=1);
+
+use Joomla\CMS\Language\Text;
+
+\defined('_JEXEC') or die;
+
+/** @var \Firjan\Component\Centro\Site\View\Pedido\HtmlView $this */
+
+$tela = $this->tela;
+$texto = static fn (array $cartao, string $campo): string
+    => htmlspecialchars(is_scalar($cartao[$campo] ?? null) ? (string) $cartao[$campo] : '', ENT_QUOTES, 'UTF-8');
+$cartao = function (string $indice, array $valores) use ($tela, $texto): string {
+    $campo = function (string $nome, string $rotulo, string $extra) use ($indice, $valores, $tela, $texto): string {
+        $id = "jform_visitantes_{$indice}_{$nome}";
+
+        return '<div class="control-group"><label for="' . $id . '">' . Text::_($rotulo)
+            . (str_contains($extra, 'required') ? ' *' : '') . '</label><input class="form-control" id="' . $id
+            . '" name="jform[visitantes][' . $indice . '][' . $nome . ']" value="' . $texto($valores, $nome) . '" '
+            . $extra . '>' . $tela->erro("visitantes.{$indice}.{$nome}") . '</div>';
+    };
+    $primeira = $texto($valores, 'primeira_vez');
+    $simNao = '';
+    foreach (['1' => 'COM_CENTRO_PEDIDO_SIM', '0' => 'COM_CENTRO_PEDIDO_NAO'] as $valor => $rotulo) {
+        $simNao .= '<label class="escolha__item"><input type="radio" name="jform[visitantes][' . $indice
+            . '][primeira_vez]" value="' . $valor . '"' . ($primeira === (string) $valor ? ' checked' : '')
+            . '><span class="escolha__texto">' . Text::_($rotulo) . '</span></label>';
+    }
+
+    return '<fieldset class="card card-body mb-2 centro-visitante" data-visitante><legend class="h6">'
+        . Text::_('COM_CENTRO_VISITANTE') . '</legend>'
+        . '<input type="hidden" name="jform[visitantes][' . $indice . '][id]" value="' . $texto($valores, 'id') . '">'
+        . $campo('nome', 'COM_CENTRO_VISITANTE_NOME', 'maxlength="150" required')
+        . $campo('email', 'COM_CENTRO_VISITANTE_EMAIL', 'type="email" maxlength="150" required')
+        . $campo('empresa', 'COM_CENTRO_VISITANTE_EMPRESA', 'maxlength="150"')
+        . $campo('cargo', 'COM_CENTRO_VISITANTE_CARGO', 'maxlength="150"')
+        . $campo('telefone', 'COM_CENTRO_VISITANTE_TELEFONE', 'type="tel" maxlength="30"')
+        . ($this->cpfDisponivel ? $campo('cpf', 'COM_CENTRO_VISITANTE_CPF', 'inputmode="numeric" maxlength="14"') : '')
+        . '<fieldset class="escolha escolha--lado"><legend>' . Text::_('COM_CENTRO_VISITANTE_PRIMEIRA_VEZ')
+        . '</legend>' . $simNao . '</fieldset>'
+        . '<button type="button" class="btn btn-link p-0 align-self-start" data-remover-visitante>'
+        . Text::_('COM_CENTRO_VISITANTE_REMOVER') . '</button></fieldset>';
+};
+?>
+<h2><?php echo Text::_('COM_CENTRO_VISITANTES'); ?></h2>
+<p class="form-text"><?php echo Text::_('COM_CENTRO_VISITANTES_DICA'); ?></p>
+<div data-visitantes data-proximo="<?php echo count($this->visitantes); ?>">
+    <?php foreach ($this->visitantes as $indice => $valores) : ?>
+        <?php echo $cartao((string) $indice, $valores); ?>
+    <?php endforeach; ?>
+</div>
+<?php echo $tela->erro('visitantes'); ?>
+<template data-modelo-visitante><?php echo $cartao('__N__', []); ?></template>
+<div class="d-flex gap-2 mb-2">
+    <button type="button" class="btn btn-outline-primary" data-adicionar-visitante>
+        <?php echo Text::_('COM_CENTRO_VISITANTE_ADICIONAR'); ?></button>
+    <button type="button" class="btn btn-outline-primary" data-abrir-colar>
+        <?php echo Text::_('COM_CENTRO_VISITANTES_COLAR'); ?></button>
+</div>
+<div class="centro-pedido__revela" data-colar hidden>
+    <label for="centro-colar-lista"><?php echo Text::_('COM_CENTRO_VISITANTES_COLAR_DICA'); ?></label>
+    <textarea class="form-control" id="centro-colar-lista" rows="5"></textarea>
+    <p class="small" data-colar-aviso aria-live="polite"></p>
+    <button type="button" class="btn btn-primary" data-colar-adicionar>
+        <?php echo Text::_('COM_CENTRO_VISITANTES_COLAR_ADICIONAR'); ?></button>
+</div>
+<div class="form-check mb-3">
+    <input class="form-check-input" type="checkbox" name="jform[visitantes_ciente]" id="jform_visitantes_ciente"
+        value="1"<?php echo $this->visitantesCiente ? ' checked' : ''; ?>>
+    <label class="form-check-label" for="jform_visitantes_ciente">
+        <?php echo Text::_('COM_CENTRO_VISITANTES_CIENTE'); ?></label>
+    <?php echo $tela->erro('visitantes_ciente'); ?>
+</div>
+<?php // O evento inclui este arquivo da visita; o script vem pelo caminho, não por loadTemplate. ?>
+<?php include __DIR__ . '/default_visitantes_script.php'; ?>

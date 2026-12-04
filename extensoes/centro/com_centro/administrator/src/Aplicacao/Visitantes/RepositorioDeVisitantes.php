@@ -13,7 +13,7 @@ interface RepositorioDeVisitantes
     /**
      * Troca a lista do pedido. Visitante com id e CPF vazio mantém o CPF já gravado.
      *
-     * @param list<array{Visitante, CpfGuardado}> $visitantes
+     * @param array<int, array{Visitante, CpfGuardado}> $visitantes
      */
     public function substituir(int $visitaId, array $visitantes, DateTimeImmutable $quando): void;
 
