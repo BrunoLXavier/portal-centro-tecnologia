@@ -5,6 +5,7 @@
         <action name="core.options" title="JACTION_OPTIONS" description="JACTION_OPTIONS_COMPONENT_DESC"/>
         <action name="core.manage" title="JACTION_MANAGE" description="JACTION_MANAGE_COMPONENT_DESC"/>
         <action name="centro.visitas.gerir" title="Gerir visitas" description="Registrar, aprovar, recusar e cancelar visitas."/>
+        <action name="centro.manutencao.gerir" title="Gerir manutenção" description="Ver os pedidos de manutenção e mudar o estado deles (RN-60)."/>
         <action name="centro.listas.gerir" title="Gerir listas de opções" description="Criar, ordenar, ativar e desativar opções das listas e tratar as sugestões."/>
     </section>
 </access>

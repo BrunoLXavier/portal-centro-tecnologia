@@ -1,0 +1,60 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Firjan\Component\Centro\Administrator\Helper;
+
+use Joomla\CMS\User\User;
+
+\defined('_JEXEC') or die;
+
+/**
+ * Qual permissão cada tela do Centro no painel exige (RF-15): o grupo Manutenção entra no componente, mas vê só a
+ * manutenção. Vale para abrir a tela (DisplayController) e para mostrar o item no menu do painel (plg_system_centro).
+ */
+final class PermissoesDasTelas
+{
+    /** @var array<string, array{string, string}> a tela da lista, na ordem do submenu, com a ação e o componente */
+    private const LISTAS = [
+        'visitas' => ['centro.visitas.gerir', 'com_centro'],
+        'manutencoes' => ['centro.manutencao.gerir', 'com_centro'],
+        'opcoes' => ['centro.listas.gerir', 'com_centro'],
+        'unidades' => ['centro.listas.gerir', 'com_centro'],
+        'noticiasenviadas' => ['core.create', 'com_content'],
+    ];
+
+    /** @var array<string, string> cada tela de item, ou de apoio, e a lista a que pertence */
+    private const DA_LISTA = [
+        'visita' => 'visitas',
+        'manutencao' => 'manutencoes',
+        'opcao' => 'opcoes',
+        'sugestoes' => 'opcoes',
+        'unidade' => 'unidades',
+        'coordenadores' => 'unidades',
+        'coordenador' => 'unidades',
+        'noticiaenviada' => 'noticiasenviadas',
+    ];
+
+    public static function podeVer(User $usuario, string $tela): bool
+    {
+        $lista = self::DA_LISTA[$tela] ?? $tela;
+        if (!isset(self::LISTAS[$lista])) {
+            return true;
+        }
+        [$acao, $componente] = self::LISTAS[$lista];
+
+        return $usuario->authorise($acao, $componente);
+    }
+
+    /** A primeira lista que a pessoa pode ver, para quem abre o Centro sem dizer a tela. */
+    public static function primeiraVisivel(User $usuario): ?string
+    {
+        foreach (array_keys(self::LISTAS) as $lista) {
+            if (self::podeVer($usuario, $lista)) {
+                return $lista;
+            }
+        }
+
+        return null;
+    }
+}

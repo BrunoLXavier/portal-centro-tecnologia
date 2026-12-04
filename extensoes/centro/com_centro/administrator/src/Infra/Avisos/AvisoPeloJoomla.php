@@ -62,7 +62,7 @@ final class AvisoPeloJoomla implements AvisoPorEmail
                 'COM_CENTRO_PEDIDO_UNIDADE' => (string) $pedido->unidade,
                 'COM_CENTRO_SITE_AVISO_ENVIADO' => (string) HTMLHelper::_('date', $pedido->criado_em, 'd/m/Y, H:i'),
             ],
-            'index.php?option=com_centro&task=manutencao.edit&id=' . $numero
+            'index.php?option=com_centro&view=manutencao&id=' . $numero
         ));
     }
 

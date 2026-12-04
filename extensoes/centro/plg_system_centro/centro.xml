@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="system" method="upgrade">
+    <name>plg_system_centro</name>
+    <version>0.1.0</version>
+    <creationDate>2026-12</creationDate>
+    <author>Firjan SENAI SESI</author>
+    <description>PLG_SYSTEM_CENTRO_XML_DESCRIPTION</description>
+    <scriptfile>script.php</scriptfile>
+    <namespace path="src">Firjan\Plugin\System\Centro</namespace>
+    <files>
+        <folder>language</folder>
+        <folder plugin="centro">services</folder>
+        <folder>src</folder>
+        <filename>script.php</filename>
+    </files>
+    <languages folder="language">
+        <language tag="pt-BR">pt-BR/plg_system_centro.ini</language>
+        <language tag="pt-BR">pt-BR/plg_system_centro.sys.ini</language>
+    </languages>
+</extension>

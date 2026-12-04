@@ -26,6 +26,7 @@
         <menu>COM_CENTRO</menu>
         <submenu>
             <menu link="option=com_centro&amp;view=visitas">COM_CENTRO_MENU_VISITAS</menu>
+            <menu link="option=com_centro&amp;view=manutencoes">COM_CENTRO_MENU_MANUTENCOES</menu>
             <menu link="option=com_centro&amp;view=opcoes">COM_CENTRO_MENU_LISTAS</menu>
             <menu link="option=com_centro&amp;view=unidades">COM_CENTRO_MENU_PREDIO</menu>
             <menu link="option=com_centro&amp;view=noticiasenviadas">COM_CENTRO_MENU_NOTICIAS_ENVIADAS</menu>

@@ -1,0 +1,52 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Firjan\Plugin\System\Centro\Extension;
+
+use Firjan\Component\Centro\Administrator\Helper\PermissoesDasTelas;
+use Joomla\CMS\Event\Menu\PreprocessMenuItemsEvent;
+use Joomla\CMS\Menu\AdministratorMenuItem;
+use Joomla\CMS\Menu\MenuItem;
+use Joomla\CMS\Plugin\CMSPlugin;
+use Joomla\CMS\User\User;
+use Joomla\Event\SubscriberInterface;
+
+\defined('_JEXEC') or die;
+
+/**
+ * RF-15: no menu do painel, cada item do Centro aparece só para quem pode abrir a tela dele. O Joomla confere só o
+ * acesso ao componente; sem isto, o grupo Manutenção veria Visitas, Listas e o resto, e receberia 403 ao clicar.
+ */
+final class MenuDoPainel extends CMSPlugin implements SubscriberInterface
+{
+    /** @return array<string, string> */
+    public static function getSubscribedEvents(): array
+    {
+        return ['onPreprocessMenuItems' => 'filtrar'];
+    }
+
+    public function filtrar(PreprocessMenuItemsEvent $evento): void
+    {
+        $usuario = $this->getApplication()?->getIdentity();
+        if ($evento->getContext() !== 'com_menus.administrator.module' || !$usuario instanceof User) {
+            return;
+        }
+        $itens = array_filter(
+            $evento->getItems(),
+            static fn (MenuItem $item): bool => self::visivel($item, $usuario)
+        );
+        $evento->setArgument('subject', array_values($itens));
+    }
+
+    private static function visivel(MenuItem $item, User $usuario): bool
+    {
+        if (!$item instanceof AdministratorMenuItem || $item->element !== 'com_centro') {
+            return true;
+        }
+        parse_str((string) parse_url((string) $item->link, PHP_URL_QUERY), $consulta);
+        $tela = $consulta['view'] ?? '';
+
+        return !is_string($tela) || $tela === '' || PermissoesDasTelas::podeVer($usuario, $tela);
+    }
+}
