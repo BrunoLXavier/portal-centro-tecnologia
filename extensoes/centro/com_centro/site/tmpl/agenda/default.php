@@ -2,7 +2,7 @@
 
 /**
  * Página inicial: cartão "Agora / A seguir" e agenda da semana, com o HTML do mockup.
- * Só VisitaPublica chega aqui (RN-18); o estilo final vem do tema (tarefa 7).
+ * Só VisitaPublica chega aqui (RN-18); o estilo vem do tema (tpl_centro, leitura.css).
  */
 
 declare(strict_types=1);
@@ -19,15 +19,10 @@ $agenda = $this->agenda;
 $hoje = $agenda->agora->format('Y-m-d');
 $diaDe = static fn (ItemDaAgenda $item): string => $item->visita->intervalo->inicio->format('Y-m-d');
 $hora = static fn (\DateTimeImmutable $instante): string => Formato::hora($instante->format('H:i'));
-$this->getDocument()->getWebAssetManager()->addInlineStyle(
-    '.centro-agenda__agora{color:#c25e00}.centro-agenda__a-seguir{color:#2b3fa6}'
-    . '.centro-agenda__conflito{color:#a3500a}.centro-agenda__realizada,.centro-agenda__realizada .small{color:#55657a}'
-    . '.centro-agenda__hora{font-family:"Barlow Condensed",sans-serif;font-weight:500;min-width:58px;line-height:1.1}'
-);
 ?>
 <div class="centro-agenda">
     <h1 class="visually-hidden"><?php echo Text::_('COM_CENTRO_AGENDA_TITULO'); ?></h1>
-    <div class="card card-body mb-3">
+    <div class="card card-body mb-3" data-ourela-inicio>
         <div class="small"><?php echo $this->escape(Formato::dia($hoje)); ?></div>
         <?php if ($agenda->emAndamento === null && $agenda->aSeguir === null) : ?>
             <p class="mb-0 mt-2"><?php echo Text::_('COM_CENTRO_AGENDA_NENHUMA_PROXIMA'); ?></p>

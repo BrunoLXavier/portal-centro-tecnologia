@@ -20,7 +20,7 @@ Valem para toda tarefa.
 - Nenhum segredo no repositório; senhas no `.env`, fora do Git. Dados fictícios com o domínio `exemplo.invalid`; nenhum dado pessoal real, nem em captura de tela.
 - Interface em português do Brasil, com o pacote oficial de idioma pt-BR do Joomla como padrão no site e no painel (tarefa 2b); o `com_achados` traz também `en-GB` e `es-ES`.
 - Contraste mínimo de 4,5:1, teclado com foco visível, `prefers-reduced-motion` respeitado (RN-81, RN-83).
-- Cores (variáveis CSS do tema, aproximadas, PEN-003): azul SENAI `#2b3fa6`, trama `#3d5bd9` e `#5f7cf0`; laranja SESI `#f28c28`; laranja-escuro para texto `#c25e00` e `#a3500a`; azul-noite `#050b18` a `#0a1430`; grafite `#121b29`; texto `#0d1a2b`, secundário `#55657a`; fundo de leitura `#eef2f7`.
+- Cores (variáveis CSS do tema, aproximadas, PEN-003): azul SENAI `#2b3fa6`, trama `#3d5bd9` e `#5f7cf0`; laranja SESI `#f28c28`; laranja-escuro para texto `#b85a00` (o `#c25e00` da especificação dá 4,29:1 sobre branco, abaixo da RN-83) e `#a3500a`; azul-noite `#050b18` a `#0a1430`; grafite `#121b29`; texto `#0d1a2b`, secundário `#55657a`; fundo de leitura `#eef2f7`.
 - Tipografia: títulos Chakra Petch 500; texto Barlow 400 e 500; horários e números Barlow Condensed 500; corpo ≥ 15 px no celular, auxiliar ≥ 12 px.
 - Sem ícones nas seções; destaques só por cor e posição (especificação, 7.3).
 - Fuso do site: `America/Sao_Paulo`. Datas e horas das visitas são gravadas no horário local (`DATE` e `TIME`), porque a agenda é de um prédio só.
@@ -252,13 +252,13 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 
 **Produz:** posições de módulo `noticias`, `numeros`, `predio`, `projetos`, `participe`, `rodape` na página inicial, nessa ordem, depois do componente (especificação, 7.3); classe `pagina-interna` com a barra superior escura nas demais telas (7.8).
 
-- [ ] **Passo 1:** baixar as fontes (OFL) em `woff2`, com a licença ao lado, e declarar `@font-face` local (RN-82).
-- [ ] **Passo 2:** área de leitura: fundo `#eef2f7`, cartões brancos com borda fina, coluna central de no máximo 720 px em telas largas (7.9).
-- [ ] **Passo 3:** ourela em SVG desenhada por `ourela.js` a partir da altura da coluna (refeita no redimensionamento): faixa de 28 px, do topo do primeiro cartão ao fim dos botões de Participe, com arremates; traço passando de esboço a projeto e a operação, escurecendo só na metade final; losango laranja alinhado a cada `h2`; indicador azul fixo no meio da tela, visível só com a faixa na tela (7.4). Nada se move sozinho (RN-84).
-- [ ] **Passo 4:** telas Entrar (6), Esqueci minha senha (18, sobreposição de `reset` e `remind` com o texto e o e-mail do setor, sem formulário), Trocar senha provisória (19, recurso nativo "exigir troca de senha") e Página não encontrada (20, `error.php`, com caminhos para agenda, notícias e edições; o botão de achados entra pela tarefa 12b e é conferido também nesta página), conforme o mockup (RN-51, RF-51).
-- [ ] **Passo 5:** `composer verificar`, `atualizar.ps1`; `centro:configurar` passa a definir o `tpl_centro` como padrão.
+- [x] **Passo 1:** baixar as fontes (OFL) em `woff2`, com a licença ao lado, e declarar `@font-face` local (RN-82).
+- [x] **Passo 2:** área de leitura: fundo `#eef2f7`, cartões brancos com borda fina, coluna central de no máximo 720 px em telas largas (7.9).
+- [x] **Passo 3:** ourela em SVG desenhada por `ourela.js` a partir da altura da coluna (refeita no redimensionamento): faixa de 28 px, do topo do primeiro cartão ao fim dos botões de Participe, com arremates; traço passando de esboço a projeto e a operação, escurecendo só na metade final; losango laranja alinhado a cada `h2`; indicador azul fixo no meio da tela, visível só com a faixa na tela (7.4). Nada se move sozinho (RN-84).
+- [x] **Passo 4:** telas Entrar (6), Esqueci minha senha (18, sobreposição de `reset` e `remind` com o texto e o e-mail do setor, sem formulário), Trocar senha provisória (19, recurso nativo "exigir troca de senha") e Página não encontrada (20, `error.php`, com caminhos para agenda, notícias e edições; o botão de achados entra pela tarefa 12b e é conferido também nesta página), conforme o mockup (RN-51, RF-51).
+- [x] **Passo 5:** `composer verificar`, `atualizar.ps1`; `centro:configurar` passa a definir o `tpl_centro` como padrão.
 - [ ] **Passo 6: verificação do Bruno** no navegador do PC e no celular (DevTools com um aparelho de tela de 390 px): ourela começa e termina nos pontos certos, marcadores alinhados, foco visível em toda a navegação por Tab, contraste conferido com a extensão de acessibilidade do navegador. Criar uma conta com troca obrigatória e entrar com ela.
-- [ ] **Passo 7:** commit e PR.
+- [x] **Passo 7:** commit e PR. Os testes ficam para depois da verificação do Bruno, com os da tarefa 13.
 
 **Testes (depois do ok):** verificação de acessibilidade automatizada (axe-core local, sem CDN) nas telas públicas, citando `RN-83`, junto com os testes de ponta a ponta da tarefa 13.
 

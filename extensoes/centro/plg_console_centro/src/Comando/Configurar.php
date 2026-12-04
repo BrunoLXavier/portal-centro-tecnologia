@@ -26,6 +26,7 @@ final class Configurar extends AbstractCommand
     use ConfigurarAgenda;
     use ConfigurarListas;
     use ConfigurarMenus;
+    use ConfigurarTema;
 
     /** @var string */
     protected static $defaultName = 'centro:configurar';
@@ -59,7 +60,7 @@ final class Configurar extends AbstractCommand
     protected function configure(): void
     {
         $this->setDescription(
-            'Cria ou atualiza grupos, categorias, fluxo de pautas, listas, campos, menus e configuração do site.'
+            'Cria ou atualiza grupos, categorias, fluxo de pautas, listas, campos, menus, tema e configuração do site.'
         );
     }
 
@@ -74,8 +75,10 @@ final class Configurar extends AbstractCommand
         $this->preencherOpcoesDoSite();
         $this->configurarListas();
         $this->criarMenus();
+        $this->criarItemEntrar();
         $this->definirAgendaComoInicial();
         $this->criarTarefaDasRealizadas();
+        $this->definirTemaPadrao();
         (new SymfonyStyle($input, $output))->success('Site configurado.');
 
         return 0;
