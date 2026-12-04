@@ -15,5 +15,8 @@
             validate="email" filter="string"/>
         <field name="ramal" type="text" label="COM_CENTRO_COORDENADOR_RAMAL"
             description="COM_CENTRO_COORDENADOR_RAMAL_DESC" maxlength="20" filter="string"/>
+        <field name="celular" type="tel" label="COM_CENTRO_COORDENADOR_CELULAR" maxlength="20" filter="string"/>
+        <field name="whatsapp" type="tel" label="COM_CENTRO_COORDENADOR_WHATSAPP"
+            description="COM_CENTRO_COORDENADOR_WHATSAPP_DESC" maxlength="20" filter="string"/>
     </fieldset>
 </form>

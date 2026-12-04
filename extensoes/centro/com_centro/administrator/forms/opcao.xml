@@ -6,7 +6,6 @@
         <field name="lista" type="list" label="COM_CENTRO_OPCAO_LISTA" required="true" readonly="true">
             <option value="Salas">COM_CENTRO_LISTA_SALAS</option>
             <option value="TiposSolicitacao">COM_CENTRO_LISTA_TIPOSSOLICITACAO</option>
-            <option value="UnidadesSolicitantes">COM_CENTRO_LISTA_UNIDADESSOLICITANTES</option>
             <option value="ObjetivosVisita">COM_CENTRO_LISTA_OBJETIVOSVISITA</option>
             <option value="OrganizacoesVisitantes">COM_CENTRO_LISTA_ORGANIZACOESVISITANTES</option>
             <option value="Cargos">COM_CENTRO_LISTA_CARGOS</option>

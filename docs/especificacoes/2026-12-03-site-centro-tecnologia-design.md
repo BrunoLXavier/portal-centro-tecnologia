@@ -107,10 +107,10 @@ Cada módulo é uma entrega separada.
 **Campos de uma visita** (tipo do campo entre parênteses)
 - Data (seletor de data)
 - Hora de início e hora de fim (seleção em intervalos de 30 minutos, dentro do horário de funcionamento configurado pela administração)
-- Organização visitante ou evento (lista de organizações, com "Não está na lista")
+- Organizações visitantes (uma ou mais, da lista de organizações; as que faltam, digitadas uma por linha; chamado 58)
 - Objetivo (lista, com "Não está na lista")
 - Tipo de solicitação (lista, com a definição de cada tipo; no pedido pelo site, a pessoa escolhe, e o tipo das opções do site já vem marcado)
-- Unidade solicitante (lista)
+- Unidade solicitante (as unidades de "Quem está no prédio", ver 6.5; a lista antiga sai e as visitas guardam o nome que tinham; chamado 59)
 - Sala (lista de salas, com andar; no pedido pelo site é opcional, com a opção "Sem preferência", e a sala ocupada por visita aprovada no horário aparece marcada com o horário que a ocupa; só quem tem o cargo Gerente no perfil pode escolhê-la)
 - Nome do demandante (texto, porque não há alternativa). Não é uma conta do site, mesmo quando o pedido vem de alguém logado.
 - Cargo do demandante (lista)
@@ -193,8 +193,8 @@ Decisões minhas nesta seção:
 Duas listas no painel do componente do centro (chamado 33, mockup `mockups/2026-12-04-chamados-26-a-38.html`):
 
 - **Unidades:** nome, tipo (Instituto SENAI, Centro SESI ou Área, para áreas fora dos institutos), uma linha de competências e ordem.
-- **Coordenadores:** nome, e-mail institucional, ramal e unidade. Cada unidade pode ter vários.
-- **Exibição:** cada unidade em um cartão, com os coordenadores abaixo do nome. Nome e e-mail aparecem para todos; o ramal, só para quem entrou.
+- **Coordenadores:** nome, e-mail institucional, ramal, celular, WhatsApp e unidade. Cada unidade pode ter vários.
+- **Exibição:** cada unidade em um cartão, com os coordenadores abaixo do nome. Nome, e-mail, celular e WhatsApp (com link para conversa) aparecem para todos; o ramal, só para quem entrou (chamado 56).
 - **Unidades iniciais:** Instituto SENAI de Inovação em Química Verde e Biossintéticos; Instituto SENAI de Inovação em Fibras e Integridade de Materiais; Instituto SENAI de Inovação em Sistemas Virtuais de Produção; Centro de Inovação SESI em Saúde Ocupacional.
 
 ### 6.6 Projetos da casa (retirada)

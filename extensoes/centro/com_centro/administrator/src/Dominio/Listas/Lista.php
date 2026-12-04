@@ -9,7 +9,6 @@ enum Lista: string
 {
     case Salas = 'Salas';
     case TiposSolicitacao = 'TiposSolicitacao';
-    case UnidadesSolicitantes = 'UnidadesSolicitantes';
     case ObjetivosVisita = 'ObjetivosVisita';
     case OrganizacoesVisitantes = 'OrganizacoesVisitantes';
     case Cargos = 'Cargos';

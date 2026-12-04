@@ -27,11 +27,13 @@ final class NoticiaenviadaModel extends BaseDatabaseModel
         $consulta = $banco->getQuery(true)
             ->select('n.*')
             ->select(['k.title AS categoria', 'e.title AS edicao', 'o.nome AS motivo', 'g.nome AS cargo'])
+            ->select('u.nome AS unidade')
             ->from($banco->quoteName(Enviadas::TABELA, 'n'))
             ->join('LEFT', $banco->quoteName('#__categories', 'k'), 'k.id = n.categoria_id')
             ->join('LEFT', $banco->quoteName('#__content', 'e'), 'e.id = n.edicao_id')
             ->join('LEFT', $banco->quoteName('#__centro_opcoes', 'o'), 'o.id = n.motivo_id')
             ->join('LEFT', $banco->quoteName('#__centro_opcoes', 'g'), 'g.id = n.cargo_id')
+            ->join('LEFT', $banco->quoteName('#__centro_unidades', 'u'), 'u.id = n.unidade_id')
             ->where('n.id = :id')
             ->bind(':id', $id, ParameterType::INTEGER);
         $item = $banco->setQuery($consulta)->loadObject();

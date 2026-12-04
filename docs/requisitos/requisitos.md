@@ -10,6 +10,8 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | RN-02 | Cada opção de lista tem nome, ordem e situação (ativa ou inativa). Opção já usada não é excluída, só desativada. | 6.0 |
 | RN-03 | Opção inativa some dos formulários e continua aparecendo nos registros antigos. Opção nova aparece nos formulários sem mudança de código. | 6.0, 12 |
 | RN-04 | "Não está na lista" abre um texto curto, que vira sugestão pendente. A administração a transforma em opção nova, associa a uma opção existente ou descarta; o texto continua no registro. | 6.0, 7.8 (21) |
+| RN-05 | Uma visita pode ter várias organizações visitantes: escolhidas na lista e, as que faltam, digitadas uma por linha, cada uma virando sugestão pendente (chamado 58). A agenda, o painel e os filtros mostram todas. | 6.1 |
+| RN-06 | Lista com até 8 opções ativas aparece como escolha em linhas, com a explicação de cada opção quando houver; com mais, como seleção. A forma acompanha a lista sozinha (chamado 60). | 6.0 |
 | RF-01 | Tela única de listas de opções, com ordem, situação e contagem de uso, para as nove listas iniciais. | 6.0, 7.8 (11) |
 | RF-02 | Opções do site: horário de funcionamento, dias com visitas, tipo de solicitação já marcado no pedido, e-mail do setor, início da exibição da semana seguinte, prazo das pautas e limite de envios sem login. | 7.8 (22) |
 
@@ -58,8 +60,8 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | ID | Regra | Seção |
 | --- | --- | --- |
 | RN-40 | Números (valor e rótulo) são editáveis pela administração. | 6.4 |
-| RN-42 | "Quem está no prédio" vem de duas listas do painel: Unidades (nome, tipo: Instituto SENAI, Centro SESI ou Área; competências; ordem) e Coordenadores (nome, e-mail institucional, ramal, unidade), com vários coordenadores por unidade (chamado 33). | 6.5 |
-| RN-43 | Nome e e-mail institucional dos coordenadores aparecem para todos; o ramal, só para quem entrou (chamado 33). | 6.5 |
+| RN-42 | "Quem está no prédio" vem de duas listas do painel: Unidades (nome, tipo: Instituto SENAI, Centro SESI ou Área; competências; ordem) e Coordenadores (nome, e-mail institucional, ramal, celular, WhatsApp, unidade), com vários coordenadores por unidade (chamados 33 e 56). As unidades são também a lista "Unidade solicitante" do pedido de visita e do envio de notícia (chamados 59 e 65). | 6.5 |
+| RN-43 | Nome, e-mail institucional, celular e WhatsApp (com link para conversa) dos coordenadores aparecem para todos; o ramal, só para quem entrou (chamados 33 e 56). | 6.5 |
 | RN-41 | Retirada com a seção "Projetos da casa" (chamado 34). | 6.6 |
 | RF-40 | Participe: "Pedir visita" sem login, com o e-mail do setor; "Enviar notícia" também sem login. | 6.7 |
 

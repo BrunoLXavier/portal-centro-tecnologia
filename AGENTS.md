@@ -209,6 +209,8 @@ Ao fim de cada mudança, registre aqui uma linha com o aprendizado durável (com
 - Formulário GET descarta a consulta do endereço da ação: as buscas das listas repetem `option`, `view` e os filtros em campos ocultos (`ListaDaTela::outrosParametros`).
 - Tema do painel (`atum_centro`): `index.php`, `login.php`, `cpanel.php` e `component.php` só incluem os do Atum e depois `favicon.php`, que troca os ícones pelo das opções do estilo (o caminho precisa de `Uri::root(true)`, senão aponta para `/administrator/images`). O título da entrada vem da substituição de texto `TPL_ATUM_BACKEND_LOGIN` em `administrator/language/overrides/pt-BR.override.ini`, gravada pelo `centro:configurar`.
 - Calendário do Joomla com `format="%d/%m/%Y"` envia a data como aparece (dd/mm/aaaa); o `PedidoDeVisita` converte para aaaa-mm-dd. Campo com `showon` não acompanha rádios desenhados à mão no leiaute: use um script próprio.
+- Unidade solicitante (chamado 59): campo `unidadedopredio`, com as unidades de `#__centro_unidades`. A lista de opções "Unidades solicitantes" saiu na 1.10.0; as visitas antigas guardam o nome em `unidade_nome`.
+- Listas do site (RN-06): `Site\Helper\Escolha::campo` mostra em linhas até 8 opções e em seleção acima disso.
 
 ## 16. Nunca
 

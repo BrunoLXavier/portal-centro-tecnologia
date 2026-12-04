@@ -27,13 +27,6 @@ trait ConfigurarListas
             ['Sala GRT', null],
             ['Inovateca', null],
         ],
-        // As unidades do prédio, nos nomes que o Bruno passou (chamado 23).
-        'UnidadesSolicitantes' => [
-            ['Instituto de Química Verde e Biossintéticos', null],
-            ['Instituto de Fibras e Integridade de Materiais', null],
-            ['Instituto de Sistemas Virtuais de Produção', null],
-            ['Centro de Inovação em Saúde Ocupacional', null],
-        ],
         // A explicação de cada objetivo aparece no pedido; provisória, a revisar com a administração (chamado 64).
         'ObjetivosVisita' => [
             [

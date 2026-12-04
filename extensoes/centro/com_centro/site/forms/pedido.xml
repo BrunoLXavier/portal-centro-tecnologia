@@ -24,8 +24,8 @@
             label="COM_CENTRO_PEDIDO_SALA" description="COM_CENTRO_PEDIDO_SALA_DICA">
             <option value="">COM_CENTRO_SEM_PREFERENCIA</option>
         </field>
-        <field name="unidade_id" type="listacentro" lista="UnidadesSolicitantes" filter="string" required="true"
-            validate="options" label="COM_CENTRO_PEDIDO_UNIDADE"/>
+        <field name="unidade_id" type="unidadedopredio" filter="string" required="true" validate="options"
+            label="COM_CENTRO_PEDIDO_UNIDADE"/>
     </fieldset>
     <fieldset name="quem">
         <field name="demandante" type="text" maxlength="150" filter="string" required="true"

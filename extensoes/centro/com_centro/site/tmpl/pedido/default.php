@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\PedidoDeVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
+use Firjan\Component\Centro\Site\Helper\Escolha;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -119,25 +120,23 @@ $campo = fn (string $nome): string => $this->form->renderField($nome) . $erro($n
 $marcado = fn (string $nome, string $valor): string
     => (string) $this->form->getValue($nome) === $valor ? ' checked' : '';
 /**
- * Escolha única em linhas, com a definição de cada opção (o complemento da lista, editável no painel): Tipo e
- * Objetivo (chamados 20 e 64). Com $outra, termina com "Não está na lista" (RN-04).
+ * Lista em linhas ou em seleção, conforme o tamanho (RN-06): Tipo, Objetivo, Unidade solicitante e Cargo
+ * (chamados 20, 59, 60 e 64). Com $outra, termina com "Não está na lista" (RN-04).
  *
- * @param list<Opcao> $opcoes
+ * @param list<Opcao|array{valor: string, texto: string, definicao?: ?string}> $opcoes
  */
-$escolha = function (string $nome, string $legenda, array $opcoes, bool $outra = false) use ($marcado, $erro): string {
-    $linhas = $outra ? array_merge($opcoes, [null]) : $opcoes;
-    $html = '<fieldset class="escolha"><legend>' . Text::_($legenda) . ' *</legend>';
-    foreach ($linhas as $opcao) {
-        $valor = $opcao === null ? (string) PedidoDeVisita::NAO_ESTA_NA_LISTA : (string) $opcao->id;
-        $texto = $opcao === null ? Text::_('COM_CENTRO_NAO_ESTA_NA_LISTA') : $this->escape($opcao->nome);
-        $definicao = $opcao?->complemento === null ? ''
-            : '<small class="escolha__definicao">' . $this->escape($opcao->complemento) . '</small>';
-        $html .= '<label class="escolha__item"><input type="radio" name="jform[' . $nome . ']" value="' . $valor
-            . '" required' . $marcado($nome, $valor) . '><span class="escolha__texto">' . $texto . $definicao
-            . '</span></label>';
+$escolha = function (string $nome, string $rotulo, array $opcoes, bool $outra = false) use ($erro): string {
+    $linhas = array_map(static fn ($opcao): array => $opcao instanceof Opcao
+        ? ['valor' => (string) $opcao->id, 'texto' => $opcao->nome, 'definicao' => $opcao->complemento]
+        : $opcao, $opcoes);
+    if ($outra) {
+        $linhas[] = [
+            'valor' => (string) PedidoDeVisita::NAO_ESTA_NA_LISTA,
+            'texto' => Text::_('COM_CENTRO_NAO_ESTA_NA_LISTA'),
+        ];
     }
 
-    return $html . $erro($nome) . '</fieldset>';
+    return Escolha::campo($nome, Text::_($rotulo), $linhas, (string) $this->form->getValue($nome), '', $erro($nome));
 };
 $rotuloDaSala = static fn (Opcao $sala): string
     => $sala->complemento === null ? $sala->nome : "{$sala->nome}, {$sala->complemento}";
@@ -191,10 +190,11 @@ $rotuloDaSala = static fn (Opcao $sala): string
                     <?php echo Text::_('COM_CENTRO_PEDIDO_ENVIAR_MESMO_ASSIM'); ?></button>
             </div>
         <?php endif; ?>
-        <?php echo $campo('unidade_id'); ?>
+        <?php echo $escolha('unidade_id', 'COM_CENTRO_PEDIDO_UNIDADE', $this->unidades); ?>
 
         <h2><?php echo Text::_('COM_CENTRO_PEDIDO_QUEM_PEDE'); ?></h2>
-        <?php echo $campo('demandante') . $campo('cargo_id') . $campo('email'); ?>
+        <?php echo $campo('demandante') . $escolha('cargo_id', 'COM_CENTRO_PEDIDO_CARGO', $this->cargos); ?>
+        <?php echo $campo('email'); ?>
         <p class="small"><?php echo Text::_('COM_CENTRO_PEDIDO_DADOS_SO_ADMINISTRACAO'); ?></p>
 
         <?php // Armadilha para robôs (RN-23): fora da tela, fora do Tab e fora do leitor de tela. ?>
