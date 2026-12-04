@@ -43,6 +43,14 @@
       }
     },
     {
+      "name": "template.centro.numeros",
+      "type": "script",
+      "uri": "numeros.js",
+      "attributes": {
+        "defer": true
+      }
+    },
+    {
       "name": "template.centro.palco",
       "type": "style",
       "uri": "palco.css",

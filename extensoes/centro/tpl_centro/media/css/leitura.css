@@ -151,3 +151,8 @@
 .conecta-lista__noticias{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
 .conecta-lista__noticias li{padding:4px 0;border-top:1px solid #eef2f7}
 .conecta-lista__secao{display:block;font-size:12px;color:var(--texto-secundario)}
+/* LinkedIn no rodapé (RN-46, achado 75). */
+.rodape__rede{flex:none;margin-left:auto;display:flex;align-items:center;justify-content:center;width:36px;height:36px;
+  border:1px solid rgba(255,255,255,.6);color:#fff}
+.rodape__rede:hover{background:rgba(255,255,255,.15)}
+.numero__valor{font-variant-numeric:tabular-nums}
