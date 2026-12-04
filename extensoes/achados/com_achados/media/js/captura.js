@@ -60,6 +60,10 @@
       height: window.innerHeight,
       windowWidth: window.innerWidth,
       windowHeight: window.innerHeight,
+      // Sem zerar a rolagem da cópia, o html2canvas recorta x/y a partir do topo e a captura sai com o topo da
+      // página, não com o que está à vista (achado 8).
+      scrollX: 0,
+      scrollY: 0,
       logging: false,
       ignoreElements: (no) => no.id === 'achados-dialogo' || no.hasAttribute?.('data-achados-botao'),
       onclone: (copia) => {
