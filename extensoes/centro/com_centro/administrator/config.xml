@@ -64,6 +64,12 @@
             label="E-mail da segurança (acesso ao Parque)"
             description="Recebe os pedidos de acesso feitos pelo site, com todos os dados, CPF inclusive (RN-92)."/>
     </fieldset>
+    <fieldset name="acesso" label="Pedidos de acesso"
+        description="Dados sensíveis dos pedidos de acesso ao Parque (ADR 0007). O prazo vale depois de &quot;acesso liberado&quot; ou &quot;não atendido&quot;.">
+        <field name="acesso_apagar_dias" type="number" min="1" filter="integer" default=""
+            label="Apagar CPF e arquivos depois de (dias)"
+            description="Uma tarefa diária apaga o CPF e os arquivos do de acordo; o resto do pedido fica no histórico. Vazio: nunca apaga (RN-93). O prazo deve ser definido com a área de LGPD (PEN-001)."/>
+    </fieldset>
     <fieldset name="protecao" label="Proteção do formulário">
         <field name="limite_envios" type="number" min="1" filter="integer" default="10"
             label="Envios permitidos por navegador"

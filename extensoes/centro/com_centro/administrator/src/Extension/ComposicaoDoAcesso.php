@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Extension;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\ApagarDadosVencidos;
+use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\ConsultarMeusAcessos;
 use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\GuardaDoAcesso;
 use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\MudarEstadoDoAcesso;
 use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\PedirAcesso;
@@ -35,6 +37,20 @@ final class ComposicaoDoAcesso
     public function mudarEstado(): MudarEstadoDoAcesso
     {
         return new MudarEstadoDoAcesso(new RepositorioDeAcessosJoomla($this->banco), $this->relogio);
+    }
+
+    public function meusAcessos(): ConsultarMeusAcessos
+    {
+        return new ConsultarMeusAcessos(new RepositorioDeAcessosJoomla($this->banco));
+    }
+
+    public function apagarDadosVencidos(): ApagarDadosVencidos
+    {
+        return new ApagarDadosVencidos(
+            new RepositorioDeAcessosJoomla($this->banco),
+            new ArquivosEmDisco($this->banco),
+            $this->relogio
+        );
     }
 
     public function guarda(): GuardaDoAcesso

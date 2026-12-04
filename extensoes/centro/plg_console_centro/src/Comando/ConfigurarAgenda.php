@@ -11,6 +11,7 @@ trait ConfigurarAgenda
 {
     private const ROTINA_REALIZADAS = 'centro.realizadas';
     private const MINUTOS_ENTRE_EXECUCOES = 15;
+    private const ROTINA_DADOS_DE_ACESSO = 'centro.acessos.apagar';
 
     /** O item inicial que a instalação cria passa a abrir a agenda; não sobra um "Home" solto no menu. */
     private function definirAgendaComoInicial(): void
@@ -50,6 +51,19 @@ trait ConfigurarAgenda
                 'interval-minutes' => self::MINUTOS_ENTRE_EXECUCOES,
                 'exec-day' => '',
                 'exec-time' => '',
+            ],
+            'params' => [],
+        ]);
+        // RN-93: uma vez por dia; sem prazo nas opções, a rotina não apaga nada.
+        $this->garantir($this->modelo('com_scheduler', 'Task'), ['type' => self::ROTINA_DADOS_DE_ACESSO], [
+            'title' => 'Apagar dados vencidos dos pedidos de acesso',
+            'type' => self::ROTINA_DADOS_DE_ACESSO,
+            'state' => 1,
+            'execution_rules' => [
+                'rule-type' => 'interval-days',
+                'interval-days' => 1,
+                'exec-day' => '',
+                'exec-time' => '03:00',
             ],
             'params' => [],
         ]);
