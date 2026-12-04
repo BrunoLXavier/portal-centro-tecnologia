@@ -184,11 +184,37 @@ final class Configurar extends AbstractCommand
         ]);
     }
 
-    /** Fuso de São Paulo, sem e-mail (RN-52), sem cadastro aberto (RN-50), sem envio de estatísticas (RN-82). */
+    /**
+     * O correio dos avisos vem do ambiente, fora do repositório (ADR 0006): sem servidor, o envio fica desligado.
+     *
+     * @return list<string>
+     */
+    private static function correio(): array
+    {
+        $servidor = trim((string) getenv('CENTRO_SMTP_HOST'));
+        if ($servidor === '') {
+            return ['mailonline=false'];
+        }
+
+        return [
+            'mailonline=true',
+            'mailer=smtp',
+            'smtphost=' . $servidor,
+            'smtpport=' . (int) (getenv('CENTRO_SMTP_PORTA') ?: 25),
+            'smtpauth=false',
+            'mailfrom=' . trim((string) getenv('CENTRO_EMAIL_REMETENTE')),
+            'fromname=Site do Centro de Tecnologia',
+        ];
+    }
+
+    /**
+     * Fuso de São Paulo, e-mail só para os avisos (RN-52, ADR 0006), sem cadastro aberto (RN-50) e sem envio de
+     * estatísticas (RN-82).
+     */
     private function ajustarConfiguracaoGlobal(OutputInterface $saida): void
     {
         // frontediting=0: sem "Editar módulo" sobre os blocos para quem tem permissão no painel (chamado 13).
-        $opcoes = new ArrayInput(['options' => ['mailonline=false', 'offset=America/Sao_Paulo', 'frontediting=0']]);
+        $opcoes = new ArrayInput(['options' => ['offset=America/Sao_Paulo', 'frontediting=0', ...self::correio()]]);
         if ($this->aplicacao()->getCommand('config:set')->execute($opcoes, $saida) !== 0) {
             throw new RuntimeException('Falha ao gravar a configuração global.');
         }

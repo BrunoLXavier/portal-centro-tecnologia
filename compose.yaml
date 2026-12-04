@@ -40,6 +40,10 @@ services:
       JOOMLA_ADMIN_USERNAME: ${JOOMLA_ADMIN_USUARIO:?preencha JOOMLA_ADMIN_USUARIO no .env}
       JOOMLA_ADMIN_EMAIL: ${JOOMLA_ADMIN_EMAIL:?preencha JOOMLA_ADMIN_EMAIL no .env}
       JOOMLA_ADMIN_PASSWORD: ${JOOMLA_ADMIN_SENHA:?preencha JOOMLA_ADMIN_SENHA no .env}
+      # Avisos por e-mail (ADR 0006): o centro:configurar liga o envio só com o servidor definido.
+      CENTRO_SMTP_HOST: ${CENTRO_SMTP_HOST-mailpit}
+      CENTRO_SMTP_PORTA: ${CENTRO_SMTP_PORTA-1025}
+      CENTRO_EMAIL_REMETENTE: ${CENTRO_EMAIL_REMETENTE-site@exemplo.invalid}
       TZ: America/Sao_Paulo
     volumes:
       - joomla_html:/var/www/html
@@ -47,6 +51,13 @@ services:
       - centro_documentos:/var/www/centro-documentos
       - ./_build:/pacotes:ro
       - ./ferramentas/php-envios.ini:/usr/local/etc/php/conf.d/centro-envios.ini:ro
+
+  # Recebe os avisos por e-mail do protótipo e não os repassa: tela em http://localhost:8027 (ADR 0006).
+  mailpit:
+    image: axllent/mailpit:v1.34.1
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8027:8025"
 
   # Só para lint, tipos, arquitetura, testes e empacotamento; não sobe com o site.
   ferramentas:

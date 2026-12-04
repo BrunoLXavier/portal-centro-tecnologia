@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Firjan\Component\Centro\Administrator\Aplicacao\Avisos;
+
+/**
+ * O aviso por e-mail de pedido novo à equipe que atende (ADR 0006, RN-61, RN-62). Falha no envio não volta como
+ * exceção: vai para o registro, e o pedido segue gravado.
+ */
+interface AvisoPorEmail
+{
+    public function pedidoDeManutencao(int $numero, string $para): void;
+
+    /** @param int $conflitos quantos pedidos disputam a sala no período (RN-14) */
+    public function pedidoDeVisita(int $visitaId, int $conflitos, string $para): void;
+}
