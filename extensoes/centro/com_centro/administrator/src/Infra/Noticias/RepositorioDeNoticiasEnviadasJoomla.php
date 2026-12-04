@@ -20,24 +20,22 @@ final class RepositorioDeNoticiasEnviadasJoomla implements RepositorioDeNoticias
     public const TRANSFORMADA = 'transformada';
     public const DESCARTADA = 'descartada';
 
-    public function __construct(private readonly DatabaseInterface $banco, private readonly EdicoesDaConecta $edicoes)
+    public function __construct(private readonly DatabaseInterface $banco)
     {
     }
 
     public function registrar(NoticiaEnviada $noticia, array $fotos, ?int $contaId, DateTimeImmutable $quando): int
     {
-        $foto = $fotos['principal'];
-        $comFoto = $foto !== '' || $fotos['mais'] !== [];
+        $capa = $fotos[0] ?? ['foto' => '', 'descricao' => '', 'autorizacao' => ''];
         $linha = (object) [
             'titulo' => $noticia->titulo,
             'texto' => $noticia->texto,
-            'categoria_id' => $noticia->categoriaId,
-            'edicao_id' => $noticia->edicaoId,
-            'secao_id' => $noticia->secaoId,
-            'foto' => $foto,
-            'foto_descricao' => $foto === '' ? '' : $noticia->fotoDescricao,
-            'autorizacao' => $comFoto ? $noticia->autorizacao : '',
-            'mais_fotos' => json_encode($fotos['mais'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+            // 0: "Não sei; a administração escolhe" (achado 84); edição e seção ficam com a administração (85).
+            'categoria_id' => $noticia->categoriaId ?? 0,
+            'foto' => $capa['foto'],
+            'foto_descricao' => $capa['descricao'],
+            'autorizacao' => $capa['autorizacao'],
+            'mais_fotos' => json_encode(array_slice($fotos, 1), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
             'botao_texto' => $noticia->botaoTexto,
             'botao_endereco' => $noticia->botaoEndereco,
             'nome' => $noticia->nome,
@@ -84,22 +82,5 @@ final class RepositorioDeNoticiasEnviadasJoomla implements RepositorioDeNoticias
             ->where("lista = 'Cargos' AND ativa = 1");
 
         return array_values(array_map('intval', $this->banco->setQuery($consulta)->loadColumn()));
-    }
-
-    /** @return list<int> */
-    public function secoesAceitas(): array
-    {
-        $consulta = $this->banco->getQuery(true)
-            ->select('id')
-            ->from($this->banco->quoteName('#__centro_opcoes'))
-            ->where("lista = 'SecoesConecta' AND ativa = 1");
-
-        return array_values(array_map('intval', $this->banco->setQuery($consulta)->loadColumn()));
-    }
-
-    /** @return list<int> */
-    public function edicoesAbertas(): array
-    {
-        return array_map(static fn (object $edicao): int => (int) $edicao->id, $this->edicoes->abertas());
     }
 }
