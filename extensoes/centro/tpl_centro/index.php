@@ -2,8 +2,8 @@
 
 /**
  * Página inicial: palco (7.2) e área de leitura com os blocos na ordem da especificação (7.3).
- * Demais telas: classe pagina-interna, com a barra superior escura (7.8). Quem entrou vê a barra também na inicial,
- * acima do palco, e o logo das opções do tema vai na barra e no rodapé (achados 9 e 10).
+ * Demais telas: classe pagina-interna. A barra superior escura (7.8) vale em todas as telas, também na inicial,
+ * acima do palco, com "Entrar" para quem não entrou (chamado 16); o logo das opções do tema vai na barra e no rodapé.
  */
 
 declare(strict_types=1);
@@ -18,8 +18,6 @@ use Joomla\CMS\Layout\LayoutHelper;
 /** @var \Joomla\CMS\Document\HtmlDocument $this */
 
 $entrada = Factory::getApplication()->getInput();
-$identidade = Factory::getApplication()->getIdentity();
-$entrou = $identidade !== null && !$identidade->guest;
 $marca = ['logo' => (string) $this->params->get('logo', ''), 'logoAlt' => (string) $this->params->get('logo_alt', '')];
 $logoDoRodape = $marca['logo'] === '' ? '' : HTMLHelper::_('cleanImageURL', $marca['logo'])->url;
 $inicial = $entrada->getCmd('option') === 'com_centro' && $entrada->getCmd('view') === 'agenda';
@@ -38,9 +36,7 @@ if ($inicial) {
 </head>
 <body class="<?php echo $inicial ? 'pagina-inicial' : 'pagina-interna'; ?>">
     <a class="pular" href="#conteudo"><?php echo Text::_('TPL_CENTRO_PULAR'); ?></a>
-    <?php if (!$inicial || $entrou) : ?>
-        <?php echo LayoutHelper::render('centro.barra', $marca); ?>
-    <?php endif; ?>
+    <?php echo LayoutHelper::render('centro.barra', $marca); ?>
     <?php if ($inicial) : ?>
         <div class="palco" data-palco>
             <div class="palco__tela"><canvas aria-hidden="true"></canvas></div>

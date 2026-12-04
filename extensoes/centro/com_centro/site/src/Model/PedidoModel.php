@@ -10,6 +10,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\VisitaPublica;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Site\Helper\Formato;
 use Joomla\CMS\Application\CMSApplication;
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\MVC\Model\FormModel;
@@ -120,8 +121,13 @@ final class PedidoModel extends FormModel
     protected function loadFormData(): array
     {
         $dados = $this->guardado()['dados'] ?? [];
+        if (is_array($dados) && $dados !== []) {
+            return $dados;
+        }
+        // O tipo das opções do componente já vem marcado; a pessoa pode trocar (chamado 20).
+        $tipo = (int) ComponentHelper::getParams('com_centro')->get('tipo_solicitacao_padrao', 0);
 
-        return is_array($dados) && $dados !== [] ? $dados : $this->dadosDaConta();
+        return $this->dadosDaConta() + ($tipo > 0 ? ['tipo_id' => (string) $tipo] : []);
     }
 
     /**
@@ -141,6 +147,15 @@ final class PedidoModel extends FormModel
             'email' => $usuario->email,
             'cargo_id' => $this->cargoDoPerfil((int) $usuario->id),
         ];
+    }
+
+    /** O nome do cargo do perfil, para saber se a conta é de gerente (chamado 22). */
+    public function nomeDoCargo(int $usuarioId): ?string
+    {
+        $id = (int) $this->cargoDoPerfil($usuarioId);
+        $opcao = $id > 0 ? CentroComponent::instancia()->repositorioDeOpcoes()->opcao($id) : null;
+
+        return $opcao?->nome;
     }
 
     private function cargoDoPerfil(int $usuarioId): ?string

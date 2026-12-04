@@ -8,6 +8,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Listas\ManterOpcao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Listas\RepositorioDeOpcoes;
 use Firjan\Component\Centro\Administrator\Aplicacao\Listas\ResolverSugestao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ConsultarAgendaPublica;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ConsultarSalasOcupadas;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\LimitadorDeEnvios;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\MarcarRealizadas;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\MudarEstadoDeVisitas;
@@ -122,11 +123,10 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
         $this->registroDeEnvios = $registro;
     }
 
-    /** Limite, intervalo e tipo padrão lidos a cada uso, como a grade (tela 22, RF-02). */
+    /** Limite e intervalo lidos a cada uso, como a grade (tela 22, RF-02). */
     public function pedirVisita(): PedirVisita
     {
         $opcoes = ComponentHelper::getParams('com_centro');
-        $tipoPadrao = (int) $opcoes->get('tipo_solicitacao_padrao', 0);
 
         return new PedirVisita(
             $this->repositorioDeVisitas,
@@ -136,8 +136,13 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
                 max(1, (int) $opcoes->get('limite_intervalo_min', 10))
             ),
             $this->relogio,
-            new OpcoesDoPedido($this->gradeDeHorarios(), $tipoPadrao > 0 ? $tipoPadrao : null)
+            new OpcoesDoPedido($this->gradeDeHorarios())
         );
+    }
+
+    public function consultarSalasOcupadas(): ConsultarSalasOcupadas
+    {
+        return new ConsultarSalasOcupadas($this->repositorioDeVisitas);
     }
 
     public function mudarEstadoDeVisitas(): MudarEstadoDeVisitas

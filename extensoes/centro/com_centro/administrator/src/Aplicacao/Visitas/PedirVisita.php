@@ -15,7 +15,8 @@ use InvalidArgumentException;
 
 /**
  * Tela 4: qualquer pessoa pede uma visita pelo site. O aviso de conflito considera só visitas aprovadas,
- * para não revelar pedidos pendentes (RN-15, RN-18); sem login, valem a armadilha e o limite (RN-23).
+ * para não revelar pedidos pendentes (RN-15, RN-18); sala ocupada, só para o gerente (chamado 22); sem login, valem
+ * a armadilha e o limite (RN-23).
  */
 final class PedirVisita
 {
@@ -53,11 +54,16 @@ final class PedirVisita
             return ResultadoDoPedido::invalido($erros);
         }
         $conflitos = $this->conflitosComAprovadas($intervalo, $pedido->salaId);
+        // Chamado 22: sala ocupada por visita aprovada só o gerente pede; a administração decide.
+        if ($conflitos !== [] && $conta?->ehGerente !== true) {
+            return ResultadoDoPedido::invalido(['sala_id' => 'Esta sala está ocupada nesse horário. '
+                . 'Escolha outra sala ou outro horário.']);
+        }
         if ($conflitos !== [] && !$enviarMesmoComConflito) {
             return ResultadoDoPedido::conflito($conflitos);
         }
         $id = $this->repositorio->registrar(
-            $pedido->paraDados($this->opcoes->tipoSolicitacaoPadrao, $conta),
+            $pedido->paraDados($pedido->tipoId, $conta),
             OrigemVisita::Site
         );
         if ($conta === null) {
@@ -121,6 +127,7 @@ final class PedirVisita
         $this->conferirLista($pedido->organizacaoId, $pedido->organizacaoTexto, 'organizacao', $erros);
         $this->conferirLista($pedido->objetivoId, $pedido->objetivoTexto, 'objetivo', $erros);
         $obrigatorios = [
+            'tipo_id' => $pedido->tipoId === null,
             'unidade_id' => $pedido->unidadeId === null,
             'cargo_id' => $pedido->cargoId === null,
             'demandante' => $pedido->demandante === '',

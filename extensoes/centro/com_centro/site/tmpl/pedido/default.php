@@ -1,9 +1,13 @@
 <?php
 
-/** Tela 4: pedir visita (RF-12). Seleção para tudo, exceto nome e e-mail (RN-01). */
+/**
+ * Tela 4: pedir visita (RF-12). Seleção para tudo, exceto nome e e-mail (RN-01). Tipo e sala em escolha única,
+ * com a definição do tipo e as salas ocupadas marcadas pelo horário (chamados 20 e 22, mockup de 2026-12-04).
+ */
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -32,26 +36,123 @@ document.addEventListener('DOMContentLoaded', () => {
     inicio.addEventListener('change', ajustar);
     ajustar();
 });
+
+// Chamado 22: marca as salas que visitas aprovadas ocupam no horário; só o gerente pode escolhê-las.
+document.addEventListener('DOMContentLoaded', () => {
+    const formulario = document.getElementById('centro-pedido');
+    const salas = [...document.querySelectorAll('input[name="jform[sala_id]"]')];
+    const aviso = document.getElementById('aviso-sala');
+    if (!formulario || salas.length === 0 || !aviso) {
+        return;
+    }
+    const gerente = formulario.dataset.gerente === '1';
+    const valor = (id) => document.getElementById(id)?.value ?? '';
+    const nome = (entrada) => entrada.closest('label').querySelector('.escolha__nome').textContent;
+    const mostrar = (ocupadas) => {
+        let desmarcada = null;
+        salas.forEach((entrada) => {
+            const texto = ocupadas[entrada.value] ?? '';
+            const linha = entrada.closest('label');
+            linha.classList.toggle('ocupada', texto !== '');
+            linha.querySelector('.escolha__ocupada').textContent = texto;
+            entrada.disabled = texto !== '' && !gerente;
+            if (entrada.disabled && entrada.checked) {
+                entrada.checked = false;
+                desmarcada = entrada;
+            }
+        });
+        if (desmarcada) {
+            salas.find((entrada) => entrada.value === '').checked = true;
+        }
+        const escolhida = salas.find((entrada) => entrada.checked && entrada.value !== '');
+        if (desmarcada) {
+            aviso.textContent = Joomla.Text._('COM_CENTRO_PEDIDO_SALA_OCUPADA_AVISO').replace('%s', nome(desmarcada));
+        } else if (gerente && escolhida && ocupadas[escolhida.value]) {
+            aviso.textContent = Joomla.Text._('COM_CENTRO_PEDIDO_SALA_OCUPADA_GERENTE').replace('%s', nome(escolhida));
+        } else {
+            aviso.textContent = '';
+        }
+    };
+    let ultimas = {};
+    const consultar = () => {
+        const [data, inicio, fim] = ['jform_data', 'jform_inicio', 'jform_fim'].map(valor);
+        if (!data || !inicio || !fim) {
+            ultimas = {};
+            mostrar(ultimas);
+            return;
+        }
+        const endereco = new URL(formulario.dataset.ocupacao, window.location.href);
+        Object.entries({ data, inicio, fim }).forEach(([chave, texto]) => endereco.searchParams.set(chave, texto));
+        fetch(endereco, { headers: { Accept: 'application/json' } })
+            .then((resposta) => (resposta.ok ? resposta.json() : {}))
+            .then((ocupadas) => { ultimas = ocupadas; mostrar(ultimas); })
+            .catch(() => {});
+    };
+    ['jform_data', 'jform_inicio', 'jform_fim'].forEach((id) => {
+        document.getElementById(id)?.addEventListener('change', consultar);
+    });
+    salas.forEach((entrada) => entrada.addEventListener('change', () => mostrar(ultimas)));
+    consultar();
+});
 JS);
+Text::script('COM_CENTRO_PEDIDO_SALA_OCUPADA_AVISO');
+Text::script('COM_CENTRO_PEDIDO_SALA_OCUPADA_GERENTE');
 $erro = fn (string $nome): string => isset($this->erros[$nome])
     ? '<div class="invalid-feedback d-block" id="erro-' . $nome . '">' . $this->escape($this->erros[$nome]) . '</div>'
     : '';
 $campo = fn (string $nome): string => $this->form->renderField($nome) . $erro($nome);
+$marcado = fn (string $nome, string $valor): string
+    => (string) $this->form->getValue($nome) === $valor ? ' checked' : '';
+$rotuloDaSala = static fn (Opcao $sala): string
+    => $sala->complemento === null ? $sala->nome : "{$sala->nome}, {$sala->complemento}";
 ?>
 <div class="centro-pedido">
     <h1><?php echo Text::_('COM_CENTRO_PEDIDO_TITULO'); ?></h1>
     <p><?php echo Text::_('COM_CENTRO_PEDIDO_INTRO'); ?></p>
     <form action="<?php echo Route::_('index.php?option=com_centro&task=pedido.enviar'); ?>" method="post"
-        id="centro-pedido" class="form-validate" novalidate>
+        id="centro-pedido" class="form-validate" novalidate data-gerente="<?php echo $this->ehGerente ? '1' : '0'; ?>"
+        data-ocupacao="<?php echo Uri::base(); ?>index.php?option=com_centro&amp;task=pedido.ocupacao">
         <h2><?php echo Text::_('COM_CENTRO_PEDIDO_A_VISITA'); ?></h2>
         <?php echo $campo('data'); ?>
         <div class="row">
             <div class="col-6"><?php echo $campo('inicio'); ?></div>
             <div class="col-6"><?php echo $campo('fim'); ?></div>
         </div>
+        <fieldset class="escolha">
+            <legend><?php echo Text::_('COM_CENTRO_PEDIDO_TIPO'); ?> *</legend>
+            <?php foreach ($this->tipos as $tipo) : ?>
+                <label class="escolha__item">
+                    <input type="radio" name="jform[tipo_id]" value="<?php echo (int) $tipo->id; ?>" required
+                        <?php echo $marcado('tipo_id', (string) $tipo->id); ?>>
+                    <span class="escolha__texto"><?php echo $this->escape($tipo->nome); ?>
+                        <?php if ($tipo->complemento !== null) : ?>
+                            <small class="escolha__definicao"><?php echo $this->escape($tipo->complemento); ?></small>
+                        <?php endif; ?>
+                    </span>
+                </label>
+            <?php endforeach; ?>
+            <?php echo $erro('tipo_id'); ?>
+        </fieldset>
         <?php echo $campo('organizacao_id') . $campo('organizacao_texto'); ?>
         <?php echo $campo('objetivo_id') . $campo('objetivo_texto'); ?>
-        <?php echo $campo('sala_id'); ?>
+        <fieldset class="escolha">
+            <legend><?php echo Text::_('COM_CENTRO_PEDIDO_SALA'); ?></legend>
+            <label class="escolha__item">
+                <input type="radio" name="jform[sala_id]" value=""<?php echo $marcado('sala_id', ''); ?>>
+                <span class="escolha__texto escolha__nome"><?php echo Text::_('COM_CENTRO_SEM_PREFERENCIA'); ?></span>
+                <span class="escolha__ocupada"></span>
+            </label>
+            <?php foreach ($this->salas as $sala) : ?>
+                <label class="escolha__item">
+                    <input type="radio" name="jform[sala_id]" value="<?php echo (int) $sala->id; ?>"
+                        <?php echo $marcado('sala_id', (string) $sala->id); ?>>
+                    <span class="escolha__texto escolha__nome"><?php echo $this->escape($rotuloDaSala($sala)); ?></span>
+                    <span class="escolha__ocupada"></span>
+                </label>
+            <?php endforeach; ?>
+            <p class="escolha__aviso" id="aviso-sala" aria-live="polite"></p>
+            <?php echo $erro('sala_id'); ?>
+        </fieldset>
         <?php if ($this->conflitos !== []) : ?>
             <div class="alert alert-warning" role="alert">
                 <?php foreach ($this->conflitos as $visita) : ?>

@@ -199,7 +199,7 @@ Ao fim de cada mudança, registre aqui uma linha com o aprendizado durável (com
 - Fora do `com_achados`, o idioma dele não vem carregado: `ListasDoComponente` e as telas carregam `com_achados` de `administrator/components/com_achados` antes de traduzir.
 - Retenção dos achados: o `plg_task_achados` cria a tarefa diária "Apagar capturas vencidas dos achados" direto em `#__scheduler_tasks` no próprio `script.php` (no instalador, o modelo de tarefas recusa por falta de identidade); roda na hora com `scheduler:run --id=<id>`.
 - Instalação limpa do `pkg_achados`: um segundo projeto do Compose com Joomla 6.2.2 e MariaDB, porta 8082, volume próprio para `/var/www/achados-capturas` (passado para `www-data`) e `/pacotes` apontando para `_build`.
-- Barra e logo (achados 9 e 10): a barra (`html/layouts/centro/barra.php`) recebe o logo das opções do tema (`logo`, `logo_alt` em `templateDetails.xml`); "Minha área" usa `details`/`summary`, sem JavaScript. Na página inicial, ela só aparece para quem entrou.
+- Barra e logo (achados 9 e 10): a barra (`html/layouts/centro/barra.php`) recebe o logo das opções do tema (`logo`, `logo_alt` em `templateDetails.xml`); "Minha área" usa `details`/`summary`, sem JavaScript. Vale em todas as telas, também na inicial, acima do palco (chamado 16).
 - No Windows, `curl -F` com acento manda o texto fora de UTF-8 e o Joomla o descarta; teste formulários por linha de comando com texto sem acento.
 - No Git Bash, `docker compose cp` e `exec` com caminho do contêiner precisam de `MSYS_NO_PATHCONV=1`; o `atualizar.ps1` com saída num arquivo roda por `cmd /c "powershell -File ... > arquivo 2>&1"` (o `*>` do PowerShell transforma o aviso do Docker em erro).
 

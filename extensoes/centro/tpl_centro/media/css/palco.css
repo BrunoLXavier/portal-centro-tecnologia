@@ -27,5 +27,5 @@
   .palco__titulo{font-size:56px}
 }
 
-/* Com a barra de quem entrou (fixa no topo, chamado 11), a trama prende logo abaixo dela. */
+/* Com a barra (fixa no topo, chamados 11 e 16), a trama prende logo abaixo dela. */
 .barra ~ .palco .palco__tela{top:52px;height:calc(100vh - 52px);height:calc(100svh - 52px)}

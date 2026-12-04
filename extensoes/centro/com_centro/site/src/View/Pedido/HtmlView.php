@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\View\Pedido;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Conta;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
+use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Site\Model\PedidoModel;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Component\ComponentHelper;
@@ -30,6 +34,15 @@ final class HtmlView extends BaseHtmlView
     public array $resumo = [];
 
     public string $emailSetor = '';
+
+    /** @var list<Opcao> tipos de solicitação ativos, com a definição em "complemento" (chamado 20) */
+    public array $tipos = [];
+
+    /** @var list<Opcao> salas ativas, todas à vista (chamado 22) */
+    public array $salas = [];
+
+    /** Gerente pode escolher sala ocupada (chamado 22). */
+    public bool $ehGerente = false;
 
     public function display($tpl = null): void
     {
@@ -58,6 +71,12 @@ final class HtmlView extends BaseHtmlView
         $conflitos = is_array($guardado['conflitos'] ?? null) ? $guardado['conflitos'] : [];
         $this->erros = $erros;
         $this->conflitos = $conflitos;
+        $opcoes = CentroComponent::instancia()->repositorioDeOpcoes();
+        $this->tipos = $opcoes->ativas(Lista::TiposSolicitacao);
+        $this->salas = $opcoes->ativas(Lista::Salas);
+        $usuario = Factory::getApplication()->getIdentity();
+        $this->ehGerente = $usuario !== null && !$usuario->guest
+            && (new Conta((int) $usuario->id, $modelo->nomeDoCargo((int) $usuario->id)))->ehGerente;
         foreach (array_keys($this->erros) as $campo) {
             $this->form->setFieldAttribute($campo, 'class', 'is-invalid');
         }
