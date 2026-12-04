@@ -85,6 +85,7 @@
 .centro-agenda__detalhes{display:grid;grid-template-columns:auto 1fr;gap:.2rem .75rem;margin:.6rem 0 0;padding-top:.5rem;border-top:1px solid var(--borda);font-size:.875rem}
 .centro-agenda__detalhes dt{font-weight:400;color:var(--texto-secundario)}
 .centro-agenda__detalhes dd{margin:0}
+.centro-agenda__dias{display:inline-block;font-size:.75rem;padding:1px 6px;margin-top:3px;border:1px solid var(--azul);color:var(--azul)}
 
 /* Notícias (tarefa 9): foto 16:9 pelo centro no destaque e na página, miniatura de 72 px nas demais (6.2). */
 .leitura .card.noticia{padding:0;margin-bottom:8px}

@@ -7,7 +7,6 @@ namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EscopoDoConflito;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Visita;
-use InvalidArgumentException;
 
 /**
  * Tela 4, chamado 22: as salas que visitas aprovadas ocupam num horário, para o formulário marcar antes do envio.
@@ -19,22 +18,11 @@ final class ConsultarSalasOcupadas
     {
     }
 
-    /** @return list<Visita> as aprovadas com sala que se sobrepõem ao horário; vazia se o horário não vale */
-    public function executar(string $data, string $inicio, string $fim): array
+    /** @return list<Visita> as aprovadas com sala que se sobrepõem ao período, inclusive de vários dias (RN-14) */
+    public function executar(Intervalo $intervalo): array
     {
-        $pedido = new PedidoDeVisita(['data' => $data, 'inicio' => $inicio, 'fim' => $fim]);
-        $instantes = $pedido->paraDados(null, null)->instantes();
-        if ($instantes === null) {
-            return [];
-        }
-        try {
-            $intervalo = new Intervalo(...$instantes);
-        } catch (InvalidArgumentException) {
-            return [];
-        }
-
         return array_values(array_filter(
-            $this->repositorio->doDia($intervalo->inicio),
+            $this->repositorio->sobrepostas($intervalo),
             static fn (Visita $visita): bool => $visita->salaId !== null
                 && EscopoDoConflito::SoAprovadas->considera($visita->estado())
                 && $visita->intervalo->sobrepoe($intervalo)

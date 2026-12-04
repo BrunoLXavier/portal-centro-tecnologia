@@ -10,6 +10,8 @@ use Firjan\Component\Centro\Administrator\Dominio\Visitas\DetectorDeConflito;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EscopoDoConflito;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\JanelaDaAgenda;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\PedacoDoDia;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\Periodo;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Visita;
 
 /**
@@ -48,8 +50,30 @@ final class ConsultarAgendaPublica
             $cartao->agora === null ? null : $item($cartao->agora),
             $aSeguir === null ? null : $item($aSeguir),
             $periodo,
-            array_map($item, $visitas),
+            self::porDia(array_map($item, $visitas), $periodo),
         );
+    }
+
+    /**
+     * RN-20: um item por dia que o pedido toca dentro da janela, em ordem de dia e de início.
+     *
+     * @param list<ItemDaAgenda> $itens
+     * @return list<ItemDaAgenda>
+     */
+    private static function porDia(array $itens, Periodo $periodo): array
+    {
+        $porDia = [];
+        foreach ($itens as $item) {
+            foreach (PedacoDoDia::doIntervalo($item->visita->intervalo, $periodo) as $pedaco) {
+                $porDia[] = $item->comPedaco($pedaco);
+            }
+        }
+        usort(
+            $porDia,
+            static fn (ItemDaAgenda $a, ItemDaAgenda $b): int => $a->pedaco?->inicio <=> $b->pedaco?->inicio
+        );
+
+        return $porDia;
     }
 
     /**

@@ -38,7 +38,7 @@ final class RegistrarVisita
         $alvo = new Visita($dados->id, $intervalo, $dados->salaId, $dados->estado);
         $conflitos = $this->detector->conflitos(
             $alvo,
-            $this->repositorio->doDia($intervalo->inicio),
+            $this->repositorio->sobrepostas($intervalo),
             EscopoDoConflito::SolicitadasEAprovadas
         );
         if ($conflitos !== [] && !$salvarMesmoComConflito) {

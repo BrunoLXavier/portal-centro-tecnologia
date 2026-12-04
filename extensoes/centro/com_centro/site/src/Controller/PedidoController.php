@@ -7,6 +7,7 @@ namespace Firjan\Component\Centro\Site\Controller;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Conta;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\PedidoDeVisita;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ResultadoDoPedido;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\ChaveDoEnvio;
 use Firjan\Component\Centro\Site\Helper\Formato;
@@ -56,11 +57,10 @@ final class PedidoController extends BaseController
     public function ocupacao(): void
     {
         $ocupadas = [];
-        $visitas = CentroComponent::instancia()->consultarSalasOcupadas()->executar(
-            $this->input->getString('data', ''),
-            $this->input->getString('inicio', ''),
-            $this->input->getString('fim', '')
-        );
+        $intervalo = $this->intervaloPedido();
+        $visitas = $intervalo === null
+            ? []
+            : CentroComponent::instancia()->consultarSalasOcupadas()->executar($intervalo);
         foreach ($visitas as $visita) {
             $horario = Formato::horario(
                 $visita->intervalo->inicio->format('H:i'),
@@ -101,6 +101,21 @@ final class PedidoController extends BaseController
             'erros' => $resultado->erros,
             'conflitos' => $modelo->conflitosParaATela($resultado->conflitos),
         ]);
+    }
+
+    /** O período escolhido no formulário; nulo enquanto ele não se lê ou o fim não vem depois do início. */
+    private function intervaloPedido(): ?Intervalo
+    {
+        $instantes = (new PedidoDeVisita([
+            'data' => $this->input->getString('data', ''),
+            'inicio' => $this->input->getString('inicio', ''),
+            'fim' => $this->input->getString('fim', ''),
+        ]))->paraDados(null, null)->instantes();
+        if ($instantes === null || $instantes[1] <= $instantes[0]) {
+            return null;
+        }
+
+        return new Intervalo(...$instantes);
     }
 
     /**
