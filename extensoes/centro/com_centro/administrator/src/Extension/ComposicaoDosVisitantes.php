@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Extension;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\CorrigirVisitantes;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\GuardarVisitantes;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\RepositorioDeVisitantes;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
@@ -25,6 +26,11 @@ final class ComposicaoDosVisitantes
     public function guardar(): GuardarVisitantes
     {
         return new GuardarVisitantes($this->repositorio(), new CifraSodium());
+    }
+
+    public function corrigir(): CorrigirVisitantes
+    {
+        return new CorrigirVisitantes($this->repositorio(), $this->guardar(), $this->relogio);
     }
 
     public function repositorio(): RepositorioDeVisitantes

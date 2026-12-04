@@ -27,6 +27,8 @@ $evento = Route::_('index.php?option=com_centro&view=evento');
 $manutencao = Route::_('index.php?option=com_centro&view=manutencao');
 // RF-40, RN-85: o acesso vem depois da manutenção (tela 8 do mockup da fase 3).
 $acesso = Route::_('index.php?option=com_centro&view=acesso');
+// RN-100: corrigir visitantes de um pedido já feito (tela 6 do mockup da fase 4).
+ = Route::_('index.php?option=com_centro&view=visitantes');
 $pauta = Noticia::linkDeEnviarPauta();
 ?>
 <section class="bloco-participe">
@@ -38,6 +40,8 @@ $pauta = Noticia::linkDeEnviarPauta();
         <a class="btn btn-laranja" href="<?php echo $manutencao; ?>">
             <?php echo Text::_('TPL_CENTRO_PEDIR_MANUTENCAO'); ?></a>
         <a class="btn btn-laranja" href="<?php echo $acesso; ?>"><?php echo Text::_('TPL_CENTRO_PEDIR_ACESSO'); ?></a>
+        <a class="btn btn-outline-primary" href="<?php echo $corrigir; ?>">
+            <?php echo Text::_('TPL_CENTRO_CORRIGIR_VISITANTES'); ?></a>
         <a class="btn btn-primary" href="<?php echo $pauta; ?>"><?php echo Text::_('TPL_CENTRO_PAUTA_ENVIAR'); ?></a>
     </div>
     <?php if ($email !== '') : ?>

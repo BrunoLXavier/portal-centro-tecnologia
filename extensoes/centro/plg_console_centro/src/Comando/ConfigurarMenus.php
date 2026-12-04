@@ -30,6 +30,13 @@ trait ConfigurarMenus
         ['Pedir acesso', 'pedir-acesso', 'index.php?option=com_centro&view=acesso', self::ACESSO_PUBLICO],
         // RN-94 (achado 89): sai do botão no fim da agenda, não da linha do menu.
         ['Agenda completa', 'agenda-completa', 'index.php?option=com_centro&view=agendacompleta', self::ACESSO_PUBLICO],
+        // RN-100: aberto a todos, pelo Participe e pelo fim dos pedidos; não entra na linha do menu.
+        [
+            'Corrigir visitantes',
+            'corrigir-visitantes',
+            'index.php?option=com_centro&view=visitantes',
+            self::ACESSO_PUBLICO,
+        ],
         // Só quem entrou vê as próprias visitas e notícias (RF-50).
         ['Minhas visitas', 'minhas-visitas', 'index.php?option=com_centro&view=meusenvios', self::ACESSO_REGISTRADOS],
         [

@@ -29,6 +29,9 @@ final class MeusenviosModel extends BaseDatabaseModel
             ->select(['v.id', 'v.natureza', 'v.evento_nome', 'v.inicio_em', 'v.fim_em', 'v.estado'])
             ->select(['s.nome AS sala', 's.complemento AS andar'])
             ->select([OrganizacoesDaVisita::nomesEmSql($banco, 'v') . ' AS organizacao', 'm.nome AS motivo'])
+            // RN-100: quantos visitantes o pedido tem, para o "Corrigir visitantes" de Minhas visitas e Meus eventos.
+            ->select('(SELECT COUNT(*) FROM ' . $banco->quoteName('#__centro_visitantes', 'x')
+                . ' WHERE x.visita_id = v.id) AS visitantes')
             ->from($banco->quoteName(RepositorioDeVisitasJoomla::TABELA, 'v'))
             ->join('LEFT', $banco->quoteName('#__centro_opcoes', 's'), 's.id = v.sala_id')
             ->join('LEFT', $banco->quoteName('#__centro_opcoes', 'm'), 'm.id = v.motivo_id')

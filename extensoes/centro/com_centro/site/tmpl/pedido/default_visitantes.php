@@ -14,17 +14,21 @@ use Joomla\CMS\Language\Text;
 
 /** @var \Firjan\Component\Centro\Site\View\Pedido\HtmlView $this */
 
-$tela = $this->tela;
+// Só os erros, sem o formulário do Joomla: o bloco serve também a "Corrigir visitantes" (RN-100).
+$erro = fn (string $nome): string => isset($this->erros[$nome])
+    ? '<div class="invalid-feedback d-block" id="erro-' . str_replace('.', '-', $nome) . '">'
+        . htmlspecialchars($this->erros[$nome], ENT_QUOTES, 'UTF-8') . '</div>'
+    : '';
 $texto = static fn (array $cartao, string $campo): string
     => htmlspecialchars(is_scalar($cartao[$campo] ?? null) ? (string) $cartao[$campo] : '', ENT_QUOTES, 'UTF-8');
-$cartao = function (string $indice, array $valores) use ($tela, $texto): string {
-    $campo = function (string $nome, string $rotulo, string $extra) use ($indice, $valores, $tela, $texto): string {
+$cartao = function (string $indice, array $valores) use ($erro, $texto): string {
+    $campo = function (string $nome, string $rotulo, string $extra) use ($indice, $valores, $erro, $texto): string {
         $id = "jform_visitantes_{$indice}_{$nome}";
 
         return '<div class="control-group"><label for="' . $id . '">' . Text::_($rotulo)
             . (str_contains($extra, 'required') ? ' *' : '') . '</label><input class="form-control" id="' . $id
             . '" name="jform[visitantes][' . $indice . '][' . $nome . ']" value="' . $texto($valores, $nome) . '" '
-            . $extra . '>' . $tela->erro("visitantes.{$indice}.{$nome}") . '</div>';
+            . $extra . '>' . $erro("visitantes.{$indice}.{$nome}") . '</div>';
     };
     $primeira = $texto($valores, 'primeira_vez');
     $simNao = '';
@@ -43,6 +47,8 @@ $cartao = function (string $indice, array $valores) use ($tela, $texto): string 
         . $campo('cargo', 'COM_CENTRO_VISITANTE_CARGO', 'maxlength="150"')
         . $campo('telefone', 'COM_CENTRO_VISITANTE_TELEFONE', 'type="tel" maxlength="30"')
         . ($this->cpfDisponivel ? $campo('cpf', 'COM_CENTRO_VISITANTE_CPF', 'inputmode="numeric" maxlength="14"') : '')
+        . ($texto($valores, 'cpf_gravado') === '' ? '' : '<div class="form-text">'
+            . Text::sprintf('COM_CENTRO_VISITANTE_CPF_GRAVADO', $texto($valores, 'cpf_gravado')) . '</div>')
         . '<fieldset class="escolha escolha--lado"><legend>' . Text::_('COM_CENTRO_VISITANTE_PRIMEIRA_VEZ')
         . '</legend>' . $simNao . '</fieldset>'
         . '<button type="button" class="btn btn-link p-0 align-self-start" data-remover-visitante>'
@@ -56,7 +62,7 @@ $cartao = function (string $indice, array $valores) use ($tela, $texto): string 
         <?php echo $cartao((string) $indice, $valores); ?>
     <?php endforeach; ?>
 </div>
-<?php echo $tela->erro('visitantes'); ?>
+<?php echo $erro('visitantes'); ?>
 <template data-modelo-visitante><?php echo $cartao('__N__', []); ?></template>
 <div class="d-flex gap-2 mb-2">
     <button type="button" class="btn btn-outline-primary" data-adicionar-visitante>
@@ -76,7 +82,7 @@ $cartao = function (string $indice, array $valores) use ($tela, $texto): string 
         value="1"<?php echo $this->visitantesCiente ? ' checked' : ''; ?>>
     <label class="form-check-label" for="jform_visitantes_ciente">
         <?php echo Text::_('COM_CENTRO_VISITANTES_CIENTE'); ?></label>
-    <?php echo $tela->erro('visitantes_ciente'); ?>
+    <?php echo $erro('visitantes_ciente'); ?>
 </div>
 <?php // O evento inclui este arquivo da visita; o script vem pelo caminho, não por loadTemplate. ?>
 <?php include __DIR__ . '/default_visitantes_script.php'; ?>
