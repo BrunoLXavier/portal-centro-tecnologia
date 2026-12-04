@@ -46,9 +46,9 @@ $this->setTitle(Text::_($naoEncontrada ? 'TPL_CENTRO_404_TITULO' : 'TPL_CENTRO_E
                 <p><?php echo Text::_('TPL_CENTRO_404_INTRO'); ?></p>
                 <h2><?php echo Text::_('TPL_CENTRO_POR_ONDE'); ?></h2>
                 <?php foreach ($caminhos as $texto => $endereco) : ?>
-                    <div class="card card-body mb-2">
-                        <a href="<?php echo htmlspecialchars($endereco); ?>"><?php echo Text::_($texto); ?></a>
-                    </div>
+                    <a class="btn btn-outline-primary w-100 mb-2 text-start"
+                        href="<?php echo htmlspecialchars($endereco); ?>">
+                        <?php echo Text::_($texto); ?></a>
                 <?php endforeach; ?>
             <?php else : ?>
                 <h1><?php echo Text::_('TPL_CENTRO_ERRO_TITULO'); ?></h1>

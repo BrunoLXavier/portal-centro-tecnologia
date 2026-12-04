@@ -3,7 +3,7 @@
 <form addfieldprefix="Firjan\Component\Centro\Administrator\Field">
     <fieldset name="visita">
         <field name="data" type="calendar" label="COM_CENTRO_PEDIDO_DATA" required="true" format="%Y-%m-%d"
-            translateformat="false" showtime="false" filter="raw"/>
+            translateformat="false" showtime="false" weeknumbers="false" filter="raw"/>
         <field name="inicio" type="horario" filter="string" label="COM_CENTRO_PEDIDO_INICIO" required="true"
             validate="options"/>
         <field name="fim" type="horario" filter="string" label="COM_CENTRO_PEDIDO_FIM" required="true"
