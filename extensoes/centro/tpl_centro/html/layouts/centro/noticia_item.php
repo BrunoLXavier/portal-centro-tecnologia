@@ -3,7 +3,7 @@
 /**
  * Notícia numa lista (página inicial, "Todas as notícias", "Mais notícias"). Em destaque, a foto ocupa o topo
  * do cartão em 16:9; nas demais, miniatura quadrada de 72 px ao lado. Sem foto, o cartão fica só com o texto,
- * alinhado aos outros (RN-33, critério 13).
+ * alinhado aos outros (RN-33, critério 13). O cartão todo, com a foto, leva à notícia (chamado 67).
  */
 
 declare(strict_types=1);
@@ -19,7 +19,7 @@ $imagem = $noticia['imagem'] === '' ? '' : HTMLHelper::_('cleanImageURL', $notic
 $atributos = static fn (string $classe): string => 'class="' . $classe . '" src="' . htmlspecialchars($imagem)
     . '" alt="' . htmlspecialchars($noticia['alt']) . '" loading="lazy"';
 ?>
-<article class="card noticia<?php echo $noticia['destaque'] ? ' noticia--destaque' : ''; ?>">
+<article class="card noticia position-relative<?php echo $noticia['destaque'] ? ' noticia--destaque' : ''; ?>">
     <?php if ($imagem !== '' && $noticia['destaque']) : ?>
         <img <?php echo $atributos('noticia__foto'); ?>>
     <?php endif; ?>
@@ -29,7 +29,7 @@ $atributos = static fn (string $classe): string => 'class="' . $classe . '" src=
         <?php endif; ?>
         <div>
             <div class="noticia__meta"><?php echo htmlspecialchars($noticia['meta']); ?></div>
-            <a class="noticia__titulo" href="<?php echo htmlspecialchars($noticia['link']); ?>">
+            <a class="noticia__titulo stretched-link" href="<?php echo htmlspecialchars($noticia['link']); ?>">
                 <?php echo htmlspecialchars($noticia['titulo']); ?></a>
         </div>
     </div>
