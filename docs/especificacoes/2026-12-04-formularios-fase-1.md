@@ -1,6 +1,6 @@
 # Formulários do Microsoft Forms no site, fase 1 (visita, evento, atividade externa e lembrete): especificação
 
-Data: 2026-12-04 · Pedido por: Bruno Xavier · Situação: rascunho
+Data: 2026-12-04 · Pedido por: Bruno Xavier · Situação: aprovada (Bruno, 04/12/2026)
 
 ## Objetivo
 
@@ -55,7 +55,7 @@ Origem de todas: o questionário de 04/12/2026, com a letra entre parênteses. A
 
 ## Mockups
 
-- [`mockups/2026-12-04-formularios-microsoft.html`](mockups/2026-12-04-formularios-microsoft.html): telas 1 a 3 e 5 a 10. A tela 4 é da fase 4. A aprovação está pendente.
+- [`mockups/2026-12-04-formularios-microsoft.html`](mockups/2026-12-04-formularios-microsoft.html): telas 1 a 3 e 5 a 10. A tela 4 é da fase 4. Aprovado pelo Bruno em 04/12/2026.
 - Mapeamento do Forms: PDFs `1-visitas-e-eventos.pdf` a `5-visitantes.pdf`, na pasta do projeto `formularios-microsoft/`.
 
 ## Critérios de aceite
