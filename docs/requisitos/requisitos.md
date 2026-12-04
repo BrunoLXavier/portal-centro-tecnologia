@@ -26,7 +26,7 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | RN-14 | Há conflito quando dois registros solicitados ou aprovados usam a mesma sala com horários que se sobrepõem. | 6.1 |
 | RN-15 | No pedido pelo site, o conflito considera só visitas aprovadas. A sala ocupada aparece marcada, com o horário que a ocupa, e só quem tem o cargo Gerente no perfil pode pedi-la; o gerente vê o aviso de conflito e pode enviar mesmo assim. | 6.1, 12 |
 | RN-16 | No registro pela administração, o aviso considera solicitadas e aprovadas, e a pessoa pode salvar mesmo assim. A lista destaca cada linha em conflito. | 6.1, 12 |
-| RN-17 | A agenda pública mostra só visitas aprovadas e realizadas. O conflito público só aparece entre visitas aprovadas. Ao tocar numa visita, o cartão se abre com tipo, objetivo, unidade solicitante e horário completo, sem dado de quem pediu (chamado 66). | 6.1, 12 |
+| RN-17 | A agenda pública mostra só visitas aprovadas e realizadas. O conflito público só aparece entre visitas aprovadas. Ao tocar numa visita, o cartão se abre com horário completo, todas as organizações (uma por linha), tipo, objetivo e unidade solicitante, sem dado de quem pediu (chamado 66). | 6.1, 12 |
 | RN-18 | Sem login, ninguém vê demandante, cargo, e-mail de contato, observações nem a existência de pedidos pendentes. | 6.1, 12 |
 | RN-19 | "Agora / A seguir" mostra a visita em andamento hoje e a próxima; sem visitas no dia, a próxima data com visita. | 6.1 |
 | RN-20 | A agenda da semana vai de segunda a sexta da semana corrente, com as realizadas esmaecidas; a partir do início configurado (padrão: sexta ao meio-dia), inclui a semana seguinte. | 6.1, 7.8 (22) |

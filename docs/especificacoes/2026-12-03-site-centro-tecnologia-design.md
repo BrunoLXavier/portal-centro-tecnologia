@@ -142,7 +142,7 @@ Cada módulo é uma entrega separada.
 
 **Exibição pública**
 - **Cartão "Agora / A seguir":** a visita em andamento hoje e a próxima. Sem visitas no dia, mostra a próxima data com visita.
-- **Agenda da semana:** ao tocar numa visita, o cartão se abre com tipo, objetivo, unidade solicitante e horário completo (chamado 66). Visitas aprovadas e realizadas da semana corrente, de segunda a sexta. As realizadas aparecem esmaecidas. A partir de sexta ao meio-dia, a lista mostra também a semana seguinte. Essa decisão foi minha.
+- **Agenda da semana:** ao tocar numa visita, o cartão se abre com horário completo, todas as organizações (uma por linha), tipo, objetivo e unidade solicitante (chamado 66). Visitas aprovadas e realizadas da semana corrente, de segunda a sexta. As realizadas aparecem esmaecidas. A partir de sexta ao meio-dia, a lista mostra também a semana seguinte. Essa decisão foi minha.
 - **Campos visíveis sem login:** data, horário, evento ou empresa, sala e aviso de conflito.
 - **Campos ocultos sem login:** demandante, e-mail de contato e observações. Isso minimiza dados pessoais, e foi decisão minha.
 

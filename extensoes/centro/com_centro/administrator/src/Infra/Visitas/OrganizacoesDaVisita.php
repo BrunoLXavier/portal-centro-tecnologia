@@ -36,10 +36,7 @@ final class OrganizacoesDaVisita
     /** "A", "A e B", "A, B e C". */
     public static function juntar(?string $nomes): string
     {
-        $lista = array_values(array_filter(
-            explode(self::SEPARADOR, (string) $nomes),
-            static fn (string $nome): bool => $nome !== ''
-        ));
+        $lista = self::separar($nomes);
         if (count($lista) < 2) {
             return $lista[0] ?? '';
         }
@@ -91,5 +88,18 @@ final class OrganizacoesDaVisita
         }
 
         return ['organizacoes' => $ids, 'organizacoes_texto' => implode("\n", $textos)];
+    }
+
+    /**
+     * Os nomes vindos de nomesEmSql, um por item.
+     *
+     * @return list<string>
+     */
+    public static function separar(?string $nomes): array
+    {
+        return array_values(array_filter(
+            explode(self::SEPARADOR, (string) $nomes),
+            static fn (string $nome): bool => $nome !== ''
+        ));
     }
 }
