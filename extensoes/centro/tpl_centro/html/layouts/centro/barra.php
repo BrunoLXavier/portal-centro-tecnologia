@@ -45,8 +45,10 @@ $menu = [];
 foreach ($itensDoMenu as $alias => $chave) {
     $item = $menuDoSite->getItems(['menutype', 'alias'], ['mainmenu', $alias], true);
     if (is_object($item)) {
-        $menu[] = ['texto' => Text::_($chave), 'link' => Route::_('index.php?Itemid=' . (int) $item->id),
-            'atual' => (int) $item->id === $ativo];
+        // "Agenda" desce até a agenda da página inicial, em vez de só recarregá-la (achado 74).
+        $ancora = $alias === 'inicio' ? '#agenda' : '';
+        $link = Route::_('index.php?Itemid=' . (int) $item->id) . $ancora;
+        $menu[] = ['texto' => Text::_($chave), 'link' => $link, 'atual' => (int) $item->id === $ativo];
     }
 }
 $links = static fn (string $classe): string => implode('', array_map(

@@ -22,7 +22,7 @@ $hora = static fn (\DateTimeImmutable $instante): string => Formato::hora($insta
 $linha = fn (string $rotulo, string $valor): string => $valor === '' ? ''
     : '<dt>' . Text::_($rotulo) . '</dt><dd>' . $this->escape($valor) . '</dd>';
 ?>
-<div class="centro-agenda">
+<div class="centro-agenda" id="agenda">
     <h1 class="visually-hidden"><?php echo Text::_('COM_CENTRO_AGENDA_TITULO'); ?></h1>
     <div class="card card-body mb-3" data-ourela-inicio>
         <div class="small"><?php echo $this->escape(Formato::dia($hoje)); ?></div>

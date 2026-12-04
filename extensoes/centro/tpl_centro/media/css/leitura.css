@@ -74,6 +74,7 @@
 .centro-agenda__conflito{color:var(--laranja-texto-escuro)!important}
 .centro-agenda__realizada,.centro-agenda__realizada .small{color:var(--texto-secundario)}
 .centro-agenda>.card:first-of-type{border-color:var(--azul)}
+.centro-agenda{scroll-margin-top:calc(var(--altura-barra,52px) + 12px)}
 .centro-agenda__visita>summary{list-style:none;cursor:pointer}
 .centro-agenda__visita>summary::-webkit-details-marker{display:none}
 .centro-agenda__visita>summary::after{content:"";flex:none;width:8px;height:8px;margin:6px 4px 0 auto;
