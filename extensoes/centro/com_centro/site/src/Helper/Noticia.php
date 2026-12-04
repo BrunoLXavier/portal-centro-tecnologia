@@ -70,6 +70,23 @@ final class Noticia
         return Route::_($item > 0 ? 'index.php?Itemid=' . $item : 'index.php?option=com_content&view=form&layout=edit');
     }
 
+    /**
+     * Categorias que a pauta pode sugerir: as da árvore Notícias, sem a raiz nem "Uncategorized" (chamado 25).
+     *
+     * @return list<object{id: int, title: string, level: int}>
+     */
+    public static function categoriasDaPauta(): array
+    {
+        $banco = Factory::getContainer()->get(DatabaseInterface::class);
+        $consulta = $banco->getQuery(true)
+            ->select(['id', 'title', 'level'])
+            ->from($banco->quoteName('#__categories'))
+            ->where("extension = 'com_content' AND published = 1 AND path LIKE 'noticias/%'")
+            ->order('lft');
+
+        return array_values($banco->setQuery($consulta)->loadObjectList());
+    }
+
     /** "Todas as notícias" (tela 2): a lista da categoria Notícias, com a âncora opcional. */
     public static function linkDeTodas(string $ancora = ''): string
     {
