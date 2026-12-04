@@ -37,11 +37,13 @@
 .centro-conta__intro{color:var(--texto-secundario);font-size:15px}
 .centro-conta__aviso{background:#fff6ec!important;border-color:#f2c18f!important;margin-bottom:12px}
 
-/* Rodapé escuro, como a barra, para o logo claro aparecer (chamado 30). */
-.rodape{background:var(--noite-clara);color:#cfd9e6;font-size:13px}
+/* Rodapé no azul do rodapé do site da Firjan, com o logo branco e texto branco (chamado 30). */
+.rodape{background:#003bd1;color:#fff;font-size:13px}
 .rodape a{color:#fff}
 .rodape__conteudo{max-width:720px;margin:0 auto;padding:16px 16px 24px 44px;display:flex;gap:12px;align-items:center}
 .rodape__logo{height:32px;width:auto;max-width:150px;object-fit:contain;flex:none}
+/* Logo todo branco sobre o azul, como no rodapé do site da Firjan; as partes azuis do logo sumiriam no fundo. */
+.rodape .rodape__logo{filter:brightness(0) invert(1)}
 
 /* Agenda (tarefa 6): destaques só por cor e posição (7.3). */
 .centro-agenda__hora{font-family:"Barlow Condensed",sans-serif;font-weight:500;min-width:58px;line-height:1.1}
