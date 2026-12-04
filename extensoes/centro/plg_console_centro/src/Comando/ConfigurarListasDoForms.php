@@ -8,6 +8,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Infra\Listas\DetalhesDaAlimentacao;
+use Firjan\Component\Centro\Administrator\Infra\Listas\DetalhesDoAcesso;
 
 \defined('_JEXEC') or die;
 
@@ -51,7 +52,29 @@ trait ConfigurarListasDoForms
         'Participacoes' => [
             ['Expositor', null], ['Organizador', null], ['Palestrante', null], ['Visitante', null], ['Outra', null],
         ],
+        // Formulários, fase 3 (RN-88): as listas do acesso, com as opções do Forms.
+        'TiposContratacao' => [
+            ['CLT', null], ['Bolsista', null], ['Estagiário', null], ['Bombeiro', null], ['Terceirizado', null],
+        ],
+        'AcessosHub' => [
+            ['Portão Conecta Hub+', null],
+            ['Biometria do prédio Hub+', 'Aguarde o aviso da segurança para registrar a face'],
+            [self::JA_TENHO_ACESSO, null],
+        ],
+        'AcessosComuns' => [
+            ['Portão de entrada principal', null], ['Cancela do estacionamento', null], [self::JA_TENHO_ACESSO, null],
+        ],
+        'AreasRestritas' => [
+            ['Biotecnologia', null], ['Depósito de reagentes', null], ['Os dois', null],
+            ['Acesso de bombeiro', null], [self::NENHUMA_AREA, null],
+        ],
     ];
+
+    /** RN-88: opção que nasce marcada "já tem acesso" no Hub+ e nas áreas comuns. */
+    private const JA_TENHO_ACESSO = 'Já tenho acesso';
+
+    /** RN-88: a única área restrita que nasce sem pedir biossegurança (resposta 7D). */
+    private const NENHUMA_AREA = 'Nenhum';
 
     private function configurarListasDoForms(): void
     {
@@ -73,7 +96,19 @@ trait ConfigurarListasDoForms
                 if ($lista === Lista::Alimentacao && $nome === self::$alimentacaoComContabeis) {
                     (new DetalhesDaAlimentacao($this->banco))->gravar($id, true);
                 }
+                $this->marcarOpcaoDoAcesso($lista, $id, $nome);
             }
+        }
+    }
+
+    /** RN-88: as marcas com que as opções do acesso nascem; depois, quem manda é a administração. */
+    private function marcarOpcaoDoAcesso(Lista $lista, int $id, string $nome): void
+    {
+        $detalhes = new DetalhesDoAcesso($this->banco);
+        if ($lista === Lista::AreasRestritas) {
+            $detalhes->gravar($id, $nome !== self::NENHUMA_AREA, false);
+        } elseif (DetalhesDoAcesso::temDetalhes($lista->value) && $nome === self::JA_TENHO_ACESSO) {
+            $detalhes->gravar($id, false, true);
         }
     }
 }
