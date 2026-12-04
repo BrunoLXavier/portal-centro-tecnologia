@@ -19,6 +19,10 @@ use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
  */
 final readonly class PedidoAdministrativo
 {
+    /** Campo escondido que só robôs preenchem (RN-23), como nos outros formulários. */
+    public const ARMADILHA = 'site_web';
+
+    public bool $caiuNaArmadilha;
     public Solicitante $solicitante;
     public ?int $plataformaId;
     public ?TipoAdministrativo $tipo;
@@ -30,6 +34,7 @@ final readonly class PedidoAdministrativo
      */
     public function __construct(array $campos, RegistroDeCaminhos $caminhos, array $opcoes)
     {
+        $this->caiuNaArmadilha = CamposDoFormulario::texto($campos, self::ARMADILHA) !== '';
         $this->solicitante = new Solicitante($campos);
         $plataforma = CamposDoFormulario::id($campos, 'plataforma_id');
         $valida = in_array($plataforma, $opcoes[Lista::Plataformas->value] ?? [], true);
