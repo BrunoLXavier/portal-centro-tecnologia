@@ -108,18 +108,18 @@ td{padding:9px 10px;border-bottom:1px solid #e5eaf0;vertical-align:top}
 <div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
 <div class="bd"><h3>O pedido</h3>
 <div class="lb">Tipo de solicitação *</div>
-<div class="radio on"><i></i><div>Abertura de SC</div></div>
-<div class="radio"><i></i><div>Cadastro de produto</div></div>
-<div class="radio"><i></i><div>Viagens</div></div>
-<div class="radio"><i></i><div>Pagamentos</div></div>
-<div class="radio"><i></i><div>Prestação de contas</div></div>
-<div class="radio"><i></i><div>Armazém (SA/almoxarifado)</div></div>
-<div class="radio"><i></i><div>Compra direta<small>Até R$ 920</small></div></div>
-<div class="radio"><i></i><div>Correios</div></div>
-<div class="radio"><i></i><div>Malote</div></div>
+<div class="radio on"><i></i><div>Abertura de SC<small>Compra de material ou serviço do projeto pelo setor de compras.</small></div></div>
+<div class="radio"><i></i><div>Cadastro de produto<small>Item que ainda não existe no Protheus.</small></div></div>
+<div class="radio"><i></i><div>Viagens<small>Passagens, hotel, seguro e locação de carro.</small></div></div>
+<div class="radio"><i></i><div>Pagamentos<small>Notas fiscais, reembolsos, taxas e boletos.</small></div></div>
+<div class="radio"><i></i><div>Prestação de contas<small>Comprovantes de um adiantamento ou de despesas.</small></div></div>
+<div class="radio"><i></i><div>Armazém (SA/almoxarifado)<small>Retirada de item que já está no almoxarifado.</small></div></div>
+<div class="radio"><i></i><div>Compra direta<small>Compras de até R$ 920, com orçamento e de acordo.</small></div></div>
+<div class="radio"><i></i><div>Correios<small>Envio por SEDEX, PAC ou carta, e devoluções.</small></div></div>
+<div class="radio"><i></i><div>Malote<small>Documentos entre unidades da Firjan.</small></div></div>
 <div class="aviso">O tipo escolhido abre só as seções dele, como no Forms.</div>
 </div>
-</div><div class="cap">2. Resposta 2A: o tipo escolhe o caminho. Os nove tipos e os desvios internos (CNPJ, tipo de despesa, forma de envio) ficam fixos (5A).</div></div>
+</div><div class="cap">2. Resposta 2A: o tipo escolhe o caminho. Os nove tipos e os desvios internos ficam fixos (5A), mas cada tipo tem um texto breve que a administração muda no painel (pedido de 04/12, tela 13). Os textos acima são só exemplos.</div></div>
 
 <div class="cell"><div class="ph">
 <div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
@@ -240,6 +240,20 @@ td{padding:9px 10px;border-bottom:1px solid #e5eaf0;vertical-align:top}
 <div class="lb">Correios e Malote</div><div class="in" style="max-width:420px">protocolo@exemplo.invalid</div>
 <div class="lb">Pedidos administrativos › Apagar dados sensíveis depois de (dias)</div><div class="in" style="max-width:420px;color:#8796aa">vazio: nunca apaga</div>
 <p style="font-size:12px;color:#5b6b80;margin-top:12px">Minha decisão: um endereço por tipo seriam nove campos; agrupei os tipos que vão para a mesma equipe no Forms de hoje (compras, pagamentos, viagens, protocolo). O prazo de exclusão segue o do acesso (ADR 0007).</p>
+</div></div></div>
+
+<p class="capd">13. Painel, Centro › Listas › Tipos de pedido administrativo (pedido do Bruno, 04/12/2026)</p>
+<div class="tela">
+<div class="top"><b>Painel do Centro de Tecnologia</b></div>
+<div class="lay"><div class="side"><div class="on">Listas</div></div>
+<div class="main"><h1>Lista: Tipos de pedido administrativo</h1>
+<table><tr><th>Tipo</th><th>Texto breve, que aparece no pedido</th></tr>
+<tr><td>Abertura de SC</td><td>Compra de material ou serviço do projeto pelo setor de compras.</td></tr>
+<tr><td>Cadastro de produto</td><td>Item que ainda não existe no Protheus.</td></tr>
+<tr><td>Viagens</td><td>Passagens, hotel, seguro e locação de carro.</td></tr>
+<tr><td>…</td><td>…</td></tr></table>
+<div class="lb">Editar: Viagens</div><div class="campo"><span>Tipo</span><span>Viagens (fixo)</span><span>Texto breve</span><span>Passagens, hotel, seguro e locação de carro.</span></div>
+<p style="font-size:12px;color:#5b6b80">Minha decisão: a lista fica na tela de listas, com os nove tipos fixos; a administração muda só o texto breve (até 150 caracteres), sem criar, apagar nem desativar tipos, porque cada um abre um caminho do formulário.</p>
 </div></div></div>
 
 <p class="capd">12. E-mail de aviso ao financeiro (resposta 8A)</p>
