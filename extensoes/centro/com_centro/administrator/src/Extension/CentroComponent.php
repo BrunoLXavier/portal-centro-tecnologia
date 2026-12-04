@@ -7,6 +7,8 @@ namespace Firjan\Component\Centro\Administrator\Extension;
 use Firjan\Component\Centro\Administrator\Aplicacao\Listas\ManterOpcao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Listas\RepositorioDeOpcoes;
 use Firjan\Component\Centro\Administrator\Aplicacao\Listas\ResolverSugestao;
+use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\EnviarNoticia;
+use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\RepositorioDeNoticiasEnviadas;
 use Firjan\Component\Centro\Administrator\Aplicacao\Predio\ConsultarQuemEstaNoPredio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Predio\RepositorioDoPredio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ConsultarAgendaPublica;
@@ -43,6 +45,7 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
     private RegistroDeEnvios $registroDeEnvios;
     private EdicoesDaConecta $edicoes;
     private RepositorioDoPredio $predio;
+    private RepositorioDeNoticiasEnviadas $noticiasEnviadas;
 
     /** Para quem está fora do componente, como o campo listacentro num formulário de outro componente. */
     public static function instancia(): self
@@ -110,6 +113,17 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
         return new RegistrarVisita($this->repositorioDeVisitas, $this->gradeDeHorarios(), new DetectorDeConflito());
     }
 
+    public function ligarNoticiasEnviadas(RepositorioDeNoticiasEnviadas $repositorio): void
+    {
+        $this->noticiasEnviadas = $repositorio;
+    }
+
+    /** Tela 7: qualquer pessoa envia notícia (RN-30); o limite é o mesmo do pedido de visita (RN-38). */
+    public function enviarNoticia(): EnviarNoticia
+    {
+        return new EnviarNoticia($this->noticiasEnviadas, $this->limitadorDeEnvios(), $this->relogio);
+    }
+
     public function ligarPredio(RepositorioDoPredio $predio): void
     {
         $this->predio = $predio;
@@ -140,17 +154,23 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
     /** Limite e intervalo lidos a cada uso, como a grade (tela 22, RF-02). */
     public function pedirVisita(): PedirVisita
     {
-        $opcoes = ComponentHelper::getParams('com_centro');
-
         return new PedirVisita(
             $this->repositorioDeVisitas,
-            new LimitadorDeEnvios(
-                $this->registroDeEnvios,
-                max(1, (int) $opcoes->get('limite_envios', 10)),
-                max(1, (int) $opcoes->get('limite_intervalo_min', 10))
-            ),
+            $this->limitadorDeEnvios(),
             $this->relogio,
             new OpcoesDoPedido($this->gradeDeHorarios())
+        );
+    }
+
+    /** RN-23: lido a cada uso, porque a administração muda o limite nas opções do site. */
+    private function limitadorDeEnvios(): LimitadorDeEnvios
+    {
+        $opcoes = ComponentHelper::getParams('com_centro');
+
+        return new LimitadorDeEnvios(
+            $this->registroDeEnvios,
+            max(1, (int) $opcoes->get('limite_envios', 10)),
+            max(1, (int) $opcoes->get('limite_intervalo_min', 10))
         );
     }
 

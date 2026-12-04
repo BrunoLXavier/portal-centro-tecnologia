@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Firjan\Component\Centro\Administrator\Aplicacao\Noticias;
+
+use DateTimeImmutable;
+
+/** Porta das notícias enviadas pelo site, guardadas até a administração transformar ou descartar (RN-30). */
+interface RepositorioDeNoticiasEnviadas
+{
+    public function registrar(NoticiaEnviada $noticia, string $foto, ?int $contaId, DateTimeImmutable $quando): int;
+
+    /** @return list<int> as categorias que o envio pode sugerir (árvore Notícias) */
+    public function categoriasAceitas(): array;
+
+    /** @return list<int> as edições da Conecta News abertas (RN-35) */
+    public function edicoesAbertas(): array;
+}

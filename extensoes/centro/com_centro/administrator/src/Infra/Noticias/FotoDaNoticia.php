@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Firjan\Plugin\Workflow\Centro;
+namespace Firjan\Component\Centro\Administrator\Infra\Noticias;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\FotoDoEnvio;
 use Joomla\CMS\Image\Image;
 use Joomla\Filesystem\Folder;
 use RuntimeException;
@@ -11,18 +12,15 @@ use RuntimeException;
 \defined('_JEXEC') or die;
 
 /**
- * Foto enviada com a pauta (tela 7). Aceita JPEG, PNG e WebP; o resto, como a HEIC do iPhone, volta com
- * mensagem clara (ponto de atenção 5). Reduzida a até 1600 px de largura antes de gravar (RN-36).
+ * Foto enviada com a notícia (tela 7). Aceita JPEG, PNG e WebP até 5 MB; o resto, como a HEIC do iPhone, volta
+ * com mensagem clara (ponto de atenção 5, RN-38). Reduzida a até 1600 px de largura antes de gravar (RN-36).
  */
-final class FotoDaPauta
+final class FotoDaNoticia implements FotoDoEnvio
 {
-    public const FORMATO = 'foto_formato';
-    public const GRANDE = 'foto_grande';
-    public const FALHOU = 'foto_falhou';
-
+    private const TAMANHO_MAXIMO = 5 * 1024 * 1024;
     private const TIPOS = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_WEBP => 'webp'];
     private const LARGURA_MAXIMA = 1600;
-    private const PASTA = 'images/pautas';
+    private const PASTA = 'images/noticias-enviadas';
 
     /** @param array<string, mixed> $arquivo entrada de $_FILES do campo */
     public function __construct(private readonly array $arquivo)
@@ -37,7 +35,8 @@ final class FotoDaPauta
     public function erro(): ?string
     {
         $erro = $this->arquivo['error'] ?? UPLOAD_ERR_NO_FILE;
-        if (in_array($erro, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
+        $grande = (int) ($this->arquivo['size'] ?? 0) > self::TAMANHO_MAXIMO;
+        if ($grande || in_array($erro, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
             return self::GRANDE;
         }
         if ($erro !== UPLOAD_ERR_OK) {
@@ -47,7 +46,6 @@ final class FotoDaPauta
         return $this->tipo() === null ? self::FORMATO : null;
     }
 
-    /** Grava a foto reduzida e devolve o caminho relativo à raiz do site. */
     public function gravar(): string
     {
         $tipo = $this->tipo() ?? throw new RuntimeException('Formato de foto não aceito.');

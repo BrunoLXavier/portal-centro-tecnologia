@@ -90,13 +90,8 @@ trait ConfigurarNoticias
     /** @return int ID do item "Todas as notícias" */
     private function criarMenusDasNoticias(int $noticias): int
     {
-        $meusEnvios = $this->idDoItem('meus-envios');
-        $formulario = 'index.php?option=com_content&view=form&layout=edit';
-        // O endereço segue /enviar-pauta; no site, o nome é sempre "notícia" (chamado 28).
-        $this->garantirItemDeMenu('Enviar notícia', 'enviar-pauta', $formulario, [
-            'access' => $this->nivel('Contribuidor'),
-            'params' => ['enable_category' => 0, 'catid' => $noticias, 'redirect_menuitem' => $meusEnvios],
-        ]);
+        // O endereço segue /enviar-pauta; o formulário é do centro e aberto a todos (RN-30).
+        $this->garantirItemDeMenu('Enviar notícia', 'enviar-pauta', 'index.php?option=com_centro&view=noticia', []);
 
         return $this->garantirItemDeMenu(
             'Todas as notícias',
