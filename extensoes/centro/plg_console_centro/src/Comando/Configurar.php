@@ -94,7 +94,7 @@ final class Configurar extends AbstractCommand
         return 0;
     }
 
-    /** Contribuidor envia pautas no site; Administração entra no painel (RN-50). */
+    /** Contribuidor envia pautas no site; Administração entra no painel (RN-50); Manutenção, só na manutenção. */
     private function criarGrupos(): void
     {
         $grupos = $this->modelo('com_users', 'Group');
@@ -107,6 +107,12 @@ final class Configurar extends AbstractCommand
             $grupos,
             ['title' => 'Administração'],
             ['title' => 'Administração', 'parent_id' => self::GRUPO_GERENTES]
+        );
+        // RF-15: filho de Registrado, não de Gerente, para não herdar o painel inteiro; entra só na manutenção.
+        $this->garantir(
+            $grupos,
+            ['title' => 'Manutenção'],
+            ['title' => 'Manutenção', 'parent_id' => self::GRUPO_REGISTRADOS]
         );
         $niveis = $this->modelo('com_users', 'Level');
         $this->garantir($niveis, ['title' => 'Contribuidor'], [

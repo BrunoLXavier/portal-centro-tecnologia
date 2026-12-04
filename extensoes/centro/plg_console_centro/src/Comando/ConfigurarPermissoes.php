@@ -13,15 +13,22 @@ use RuntimeException;
 \defined('_JEXEC') or die;
 
 /**
- * Permissões do grupo Administração (6.8): no Joomla, o Gerente só administra os componentes que lhe dão "Acessar
- * a interface administrativa"; sem isto, a Administração recebe 403 na agenda de visitas e nos achados. O
- * com_achados recebe as permissões pelo nome, sem o Centro importar o componente (ADR 0005); sem ele, fica de fora.
+ * Permissões dos grupos Administração (6.8) e Manutenção (RF-15): no Joomla, o Gerente só administra os
+ * componentes que lhe dão "Acessar a interface administrativa"; sem isto, a Administração recebe 403 na agenda de
+ * visitas e nos achados. O com_achados recebe as permissões pelo nome, sem o Centro importar o componente
+ * (ADR 0005); sem ele, fica de fora.
  */
 trait ConfigurarPermissoes
 {
     /** @var array<string, list<string>> */
     private static array $permissoesDaAdministracao = [
-        'com_centro' => ['core.manage', 'core.options', 'centro.visitas.gerir', 'centro.listas.gerir'],
+        'com_centro' => [
+            'core.manage',
+            'core.options',
+            'centro.visitas.gerir',
+            'centro.listas.gerir',
+            'centro.manutencao.gerir',
+        ],
         'com_achados' => ['core.manage', 'achados.gerir'],
     ];
 
@@ -52,18 +59,28 @@ trait ConfigurarPermissoes
     {
         $administracao = $this->grupo('Administração');
         foreach (self::$permissoesDaAdministracao as $componente => $acoes) {
-            $ativo = new Asset($this->banco);
-            if (!$ativo->loadByName($componente)) {
-                continue;
-            }
-            $regras = new Rules($ativo->rules);
-            foreach ($acoes as $acao) {
-                $regras->mergeAction($acao, [$administracao => 1]);
-            }
-            $ativo->rules = (string) $regras;
-            if (!$ativo->store()) {
-                throw new RuntimeException("Falha ao gravar as permissões do {$componente}.");
-            }
+            $this->permitir($componente, $acoes, $administracao);
+        }
+        // RF-15: o grupo Manutenção entra no painel e no Centro, onde só a manutenção lhe abre (PermissoesDasTelas).
+        $manutencao = $this->grupo('Manutenção');
+        $this->permitir('root.1', ['core.login.admin'], $manutencao);
+        $this->permitir('com_centro', ['core.manage', 'centro.manutencao.gerir'], $manutencao);
+    }
+
+    /** @param list<string> $acoes */
+    private function permitir(string $ativoDoJoomla, array $acoes, int $grupo): void
+    {
+        $ativo = new Asset($this->banco);
+        if (!$ativo->loadByName($ativoDoJoomla)) {
+            return;
+        }
+        $regras = new Rules($ativo->rules);
+        foreach ($acoes as $acao) {
+            $regras->mergeAction($acao, [$grupo => 1]);
+        }
+        $ativo->rules = (string) $regras;
+        if (!$ativo->store()) {
+            throw new RuntimeException("Falha ao gravar as permissões do {$ativoDoJoomla}.");
         }
     }
 }

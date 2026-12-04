@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Extension;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Manutencao\MudarEstadoDaManutencao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Manutencao\PedirManutencao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Manutencao\RepositorioDeManutencao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\LimitadorDeEnvios;
@@ -31,6 +32,11 @@ final class ComposicaoDaManutencao
             $this->relogio,
             ComposicaoDosAvisos::manutencao()
         );
+    }
+
+    public function mudarEstado(): MudarEstadoDaManutencao
+    {
+        return new MudarEstadoDaManutencao($this->repositorio(), $this->relogio);
     }
 
     public function repositorio(): RepositorioDeManutencao
