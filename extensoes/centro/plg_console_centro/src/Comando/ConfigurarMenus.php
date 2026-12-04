@@ -28,6 +28,8 @@ trait ConfigurarMenus
         ['Pedir manutenção', 'pedir-manutencao', 'index.php?option=com_centro&view=manutencao', self::ACESSO_PUBLICO],
         // RN-85: aberto a todos, depois da manutenção.
         ['Pedir acesso', 'pedir-acesso', 'index.php?option=com_centro&view=acesso', self::ACESSO_PUBLICO],
+        // RN-94 (achado 89): sai do botão no fim da agenda, não da linha do menu.
+        ['Agenda completa', 'agenda-completa', 'index.php?option=com_centro&view=agendacompleta', self::ACESSO_PUBLICO],
         // Só quem entrou vê as próprias visitas e notícias (RF-50).
         ['Minhas visitas', 'minhas-visitas', 'index.php?option=com_centro&view=meusenvios', self::ACESSO_REGISTRADOS],
         [

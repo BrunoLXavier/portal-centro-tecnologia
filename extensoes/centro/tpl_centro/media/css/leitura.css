@@ -160,3 +160,24 @@
   border:1px solid rgba(255,255,255,.6);color:#fff}
 .rodape__rede:hover{background:rgba(255,255,255,.15)}
 .numero__valor{font-variant-numeric:tabular-nums}
+
+/* Agenda completa (RN-94, achado 89): abas, filtros, navegação e grade do mês. */
+.centro-agenda-completa__abas{display:flex;margin:4px 0 12px}
+.centro-agenda-completa__abas a{border:1px solid var(--azul);padding:5px 14px;font-size:14px;text-decoration:none}
+.centro-agenda-completa__abas a[aria-current="page"]{background:var(--azul);color:#fff}
+.centro-agenda-completa__filtros{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.centro-agenda-completa__filtros .btn{grid-column:1/-1}
+@media (min-width:768px){.centro-agenda-completa__filtros{grid-template-columns:2fr 1fr 1fr 1fr auto}
+  .centro-agenda-completa__filtros .btn{grid-column:auto}}
+.centro-agenda-completa__navegacao{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:8px 0 12px}
+.centro-agenda-completa__dia{border-top:1px solid var(--borda);padding-top:8px;margin-bottom:8px}
+.centro-agenda-completa__dia.is-hoje>h3{color:var(--azul)}
+.centro-agenda-completa__mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.centro-agenda-completa__cabeca{text-align:center;font-size:12px;color:var(--texto-secundario)}
+.centro-agenda-completa__celula{display:block;min-height:64px;background:#fff;border:1px solid var(--borda);padding:3px;
+  font-size:12px;color:inherit;text-decoration:none;overflow:hidden}
+.centro-agenda-completa__celula b{font-family:"Barlow Condensed",sans-serif;font-weight:500}
+.centro-agenda-completa__celula.is-fora{color:var(--texto-secundario);background:transparent}
+.centro-agenda-completa__celula.is-hoje{border-color:var(--azul);box-shadow:inset 0 0 0 1px var(--azul)}
+.centro-agenda-completa__pedido{display:block;margin-top:2px;padding:1px 3px;background:#e9edfb;color:#24358f;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

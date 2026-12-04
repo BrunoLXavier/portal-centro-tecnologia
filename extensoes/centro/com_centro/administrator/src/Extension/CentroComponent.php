@@ -12,6 +12,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\RepositorioDeNotici
 use Firjan\Component\Centro\Administrator\Aplicacao\Predio\ConsultarQuemEstaNoPredio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Predio\RepositorioDoPredio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\AnexosDoPedido;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ConsultarAgendaCompleta;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ConsultarAgendaPublica;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ConsultarSalasOcupadas;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DispensarLembrete;
@@ -263,6 +264,12 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
     }
 
     /** Dia e hora em que a semana seguinte entra na agenda, lidos a cada uso (tela 22, RN-20). */
+    /** RN-94 (achado 89): a agenda completa, semana ou mês, com filtros. */
+    public function consultarAgendaCompleta(): ConsultarAgendaCompleta
+    {
+        return new ConsultarAgendaCompleta($this->repositorioDeVisitas, $this->relogio);
+    }
+
     public function consultarAgendaPublica(): ConsultarAgendaPublica
     {
         $opcoes = ComponentHelper::getParams('com_centro');
