@@ -84,6 +84,7 @@ final class Configurar extends AbstractCommand
         $this->configurarConecta();
         $this->configurarBlocos();
         $this->configurarPermissoes();
+        $this->integrarAchados();
         $this->definirAgendaComoInicial();
         $this->criarTarefaDasRealizadas();
         $this->definirTemaPadrao();

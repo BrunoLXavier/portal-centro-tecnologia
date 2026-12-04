@@ -9,5 +9,6 @@
     <blockChildUninstall>true</blockChildUninstall>
     <files>
         <file type="component" id="com_achados">com_achados.zip</file>
+        <file type="plugin" id="achados" group="system">plg_system_achados.zip</file>
     </files>
 </extension>

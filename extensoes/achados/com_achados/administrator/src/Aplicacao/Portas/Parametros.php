@@ -24,4 +24,7 @@ interface Parametros
 
     /** Em bytes. */
     public function tamanhoMaximoDaCaptura(): int;
+
+    /** A versão do site que vai nos dados técnicos (RN-ACH-04). */
+    public function versaoDoSite(): string;
 }

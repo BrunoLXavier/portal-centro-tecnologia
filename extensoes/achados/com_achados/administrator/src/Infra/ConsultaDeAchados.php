@@ -107,6 +107,76 @@ final class ConsultaDeAchados
         return array_map('intval', $this->banco->setQuery($consulta)->loadColumn());
     }
 
+    /**
+     * Tela 14: os chamados da pessoa, do mais recente, com a contagem das marcações por tipo.
+     *
+     * @param list<string> $estados vazio: todos
+     * @return list<object>
+     */
+    public function doAutor(int $autor, array $estados): array
+    {
+        $consulta = $this->banco->getQuery(true)
+            ->select(['a.id', 'a.endereco', 'a.titulo_tela', 'a.estado', 'a.criado_em'])
+            ->from($this->banco->quoteName('#__achados', 'a'))
+            ->where('a.autor_id = :autor')
+            ->bind(':autor', $autor, ParameterType::INTEGER)
+            ->order('a.criado_em DESC');
+        if ($estados !== []) {
+            $consulta->whereIn('a.estado', $estados, ParameterType::STRING);
+        }
+        $linhas = array_values($this->banco->setQuery($consulta)->loadObjectList());
+        $contagem = $this->marcacoesPorTipo(array_map(static fn (object $linha): int => (int) $linha->id, $linhas));
+        foreach ($linhas as $linha) {
+            $linha->marcacoes = $contagem[(int) $linha->id] ?? [];
+        }
+
+        return $linhas;
+    }
+
+    /** @return array<int, int> respostas novas por chamado da pessoa (RN-ACH-10) */
+    public function novasPorAchado(int $usuario): array
+    {
+        $consulta = $this->banco->getQuery(true)
+            ->select(['t.achado_id', 'COUNT(*) AS novas'])
+            ->from('(' . $this->atividade() . ') AS t')
+            ->join('INNER', $this->banco->quoteName('#__achados', 'a'), 'a.id = t.achado_id')
+            ->join(
+                'LEFT',
+                $this->banco->quoteName('#__achados_leituras', 'l'),
+                'l.achado_id = a.id AND l.usuario_id = :leitor'
+            )
+            ->where('a.autor_id = :autor')
+            ->where('t.autor_id <> :outro')
+            ->where('(l.lido_em IS NULL OR t.quando > l.lido_em)')
+            ->bind([':leitor', ':autor', ':outro'], $usuario, ParameterType::INTEGER)
+            ->group('t.achado_id');
+
+        return array_map('intval', $this->banco->setQuery($consulta)->loadAssocList('achado_id', 'novas'));
+    }
+
+    /**
+     * @param list<int> $ids
+     * @return array<int, array<string, int>>
+     */
+    public function marcacoesPorTipo(array $ids): array
+    {
+        if ($ids === []) {
+            return [];
+        }
+        $consulta = $this->banco->getQuery(true)
+            ->select(['achado_id', 'tipo', 'COUNT(*) AS quantas'])
+            ->from($this->banco->quoteName('#__achados_marcacoes'))
+            ->whereIn('achado_id', $ids)
+            ->where("tipo <> 'tarja'")
+            ->group(['achado_id', 'tipo']);
+        $contagem = [];
+        foreach ($this->banco->setQuery($consulta)->loadObjectList() as $linha) {
+            $contagem[(int) $linha->achado_id][(string) $linha->tipo] = (int) $linha->quantas;
+        }
+
+        return $contagem;
+    }
+
     /** Toda atividade de um chamado: mudanças de estado (inclusive o registro) e comentários. */
     private function atividade(): string
     {

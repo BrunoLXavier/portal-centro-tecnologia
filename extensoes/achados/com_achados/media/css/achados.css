@@ -1,0 +1,24 @@
+/* Janela de relatar achado (telas 12 e 13). Cores e fontes vêm do tema hospedeiro; só o necessário fica aqui. */
+.achados-botao{font:inherit;font-size:14px;color:inherit;background:none;border:0;text-decoration:underline;padding:0}
+.achados-botao--flutuante{position:fixed;right:12px;bottom:12px;z-index:1040;background:#fff;color:#0d1a2b;
+  border:1px solid #9aa7b8;padding:8px 12px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.achados-dialogo{width:min(100vw - 16px,760px);max-height:calc(100vh - 16px);padding:14px;border:1px solid #9aa7b8}
+.achados-dialogo::backdrop{background:rgba(5,11,24,.6)}
+.achados-cabecalho{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline}
+.achados-cabecalho h2{font-size:1.2rem;margin:0}
+.achados-passo{flex-basis:100%;margin:4px 0 8px;font-size:14px}
+.achados-palco{position:relative;border:1px solid #9aa7b8;line-height:0}
+.achados-palco canvas{width:100%!important;height:auto!important;display:block}
+.achados-camada{position:absolute;inset:0;cursor:crosshair;touch-action:none}
+.achados-ferramentas{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.achados-tipo{border:2px solid currentColor;background:#fff}
+.achados-tipo[aria-pressed="true"]{color:#fff}
+.achados-tipo--erro{color:#b3261e}.achados-tipo--erro[aria-pressed="true"]{background:#b3261e}
+.achados-tipo--atencao{color:#b45309}.achados-tipo--atencao[aria-pressed="true"]{background:#b45309}
+.achados-tipo--sugestao{color:#2b3fa6}.achados-tipo--sugestao[aria-pressed="true"]{background:#2b3fa6}
+.achados-tipo--tarja{color:#000}.achados-tipo--tarja[aria-pressed="true"]{background:#000}
+.achados-tecnicos{margin:10px 0;font-size:13px}
+.achados-tecnicos dt{font-weight:500}.achados-tecnicos dd{margin:0 0 4px;word-break:break-word}
+.achados-erro{color:#b3261e;font-size:14px;min-height:1.2em}
+.achados-acoes{display:flex;gap:8px;justify-content:flex-end}
+@media (max-width:600px){.achados-dialogo{padding:10px}.achados-acoes .btn{flex:1}}

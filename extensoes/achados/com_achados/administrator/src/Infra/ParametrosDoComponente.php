@@ -6,6 +6,7 @@ namespace Blx\Component\Achados\Administrator\Infra;
 
 use Blx\Component\Achados\Administrator\Aplicacao\Portas\Parametros;
 use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Version;
 use Joomla\Registry\Registry;
 
 \defined('_JEXEC') or die;
@@ -48,6 +49,14 @@ final class ParametrosDoComponente implements Parametros
     public function tamanhoMaximoDaCaptura(): int
     {
         return (int) round(max(0.5, (float) $this->opcoes()->get('tamanho_maximo_mb', 3)) * self::MEGABYTE);
+    }
+
+    /** Em branco, a versão do Joomla; o site hospedeiro pode gravar a sua nas opções. */
+    public function versaoDoSite(): string
+    {
+        $versao = trim((string) $this->opcoes()->get('versao_site', ''));
+
+        return $versao !== '' ? $versao : (new Version())->getShortVersion();
     }
 
     /** Fora da raiz pública do site (RN-ACH-12). */
