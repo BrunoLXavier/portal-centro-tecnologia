@@ -43,3 +43,11 @@
 .filtros{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
 .filtro{font-size:14px;padding:4px 10px;border:1px solid #b9c5d4;background:#fff;color:var(--texto);text-decoration:none}
 .filtro--atual{background:var(--azul);border-color:var(--azul);color:#fff}
+
+/* Blocos da unidade (tarefa 11): números em grade de duas colunas, botões de Participe lado a lado. */
+.numeros{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.leitura .card.numero{margin:0}
+.numero__valor{font-family:"Barlow Condensed",sans-serif;font-weight:500;font-size:34px;line-height:1}
+.participe__botoes{display:flex;gap:8px}
+.participe__botoes .btn{flex:1}
+.rodape p{margin:0}

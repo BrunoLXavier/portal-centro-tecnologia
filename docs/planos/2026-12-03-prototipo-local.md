@@ -326,7 +326,7 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 
 ### Tarefa 11: Blocos da unidade e Participe
 
-**Arquivos:** sobreposições `tpl_centro/html/mod_articles/{numeros,predio,cases}.php`; acréscimos ao `centro:configurar` (campos de subformulário, módulos das posições `numeros`, `predio`, `projetos`, módulo personalizado `participe` e `rodape`) e ao `centro:exemplo`.
+**Arquivos:** sobreposições `tpl_centro/html/mod_articles/{numeros,predio,cases}.php` e `html/mod_custom/participe.php`; acréscimos ao `centro:configurar` (campos de subformulário, campo "Nível de maturidade alcançado" dos cases, artigos fixos com os valores iniciais, módulos das posições `numeros`, `predio`, `projetos`, módulos personalizados `participe` e `rodape`) e ao `centro:exemplo` (quatro cases, um deles não liberado).
 
 **Produz:**
 - Artigo fixo "A unidade em números" (categoria Números) com subformulário `numeros` (valor, rótulo, fonte, data da fonte), com os valores de 6.4: 682 colaboradores; 106 bolsistas de pesquisa; mais de 12 mil m² de laboratórios; mais de 100 projetos na carteira; fonte "painéis internos de abril e maio de 2026" (RN-40, tela 26).
@@ -335,10 +335,10 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 - Participe: botões "Pedir visita" (laranja) e "Enviar pauta" (azul) e o e-mail do setor (RF-40); "Enviar pauta" sem login leva a Entrar, com retorno ao formulário.
 - Rodapé com o endereço.
 
-- [ ] **Passo 1:** campos, módulos e sobreposições.
-- [ ] **Passo 2:** `composer verificar`, `atualizar.ps1`.
+- [x] **Passo 1:** campos, módulos e sobreposições.
+- [x] **Passo 2:** `composer verificar`, `atualizar.ps1`.
 - [ ] **Passo 3: verificação do Bruno** (critério 12). Editar um número no painel e vê-lo na página; desmarcar a liberação de um case publicado: recusado; um case não liberado não aparece. Clicar "Enviar pauta" sem login: Entrar e depois o formulário.
-- [ ] **Passo 4:** commit e PR.
+- [x] **Passo 4:** commit e PR.
 
 **Testes (depois do ok):** cobertos pela `RegraDoCase` (tarefa 9) e pelos testes de ponta a ponta (tarefa 13): `RN-40: número editado aparece na página inicial`.
 

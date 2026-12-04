@@ -1,0 +1,34 @@
+<?php
+
+/**
+ * Bloco Participe (6.7, RF-40): o texto do módulo, editável pela administração, os botões "Pedir visita" (laranja,
+ * sem login) e "Enviar pauta" (azul; sem login, o Joomla leva a Entrar e volta ao formulário) e o e-mail do setor.
+ * Os botões marcam o fim da ourela (7.4).
+ */
+
+declare(strict_types=1);
+
+use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Router\Route;
+
+\defined('_JEXEC') or die;
+
+/** @var \stdClass $module */
+
+$email = htmlspecialchars((string) ComponentHelper::getParams('com_centro')->get('email_setor', ''));
+$ligacao = '<a href="mailto:' . $email . '">' . $email . '</a>';
+$pedido = Route::_('index.php?option=com_centro&view=pedido');
+$pauta = Route::_('index.php?option=com_content&view=form&layout=edit');
+?>
+<section class="bloco-participe">
+    <h2><?php echo Text::_('TPL_CENTRO_PARTICIPE_TITULO'); ?></h2>
+    <div class="card card-body mb-2"><?php echo $module->content; ?></div>
+    <div class="participe__botoes" data-ourela-fim>
+        <a class="btn btn-laranja" href="<?php echo $pedido; ?>"><?php echo Text::_('TPL_CENTRO_PEDIR_VISITA'); ?></a>
+        <a class="btn btn-primary" href="<?php echo $pauta; ?>"><?php echo Text::_('TPL_CENTRO_PAUTA_ENVIAR'); ?></a>
+    </div>
+    <?php if ($email !== '') : ?>
+        <p class="small mt-2"><?php echo Text::sprintf('TPL_CENTRO_PARTICIPE_EMAIL', $ligacao); ?></p>
+    <?php endif; ?>
+</section>

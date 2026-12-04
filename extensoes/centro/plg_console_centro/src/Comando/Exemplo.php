@@ -84,8 +84,8 @@ final class Exemplo extends AbstractCommand
         $noticias = $this->criarNoticiasDeExemplo();
         (new SymfonyStyle($input, $output))->success(
             "Conteúdo fictício apagado: {$artigos} artigo(s), {$usuarios} usuário(s) e {$apagadas} visita(s). "
-            . "Listas fictícias garantidas, {$visitas} visitas criadas na semana corrente "
-            . "e {$noticias} notícias publicadas."
+            . "Listas fictícias garantidas, {$visitas} visitas criadas na semana corrente, "
+            . "{$noticias} notícias publicadas, duas edições da Conecta News e quatro cases."
         );
 
         return 0;
