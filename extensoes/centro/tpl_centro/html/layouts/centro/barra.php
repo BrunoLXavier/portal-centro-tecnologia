@@ -44,6 +44,7 @@ $area = array_filter([
 // Os itens do menu principal pelo alias, na ordem do mockup 2026-12-04-achados-70-a-73.
 $itensDoMenu = ['inicio' => 'TPL_CENTRO_MENU_AGENDA', 'noticias' => 'TPL_CENTRO_MENU_NOTICIAS',
     'conecta-news' => 'TPL_CENTRO_MENU_CONECTA', 'pedir-visita' => 'TPL_CENTRO_MENU_PEDIR_VISITA',
+    'pedir-evento' => 'TPL_CENTRO_MENU_PEDIR_EVENTO',
     'enviar-noticia' => 'TPL_CENTRO_MENU_ENVIAR_NOTICIA'];
 $menuDoSite = Factory::getApplication()->getMenu();
 $ativo = (int) $menuDoSite->getActive()?->id;

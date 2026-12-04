@@ -24,6 +24,7 @@ final class Exemplo extends AbstractCommand
 {
     use ComAchadosDeExemplo;
     use ComCoordenadoresDeExemplo;
+    use ComFormulariosDeExemplo;
     use ComModelosDoJoomla;
     use ComListasDeOpcoes;
     use ComNoticiasDeExemplo;
@@ -86,14 +87,15 @@ final class Exemplo extends AbstractCommand
         $usuarios = $this->apagarUsuariosDeExemplo();
         // Opção usada não se exclui (RN-02): as fictícias são garantidas, nunca apagadas.
         $this->garantirOpcoes(self::OPCOES_FICTICIAS);
+        $this->apagarFormulariosDeExemplo();
         $apagadas = $this->apagarVisitasDeExemplo();
-        $visitas = $this->criarVisitasDeExemplo();
+        $visitas = $this->criarVisitasDeExemplo() + $this->criarFormulariosDeExemplo();
         $noticias = $this->criarNoticiasDeExemplo();
         $achados = $this->criarAchadosDeExemplo();
         $coordenadores = $this->criarCoordenadoresDeExemplo();
         (new SymfonyStyle($input, $output))->success(
             "Conteúdo fictício apagado: {$artigos} artigo(s), {$usuarios} usuário(s) e {$apagadas} visita(s). "
-            . "Listas fictícias garantidas, {$visitas} visitas criadas na semana corrente, "
+            . "Listas fictícias garantidas, {$visitas} pedidos criados na semana corrente, uma atividade externa, "
             . "{$noticias} notícias publicadas, duas edições da Conecta News, {$achados} achados "
             . "e {$coordenadores} coordenadores."
         );
