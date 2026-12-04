@@ -42,7 +42,7 @@ final readonly class GradeDeHorarios
         $opcoes = [];
         $inicio = intdiv($this->abertura + $this->passo - 1, $this->passo) * $this->passo;
         for ($minuto = $inicio; $minuto <= $this->fechamento; $minuto += $this->passo) {
-            $opcoes[] = sprintf('%02d:%02d', intdiv($minuto, 60), $minuto % 60);
+            $opcoes[] = self::horario($minuto);
         }
 
         return $opcoes;
@@ -53,12 +53,36 @@ final readonly class GradeDeHorarios
         return in_array((int) $data->format('N'), $this->dias, true);
     }
 
-    public function aceita(Intervalo $intervalo): bool
+    /**
+     * RN-13 vale para as duas pontas, não para o intervalo inteiro: um pedido pode atravessar noites e dias sem
+     * visitas.
+     *
+     * @return ?string a mensagem da primeira ponta que viola a regra; nulo quando as duas passam
+     */
+    public function confere(Intervalo $intervalo): ?string
     {
-        return $intervalo->inicio->format('Y-m-d') === $intervalo->fim->format('Y-m-d')
-            && $this->aceitaODia($intervalo->inicio)
-            && $this->aceitaOHorario($intervalo->inicio)
-            && $this->aceitaOHorario($intervalo->fim);
+        foreach (['O início' => $intervalo->inicio, 'O fim' => $intervalo->fim] as $ponta => $instante) {
+            if (!$this->aceitaODia($instante)) {
+                return "{$ponta} cai num dia da semana sem visitas.";
+            }
+            if (!$this->aceitaOHorario($instante)) {
+                return sprintf(
+                    '%s precisa ficar entre %s e %s, de %d em %d minutos.',
+                    $ponta,
+                    self::horario($this->abertura),
+                    self::horario($this->fechamento),
+                    $this->passo,
+                    $this->passo
+                );
+            }
+        }
+
+        return null;
+    }
+
+    private static function horario(int $minutos): string
+    {
+        return sprintf('%02d:%02d', intdiv($minutos, 60), $minutos % 60);
     }
 
     private function aceitaOHorario(DateTimeImmutable $instante): bool

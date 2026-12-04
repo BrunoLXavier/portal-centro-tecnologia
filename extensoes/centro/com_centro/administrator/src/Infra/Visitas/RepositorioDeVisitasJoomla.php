@@ -40,8 +40,11 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
 
     public function doDia(DateTimeImmutable $data): array
     {
-        $dia = $data->format('Y-m-d');
-        $consulta = $this->selecionar()->where('data = :data')->bind(':data', $dia);
+        [$de, $ate] = [$data->format('Y-m-d 00:00:00'), $data->modify('+1 day')->format('Y-m-d 00:00:00')];
+        $consulta = $this->selecionar()
+            ->where('inicio_em < :ate AND fim_em > :de')
+            ->bind(':ate', $ate)
+            ->bind(':de', $de);
 
         return array_map(self::paraVisita(...), $this->banco->setQuery($consulta)->loadObjectList());
     }
@@ -83,7 +86,7 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
             return [];
         }
         $consulta = $this->banco->getQuery(true)
-            ->select(['v.id', 'v.data', 'v.inicio', 'v.fim', 's.nome AS sala', 's.complemento AS andar'])
+            ->select(['v.id', 'v.inicio_em', 'v.fim_em', 's.nome AS sala', 's.complemento AS andar'])
             ->select(['t.nome AS tipo', 'COALESCE(o.nome, v.objetivo_texto) AS objetivo'])
             ->select('COALESCE(u.nome, v.unidade_nome) AS unidade')
             ->select(OrganizacoesDaVisita::nomesEmSql($this->banco, 'v') . ' AS organizacoes')
@@ -93,7 +96,7 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
             ->join('LEFT', $this->banco->quoteName(self::OPCOES, 'o'), 'o.id = v.objetivo_id')
             ->join('LEFT', $this->banco->quoteName(RepositorioDoPredioJoomla::UNIDADES, 'u'), 'u.id = v.unidade_id')
             ->whereIn('v.id', array_map('intval', $ids))
-            ->order(['v.data', 'v.inicio']);
+            ->order(['v.inicio_em', 'v.id']);
 
         $publicas = [];
         foreach ($this->banco->setQuery($consulta)->loadObjectList() as $linha) {
@@ -106,10 +109,7 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
     private static function paraPublica(object $linha): VisitaPublica
     {
         return new VisitaPublica(
-            new Intervalo(
-                new DateTimeImmutable("{$linha->data} {$linha->inicio}"),
-                new DateTimeImmutable("{$linha->data} {$linha->fim}")
-            ),
+            self::intervalo($linha),
             OrganizacoesDaVisita::juntar($linha->organizacoes),
             $linha->sala === null ? null : implode(', ', array_filter([$linha->sala, $linha->andar])),
             false,
@@ -122,28 +122,26 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
 
     public function publicasEntre(DateTimeImmutable $primeiroDia, DateTimeImmutable $ultimoDia): array
     {
-        $de = $primeiroDia->format('Y-m-d');
-        $ate = $ultimoDia->format('Y-m-d');
+        $de = $primeiroDia->format('Y-m-d 00:00:00');
+        $ate = $ultimoDia->modify('+1 day')->format('Y-m-d 00:00:00');
         $estados = [EstadoVisita::Aprovada->value, EstadoVisita::Realizada->value];
         $consulta = $this->selecionar()
             ->whereIn('estado', $estados, ParameterType::STRING)
-            ->where('data BETWEEN :de AND :ate')
+            ->where('inicio_em < :ate AND fim_em > :de')
             ->bind(':de', $de)
             ->bind(':ate', $ate)
-            ->order(['data', 'inicio', 'id']);
+            ->order(['inicio_em', 'id']);
 
         return array_map(self::paraVisita(...), $this->banco->setQuery($consulta)->loadObjectList());
     }
 
     public function proximaAprovadaDepois(DateTimeImmutable $instante): ?Visita
     {
-        [$dia, $hora] = [$instante->format('Y-m-d'), $instante->format('H:i:s')];
+        $agora = $instante->format('Y-m-d H:i:s');
         $consulta = $this->aprovadas()
-            ->where('(data > :dia OR (data = :hoje AND inicio > :hora))')
-            ->bind(':dia', $dia)
-            ->bind(':hoje', $dia)
-            ->bind(':hora', $hora)
-            ->order(['data', 'inicio', 'id'])
+            ->where('inicio_em > :agora')
+            ->bind(':agora', $agora)
+            ->order(['inicio_em', 'id'])
             ->setLimit(1);
         $linha = $this->banco->setQuery($consulta)->loadObject();
 
@@ -152,12 +150,8 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
 
     public function aprovadasTerminadasAte(DateTimeImmutable $instante): array
     {
-        [$dia, $hora] = [$instante->format('Y-m-d'), $instante->format('H:i:s')];
-        $consulta = $this->aprovadas()
-            ->where('(data < :dia OR (data = :hoje AND fim <= :hora))')
-            ->bind(':dia', $dia)
-            ->bind(':hoje', $dia)
-            ->bind(':hora', $hora);
+        $agora = $instante->format('Y-m-d H:i:s');
+        $consulta = $this->aprovadas()->where('fim_em <= :agora')->bind(':agora', $agora);
 
         return array_map(self::paraVisita(...), $this->banco->setQuery($consulta)->loadObjectList());
     }
@@ -193,26 +187,30 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
         $this->banco->updateObject(self::TABELA, $linha, 'id', true);
     }
 
-    /** Converte uma linha da tabela, que guarda data e horários locais. */
+    /** Converte uma linha da tabela, que guarda início e fim no relógio de parede. */
     public static function paraVisita(object $linha): Visita
     {
         return new Visita(
             (int) $linha->id,
-            new Intervalo(
-                new DateTimeImmutable("{$linha->data} {$linha->inicio}"),
-                new DateTimeImmutable("{$linha->data} {$linha->fim}")
-            ),
+            self::intervalo($linha),
             $linha->sala_id === null ? null : (int) $linha->sala_id,
             EstadoVisita::from((string) $linha->estado),
+        );
+    }
+
+    private static function intervalo(object $linha): Intervalo
+    {
+        return new Intervalo(
+            new DateTimeImmutable((string) $linha->inicio_em),
+            new DateTimeImmutable((string) $linha->fim_em)
         );
     }
 
     private function paraLinha(DadosDaVisita $dados): object
     {
         return (object) [
-            'data' => $dados->data,
-            'inicio' => $dados->inicio,
-            'fim' => $dados->fim,
+            'inicio_em' => "{$dados->data} {$dados->inicio}:00",
+            'fim_em' => "{$dados->data} {$dados->fim}:00",
             'estado' => $dados->estado->value,
             'sala_id' => $dados->salaId,
             'objetivo_id' => $dados->objetivoId,
@@ -237,7 +235,7 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
     private function selecionar(): QueryInterface
     {
         return $this->banco->getQuery(true)
-            ->select(['id', 'data', 'inicio', 'fim', 'sala_id', 'estado'])
+            ->select(['id', 'inicio_em', 'fim_em', 'sala_id', 'estado'])
             ->from($this->banco->quoteName(self::TABELA));
     }
 }

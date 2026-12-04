@@ -8,6 +8,7 @@ use DomainException;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
+use Firjan\Component\Centro\Administrator\Infra\Listas\DetalhesDaAlimentacao;
 use Firjan\Component\Centro\Administrator\Infra\Listas\DetalhesDaSala;
 use InvalidArgumentException;
 use Joomla\CMS\Application\CMSApplication;
@@ -45,13 +46,26 @@ final class OpcaoModel extends AdminModel
 
             return false;
         }
-        if (($data['lista'] ?? '') === Lista::Salas->value) {
-            $this->gravarDetalhesDaSala($id, $data);
-        }
+        $this->gravarDetalhes($id, $data);
         $this->setState($this->getName() . '.id', $id);
         $this->setState($this->getName() . '.new', $novo);
 
         return true;
+    }
+
+    /**
+     * Os campos que só uma lista tem: a ficha da sala (RN-47) e os dados contábeis da alimentação (RN-28).
+     *
+     * @param array<string, mixed> $data
+     */
+    private function gravarDetalhes(int $id, array $data): void
+    {
+        $lista = $data['lista'] ?? '';
+        if ($lista === Lista::Salas->value) {
+            $this->gravarDetalhesDaSala($id, $data);
+        } elseif ($lista === Lista::Alimentacao->value) {
+            (new DetalhesDaAlimentacao($this->getDatabase()))->gravar($id, (bool) ($data['pede_contabeis'] ?? false));
+        }
     }
 
     /**

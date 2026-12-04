@@ -12,6 +12,13 @@
             <option value="MotivosRecusaCancelamento">COM_CENTRO_LISTA_MOTIVOSRECUSACANCELAMENTO</option>
             <option value="MotivosNaoPublicacao">COM_CENTRO_LISTA_MOTIVOSNAOPUBLICACAO</option>
             <option value="SecoesConecta">COM_CENTRO_LISTA_SECOESCONECTA</option>
+            <option value="AreasInteresse">COM_CENTRO_LISTA_AREASINTERESSE</option>
+            <option value="Laboratorios">COM_CENTRO_LISTA_LABORATORIOS</option>
+            <option value="Alimentacao">COM_CENTRO_LISTA_ALIMENTACAO</option>
+            <option value="PublicosEvento">COM_CENTRO_LISTA_PUBLICOSEVENTO</option>
+            <option value="NecessidadesEvento">COM_CENTRO_LISTA_NECESSIDADESEVENTO</option>
+            <option value="FormatosEventoExterno">COM_CENTRO_LISTA_FORMATOSEVENTOEXTERNO</option>
+            <option value="Participacoes">COM_CENTRO_LISTA_PARTICIPACOES</option>
         </field>
         <field name="nome" type="text" label="COM_CENTRO_OPCAO_NOME" required="true" maxlength="150" filter="string"/>
         <field name="complemento" type="text" label="COM_CENTRO_OPCAO_COMPLEMENTO"
@@ -22,6 +29,12 @@
             showon="lista:Salas"/>
         <field name="endereco" type="text" maxlength="255" filter="string" label="COM_CENTRO_OPCAO_ENDERECO"
             description="COM_CENTRO_OPCAO_ENDERECO_DESC" showon="lista:Salas"/>
+        <field name="pede_contabeis" type="radio" label="COM_CENTRO_OPCAO_PEDE_CONTABEIS"
+            description="COM_CENTRO_OPCAO_PEDE_CONTABEIS_DESC" layout="joomla.form.field.radio.switcher" default="0"
+            filter="integer" showon="lista:Alimentacao">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
         <field name="ativa" type="radio" label="COM_CENTRO_OPCAO_SITUACAO" layout="joomla.form.field.radio.switcher"
             default="1" filter="integer">
             <option value="0">COM_CENTRO_INATIVA</option>

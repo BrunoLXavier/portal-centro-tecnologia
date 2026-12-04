@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS `#__centro_opcoes` (
   `area_m2` INT UNSIGNED NULL DEFAULT NULL,
   `lugares` INT UNSIGNED NULL DEFAULT NULL,
   `endereco` VARCHAR(255) NULL DEFAULT NULL,
+  `pede_contabeis` TINYINT NOT NULL DEFAULT 0,
   `ordem` INT NOT NULL DEFAULT 0,
   `ativa` TINYINT NOT NULL DEFAULT 1,
   PRIMARY KEY (`id`),
@@ -25,12 +26,13 @@ CREATE TABLE IF NOT EXISTS `#__centro_sugestoes` (
   KEY `idx_situacao` (`situacao`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
 
--- Agenda de visitas (6.1). Data e horários no horário local do prédio; criada_em e aberta_em em UTC.
+-- Agenda de visitas e eventos (6.1, RN-25). Início e fim no relógio de parede do prédio, e podem cair em dias
+-- diferentes (RN-13); criada_em, aberta_em, ciente_em e lembrete_dispensado_em em UTC.
 CREATE TABLE IF NOT EXISTS `#__centro_visitas` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  `data` DATE NOT NULL,
-  `inicio` TIME NOT NULL,
-  `fim` TIME NOT NULL,
+  `natureza` VARCHAR(10) NOT NULL DEFAULT 'visita',
+  `inicio_em` DATETIME NOT NULL,
+  `fim_em` DATETIME NOT NULL,
   `estado` VARCHAR(20) NOT NULL DEFAULT 'solicitada',
   `sala_id` INT UNSIGNED NULL DEFAULT NULL,
   `objetivo_id` INT UNSIGNED NULL DEFAULT NULL,
@@ -42,14 +44,50 @@ CREATE TABLE IF NOT EXISTS `#__centro_visitas` (
   `demandante` VARCHAR(150) NOT NULL DEFAULT '',
   `cargo_id` INT UNSIGNED NULL DEFAULT NULL,
   `email` VARCHAR(150) NOT NULL DEFAULT '',
+  `telefone` VARCHAR(30) NULL DEFAULT NULL,
   `observacoes` TEXT NULL DEFAULT NULL,
   `origem` VARCHAR(20) NOT NULL,
+  `procedencia` VARCHAR(20) NULL DEFAULT NULL,
+  `area_interesse_id` INT UNSIGNED NULL DEFAULT NULL,
+  `projeto` VARCHAR(255) NULL DEFAULT NULL,
+  `iniciativa` VARCHAR(10) NULL DEFAULT NULL,
+  `pessoas` SMALLINT UNSIGNED NULL DEFAULT NULL,
+  `placas` TEXT NULL DEFAULT NULL,
+  `alimentacao_id` INT UNSIGNED NULL DEFAULT NULL,
+  `dados_contabeis` TEXT NULL DEFAULT NULL,
+  `evento_nome` VARCHAR(255) NULL DEFAULT NULL,
+  `evento_descricao` TEXT NULL DEFAULT NULL,
+  `evento_cronograma` TEXT NULL DEFAULT NULL,
   `registrado_por` INT UNSIGNED NULL DEFAULT NULL,
   `criada_em` DATETIME NOT NULL,
   `aberta_em` DATETIME NULL DEFAULT NULL,
+  `ciente_em` DATETIME NULL DEFAULT NULL,
+  `lembrete_dispensado_em` DATETIME NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
-  KEY `idx_data_sala` (`data`, `sala_id`),
+  KEY `idx_inicio_sala` (`inicio_em`, `sala_id`),
   KEY `idx_estado` (`estado`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
+
+-- Escolhas múltiplas do pedido (RN-26, RN-27): laboratórios, públicos e necessidades do evento.
+CREATE TABLE IF NOT EXISTS `#__centro_visitas_escolhas` (
+  `visita_id` INT UNSIGNED NOT NULL,
+  `lista` VARCHAR(40) NOT NULL,
+  `opcao_id` INT UNSIGNED NOT NULL,
+  PRIMARY KEY (`visita_id`, `lista`, `opcao_id`),
+  KEY `idx_opcao` (`opcao_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
+
+-- Documentos do evento (RN-49), guardados fora da pasta pública; "arquivo" é o caminho relativo no disco.
+CREATE TABLE IF NOT EXISTS `#__centro_visitas_documentos` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `visita_id` INT UNSIGNED NOT NULL,
+  `nome_original` VARCHAR(255) NOT NULL,
+  `arquivo` VARCHAR(255) NOT NULL,
+  `tipo` VARCHAR(100) NOT NULL,
+  `bytes` INT UNSIGNED NOT NULL,
+  `criado_em` DATETIME NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_visita` (`visita_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
 
 -- Limite de envios do pedido de visita sem login (RN-23). Só a chave embaralhada e o instante, em UTC.

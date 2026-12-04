@@ -26,7 +26,8 @@ final class MeusenviosModel extends BaseDatabaseModel
         $banco = $this->getDatabase();
         $origem = OrigemVisita::Site->value;
         $consulta = $banco->getQuery(true)
-            ->select(['v.id', 'v.data', 'v.inicio', 'v.fim', 'v.estado', 's.nome AS sala', 's.complemento AS andar'])
+            ->select("v.id, DATE(v.inicio_em) AS data, TIME_FORMAT(v.inicio_em, '%H:%i') AS inicio")
+            ->select(["TIME_FORMAT(v.fim_em, '%H:%i') AS fim", 'v.estado', 's.nome AS sala', 's.complemento AS andar'])
             ->select([OrganizacoesDaVisita::nomesEmSql($banco, 'v') . ' AS organizacao', 'm.nome AS motivo'])
             ->from($banco->quoteName(RepositorioDeVisitasJoomla::TABELA, 'v'))
             ->join('LEFT', $banco->quoteName('#__centro_opcoes', 's'), 's.id = v.sala_id')
@@ -36,7 +37,7 @@ final class MeusenviosModel extends BaseDatabaseModel
             ->where('v.origem = :origem')
             ->bind(':conta', $contaId, ParameterType::INTEGER)
             ->bind(':origem', $origem)
-            ->order(['v.data DESC', 'v.inicio DESC', 'v.id DESC']);
+            ->order(['v.inicio_em DESC', 'v.id DESC']);
         if ($busca !== '') {
             $termo = '%' . $banco->escape($busca, true) . '%';
             $nomes = OrganizacoesDaVisita::nomesEmSql($banco, 'v');

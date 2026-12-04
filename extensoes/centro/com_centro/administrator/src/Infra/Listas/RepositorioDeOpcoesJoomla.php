@@ -28,7 +28,7 @@ final class RepositorioDeOpcoesJoomla implements RepositorioDeOpcoes
 
     /** Colunas da visita que guardam IDs de opção; os IDs são únicos entre as listas. */
     private const COLUNAS_DE_OPCAO_DA_VISITA = [
-        'sala_id', 'objetivo_id', 'tipo_solicitacao_id', 'motivo_id', 'cargo_id',
+        'sala_id', 'objetivo_id', 'tipo_solicitacao_id', 'motivo_id', 'cargo_id', 'area_interesse_id', 'alimentacao_id',
     ];
 
     public function __construct(private readonly DatabaseInterface $banco)
@@ -71,6 +71,12 @@ final class RepositorioDeOpcoesJoomla implements RepositorioDeOpcoes
             ->where(":opcao IN ({$colunas})")
             ->bind(':opcao', $opcaoId, ParameterType::INTEGER);
 
+        $escolhas = $this->banco->getQuery(true)
+            ->select('COUNT(*)')
+            ->from($this->banco->quoteName('#__centro_visitas_escolhas'))
+            ->where('opcao_id = :escolha')
+            ->bind(':escolha', $opcaoId, ParameterType::INTEGER);
+
         $organizacoes = $this->banco->getQuery(true)
             ->select('COUNT(*)')
             ->from($this->banco->quoteName(OrganizacoesDaVisita::TABELA))
@@ -79,7 +85,8 @@ final class RepositorioDeOpcoesJoomla implements RepositorioDeOpcoes
 
         return (int) $this->banco->setQuery($campos)->loadResult()
             + (int) $this->banco->setQuery($visitas)->loadResult()
-            + (int) $this->banco->setQuery($organizacoes)->loadResult();
+            + (int) $this->banco->setQuery($organizacoes)->loadResult()
+            + (int) $this->banco->setQuery($escolhas)->loadResult();
     }
 
     public function salvar(Opcao $opcao): int
