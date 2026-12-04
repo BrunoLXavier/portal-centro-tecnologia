@@ -1,8 +1,9 @@
 <?php
 
 /**
- * Tela 1: notícia, com a foto no topo na largura da coluna, categoria e data, título, texto e mais duas notícias
- * (RF-30), com a ligação para a edição da Conecta News de que faz parte. Na categoria Conecta News, a página da
+ * Tela 1: notícia, com a foto no topo na largura da coluna (ou o carrossel, com "Mais fotos"), categoria e data,
+ * título, texto, o botão opcional (RN-44) e mais duas notícias (RF-30), com a ligação para a edição da Conecta News
+ * de que faz parte. Na categoria Conecta News, a página da
  * edição (default_edicao.php). Fora dessas duas, vale a nativa.
  */
 
@@ -14,10 +15,8 @@ use Firjan\Component\Centro\Site\Helper\Formato;
 use Firjan\Component\Centro\Site\Helper\Noticia;
 use Joomla\CMS\Categories\Categories;
 use Joomla\CMS\Factory;
-use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
-use Joomla\Registry\Registry;
 
 \defined('_JEXEC') or die;
 
@@ -37,10 +36,9 @@ if ($caminho !== 'noticias' && !str_starts_with($caminho, 'noticias/')) {
     return;
 }
 
-$edicao = CentroComponent::instancia()->edicoes()->edicaoDaNoticia((int) $item->id);
-$imagens = new Registry($item->images);
-$foto = (string) $imagens->get('image_fulltext', $imagens->get('image_intro', ''));
-$alt = (string) $imagens->get('image_fulltext_alt', $imagens->get('image_intro_alt', ''));
+$edicoes = CentroComponent::instancia()->edicoes();
+$edicao = $edicoes->edicaoDaNoticia((int) $item->id);
+$extras = $edicoes->extras()->deArtigos([(int) $item->id])[(int) $item->id];
 $outras = Factory::getApplication()->bootComponent('com_content')->getMVCFactory()
     ->createModel('Articles', 'Site', ['ignore_request' => true]);
 $outras->setState('params', Factory::getApplication()->getParams());
@@ -60,15 +58,16 @@ $outras->setState('list.start', 0);
 $outras->setState('list.limit', 2);
 ?>
 <article class="centro-noticia">
-    <?php if ($foto !== '') : ?>
-        <img class="centro-noticia__foto" src="<?php echo $this->escape(HTMLHelper::_('cleanImageURL', $foto)->url); ?>"
-            alt="<?php echo $this->escape($alt); ?>">
-    <?php endif; ?>
+    <?php echo LayoutHelper::render('centro.fotos_da_noticia', [
+        'id' => 'fotos-' . (int) $item->id,
+        'fotos' => Noticia::fotos($item, $extras['fotos']),
+    ]); ?>
     <div class="noticia__meta"><?php echo $this->escape(
         $item->category_title . ', ' . Formato::dataLonga((string) $item->publish_up)
     ); ?></div>
     <h1><?php echo $this->escape($item->title); ?></h1>
     <div class="centro-noticia__texto"><?php echo $item->text; ?></div>
+    <?php echo LayoutHelper::render('centro.botao_da_noticia', $extras); ?>
     <?php if ($edicao !== null && (int) $edicao->state === 1) : ?>
         <div class="card card-body mb-2">
             <div class="noticia__meta"><?php echo Text::_('TPL_CENTRO_EDICAO_FAZ_PARTE'); ?></div>

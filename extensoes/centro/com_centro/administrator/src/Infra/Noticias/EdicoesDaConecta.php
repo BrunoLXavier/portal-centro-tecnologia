@@ -35,6 +35,12 @@ final class EdicoesDaConecta
         return HTMLHelper::_('date', $mes, 'F') . ' de ' . HTMLHelper::_('date', $mes, 'Y');
     }
 
+    /** Seção, fotos a mais e botão de cada notícia (chamado 68). */
+    public function extras(): ExtrasDaNoticia
+    {
+        return new ExtrasDaNoticia($this->banco);
+    }
+
     /** @return list<object> da mais recente para a mais antiga */
     public function todas(): array
     {
@@ -95,7 +101,7 @@ final class EdicoesDaConecta
         $valor = (string) $edicao;
         $consulta = $this->banco->getQuery(true)
             ->select(['c.id', 'c.title', 'c.alias', 'c.catid', 'c.language', 'c.state', 'c.publish_up'])
-            ->select(['k.title AS category_title', 'e.title AS estagio'])
+            ->select(['c.introtext', 'c.fulltext', 'c.images', 'k.title AS category_title', 'e.title AS estagio'])
             ->from($this->banco->quoteName('#__content', 'c'))
             ->join('INNER', $this->banco->quoteName('#__categories', 'k'), 'k.id = c.catid')
             ->join('INNER', $this->banco->quoteName('#__fields_values', 'v'), 'v.item_id = c.id')

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Dominio\Listas;
 
-/** As nove listas de seleção da especificação (6.0); as opções de cada uma ficam no banco. */
+/** As listas de seleção da especificação (6.0) e as seções da Conecta News (chamado 68); as opções ficam no banco. */
 enum Lista: string
 {
     case Salas = 'Salas';
@@ -14,6 +14,7 @@ enum Lista: string
     case Cargos = 'Cargos';
     case MotivosRecusaCancelamento = 'MotivosRecusaCancelamento';
     case MotivosNaoPublicacao = 'MotivosNaoPublicacao';
+    case SecoesConecta = 'SecoesConecta';
 
     /** RN-04: só onde a lista não prevê tudo o formulário oferece "Não está na lista". */
     public function aceitaNaoEstaNaLista(): bool

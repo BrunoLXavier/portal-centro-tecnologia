@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Model;
 
+use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
+use Firjan\Component\Centro\Administrator\Infra\Noticias\ExtrasDaNoticia;
 use Firjan\Component\Centro\Administrator\Infra\Noticias\RepositorioDeNoticiasEnviadasJoomla as Enviadas;
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
@@ -17,7 +19,8 @@ use RuntimeException;
 
 /**
  * Tela 31: uma notícia enviada. "Transformar em notícia" cria o artigo no estágio inicial do fluxo (Em revisão),
- * com os campos preenchidos; "Descartar" guarda o motivo da lista (RN-30, RN-39).
+ * com os campos preenchidos, inclusive seção, mais fotos e botão (RN-44); "Descartar" guarda o motivo da lista
+ * (RN-30, RN-39).
  */
 final class NoticiaenviadaModel extends BaseDatabaseModel
 {
@@ -27,13 +30,14 @@ final class NoticiaenviadaModel extends BaseDatabaseModel
         $consulta = $banco->getQuery(true)
             ->select('n.*')
             ->select(['k.title AS categoria', 'e.title AS edicao', 'o.nome AS motivo', 'g.nome AS cargo'])
-            ->select('u.nome AS unidade')
+            ->select(['u.nome AS unidade', 's.nome AS secao'])
             ->from($banco->quoteName(Enviadas::TABELA, 'n'))
             ->join('LEFT', $banco->quoteName('#__categories', 'k'), 'k.id = n.categoria_id')
             ->join('LEFT', $banco->quoteName('#__content', 'e'), 'e.id = n.edicao_id')
             ->join('LEFT', $banco->quoteName('#__centro_opcoes', 'o'), 'o.id = n.motivo_id')
             ->join('LEFT', $banco->quoteName('#__centro_opcoes', 'g'), 'g.id = n.cargo_id')
             ->join('LEFT', $banco->quoteName('#__centro_unidades', 'u'), 'u.id = n.unidade_id')
+            ->join('LEFT', $banco->quoteName('#__centro_opcoes', 's'), 's.id = n.secao_id')
             ->where('n.id = :id')
             ->bind(':id', $id, ParameterType::INTEGER);
         $item = $banco->setQuery($consulta)->loadObject();
@@ -66,6 +70,10 @@ final class NoticiaenviadaModel extends BaseDatabaseModel
                 'edicao-conecta' => (string) ($item->edicao_id ?? ''),
                 'autorizacao-imagem' => (string) $item->autorizacao,
                 'categoria-sugerida' => (string) ($item->categoria ?? ''),
+                ExtrasDaNoticia::CAMPO_SECAO => (string) ($item->secao_id ?? ''),
+                ExtrasDaNoticia::CAMPO_FOTOS => $this->maisFotosDoArtigo(self::maisFotos($item)),
+                ExtrasDaNoticia::CAMPO_BOTAO_TEXTO => (string) $item->botao_texto,
+                ExtrasDaNoticia::CAMPO_BOTAO_ENDERECO => (string) $item->botao_endereco,
             ],
         ];
         if ((int) $item->conta_id > 0) {
@@ -125,6 +133,41 @@ final class NoticiaenviadaModel extends BaseDatabaseModel
             'image_fulltext' => $foto,
             'image_fulltext_alt' => $descricao,
         ];
+    }
+
+    /**
+     * "Mais fotos" como a notícia enviada guarda: JSON com foto e descrição de cada uma.
+     *
+     * @return list<array{foto: string, descricao: string}>
+     */
+    public static function maisFotos(object $item): array
+    {
+        $fotos = json_decode((string) ($item->mais_fotos ?? ''), true);
+
+        return array_values(array_filter(
+            array_map(static fn (mixed $foto): array => [
+                'foto' => is_array($foto) ? (string) ($foto['foto'] ?? '') : '',
+                'descricao' => is_array($foto) ? (string) ($foto['descricao'] ?? '') : '',
+            ], is_array($fotos) ? $fotos : []),
+            static fn (array $foto): bool => $foto['foto'] !== ''
+        ));
+    }
+
+    /**
+     * As linhas do subformulário "Mais fotos" do artigo, com os filhos pela chave "field<ID>".
+     *
+     * @param list<array{foto: string, descricao: string}> $fotos
+     * @return array<string, array<string, string>>
+     */
+    private function maisFotosDoArtigo(array $fotos): array
+    {
+        $chaves = CentroComponent::instancia()->edicoes()->extras()->chavesDosFilhos();
+        $linhas = [];
+        foreach ($fotos as $posicao => $foto) {
+            $linhas['row' . $posicao] = [$chaves['foto'] => $foto['foto'], $chaves['descricao'] => $foto['descricao']];
+        }
+
+        return $linhas;
     }
 
     /** @param array<string, mixed> $campos */

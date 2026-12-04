@@ -48,6 +48,21 @@ final class Noticia
         ];
     }
 
+    /**
+     * A foto da notícia e as "Mais fotos", na ordem do carrossel (RN-44, chamado 68).
+     *
+     * @param list<array{foto: string, descricao: string}> $maisFotos
+     * @return list<array{foto: string, descricao: string}>
+     */
+    public static function fotos(object $artigo, array $maisFotos): array
+    {
+        $imagens = new Registry($artigo->images ?? '{}');
+        $foto = (string) $imagens->get('image_fulltext', '') ?: (string) $imagens->get('image_intro', '');
+        $descricao = (string) $imagens->get('image_fulltext_alt', '') ?: (string) $imagens->get('image_intro_alt', '');
+
+        return $foto === '' ? $maisFotos : [['foto' => $foto, 'descricao' => $descricao], ...$maisFotos];
+    }
+
     public static function link(object $artigo): string
     {
         return Route::_(RouteHelper::getArticleRoute((int) $artigo->id, (int) $artigo->catid, $artigo->language));

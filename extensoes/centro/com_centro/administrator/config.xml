@@ -41,6 +41,11 @@
     <fieldset name="pautas" label="Pautas e Conecta News">
         <field name="prazo_pautas_dia" type="number" min="1" max="28" filter="integer" default="5"
             label="Dia do prazo das pautas" description="Dia do mês em que fecha o envio de pautas da edição."/>
+        <field name="secoes_texto_inteiro" type="listacentro" lista="SecoesConecta" multiple="true"
+            layout="joomla.form.field.list-fancy-select" filter="array"
+            addfieldprefix="Firjan\Component\Centro\Administrator\Field"
+            label="Seções com texto inteiro"
+            description="Na página da edição, as notícias destas seções aparecem inteiras, com fotos e botão; nas demais, foto, resumo e &quot;Ler a notícia&quot;. A ordem das seções é a da lista &quot;Seções da Conecta News&quot;."/>
     </fieldset>
     <fieldset name="protecao" label="Proteção do formulário">
         <field name="limite_envios" type="number" min="1" filter="integer" default="10"

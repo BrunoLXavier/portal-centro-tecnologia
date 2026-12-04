@@ -36,6 +36,9 @@ final class HtmlView extends BaseHtmlView
     /** @var list<array{valor: string, texto: string}> edições abertas da Conecta News */
     public array $edicoes = [];
 
+    /** @var list<array{valor: string, texto: string}> seções da Conecta News, na ordem da lista (chamado 68) */
+    public array $secoes = [];
+
     /** @var list<array{valor: string, texto: string}> cargos ativos (RN-37) */
     public array $cargos = [];
 
@@ -82,10 +85,12 @@ final class HtmlView extends BaseHtmlView
             'valor' => (string) $edicao->id,
             'texto' => EdicoesDaConecta::rotulo($edicao),
         ], CentroComponent::instancia()->edicoes()->abertas());
-        $this->cargos = array_map(
-            static fn (Opcao $cargo): array => ['valor' => (string) $cargo->id, 'texto' => $cargo->nome],
-            CentroComponent::instancia()->repositorioDeOpcoes()->ativas(Lista::Cargos)
+        $opcoes = static fn (Lista $lista): array => array_map(
+            static fn (Opcao $opcao): array => ['valor' => (string) $opcao->id, 'texto' => $opcao->nome],
+            CentroComponent::instancia()->repositorioDeOpcoes()->ativas($lista)
         );
+        $this->cargos = $opcoes(Lista::Cargos);
+        $this->secoes = $opcoes(Lista::SecoesConecta);
         $this->unidades = Unidades::paraEscolha();
         // RN-35: o prazo da próxima edição, configurável nas opções do site.
         $proxima = Factory::getDate('first day of next month', Factory::getApplication()->get('offset'));

@@ -37,6 +37,17 @@ trait ConfigurarListas
             ['Reunião de prospecção', 'Conversa com quem pode virar cliente ou parceiro.'],
             ['Workshop', 'Atividade prática com um grupo, conduzida por uma equipe da casa.'],
         ],
+        // As seções do e-mail da Conecta News, na ordem da edição (chamado 68).
+        'SecoesConecta' => [
+            ['Projeto do mês', null],
+            ['Além do Crachá', null],
+            ['Conheça o pesquisador', null],
+            ['Intercâmbio tecnológico', null],
+            ['Movimentou as redes', null],
+            ['Radar de negócios', null],
+            ['Fomento', null],
+            ['Vai ter parabéns!', null],
+        ],
     ];
 
     private function configurarListas(): void

@@ -11,6 +11,7 @@
             <option value="Cargos">COM_CENTRO_LISTA_CARGOS</option>
             <option value="MotivosRecusaCancelamento">COM_CENTRO_LISTA_MOTIVOSRECUSACANCELAMENTO</option>
             <option value="MotivosNaoPublicacao">COM_CENTRO_LISTA_MOTIVOSNAOPUBLICACAO</option>
+            <option value="SecoesConecta">COM_CENTRO_LISTA_SECOESCONECTA</option>
         </field>
         <field name="nome" type="text" label="COM_CENTRO_OPCAO_NOME" required="true" maxlength="150" filter="string"/>
         <field name="complemento" type="text" label="COM_CENTRO_OPCAO_COMPLEMENTO"

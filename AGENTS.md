@@ -213,6 +213,7 @@ Ao fim de cada mudança, registre aqui uma linha com o aprendizado durável (com
 - Listas do site (RN-06): `Site\Helper\Escolha::campo` mostra em linhas até 8 opções e em seleção acima disso.
 - Organizações da visita (RN-05, chamado 58): tabela `#__centro_visitas_organizacoes` (opção ou texto digitado, com ordem); as colunas `organizacao_id` e `organizacao_texto` da visita saíram na 1.11.0. Os nomes saem de `OrganizacoesDaVisita::nomesEmSql` e viram "A, B e C" com `juntar`. Sugestão de organização associada atualiza a linha do texto.
 - Agenda da semana (chamado 66): cada visita é um `details`; o cartão aberto mostra só campos de `VisitaPublica` (organizações em lista com `OrganizacoesDaVisita::separar`, tipo, objetivo e unidade com o texto digitado como reserva).
+- Conecta News no estilo do e-mail (chamado 68): a seção vem da lista `SecoesConecta`; "Seções com texto inteiro" fica nas opções do `com_centro`. Seção, "Mais fotos" (subformulário com `mais-fotos-foto` e `mais-fotos-descricao`) e botão saem de `ExtrasDaNoticia`. Para gravar subformulário pelo `ArticleModel` do painel, mande em `com_fields` as linhas `row0…` com os filhos pela chave `field<ID>`. No painel, o tour guiado de boas-vindas redireciona toda navegação para o início até ser cancelado; nos testes sem janela, limpe o `sessionStorage` depois de entrar.
 
 ## 16. Nunca
 

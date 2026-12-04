@@ -24,16 +24,22 @@ final class RepositorioDeNoticiasEnviadasJoomla implements RepositorioDeNoticias
     {
     }
 
-    public function registrar(NoticiaEnviada $noticia, string $foto, ?int $contaId, DateTimeImmutable $quando): int
+    public function registrar(NoticiaEnviada $noticia, array $fotos, ?int $contaId, DateTimeImmutable $quando): int
     {
+        $foto = $fotos['principal'];
+        $comFoto = $foto !== '' || $fotos['mais'] !== [];
         $linha = (object) [
             'titulo' => $noticia->titulo,
             'texto' => $noticia->texto,
             'categoria_id' => $noticia->categoriaId,
             'edicao_id' => $noticia->edicaoId,
+            'secao_id' => $noticia->secaoId,
             'foto' => $foto,
             'foto_descricao' => $foto === '' ? '' : $noticia->fotoDescricao,
-            'autorizacao' => $foto === '' ? '' : $noticia->autorizacao,
+            'autorizacao' => $comFoto ? $noticia->autorizacao : '',
+            'mais_fotos' => json_encode($fotos['mais'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+            'botao_texto' => $noticia->botaoTexto,
+            'botao_endereco' => $noticia->botaoEndereco,
             'nome' => $noticia->nome,
             'email' => $noticia->email,
             'cargo_id' => $noticia->cargoId,
@@ -76,6 +82,17 @@ final class RepositorioDeNoticiasEnviadasJoomla implements RepositorioDeNoticias
             ->select('id')
             ->from($this->banco->quoteName('#__centro_opcoes'))
             ->where("lista = 'Cargos' AND ativa = 1");
+
+        return array_values(array_map('intval', $this->banco->setQuery($consulta)->loadColumn()));
+    }
+
+    /** @return list<int> */
+    public function secoesAceitas(): array
+    {
+        $consulta = $this->banco->getQuery(true)
+            ->select('id')
+            ->from($this->banco->quoteName('#__centro_opcoes'))
+            ->where("lista = 'SecoesConecta' AND ativa = 1");
 
         return array_values(array_map('intval', $this->banco->setQuery($consulta)->loadColumn()));
     }
