@@ -22,6 +22,7 @@ use RuntimeException;
 trait ConfigurarPermissoes
 {
     private const NIVEL_ESPECIAL = 3;
+    private const GRUPO_PUBLICO = 1;
 
     /** @var array<string, list<string>> */
     private static array $permissoesDaAdministracao = [
@@ -79,6 +80,10 @@ trait ConfigurarPermissoes
             'centro.acesso.estado',
         ], $seguranca);
         $this->abrirMolduraDoPainel([$manutencao, $seguranca]);
+        // RN-95: quem entrou grava cargo e unidade em Minha conta; sem "Editar valor do campo", o Joomla descarta
+        // os campos do perfil em silêncio (seção 15 do AGENTS.md). Vai no Público porque o Gerente, pai da
+        // Administração, não descende de Registrado; visitante não tem perfil para editar.
+        $this->permitir('com_users', ['core.edit.value'], self::GRUPO_PUBLICO);
     }
 
     /**
