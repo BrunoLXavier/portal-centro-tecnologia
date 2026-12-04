@@ -51,12 +51,12 @@ trait ConfigurarTema
         }
     }
 
-    /** Depois de entrar, o contribuidor cai em "Meus envios", onde acompanha pautas e visitas (RF-50). */
+    /** Depois de entrar, o contribuidor cai em "Minhas visitas" (RF-50, achado 82). */
     private function criarItemEntrar(): void
     {
         $itens = $this->modelo('com_menus', 'Item');
         $meusEnvios = $itens->getTable();
-        $meusEnvios->load(['menutype' => self::MENU_DO_SITE, 'alias' => 'meus-envios', 'client_id' => 0]);
+        $meusEnvios->load(['menutype' => self::MENU_DO_SITE, 'alias' => 'minhas-visitas', 'client_id' => 0]);
         $link = 'index.php?option=com_users&view=login';
         $this->garantir($itens, ['menutype' => self::MENU_DO_SITE, 'link' => $link, 'client_id' => 0], [
             'menutype' => self::MENU_DO_SITE,

@@ -75,7 +75,7 @@ trait ConfigurarListas
         $this->garantirCampo('com_content.article', 'motivo-nao-publicacao', 'Motivo de não publicação', [
             'type' => 'listacentro',
             'fieldparams' => ['lista' => 'MotivosNaoPublicacao'],
-            // Só a administração escolhe; o autor vê o motivo em "Meus envios" (RN-32).
+            // Só a administração escolhe; o autor vê o motivo em "Minhas notícias" (RN-32).
             'params' => ['show_on' => 2],
             'assigned_cat_ids' => $this->categoriaEFilhas('noticias'),
         ]);

@@ -29,8 +29,8 @@ $nome = (string) ($displayData['nome'] ?? Text::_('TPL_CENTRO_SITE'));
 $imagem = $logo === '' ? '' : HTMLHelper::_('cleanImageURL', $logo)->url;
 $envios = Route::_('index.php?option=com_centro&view=meusenvios');
 $area = array_filter([
-    'TPL_CENTRO_MINHAS_VISITAS' => $envios . '#visitas',
-    'TPL_CENTRO_MINHAS_PAUTAS' => $envios . '#noticias',
+    'TPL_CENTRO_MINHAS_VISITAS' => $envios,
+    'TPL_CENTRO_MINHAS_PAUTAS' => Route::_('index.php?option=com_centro&view=meusenvios&layout=noticias'),
     'TPL_CENTRO_MEUS_ACHADOS' => ComponentHelper::isEnabled('com_achados')
         ? Route::_('index.php?option=com_achados&view=meusachados') : '',
     'TPL_CENTRO_MINHA_CONTA' => Route::_('index.php?option=com_users&view=profile'),
