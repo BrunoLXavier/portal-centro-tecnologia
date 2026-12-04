@@ -137,22 +137,6 @@ final class EdicoesDaConecta
         return array_values($this->banco->setQuery($consulta)->loadObjectList());
     }
 
-    /** @return array<int, int> notícias publicadas por edição */
-    public function quantasPublicadas(): array
-    {
-        $campo = self::CAMPO_EDICAO;
-        $consulta = $this->banco->getQuery(true)
-            ->select(['v.value AS edicao', 'COUNT(*) AS quantas'])
-            ->from($this->banco->quoteName('#__fields_values', 'v'))
-            ->join('INNER', $this->banco->quoteName('#__fields', 'f'), 'f.id = v.field_id AND ' . self::DO_ARTIGO)
-            ->join('INNER', $this->banco->quoteName('#__content', 'c'), 'c.id = v.item_id')
-            ->where('c.state = ' . self::PUBLICADA)
-            ->bind(':campo', $campo)
-            ->group('v.value');
-
-        return array_map('intval', $this->banco->setQuery($consulta)->loadAssocList('edicao', 'quantas'));
-    }
-
     private function consulta(): QueryInterface
     {
         $campo = self::CAMPO_MES;

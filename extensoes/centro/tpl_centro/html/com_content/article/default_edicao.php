@@ -84,7 +84,7 @@ $banner = Noticia::fotos($item, [])[0] ?? null;
             <a class="btn btn-outline-primary flex-fill" href="<?php echo Noticia::link($anterior); ?>">
                 <?php echo Text::_('TPL_CENTRO_EDICAO_ANTERIOR'); ?></a>
         <?php endif; ?>
-        <a class="btn btn-outline-primary flex-fill" href="<?php echo Noticia::linkDeTodas('edicoes'); ?>">
+        <a class="btn btn-outline-primary flex-fill" href="<?php echo Noticia::linkDaConecta(); ?>">
             <?php echo Text::_('TPL_CENTRO_EDICAO_TODAS'); ?></a>
     </div>
 </article>
