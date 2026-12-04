@@ -74,7 +74,9 @@ $edicoes = $lista->cortar(array_map(
                         <img class="conecta-lista__banner" width="72" height="72" loading="lazy" alt=""
                             src="<?php echo $this->escape(HTMLHelper::_('cleanImageURL', $banner['foto'])->url); ?>">
                     <?php else : ?>
-                        <span class="conecta-lista__banner conecta-lista__banner--vazio" aria-hidden="true"></span>
+                        <?php // Edição sem banner: a imagem padrão do tema (achado 87). ?>
+                        <img class="conecta-lista__banner" width="72" height="72" loading="lazy" alt=""
+                            src="<?php echo Uri::root(true); ?>/media/templates/site/centro/images/conecta-padrao.svg">
                     <?php endif; ?>
                     <div class="flex-fill">
                         <div class="noticia__meta"><?php echo Text::_('TPL_CENTRO_CONECTA_EDICAO'); ?></div>
