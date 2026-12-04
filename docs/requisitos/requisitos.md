@@ -54,8 +54,8 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 
 | ID | Regra | Seção |
 | --- | --- | --- |
-| RN-40 | Números (valor, rótulo, fonte, data da fonte) e "Quem está no prédio" (nome, tipo de unidade, competências) são editáveis pela administração. | 6.4, 6.5 |
-| RN-41 | Um case só aparece se estiver liberado para divulgação interna; o nível aparece como texto ("Siderurgia, TRL 7"). | 6.6, 12 |
+| RN-40 | Números (valor e rótulo) e "Quem está no prédio" (nome, tipo de unidade, competências) são editáveis pela administração. | 6.4, 6.5 |
+| RN-41 | Retirada com a seção "Projetos da casa" (chamado 34). | 6.6 |
 | RF-40 | Participe: "Pedir visita" sem login, com o e-mail do setor; "Enviar pauta" leva à entrada e depois ao formulário. | 6.7 |
 
 ## Contas (6.8)

@@ -21,12 +21,12 @@ trait ComArtigosFixos
     private const TEXTO_RODAPE = '<p>Centro de Tecnologia da Firjan SENAI SESI. Rua Fernando de Souza Barros, 120, '
         . 'Parque Tecnológico da UFRJ, Ilha do Fundão.</p>';
 
-    /** Valor, rótulo, fonte e data da fonte (6.4, tela 26). */
+    /** Valor e rótulo (6.4, tela 26). */
     private const NUMEROS = [
-        ['682', 'colaboradores', 'Painel interno de pessoas', '05/2026'],
-        ['106', 'bolsistas de pesquisa', 'Painel interno de pessoas', '05/2026'],
-        ['+12 mil', 'm² de laboratórios', 'Painel de infraestrutura', '04/2026'],
-        ['+100', 'projetos na carteira', 'Painel de projetos', '04/2026'],
+        ['682', 'colaboradores'],
+        ['106', 'bolsistas de pesquisa'],
+        ['+12 mil', 'm² de laboratórios'],
+        ['+100', 'projetos na carteira'],
     ];
 
     /** Nome, tipo e competências (6.5, tela 27). As competências são provisórias, a revisar com a administração. */
@@ -43,7 +43,7 @@ trait ComArtigosFixos
     private function criarArtigosFixos(): void
     {
         $this->criarArtigoFixo('A unidade em números', 'blocos-da-pagina-inicial/numeros', 'numeros', [
-            ['numero-valor', 'numero-rotulo', 'numero-fonte', 'numero-data'],
+            ['numero-valor', 'numero-rotulo'],
             self::NUMEROS,
         ]);
         $this->criarArtigoFixo('Quem está no prédio', 'blocos-da-pagina-inicial/quem-esta-no-predio', 'unidades', [

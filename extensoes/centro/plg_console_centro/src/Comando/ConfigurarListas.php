@@ -57,27 +57,12 @@ trait ConfigurarListas
         $this->gravar($plugin);
     }
 
-    /** Tela 29 (cargo no perfil), tela 28 (setor e liberação do case) e tela 24 (motivo de não publicação). */
+    /** Tela 29 (cargo no perfil) e tela 24 (motivo de não publicação). */
     private function criarCamposPersonalizados(): void
     {
-        $cases = [$this->categoria('cases')];
         $this->garantirCampo('com_users.user', 'cargo', 'Cargo', [
             'type' => 'listacentro',
             'fieldparams' => ['lista' => 'Cargos'],
-        ]);
-        $this->garantirCampo('com_content.article', 'setor', 'Setor', [
-            'type' => 'listacentro',
-            'fieldparams' => ['lista' => 'SetoresCases'],
-            'assigned_cat_ids' => $cases,
-        ]);
-        $this->garantirCampo('com_content.article', 'liberado-divulgacao', 'Liberado para divulgação interna', [
-            'type' => 'radio',
-            'default_value' => '0',
-            'fieldparams' => ['options' => [
-                'options0' => ['name' => 'Não', 'value' => '0'],
-                'options1' => ['name' => 'Sim', 'value' => '1'],
-            ]],
-            'assigned_cat_ids' => $cases,
         ]);
         $this->garantirCampo('com_content.article', 'motivo-nao-publicacao', 'Motivo de não publicação', [
             'type' => 'listacentro',

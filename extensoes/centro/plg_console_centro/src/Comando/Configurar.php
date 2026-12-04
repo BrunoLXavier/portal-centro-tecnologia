@@ -49,7 +49,6 @@ final class Configurar extends AbstractCommand
             ['Colunas', 'colunas', [['Além do Crachá', 'alem-do-cracha', []]]],
         ]],
         ['Conecta News', 'conecta-news', []],
-        ['Cases', 'cases', []],
         ['Blocos da página inicial', 'blocos-da-pagina-inicial', [
             ['Números', 'numeros', []],
             ['Quem está no prédio', 'quem-esta-no-predio', []],

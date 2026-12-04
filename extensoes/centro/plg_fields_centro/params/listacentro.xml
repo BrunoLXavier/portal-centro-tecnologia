@@ -11,7 +11,6 @@
                 <option value="Cargos">Cargos</option>
                 <option value="MotivosRecusaCancelamento">Motivos de recusa ou cancelamento</option>
                 <option value="MotivosNaoPublicacao">Motivos de não publicação</option>
-                <option value="SetoresCases">Setores dos cases</option>
             </field>
         </fieldset>
     </fields>

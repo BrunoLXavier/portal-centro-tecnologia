@@ -202,6 +202,8 @@ Ao fim de cada mudança, registre aqui uma linha com o aprendizado durável (com
 - Barra e logo (achados 9 e 10): a barra (`html/layouts/centro/barra.php`) recebe o logo das opções do tema (`logo`, `logo_alt` em `templateDetails.xml`); "Minha área" usa `details`/`summary`, sem JavaScript. Vale em todas as telas, também na inicial, acima do palco (chamado 16).
 - No Windows, `curl -F` com acento manda o texto fora de UTF-8 e o Joomla o descarta; teste formulários por linha de comando com texto sem acento.
 - No Git Bash, `docker compose cp` e `exec` com caminho do contêiner precisam de `MSYS_NO_PATHCONV=1`; o `atualizar.ps1` com saída num arquivo roda por `cmd /c "powershell -File ... > arquivo 2>&1"` (o `*>` do PowerShell transforma o aviso do Docker em erro).
+- Tema filho do painel (`atum_centro`): o formulário do estilo lê só o `templateDetails.xml` do próprio filho (os textos vêm do pai). Sem o `<config>` repetido, a administração não acha os campos de logo do Atum (chamado 36).
+- Palco com a barra: o deslocamento de `top` da trama vale só em `.primeira-visita`; na visita seguinte, a trama é `relative` e o `top` abria uma faixa escura sob a barra (chamado 29).
 
 ## 16. Nunca
 

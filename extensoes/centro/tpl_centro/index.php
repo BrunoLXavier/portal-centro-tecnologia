@@ -55,7 +55,7 @@ if ($inicial) {
             <jdoc:include type="message" />
             <jdoc:include type="component" />
             <?php if ($inicial) : ?>
-                <?php foreach (['noticias', 'numeros', 'predio', 'projetos', 'participe'] as $posicao) : ?>
+                <?php foreach (['noticias', 'numeros', 'predio', 'participe'] as $posicao) : ?>
                     <?php if ($this->countModules($posicao)) : ?>
                         <jdoc:include type="modules" name="<?php echo $posicao; ?>" style="none" />
                     <?php endif; ?>

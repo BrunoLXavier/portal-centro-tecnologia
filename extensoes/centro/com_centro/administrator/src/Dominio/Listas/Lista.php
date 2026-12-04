@@ -15,7 +15,6 @@ enum Lista: string
     case Cargos = 'Cargos';
     case MotivosRecusaCancelamento = 'MotivosRecusaCancelamento';
     case MotivosNaoPublicacao = 'MotivosNaoPublicacao';
-    case SetoresCases = 'SetoresCases';
 
     /** RN-04: só onde a lista não prevê tudo o formulário oferece "Não está na lista". */
     public function aceitaNaoEstaNaLista(): bool

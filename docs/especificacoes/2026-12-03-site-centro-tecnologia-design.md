@@ -48,8 +48,7 @@ O visual traduz a identidade do prédio. A treliça da fachada é lida como tram
 **Antiobjetivos** (o site falha, mesmo funcionando, se):
 - as animações disputarem atenção com a informação, ou a trama passar por trás do texto da área de leitura;
 - parecer um modelo genérico de site institucional, ou usar ícones decorativos nas seções;
-- expor dados pessoais desnecessários a quem lê sem login;
-- publicar um case de cliente sem liberação para divulgação interna.
+- expor dados pessoais desnecessários a quem lê sem login.
 
 ## 4. Restrições
 
@@ -100,8 +99,7 @@ Cada módulo é uma entrega separada.
   - Organizações visitantes;
   - Cargos;
   - Motivos de recusa ou cancelamento de visita;
-  - Motivos de não publicação de pauta;
-  - Setores dos cases.
+  - Motivos de não publicação de pauta.
   - As categorias de notícias e as edições da Conecta News já são geridas pelo próprio Joomla, como categorias e artigos.
 
 ### 6.1 Agenda de visitas e eventos (componente próprio)
@@ -180,7 +178,7 @@ Decisões minhas nesta seção:
 
 ### 6.4 A unidade em números
 
-- **Bloco editável pela administração:** valor, rótulo, fonte e data da fonte para cada número. É um artigo fixo com um campo de subformulário nativo, fora das listas de notícias (decisão minha; o mesmo vale para 6.5).
+- **Bloco editável pela administração:** valor e rótulo para cada número, sem fonte (chamado 32). É um artigo fixo com um campo de subformulário nativo, fora das listas de notícias (decisão minha; o mesmo vale para 6.5).
 - **Números iniciais** (da apresentação):
   - 682 colaboradores;
   - 106 bolsistas de pesquisa;
@@ -197,11 +195,9 @@ Bloco editável, com nome, tipo de unidade e uma linha de competências para cad
 - Instituto SENAI de Inovação em Sistemas Virtuais de Produção;
 - Centro de Inovação SESI em Saúde Ocupacional.
 
-### 6.6 Projetos da casa (cases)
+### 6.6 Projetos da casa (retirada)
 
-- **Campos:** cada case é um artigo da categoria Cases, com setor (lista "Setores dos cases"), título (texto), resumo (texto), nível de maturidade alcançado (seleção de TRL 1 a 9) e "liberado para divulgação interna" (sim ou não).
-- **Regra:** um case só aparece se estiver liberado para divulgação interna.
-- **Exibição:** o nível de maturidade aparece como texto ("Siderurgia, TRL 7"), sem ícone.
+A seção "Projetos da casa" e os cases saíram do site a pedido do Bruno (chamado 34, 04/12/2026).
 
 ### 6.7 Participe
 
@@ -291,7 +287,7 @@ A rolagem tece a fachada.
 - A abertura (o **palco**) leva a trama da fibra solta à fachada pronta, inspirada nos níveis de maturidade tecnológica.
 - Depois, a página vira **área de leitura**, sóbria e legível, com uma faixa lateral (a **ourela**, a borda tecida que segura o tecido) que continua a história.
 
-A escala TRL é inspiração. Ela não aparece como régua, rótulo ou contador no site; só aparece como dado nos cases.
+A escala TRL é inspiração. Ela não aparece como régua, rótulo ou contador no site.
 
 ### 7.2 Palco (abertura)
 
@@ -314,9 +310,8 @@ A escala TRL é inspiração. Ela não aparece como régua, rótulo ou contador 
   3. Notícias;
   4. A unidade em números;
   5. Quem está no prédio;
-  6. Projetos da casa;
-  7. Participe;
-  8. rodapé com o endereço.
+  6. Participe;
+  7. rodapé com o endereço.
 - **Sem ícones nas seções.**
 - **Destaques só por cor e posição:** "Agora" em laranja-escuro, "A seguir" em azul e conflito de sala em texto laranja-escuro.
 - **Botões:** "Pedir visita" em laranja e "Enviar pauta" em azul.
@@ -362,7 +357,7 @@ Os tons finais devem vir do manual da marca Firjan SENAI SESI.
 
 ### 7.8 Telas além da página inicial
 
-A página inicial é a página única. As demais telas públicas usam o estilo da área de leitura (fundo claro, cartões, tipografia e ourela), sem o palco, com uma barra superior escura que leva de volta ao início. Essa decisão foi minha. A barra vale em todas as telas, inclusive na inicial, acima do palco (chamado 16). Quem entrou vê nela "Relatar achado" e "Minha área" (Minhas visitas, Minhas pautas, Meus achados, Minha conta e Sair); quem não entrou vê "Entrar" e "Início". O logo da Firjan SENAI SESI é uma imagem só, trocada pela administração nas opções do tema, e aparece na barra e no rodapé. Mockup em [`mockups/2026-12-04-barra-e-logos.html`](mockups/2026-12-04-barra-e-logos.html) (achados 9 e 10, aprovado em 04/12/2026). Mockups em [`mockups/2026-12-03-telas-publicas.html`](mockups/2026-12-03-telas-publicas.html).
+A página inicial é a página única. As demais telas públicas usam o estilo da área de leitura (fundo claro, cartões, tipografia e ourela), sem o palco, com uma barra superior escura que leva de volta ao início. Essa decisão foi minha. A barra vale em todas as telas, inclusive na inicial, acima do palco (chamado 16). Quem entrou vê nela "Relatar achado" e "Minha área" (Minhas visitas, Minhas pautas, Meus achados, Minha conta e Sair); quem não entrou vê só "Entrar", porque o logo já leva ao início (chamado 37). O logo da Firjan SENAI SESI é uma imagem só, trocada pela administração nas opções do tema, e aparece na barra e no rodapé. Mockup em [`mockups/2026-12-04-barra-e-logos.html`](mockups/2026-12-04-barra-e-logos.html) (achados 9 e 10, aprovado em 04/12/2026). Mockups em [`mockups/2026-12-03-telas-publicas.html`](mockups/2026-12-03-telas-publicas.html).
 
 1. **Notícia:** foto no topo, categoria e data, título, texto, ligação para a edição da Conecta News de que faz parte e mais duas notícias.
 2. **Todas as notícias:** filtro por categoria, lista com miniaturas quando houver foto, carregamento de mais itens e lista de edições da Conecta News. Essa tela foi decisão minha, para que notícias antigas continuem acessíveis.
@@ -389,9 +384,9 @@ As telas de notícias, pautas, edições, blocos editáveis e contas são as nat
 23. **Notícias e pautas:** lista de artigos com estágio do fluxo (Em revisão, Publicada, Não publicada), edição da Conecta News, foto, autor e pauta nova em destaque.
 24. **Revisar pauta ou editar notícia:** título, texto, categoria (com a sugerida pelo autor), edição da Conecta News, foto com recorte, texto alternativo, autorização de uso de imagem e motivo de não publicação.
 25. **Edição da Conecta News:** mês da edição, apresentação, lista só de leitura das notícias marcadas com aquele mês e "Copiar link da edição".
-26. **A unidade em números:** artigo fixo com um subformulário nativo (valor, rótulo, fonte e data da fonte), na ordem da página inicial.
+26. **A unidade em números:** artigo fixo com um subformulário nativo (valor e rótulo), na ordem da página inicial.
 27. **Quem está no prédio:** artigo fixo com subformulário nativo (nome, tipo de unidade e competências).
-28. **Case:** artigo da categoria Cases, com setor, título, resumo, nível de maturidade e liberação para divulgação interna.
+28. **Case:** retirada (chamado 34).
 29. **Conta de usuário:** nome, usuário, e-mail, cargo (campo do perfil), senha provisória, troca de senha exigida no próximo acesso e grupo (Contribuidor ou Administração).
 
 **Achados** (componente reutilizável, ver 6.9). No site, as telas seguem o tema do site; no painel, o padrão do Joomla. Mockups em [`mockups/2026-12-03-telas-achados.html`](mockups/2026-12-03-telas-achados.html):
@@ -449,7 +444,6 @@ A ida para a rede interna fica fora deste plano e terá um plano próprio, depoi
 - Uma pessoa logada registra um achado com duas marcações (um Erro e uma Sugestão) e uma tarja. A imagem gravada mostra as marcações e a tarja, a original não sai do navegador, e o chamado aparece em "Meus achados" como Aberto.
 - A administração responde e muda o estado para Em análise. O autor vê a resposta e o novo estado, com o aviso de resposta nova no botão.
 - O componente de achados é instalado e funciona num Joomla limpo, sem as extensões do site.
-- Um case sem liberação não aparece no site.
 - Uma notícia com foto e sem texto alternativo não pode ser publicada. Notícias com e sem foto ficam alinhadas na lista.
 - Com "reduzir movimento" ativado, o palco aparece estático já como fachada.
 - O site funciona com a máquina desconectada da internet (fontes e scripts locais).
@@ -471,5 +465,4 @@ A ida para a rede interna fica fora deste plano e terá um plano próprio, depoi
 - **Adoção:** o site só substitui as planilhas se a administração, a divulgação científica da GPD e quem envia pautas passarem a usá-lo. Vale envolvê-los no teste do protótipo.
 - **Cores da marca:** confirmar os tons no manual da marca.
 - **Planilha da Conecta News:** as colunas reais não foram vistas. Os campos da pauta em 6.2 podem precisar de ajuste.
-- **Cases:** cada case precisa de confirmação de que o contrato permite divulgação interna.
 - **Joomla 6.2:** confirmar no plano que os recursos nativos usados (fluxo de trabalho, envio de artigos pelo site e campos personalizados) funcionam como esperado nessa versão.
