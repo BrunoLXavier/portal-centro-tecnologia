@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="workflow" method="upgrade">
+    <name>plg_workflow_centro</name>
+    <version>0.1.0</version>
+    <creationDate>2026-12</creationDate>
+    <author>Firjan SENAI SESI</author>
+    <description>PLG_WORKFLOW_CENTRO_XML_DESCRIPTION</description>
+    <namespace path="src">Firjan\Plugin\Workflow\Centro</namespace>
+    <files>
+        <folder>language</folder>
+        <folder plugin="centro">services</folder>
+        <folder>src</folder>
+    </files>
+    <languages folder="language">
+        <language tag="pt-BR">pt-BR/plg_workflow_centro.ini</language>
+        <language tag="pt-BR">pt-BR/plg_workflow_centro.sys.ini</language>
+    </languages>
+</extension>

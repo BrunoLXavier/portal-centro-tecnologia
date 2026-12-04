@@ -9,21 +9,24 @@ use RuntimeException;
 
 \defined('_JEXEC') or die;
 
-/** Parte do centro:configurar da tarefa 7: tpl_centro como tema do site e o item "Entrar" (tela 6). */
+/** Parte do centro:configurar das tarefas 7 e 9: temas do site e do painel e o item "Entrar" (tela 6). */
 trait ConfigurarTema
 {
+    /** tpl_centro no site; atum_centro, o Atum com as colunas da tela 23, no painel. */
     private function definirTemaPadrao(): void
     {
         $estilos = $this->modelo('com_templates', 'Style');
         if (!$estilos instanceof StyleModel) {
             throw new RuntimeException('Modelo de estilos de tema não encontrado.');
         }
-        $tabela = $estilos->getTable();
-        if (!$tabela->load(['template' => 'centro', 'client_id' => 0])) {
-            throw new RuntimeException('Estilo do tema centro não encontrado; instale o pkg_centro antes.');
-        }
-        if ((string) $tabela->get('home') !== '1' && !$estilos->setHome((int) $tabela->get('id'))) {
-            throw new RuntimeException('Falha ao definir o tema padrão: ' . $estilos->getError());
+        foreach ([['centro', 0], ['atum_centro', 1]] as [$tema, $cliente]) {
+            $tabela = $estilos->getTable();
+            if (!$tabela->load(['template' => $tema, 'client_id' => $cliente])) {
+                throw new RuntimeException("Estilo do tema {$tema} não encontrado; instale o pkg_centro antes.");
+            }
+            if ((string) $tabela->get('home') !== '1' && !$estilos->setHome((int) $tabela->get('id'))) {
+                throw new RuntimeException('Falha ao definir o tema padrão: ' . $estilos->getError());
+            }
         }
     }
 

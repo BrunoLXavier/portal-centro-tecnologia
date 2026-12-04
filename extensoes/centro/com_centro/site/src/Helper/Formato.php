@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Site\Helper;
 
 use Joomla\CMS\Date\Date;
+use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 
 \defined('_JEXEC') or die;
@@ -33,6 +34,22 @@ final class Formato
         [$hora, $minuto] = array_map('intval', explode(':', $horario) + [0, 0]);
 
         return $minuto === 0 ? "{$hora}h" : sprintf('%dh%02d', $hora, $minuto);
+    }
+
+    /** Instante gravado em UTC (publicação de artigo) no fuso do site: "23 de novembro de 2026". */
+    public static function dataLonga(string $instanteUtc): string
+    {
+        $parte = static fn (string $formato): string => (string) HTMLHelper::_('date', $instanteUtc, $formato);
+
+        return $parte('j') . ' de ' . mb_strtolower($parte('F')) . ' de ' . $parte('Y');
+    }
+
+    /** "23 nov", nas listas de notícias. */
+    public static function dataCurta(string $instanteUtc): string
+    {
+        $mes = (string) HTMLHelper::_('date', $instanteUtc, 'M');
+
+        return HTMLHelper::_('date', $instanteUtc, 'j') . ' ' . mb_strtolower($mes);
     }
 
     public static function horario(string $inicio, string $fim): string

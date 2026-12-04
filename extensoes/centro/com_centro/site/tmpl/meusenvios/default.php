@@ -1,6 +1,6 @@
 <?php
 
-/** Tela 8: meus envios (RF-50), parte das visitas. A parte das pautas entra na tarefa 9. */
+/** Tela 8: meus envios (RF-50): visitas pedidas logado e pautas, com estado e motivo (RN-32). */
 
 declare(strict_types=1);
 
@@ -37,6 +37,31 @@ $exigeMotivo = ['recusada', 'cancelada'];
             <?php endif; ?>
         </div>
     <?php endforeach; ?>
-    <a class="btn btn-primary mt-2" href="<?php echo Route::_('index.php?option=com_centro&view=pedido'); ?>">
-        <?php echo Text::_('COM_CENTRO_PEDIR_VISITA'); ?></a>
+    <h2><?php echo Text::_('COM_CENTRO_MEUS_ENVIOS_PAUTAS'); ?></h2>
+    <?php if ($this->pautas === []) : ?>
+        <p><?php echo Text::_('COM_CENTRO_MEUS_ENVIOS_NENHUMA_PAUTA'); ?></p>
+    <?php endif; ?>
+    <?php foreach ($this->pautas as $pauta) : ?>
+        <?php $publicada = (int) $pauta->state === 1; ?>
+        <div class="card card-body mb-2">
+            <span class="badge text-bg-light align-self-start">
+                <?php echo $this->escape((string) $pauta->estagio); ?></span>
+            <div class="fw-medium mt-1"><?php echo $this->escape((string) $pauta->title); ?></div>
+            <div class="small"><?php echo $this->escape(Text::sprintf(
+                $publicada ? 'COM_CENTRO_MEUS_ENVIOS_PUBLICADA_EM' : 'COM_CENTRO_MEUS_ENVIOS_ENVIADA_EM',
+                Formato::dataLonga((string) ($publicada ? $pauta->publish_up : $pauta->created))
+            )); ?></div>
+            <?php if (!$publicada && $pauta->motivo !== null) : ?>
+                <?php $motivo = Text::sprintf('COM_CENTRO_MEUS_ENVIOS_MOTIVO', (string) $pauta->motivo); ?>
+                <div class="small"><?php echo $this->escape($motivo); ?></div>
+            <?php endif; ?>
+        </div>
+    <?php endforeach; ?>
+    <div class="d-flex gap-2 mt-2">
+        <?php $pauta = Route::_('index.php?option=com_content&view=form&layout=edit'); ?>
+        <a class="btn btn-primary flex-fill" href="<?php echo $pauta; ?>">
+            <?php echo Text::_('COM_CENTRO_ENVIAR_PAUTA'); ?></a>
+        <a class="btn btn-laranja flex-fill" href="<?php echo Route::_('index.php?option=com_centro&view=pedido'); ?>">
+            <?php echo Text::_('COM_CENTRO_PEDIR_VISITA'); ?></a>
+    </div>
 </div>

@@ -26,6 +26,7 @@ final class Configurar extends AbstractCommand
     use ConfigurarAgenda;
     use ConfigurarListas;
     use ConfigurarMenus;
+    use ConfigurarNoticias;
     use ConfigurarTema;
 
     /** @var string */
@@ -76,6 +77,7 @@ final class Configurar extends AbstractCommand
         $this->configurarListas();
         $this->criarMenus();
         $this->criarItemEntrar();
+        $this->configurarNoticias();
         $this->definirAgendaComoInicial();
         $this->criarTarefaDasRealizadas();
         $this->definirTemaPadrao();
