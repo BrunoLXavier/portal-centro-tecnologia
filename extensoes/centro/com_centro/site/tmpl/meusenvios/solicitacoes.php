@@ -1,8 +1,9 @@
 <?php
 
 /**
- * Minhas solicitações (RN-63, tela 6 do mockup da fase 2 e tela 6 da fase 3): os pedidos de manutenção e de acesso
- * da própria conta, juntos, do mais novo ao mais antigo, com número, estado e, quando não atendido, o motivo.
+ * Minhas manutenções e Meus acessos (RN-63, RN-96): os pedidos de manutenção ou de acesso
+ * da própria conta, do mais novo ao mais antigo, com número, estado e, quando não atendido, o motivo. A view
+ * entrega só uma das listas, conforme o item de Minha área.
  */
 
 declare(strict_types=1);
@@ -33,14 +34,16 @@ foreach ($this->solicitacoes as $pedido) {
 foreach ($this->acessos as $pedido) {
     $cartoes[] = [$pedido->criadoEm, $pedido];
 }
+$pedir = $this->getLayout() === 'acessos' ? 'acesso' : 'manutencao';
+$textoDoPedir = $pedir === 'acesso' ? 'COM_CENTRO_MEUS_ACESSOS_PEDIR' : 'COM_CENTRO_MINHAS_SOLICITACOES_PEDIR';
 usort($cartoes, static fn (array $a, array $b): int => strcmp($b[0], $a[0]));
 ?>
 <div class="centro-meus-envios">
-    <h1><?php echo Text::_('COM_CENTRO_MINHAS_SOLICITACOES_TITULO'); ?></h1>
+    <h1><?php echo Text::_($this->titulo); ?></h1>
     <?php if ($cartoes === []) : ?>
         <p><?php echo Text::_('COM_CENTRO_MINHAS_SOLICITACOES_NENHUMA'); ?>
-            <a href="<?php echo Route::_('index.php?option=com_centro&view=manutencao'); ?>">
-                <?php echo Text::_('COM_CENTRO_MINHAS_SOLICITACOES_PEDIR'); ?></a></p>
+            <a href="<?php echo Route::_('index.php?option=com_centro&view=' . $pedir); ?>">
+                <?php echo Text::_($textoDoPedir); ?></a></p>
     <?php endif; ?>
     <?php foreach ($cartoes as [$quando, $pedido]) : ?>
         <?php if ($pedido instanceof Solicitacao) : ?>

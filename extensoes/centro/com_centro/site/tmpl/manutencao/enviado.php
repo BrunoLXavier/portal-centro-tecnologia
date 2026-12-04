@@ -34,7 +34,7 @@ $detalhe = static fn (string $prefixo, string $chave): string
     <div class="d-flex gap-2">
         <?php if (($resumo['com_conta'] ?? false) === true) : ?>
             <a class="btn btn-primary flex-fill"
-                href="<?php echo Route::_('index.php?option=com_centro&view=meusenvios&layout=solicitacoes'); ?>">
+                href="<?php echo Route::_('index.php?option=com_centro&view=meusenvios&layout=manutencoes'); ?>">
                 <?php echo Text::_('COM_CENTRO_SITE_MANUTENCAO_VER_MINHAS'); ?></a>
         <?php endif; ?>
         <a class="btn btn-outline-primary" href="<?php echo Uri::root(); ?>">

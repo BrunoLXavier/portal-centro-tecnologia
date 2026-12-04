@@ -21,7 +21,7 @@ use Joomla\Database\ParameterType;
 final class MeusenviosModel extends BaseDatabaseModel
 {
     /** @return list<object> */
-    public function visitas(int $contaId, string $busca, int $limite): array
+    public function visitas(int $contaId, string $busca, int $limite, string $natureza = 'visita'): array
     {
         $banco = $this->getDatabase();
         $origem = OrigemVisita::Site->value;
@@ -35,6 +35,9 @@ final class MeusenviosModel extends BaseDatabaseModel
             // A administração também grava "registrado por" no que registra; aqui entra só o que a conta pediu.
             ->where('v.registrado_por = :conta')
             ->where('v.origem = :origem')
+            // RN-96 (achado 92): Minhas visitas e Meus eventos são páginas separadas.
+            ->where('v.natureza = :natureza')
+            ->bind(':natureza', $natureza)
             ->bind(':conta', $contaId, ParameterType::INTEGER)
             ->bind(':origem', $origem)
             ->order(['v.inicio_em DESC', 'v.id DESC']);
