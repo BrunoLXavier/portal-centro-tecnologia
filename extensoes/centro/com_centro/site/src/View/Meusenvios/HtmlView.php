@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\View\Meusenvios;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Manutencao\Solicitacao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Lembrete;
+use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Site\Helper\Lembretes;
 use Firjan\Component\Centro\Site\Helper\ListaDaTela;
 use Firjan\Component\Centro\Site\Model\MeusenviosModel;
@@ -23,6 +25,9 @@ final class HtmlView extends BaseHtmlView
     /** @var list<object> */
     public array $pautas = [];
 
+    /** @var list<Solicitacao> Minhas solicitações (RN-63) */
+    public array $solicitacoes = [];
+
     /** @var list<Lembrete> "Contar como foi" (RN-54) */
     public array $lembretes = [];
 
@@ -35,6 +40,15 @@ final class HtmlView extends BaseHtmlView
         $usuario = Factory::getApplication()->getIdentity();
         if (!$modelo instanceof MeusenviosModel || $usuario === null || $usuario->guest) {
             throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
+        }
+        // RN-63: Minhas solicitações, só da conta que entrou, nunca por um ID do endereço.
+        if ($this->getLayout() === 'solicitacoes') {
+            $this->solicitacoes = CentroComponent::instancia()->manutencao()->minhasSolicitacoes()
+                ->executar((int) $usuario->id);
+            $this->getDocument()->setTitle(Text::_('COM_CENTRO_MINHAS_SOLICITACOES_TITULO'));
+            parent::display($tpl);
+
+            return;
         }
         // Minhas visitas (layout default) e Minhas notícias (layout noticias), páginas separadas (achado 82).
         $entrada = Factory::getApplication()->getInput();
