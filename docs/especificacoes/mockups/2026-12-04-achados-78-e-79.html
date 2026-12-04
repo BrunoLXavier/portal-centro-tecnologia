@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: achados 78 e 79, ficha da sala</title>
+<!-- Mockup de referência, como os de 2026-12-04. No site, as fontes ficam no próprio tema. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500&family=Barlow:wght@400;500&display=swap">
+<style>
+body{margin:0;background:#e9edf2;font-family:Barlow,Arial,sans-serif;color:#0d1a2b}
+.nota{max-width:780px;margin:20px auto 6px;font-size:14px;color:#3b4a5e;line-height:1.5;padding:0 10px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px 12px;max-width:1040px;margin:0 auto;padding:18px 6px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:8px}.cell.largo{grid-column:span 2}
+.cap{font-size:14px;color:#1c2430;max-width:300px;text-align:center;line-height:1.4}.largo .cap{max-width:620px}
+.ph{width:300px;height:520px;border:7px solid #03080f;border-radius:24px;overflow:hidden;background:#eef2f7}
+.bd{padding:14px 14px 0 40px}
+.lb{font-size:14px;margin:10px 0 5px}
+.sel{border:1px solid #b9c5d4;background:#fff;padding:7px 10px;font-size:14px;display:flex;justify-content:space-between}
+.ficha{border:1px solid #d3dbe6;border-left:3px solid #2b3fa6;background:#fff;padding:8px 10px;margin-top:6px;font-size:13px;line-height:1.45}
+.ficha b{font-weight:500}.ficha .mt{color:#55657a}
+.fora{display:inline-block;margin-top:4px;color:#55657a}
+.adm{width:640px;height:270px;border:1px solid #9aa7b8;background:#f4f6f9;font-family:Arial,sans-serif;font-size:13px;color:#22262a;overflow:hidden}
+.adm .top{background:#132f53;color:#fff;padding:8px 12px;font-size:14px}
+.adm .form{display:grid;grid-template-columns:150px 1fr;gap:8px 12px;padding:12px}
+.adm .form label{padding-top:6px;text-align:right;color:#3b4a5e}
+.adm .form div{border:1px solid #c5ccd5;background:#fff;padding:6px 8px}
+.adm .form small{grid-column:2;color:#55657a;margin-top:-4px}
+</style>
+</head>
+<body>
+<p class="nota">Achados 78 e 79, respostas 1A 2A 3A. Conteúdo fictício.</p>
+<div class="gal">
+
+<div class="cell"><div class="ph"><div class="bd">
+<div class="lb">Sala desejada</div>
+<div class="sel"><span>Sala Conecta, 5º andar</span><span>▾</span></div>
+<div class="ficha"><b>Sala Conecta</b><br><span class="mt">5º andar · 40 m² · 20 lugares</span></div>
+<div class="lb" style="margin-top:22px">Sala desejada</div>
+<div class="sel"><span>Sala de fora do Parque</span><span>▾</span></div>
+<div class="ficha"><b>Sala de fora do Parque</b><br><span class="mt">120 m² · 80 lugares</span><br><span class="fora">Rua Exemplo, 100, Rio de Janeiro</span></div>
+</div></div><div class="cap">1. Pedir visita: abaixo da seleção, a ficha da sala escolhida, com andar, área e lugares (2A). O endereço só aparece quando a sala tem um, ou seja, quando fica fora do prédio do Parque (3A). Campo vazio não aparece. Muda na hora em que se troca a sala.</div></div>
+
+<div class="cell largo"><div class="adm">
+<div class="top">Listas de opções › Salas › Editar</div>
+<div class="form">
+<label>Nome</label><div>Sala Conecta</div>
+<label>Complemento</label><div>5º andar</div>
+<label>Área (m²)</label><div>40</div>
+<label>Lugares</label><div>20</div>
+<label>Endereço</label><div style="color:#8a96a8">vazio: fica no prédio do Parque</div>
+<small>Área, lugares e endereço só aparecem para a lista Salas.</small>
+</div>
+</div><div class="cap">2. Painel (1A): três campos opcionais na edição de cada sala. Nas outras listas, eles não aparecem.</div></div>
+
+</div>
+</body>
+</html>
