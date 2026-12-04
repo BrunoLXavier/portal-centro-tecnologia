@@ -142,7 +142,7 @@ Cada módulo é uma entrega separada.
 
 **Exibição pública**
 - **Cartão "Agora / A seguir":** a visita em andamento hoje e a próxima. Sem visitas no dia, mostra a próxima data com visita.
-- **Agenda da semana:** visitas aprovadas e realizadas da semana corrente, de segunda a sexta. As realizadas aparecem esmaecidas. A partir de sexta ao meio-dia, a lista mostra também a semana seguinte. Essa decisão foi minha.
+- **Agenda da semana:** ao tocar numa visita, o cartão se abre com tipo, objetivo, unidade solicitante e horário completo (chamado 66). Visitas aprovadas e realizadas da semana corrente, de segunda a sexta. As realizadas aparecem esmaecidas. A partir de sexta ao meio-dia, a lista mostra também a semana seguinte. Essa decisão foi minha.
 - **Campos visíveis sem login:** data, horário, evento ou empresa, sala e aviso de conflito.
 - **Campos ocultos sem login:** demandante, e-mail de contato e observações. Isso minimiza dados pessoais, e foi decisão minha.
 
@@ -170,7 +170,8 @@ Cada módulo é uma entrega separada.
 
 Decisões minhas nesta seção:
 
-- **Edição:** cada edição é um artigo próprio na categoria "Conecta News".
+- **Edição:** cada edição é um artigo próprio na categoria "Conecta News". A página imita o e-mail atual da Conecta News: faixa azul com o logo, o banner da edição (a foto do artigo) e o mês; seções da lista "Seções da Conecta News", na ordem da lista, cada uma com a faixa azul; nas seções marcadas nas opções do site, as notícias aparecem inteiras, com fotos em carrossel e botão; nas demais, foto, resumo e "Ler a notícia" (chamado 68, mockup `mockups/2026-12-04-chamados-66-a-69.html`).
+- **Na notícia:** campo "Seção da Conecta News" (lista), "Mais fotos" (até 10, cada uma com descrição) e "Botão" (texto e endereço), opcionais, no envio pelo site e no painel.
 - **Marcação:** cada notícia tem um campo personalizado "Edição da Conecta News" (mês e ano, opcional). A página da edição lista as notícias publicadas que têm aquele mês nesse campo.
 - **Publicação das notícias:** elas seguem o próprio fluxo e aparecem no site quando publicadas, sem esperar a edição sair. A edição é a compilação mensal, não uma porta de entrada.
 - **Página inicial:** o bloco "Notícias" termina com a edição mais recente da Conecta News (ver 6.2).
