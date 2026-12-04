@@ -39,22 +39,21 @@ $selecao = function (string $nome, string $rotulo, array $opcoes, string $atual)
 
     return $html . '</select>';
 };
-$todos = ['' => Text::_('COM_CENTRO_MANUTENCAO_TODOS')];
-$tipos = $todos + array_combine(
+$tipos = ['' => Text::_('COM_CENTRO_MANUTENCAO_TODOS_TIPOS')] + array_combine(
     array_map(static fn (TipoDeServico $tipo): string => $tipo->value, TipoDeServico::cases()),
     array_map(
         static fn (TipoDeServico $tipo): string => $texto('COM_CENTRO_MANUTENCAO_TIPO_', $tipo->value),
         TipoDeServico::cases()
     )
 );
-$prioridades = $todos + array_combine(
+$prioridades = ['' => Text::_('COM_CENTRO_MANUTENCAO_TODAS_PRIORIDADES')] + array_combine(
     array_map(static fn (Prioridade $prioridade): string => $prioridade->value, Prioridade::cases()),
     array_map(
         static fn (Prioridade $prioridade): string => $texto('COM_CENTRO_MANUTENCAO_PRIORIDADE_', $prioridade->value),
         Prioridade::cases()
     )
 );
-$unidades = $todos;
+$unidades = ['' => Text::_('COM_CENTRO_MANUTENCAO_TODAS_UNIDADES')];
 foreach ($this->unidades as $unidade) {
     $unidades[(string) $unidade->id] = $unidade->nome;
 }
