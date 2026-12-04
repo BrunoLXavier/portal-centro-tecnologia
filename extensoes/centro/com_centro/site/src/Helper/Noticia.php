@@ -109,13 +109,25 @@ final class Noticia
     /** "Todas as notícias" (tela 2): a lista da categoria Notícias, com a âncora opcional. */
     public static function linkDeTodas(string $ancora = ''): string
     {
+        return self::linkDaCategoria('noticias') . ($ancora === '' ? '' : '#' . $ancora);
+    }
+
+    /** As edições da Conecta News, pelo botão da página inicial (RN-33). */
+    public static function linkDaConecta(): string
+    {
+        return self::linkDaCategoria('conecta-news');
+    }
+
+    private static function linkDaCategoria(string $caminho): string
+    {
         $banco = Factory::getContainer()->get(DatabaseInterface::class);
         $consulta = $banco->getQuery(true)
             ->select('id')
             ->from($banco->quoteName('#__categories'))
-            ->where("extension = 'com_content' AND path = 'noticias'");
-        $id = (int) $banco->setQuery($consulta)->loadResult();
+            ->where("extension = 'com_content'")
+            ->where('path = :caminho')
+            ->bind(':caminho', $caminho);
 
-        return Route::_(RouteHelper::getCategoryRoute($id)) . ($ancora === '' ? '' : '#' . $ancora);
+        return Route::_(RouteHelper::getCategoryRoute((int) $banco->setQuery($consulta)->loadResult()));
     }
 }

@@ -174,7 +174,7 @@ Decisões minhas nesta seção:
 - **Na notícia:** campo "Seção da Conecta News" (lista), "Mais fotos" (até 10, cada uma com descrição) e "Botão" (texto e endereço), opcionais, no envio pelo site e no painel.
 - **Marcação:** cada notícia tem um campo personalizado "Edição da Conecta News" (mês e ano, opcional). A página da edição lista as notícias publicadas que têm aquele mês nesse campo.
 - **Publicação das notícias:** elas seguem o próprio fluxo e aparecem no site quando publicadas, sem esperar a edição sair. A edição é a compilação mensal, não uma porta de entrada.
-- **Página inicial:** a Conecta News não aparece; as edições ficam em "Todas as notícias" (seção "Conecta News", no fim da página) e em /conecta-news. Quando a edição é publicada, as notícias dela saem dos blocos de notícias da página inicial: a página inicial é o dia a dia, a edição é a revista do mês (ver 6.2).
+- **Página inicial:** a Conecta News não aparece na lista, só no botão "Conecta News" ao lado de "Todas as notícias"; as edições ficam também em "Todas as notícias" (seção "Conecta News", no fim da página) e em /conecta-news. Quando a edição é publicada, as notícias dela saem dos blocos de notícias da página inicial: a página inicial é o dia a dia, a edição é a revista do mês (ver 6.2).
 - O prazo de envio (dia 5) fica configurável e aparece no formulário "Enviar notícia".
 - A administração publica a edição, copia o link e envia o e-mail pelo Outlook.
 
