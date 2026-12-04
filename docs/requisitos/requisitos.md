@@ -64,7 +64,7 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | ID | Regra | Seção |
 | --- | --- | --- |
 | RN-40 | Números (valor e rótulo) são editáveis pela administração. | 6.4 |
-| RN-42 | "Quem está no prédio" vem de duas listas do painel: Unidades (nome, tipo: Instituto SENAI, Centro SESI ou Área; competências; ordem) e Coordenadores (nome, e-mail institucional, ramal, celular, WhatsApp, unidade), com vários coordenadores por unidade (chamados 33 e 56). As unidades são também a lista "Unidade solicitante" do pedido de visita e do envio de notícia (chamados 59 e 65). | 6.5 |
+| RN-42 | O bloco "Fale com as nossas equipes" (antes "Quem está no prédio", achado 83) vem de duas listas do painel: Unidades (nome, tipo: Instituto SENAI, Centro SESI ou Área; competências; ordem) e Coordenadores (nome, e-mail institucional, ramal, celular, WhatsApp, unidade), com vários coordenadores por unidade (chamados 33 e 56). As unidades são também a lista "Unidade solicitante" do pedido de visita e do envio de notícia (chamados 59 e 65). | 6.5 |
 | RN-43 | Nome, e-mail institucional, celular e WhatsApp (com link para conversa) dos coordenadores aparecem para todos; o ramal, só para quem entrou (chamados 33 e 56). | 6.5 |
 | RN-41 | Retirada com a seção "Projetos da casa" (chamado 34). | 6.6 |
 | RF-40 | Participe: "Pedir visita" sem login, com o e-mail do setor; "Enviar notícia" também sem login. | 6.7 |
@@ -76,11 +76,11 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | RN-50 | Cadastro aberto desligado; contas criadas pela administração, nos grupos Contribuidor ou Administração. | 6.8 |
 | RN-51 | Sem recuperação de senha por e-mail: a administração define senha provisória e exige a troca no próximo acesso. | 6.8 |
 | RN-52 | O site não envia e-mail. | 3, 9 |
-| RF-50 | Meus envios: notícias enviadas e visitas pedidas logado, com estado e motivo. | 6.8, 7.8 (8) |
+| RF-50 | Minhas visitas e Minhas notícias, cada uma na sua página (achado 82): visitas pedidas e notícias enviadas logado, com estado e motivo. O endereço antigo "Meus envios" leva a Minhas visitas. | 6.8, 7.8 (8) |
 | RF-51 | Entrar, Esqueci minha senha, Trocar senha provisória e Página não encontrada. | 7.8 (6, 18, 19, 20) |
 | RF-52 | Minha conta no estilo do site: nome, usuário, e-mail e cargo, com "Editar"; sem as configurações técnicas do Joomla (chamado 26). | 7.8 (30) |
 | RF-54 | Favicon do site e do painel nas opções dos temas; entrada do painel sem "Precisa de ajuda?" e com o título "Acesso ao Administrador" (pedido do Bruno, 04/12/2026). | 7.8 |
-| RF-53 | Listas do site (Meus achados, Meus envios, Todas as notícias) têm busca por texto no servidor e "Ver mais", de 10 em 10 (chamados 28 e 38). | 7.8 (2, 8, 14) |
+| RF-53 | Listas do site (Meus achados, Minhas visitas, Minhas notícias, Todas as notícias) têm busca por texto no servidor e "Ver mais", de 10 em 10 (chamados 28 e 38). | 7.8 (2, 8, 14) |
 
 ## Achados (6.9)
 
