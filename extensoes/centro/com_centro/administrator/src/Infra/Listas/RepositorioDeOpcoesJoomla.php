@@ -20,10 +20,15 @@ final class RepositorioDeOpcoesJoomla implements RepositorioDeOpcoes
     private const OPCOES = '#__centro_opcoes';
     private const SUGESTOES = '#__centro_sugestoes';
 
-    /** Coluna da visita que guarda a opção de cada lista que aceita "Não está na lista" (tarefa 4). */
+    /** Coluna da visita que guarda a opção de cada lista que aceita "Não está na lista". */
     private const COLUNA_DA_VISITA = [
         Lista::OrganizacoesVisitantes->value => 'organizacao_id',
         Lista::ObjetivosVisita->value => 'objetivo_id',
+    ];
+
+    /** Colunas da visita que guardam IDs de opção; os IDs são únicos entre as listas. */
+    private const COLUNAS_DE_OPCAO_DA_VISITA = [
+        'sala_id', 'organizacao_id', 'objetivo_id', 'tipo_solicitacao_id', 'unidade_id', 'motivo_id', 'cargo_id',
     ];
 
     public function __construct(private readonly DatabaseInterface $banco)
@@ -48,19 +53,26 @@ final class RepositorioDeOpcoesJoomla implements RepositorioDeOpcoes
         return $linha === null ? null : $this->paraOpcao($linha);
     }
 
-    /** Campos personalizados do tipo listacentro guardam o ID da opção como texto. */
+    /** Soma as visitas que apontam para a opção e os campos personalizados listacentro, que guardam o ID como texto. */
     public function usos(int $opcaoId): int
     {
         $valor = (string) $opcaoId;
-        $consulta = $this->banco->getQuery(true)
+        $campos = $this->banco->getQuery(true)
             ->select('COUNT(*)')
             ->from($this->banco->quoteName('#__fields_values', 'v'))
             ->join('INNER', $this->banco->quoteName('#__fields', 'f'), 'f.id = v.field_id')
             ->where("f.type = 'listacentro'")
             ->where('v.value = :valor')
             ->bind(':valor', $valor);
+        $colunas = implode(', ', array_map($this->banco->quoteName(...), self::COLUNAS_DE_OPCAO_DA_VISITA));
+        $visitas = $this->banco->getQuery(true)
+            ->select('COUNT(*)')
+            ->from($this->banco->quoteName('#__centro_visitas'))
+            ->where(":opcao IN ({$colunas})")
+            ->bind(':opcao', $opcaoId, ParameterType::INTEGER);
 
-        return (int) $this->banco->setQuery($consulta)->loadResult();
+        return (int) $this->banco->setQuery($campos)->loadResult()
+            + (int) $this->banco->setQuery($visitas)->loadResult();
     }
 
     public function salvar(Opcao $opcao): int

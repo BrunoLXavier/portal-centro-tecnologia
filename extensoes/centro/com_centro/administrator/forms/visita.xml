@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tela 10: campos de 6.1. Origem, registrado por e as datas de recebimento e abertura são do sistema. -->
+<form addfieldprefix="Firjan\Component\Centro\Administrator\Field">
+    <fieldset name="visita">
+        <field name="id" type="hidden" filter="integer"/>
+        <field name="salvar_mesmo_assim" type="hidden" filter="integer" default="0"/>
+        <field name="organizacao_id" type="listacentro" lista="OrganizacoesVisitantes" filter="integer"
+            label="COM_CENTRO_VISITA_ORGANIZACAO"/>
+        <field name="estado" type="list" label="COM_CENTRO_VISITA_ESTADO" default="aprovada"
+            description="COM_CENTRO_VISITA_ESTADO_DESC">
+            <option value="solicitada">COM_CENTRO_ESTADO_SOLICITADA</option>
+            <option value="aprovada">COM_CENTRO_ESTADO_APROVADA</option>
+            <option value="realizada">COM_CENTRO_ESTADO_REALIZADA</option>
+            <option value="recusada">COM_CENTRO_ESTADO_RECUSADA</option>
+            <option value="cancelada">COM_CENTRO_ESTADO_CANCELADA</option>
+        </field>
+        <field name="data" type="calendar" label="COM_CENTRO_VISITA_DATA" required="true" format="%Y-%m-%d"
+            translateformat="false" showtime="false" filter="raw"/>
+        <field name="inicio" type="horario" label="COM_CENTRO_VISITA_INICIO" required="true"/>
+        <field name="fim" type="horario" label="COM_CENTRO_VISITA_FIM" required="true"/>
+        <field name="sala_id" type="listacentro" lista="Salas" filter="integer" label="COM_CENTRO_VISITA_SALA">
+            <option value="">COM_CENTRO_SEM_PREFERENCIA</option>
+        </field>
+        <field name="tipo_solicitacao_id" type="listacentro" lista="TiposSolicitacao" filter="integer"
+            label="COM_CENTRO_VISITA_TIPO"/>
+        <field name="objetivo_id" type="listacentro" lista="ObjetivosVisita" filter="integer"
+            label="COM_CENTRO_VISITA_OBJETIVO"/>
+        <field name="motivo_id" type="listacentro" lista="MotivosRecusaCancelamento" filter="integer"
+            label="COM_CENTRO_VISITA_MOTIVO">
+            <option value="">COM_CENTRO_ESCOLHA_AO_RECUSAR</option>
+        </field>
+        <field name="unidade_id" type="listacentro" lista="UnidadesSolicitantes" filter="integer"
+            label="COM_CENTRO_VISITA_UNIDADE"/>
+        <field name="demandante" type="text" maxlength="150" label="COM_CENTRO_VISITA_DEMANDANTE"
+            description="COM_CENTRO_VISITA_DEMANDANTE_DESC"/>
+        <field name="cargo_id" type="listacentro" lista="Cargos" filter="integer" label="COM_CENTRO_VISITA_CARGO"/>
+        <field name="email" type="email" maxlength="150" label="COM_CENTRO_VISITA_EMAIL"
+            description="COM_CENTRO_VISITA_EMAIL_DESC"/>
+        <field name="observacoes" type="textarea" rows="3" label="COM_CENTRO_VISITA_OBSERVACOES"
+            description="COM_CENTRO_VISITA_OBSERVACOES_DESC"/>
+    </fieldset>
+</form>

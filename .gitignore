@@ -4,3 +4,4 @@ _scratch/
 vendor/
 _build/
 .deptrac.cache
+.claude/settings.local.json

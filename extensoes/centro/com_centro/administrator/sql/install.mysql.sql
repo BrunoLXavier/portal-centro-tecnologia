@@ -21,3 +21,31 @@ CREATE TABLE IF NOT EXISTS `#__centro_sugestoes` (
   PRIMARY KEY (`id`),
   KEY `idx_situacao` (`situacao`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
+
+-- Agenda de visitas (6.1). Data e horários no horário local do prédio; criada_em e aberta_em em UTC.
+CREATE TABLE IF NOT EXISTS `#__centro_visitas` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `data` DATE NOT NULL,
+  `inicio` TIME NOT NULL,
+  `fim` TIME NOT NULL,
+  `estado` VARCHAR(20) NOT NULL DEFAULT 'solicitada',
+  `sala_id` INT UNSIGNED NULL DEFAULT NULL,
+  `organizacao_id` INT UNSIGNED NULL DEFAULT NULL,
+  `organizacao_texto` VARCHAR(150) NULL DEFAULT NULL,
+  `objetivo_id` INT UNSIGNED NULL DEFAULT NULL,
+  `objetivo_texto` VARCHAR(150) NULL DEFAULT NULL,
+  `tipo_solicitacao_id` INT UNSIGNED NULL DEFAULT NULL,
+  `unidade_id` INT UNSIGNED NULL DEFAULT NULL,
+  `motivo_id` INT UNSIGNED NULL DEFAULT NULL,
+  `demandante` VARCHAR(150) NOT NULL DEFAULT '',
+  `cargo_id` INT UNSIGNED NULL DEFAULT NULL,
+  `email` VARCHAR(150) NOT NULL DEFAULT '',
+  `observacoes` TEXT NULL DEFAULT NULL,
+  `origem` VARCHAR(20) NOT NULL,
+  `registrado_por` INT UNSIGNED NULL DEFAULT NULL,
+  `criada_em` DATETIME NOT NULL,
+  `aberta_em` DATETIME NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_data_sala` (`data`, `sala_id`),
+  KEY `idx_estado` (`estado`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;

@@ -11,5 +11,5 @@ use Joomla\CMS\MVC\Controller\BaseController;
 final class DisplayController extends BaseController
 {
     /** @var string */
-    protected $default_view = 'opcoes';
+    protected $default_view = 'visitas';
 }

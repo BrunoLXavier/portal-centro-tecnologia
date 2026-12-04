@@ -8,7 +8,7 @@ Este arquivo nasce do modelo `BrunoLXavier/padrao-projetos`. As seções marcada
 
 `[PROJETO]` Site interno do Centro de Tecnologia da Firjan SENAI SESI, no Parque Tecnológico da Universidade Federal do Rio de Janeiro (UFRJ), em Joomla 6.2. Para os colaboradores do prédio: agenda de visitas e eventos, notícias, a newsletter mensal Conecta News e a apresentação da unidade. A administração da unidade publica e gerencia tudo pelo painel do Joomla. Interface só em português do Brasil; o componente de achados traz também inglês e espanhol, porque será reaproveitado no Prometheus-Joomla (ADR 0003).
 
-Comece pela especificação `docs/especificacoes/2026-12-03-site-centro-tecnologia-design.md`, aprovada pelo Bruno em 03/12/2026, e pelos mockups em `docs/especificacoes/mockups/`. Estado: especificação e mockups aprovados; plano do protótipo local aprovado em `docs/planos/2026-12-03-prototipo-local.md`; tarefa 1 (ambiente local) feita; tarefa 2 (pacote do site e `centro:configurar`) feita; tarefa 2b (idioma pt-BR, PEN-005) feita; tarefa 3 (listas de opções e sugestões) feita, com os testes dela pendentes da verificação do Bruno; próximo passo, a tarefa 4. Requisitos com ID em `docs/requisitos/requisitos.md`.
+Comece pela especificação `docs/especificacoes/2026-12-03-site-centro-tecnologia-design.md`, aprovada pelo Bruno em 03/12/2026, e pelos mockups em `docs/especificacoes/mockups/`. Estado: especificação e mockups aprovados; plano do protótipo local aprovado em `docs/planos/2026-12-03-prototipo-local.md`; tarefa 1 (ambiente local) feita; tarefa 2 (pacote do site e `centro:configurar`) feita; tarefa 2b (idioma pt-BR, PEN-005) feita; tarefa 3 (listas de opções e sugestões) feita, com os testes dela pendentes da verificação do Bruno; tarefa 4 (domínio da agenda e telas 9 e 10) feita, com a verificação do Bruno e os testes pendentes; próximo passo, a tarefa 5. Requisitos com ID em `docs/requisitos/requisitos.md`.
 
 Regra de merge: a (b), padrão do modelo (seção 10).
 
@@ -173,6 +173,8 @@ Ao fim de cada mudança, registre aqui uma linha com o aprendizado durável (com
 - Campo de formulário: o Joomla procura a classe `ucfirst(type) . 'Field'`, então `type="listacentro"` é `ListacentroField`. Fora do `com_centro` (perfil, artigos), o `plg_fields_centro` registra o prefixo do namespace; no XML, `addfieldprefix`.
 - Os casos de uso do `com_centro` saem de `CentroComponent::instancia()`, a composição do `services/provider.php`; serve também a plugins e ao console.
 - Campo personalizado gravado pelo `FieldModel` precisa de `required` nos dados; sem ele, o PHP avisa "Undefined property ... required".
+- O `phpcs` reprova o lint também por aviso: linha acima de 120 caracteres derruba o `composer verificar`, inclusive em `tmpl/`.
+- Visitas: data e horários ficam no horário local (`DATE`/`TIME`), `criada_em` e `aberta_em` em UTC. O destaque de conflito da tela 9 é calculado em PHP com o `DetectorDeConflito` sobre todas as visitas das datas listadas, não só as filtradas. O `centro:exemplo` reconhece as visitas fictícias pelo e-mail em `exemplo.invalid`.
 - No Git Bash, `docker compose cp` e `exec` com caminho do contêiner precisam de `MSYS_NO_PATHCONV=1`; o `atualizar.ps1` com saída num arquivo roda por `cmd /c "powershell -File ... > arquivo 2>&1"` (o `*>` do PowerShell transforma o aviso do Docker em erro).
 
 ## 16. Nunca
