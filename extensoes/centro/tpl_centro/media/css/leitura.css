@@ -2,7 +2,24 @@
 .barra{background:var(--noite-clara);color:#fff}
 .barra__conteudo{max-width:720px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;
   align-items:center;gap:12px}
+.barra__marca{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;min-width:0}
+.barra__logo{height:28px;width:auto;max-width:140px;object-fit:contain}
 .barra__nome{font-family:"Chakra Petch",sans-serif;font-size:15px}
+/* "Minha área" (achado 10): details/summary abre com teclado e sem JavaScript. */
+.barra__area{position:relative}
+.barra__area summary{cursor:pointer;list-style:none;font-size:14px;color:#fff;border:1px solid var(--azul-trama);padding:4px 10px}
+.barra__area summary::-webkit-details-marker{display:none}
+.barra__area summary::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;
+  border-right:1.5px solid #cfd9e6;border-bottom:1.5px solid #cfd9e6;transform:translateY(-3px) rotate(45deg)}
+.barra__menu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:190px;background:#fff;
+  border:1px solid #9aa7b8;box-shadow:0 6px 18px rgba(5,11,24,.25)}
+.barra__menu a,.barra__sair{display:block;width:100%;text-align:left;padding:9px 12px;font:inherit;font-size:14px;
+  color:var(--texto);text-decoration:none;border:0;border-bottom:1px solid #e3e8ef;background:#fff}
+.barra__menu a:hover,.barra__sair:hover{background:var(--fundo-leitura)}
+.barra__menu form{margin:0}
+.barra__sair{color:var(--laranja-texto-escuro);border-bottom:0}
+.barra__pessoa{font-size:12px;color:var(--texto-secundario);padding:8px 12px 4px}
+.barra .barra__menu :focus-visible{outline-color:var(--azul)}
 .barra form{margin:0}
 .barra__link{font:inherit;font-size:14px;color:#cfd9e6;text-decoration:underline;background:none;border:0;padding:0}
 .barra__link:hover{color:#fff}
@@ -21,7 +38,8 @@
 .centro-conta__aviso{background:#fff6ec!important;border-color:#f2c18f!important;margin-bottom:12px}
 
 .rodape{border-top:1px solid var(--borda);background:#e6ebf2;color:var(--texto-secundario);font-size:13px}
-.rodape>*{max-width:720px;margin:0 auto;padding:16px 16px 24px 44px}
+.rodape__conteudo{max-width:720px;margin:0 auto;padding:16px 16px 24px 44px;display:flex;gap:12px;align-items:center}
+.rodape__logo{height:32px;width:auto;max-width:150px;object-fit:contain;flex:none}
 
 /* Agenda (tarefa 6): destaques só por cor e posição (7.3). */
 .centro-agenda__hora{font-family:"Barlow Condensed",sans-serif;font-weight:500;min-width:58px;line-height:1.1}

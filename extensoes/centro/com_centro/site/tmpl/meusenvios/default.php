@@ -17,7 +17,7 @@ $exigeMotivo = ['recusada', 'cancelada'];
 ?>
 <div class="centro-meus-envios">
     <h1><?php echo Text::_('COM_CENTRO_MEUS_ENVIOS_TITULO'); ?></h1>
-    <h2><?php echo Text::_('COM_CENTRO_MEUS_ENVIOS_VISITAS'); ?></h2>
+    <h2 id="visitas"><?php echo Text::_('COM_CENTRO_MEUS_ENVIOS_VISITAS'); ?></h2>
     <?php if ($this->visitas === []) : ?>
         <p><?php echo Text::_('COM_CENTRO_MEUS_ENVIOS_NENHUMA_VISITA'); ?></p>
     <?php endif; ?>
@@ -38,7 +38,7 @@ $exigeMotivo = ['recusada', 'cancelada'];
             <?php endif; ?>
         </div>
     <?php endforeach; ?>
-    <h2><?php echo Text::_('COM_CENTRO_MEUS_ENVIOS_PAUTAS'); ?></h2>
+    <h2 id="pautas"><?php echo Text::_('COM_CENTRO_MEUS_ENVIOS_PAUTAS'); ?></h2>
     <?php if ($this->pautas === []) : ?>
         <p><?php echo Text::_('COM_CENTRO_MEUS_ENVIOS_NENHUMA_PAUTA'); ?></p>
     <?php endif; ?>

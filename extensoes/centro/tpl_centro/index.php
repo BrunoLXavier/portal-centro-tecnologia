@@ -2,12 +2,14 @@
 
 /**
  * Página inicial: palco (7.2) e área de leitura com os blocos na ordem da especificação (7.3).
- * Demais telas: classe pagina-interna, com a barra superior escura (7.8).
+ * Demais telas: classe pagina-interna, com a barra superior escura (7.8). Quem entrou vê a barra também na inicial,
+ * acima do palco, e o logo das opções do tema vai na barra e no rodapé (achados 9 e 10).
  */
 
 declare(strict_types=1);
 
 use Joomla\CMS\Factory;
+use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
 
@@ -16,6 +18,10 @@ use Joomla\CMS\Layout\LayoutHelper;
 /** @var \Joomla\CMS\Document\HtmlDocument $this */
 
 $entrada = Factory::getApplication()->getInput();
+$identidade = Factory::getApplication()->getIdentity();
+$entrou = $identidade !== null && !$identidade->guest;
+$marca = ['logo' => (string) $this->params->get('logo', ''), 'logoAlt' => (string) $this->params->get('logo_alt', '')];
+$logoDoRodape = $marca['logo'] === '' ? '' : HTMLHelper::_('cleanImageURL', $marca['logo'])->url;
 $inicial = $entrada->getCmd('option') === 'com_centro' && $entrada->getCmd('view') === 'agenda';
 $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
 $ativos = $this->getWebAssetManager()->useStyle('template.centro')->useScript('template.centro.ourela');
@@ -32,6 +38,9 @@ if ($inicial) {
 </head>
 <body class="<?php echo $inicial ? 'pagina-inicial' : 'pagina-interna'; ?>">
     <a class="pular" href="#conteudo"><?php echo Text::_('TPL_CENTRO_PULAR'); ?></a>
+    <?php if (!$inicial || $entrou) : ?>
+        <?php echo LayoutHelper::render('centro.barra', $marca); ?>
+    <?php endif; ?>
     <?php if ($inicial) : ?>
         <div class="palco" data-palco>
             <div class="palco__tela"><canvas aria-hidden="true"></canvas></div>
@@ -44,8 +53,6 @@ if ($inicial) {
                 </div>
             </div>
         </div>
-    <?php else : ?>
-        <?php echo LayoutHelper::render('centro.barra'); ?>
     <?php endif; ?>
     <main class="leitura" id="conteudo" tabindex="-1">
         <div class="leitura__coluna" data-ourela>
@@ -62,7 +69,13 @@ if ($inicial) {
     </main>
     <?php if ($inicial && $this->countModules('rodape')) : ?>
         <footer class="rodape">
-            <jdoc:include type="modules" name="rodape" style="none" />
+            <div class="rodape__conteudo">
+                <?php if ($logoDoRodape !== '') : ?>
+                    <img class="rodape__logo" src="<?php echo htmlspecialchars($logoDoRodape); ?>"
+                        alt="<?php echo htmlspecialchars($marca['logoAlt']); ?>">
+                <?php endif; ?>
+                <jdoc:include type="modules" name="rodape" style="none" />
+            </div>
         </footer>
     <?php endif; ?>
 </body>
