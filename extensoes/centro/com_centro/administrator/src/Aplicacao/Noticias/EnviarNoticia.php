@@ -65,66 +65,40 @@ final class EnviarNoticia
         if ($noticia->texto === '') {
             $erros['texto'] = 'Escreva o texto da notícia.';
         }
-        if (!in_array($noticia->categoriaId, $this->repositorio->categoriasAceitas(), true)) {
+        // Sem categoria, a administração escolhe (achado 84).
+        $categoria = $noticia->categoriaId;
+        if ($categoria !== null && !in_array($categoria, $this->repositorio->categoriasAceitas(), true)) {
             $erros['categoria_id'] = 'Escolha uma categoria da lista.';
-        }
-        if ($noticia->edicaoId !== null && !in_array($noticia->edicaoId, $this->repositorio->edicoesAbertas(), true)) {
-            $erros['edicao_id'] = 'Escolha uma edição aberta da lista.';
-        }
-        if ($noticia->secaoId !== null && !in_array($noticia->secaoId, $this->repositorio->secoesAceitas(), true)) {
-            $erros['secao_id'] = 'Escolha uma seção da lista.';
         }
 
         return $erros;
     }
 
     /**
-     * RN-31: com foto, a descrição e a autorização são obrigatórias; RN-38: só JPEG, PNG ou WebP, até 5 MB.
-     * RN-44: até 10 em "Mais fotos", cada uma com a descrição; a autorização vale para todas.
+     * RN-31, RN-44, achado 86: até 10 fotos, cada uma com a descrição e a própria autorização; RN-38: só JPEG,
+     * PNG ou WebP, até 5 MB. O primeiro problema encontrado vai para o campo das fotos.
      *
      * @return array<string, string>
      */
     private function conferirFotos(NoticiaEnviada $noticia, FotosDoEnvio $fotos): array
     {
-        $erros = [];
-        if ($fotos->principal->enviada()) {
-            $erro = self::mensagemDaFoto($fotos->principal, 'A foto');
-            if ($erro !== null) {
-                $erros['foto'] = $erro;
-            }
-            if (!self::descricaoValida($noticia->fotoDescricao)) {
-                $erros['foto_descricao'] = 'Descreva a foto, com até 150 caracteres.';
-            }
-        }
-        $mais = $this->conferirMaisFotos($noticia, $fotos);
-        if ($mais !== null) {
-            $erros['mais_fotos'] = $mais;
-        }
-        if ($fotos->algumaEnviada() && !in_array($noticia->autorizacao, self::AUTORIZACOES, true)) {
-            $erros['autorizacao'] = 'Diga se as fotos mostram pessoas e se elas autorizaram.';
-        }
-
-        return $erros;
-    }
-
-    private function conferirMaisFotos(NoticiaEnviada $noticia, FotosDoEnvio $fotos): ?string
-    {
-        $enviadas = $fotos->maisEnviadas();
-        if (count($enviadas) > FotosDoEnvio::LIMITE_DE_MAIS_FOTOS) {
-            return 'Envie até 10 fotos em "Mais fotos".';
+        $enviadas = $fotos->enviadas();
+        if (count($enviadas) > FotosDoEnvio::LIMITE) {
+            return ['fotos' => 'Envie até 10 fotos.'];
         }
         foreach ($enviadas as $posicao => $foto) {
-            $nome = 'A foto ' . ($posicao + 1) . ' de "Mais fotos"';
-            $erro = self::mensagemDaFoto($foto, $nome);
+            $numero = $posicao + 1;
+            $erro = self::mensagemDaFoto($foto, 'A foto ' . $numero)
+                ?? (self::descricaoValida($noticia->fotosDescricoes[$posicao] ?? '') ? null
+                    : 'Descreva a foto ' . $numero . ', com até 150 caracteres.')
+                ?? (in_array($noticia->fotosAutorizacoes[$posicao] ?? '', self::AUTORIZACOES, true) ? null
+                    : 'Diga se a foto ' . $numero . ' mostra pessoas e se elas autorizaram.');
             if ($erro !== null) {
-                return $erro;
-            }
-            if (!self::descricaoValida($noticia->maisFotosDescricoes[$posicao] ?? '')) {
-                return 'Descreva a foto ' . ($posicao + 1) . ' de "Mais fotos", com até 150 caracteres.';
+                return ['fotos' => $erro];
             }
         }
 
-        return null;
+        return [];
     }
 
     private static function mensagemDaFoto(FotoDoEnvio $foto, string $nome): ?string
@@ -168,15 +142,19 @@ final class EnviarNoticia
         return $erros;
     }
 
-    /** @return array{principal: string, mais: list<array{foto: string, descricao: string}>} */
+    /** @return list<array{foto: string, descricao: string, autorizacao: string}> a primeira é a capa */
     private function gravar(NoticiaEnviada $noticia, FotosDoEnvio $fotos): array
     {
-        $mais = [];
-        foreach ($fotos->maisEnviadas() as $posicao => $foto) {
-            $mais[] = ['foto' => $foto->gravar(), 'descricao' => $noticia->maisFotosDescricoes[$posicao] ?? ''];
+        $gravadas = [];
+        foreach ($fotos->enviadas() as $posicao => $foto) {
+            $gravadas[] = [
+                'foto' => $foto->gravar(),
+                'descricao' => $noticia->fotosDescricoes[$posicao] ?? '',
+                'autorizacao' => $noticia->fotosAutorizacoes[$posicao] ?? '',
+            ];
         }
 
-        return ['principal' => $fotos->principal->enviada() ? $fotos->principal->gravar() : '', 'mais' => $mais];
+        return $gravadas;
     }
 
     /** @return array<string, string> */

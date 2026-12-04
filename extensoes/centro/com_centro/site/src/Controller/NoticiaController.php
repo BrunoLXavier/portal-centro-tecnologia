@@ -33,13 +33,10 @@ final class NoticiaController extends BaseController
         $dados = is_array($bruto) ? $bruto : [];
         $arquivos = (array) $this->input->files->get('jform', [], 'raw');
         $noticia = new NoticiaEnviada($dados);
-        $fotos = new FotosDoEnvio(
-            new FotoDaNoticia((array) ($arquivos['foto'] ?? [])),
-            array_values(array_map(
-                static fn (mixed $arquivo): FotoDaNoticia => new FotoDaNoticia((array) $arquivo),
-                (array) ($arquivos['mais_fotos'] ?? [])
-            ))
-        );
+        $fotos = new FotosDoEnvio(array_values(array_map(
+            static fn (mixed $arquivo): FotoDaNoticia => new FotoDaNoticia((array) $arquivo),
+            (array) ($arquivos['fotos'] ?? [])
+        )));
         $resultado = CentroComponent::instancia()->enviarNoticia()->executar(
             $noticia,
             $fotos,
@@ -59,7 +56,7 @@ final class NoticiaController extends BaseController
         } else {
             $this->app->enqueueMessage(Text::_('COM_CENTRO_PEDIDO_REVISE'), 'error');
         }
-        // A foto não volta: o navegador não deixa preencher o arquivo de novo.
+        // As fotos não voltam: o navegador não deixa preencher o arquivo de novo.
         unset($dados[NoticiaEnviada::ARMADILHA]);
         $this->aplicacao()->setUserState(
             NoticiaModel::ESTADO_FORMULARIO,
