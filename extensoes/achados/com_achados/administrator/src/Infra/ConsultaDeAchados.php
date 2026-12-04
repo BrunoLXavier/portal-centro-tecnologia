@@ -113,7 +113,7 @@ final class ConsultaDeAchados
      * @param list<string> $estados vazio: todos
      * @return list<object>
      */
-    public function doAutor(int $autor, array $estados): array
+    public function doAutor(int $autor, array $estados, string $busca = '', int $limite = 0): array
     {
         $consulta = $this->banco->getQuery(true)
             ->select(['a.id', 'a.endereco', 'a.titulo_tela', 'a.estado', 'a.criado_em'])
@@ -124,13 +124,30 @@ final class ConsultaDeAchados
         if ($estados !== []) {
             $consulta->whereIn('a.estado', $estados, ParameterType::STRING);
         }
-        $linhas = array_values($this->banco->setQuery($consulta)->loadObjectList());
+        if ($busca !== '') {
+            $this->buscarTexto($consulta, $busca);
+        }
+        $linhas = array_values($this->banco->setQuery($consulta, 0, $limite)->loadObjectList());
         $contagem = $this->marcacoesPorTipo(array_map(static fn (object $linha): int => (int) $linha->id, $linhas));
         foreach ($linhas as $linha) {
             $linha->marcacoes = $contagem[(int) $linha->id] ?? [];
         }
 
         return $linhas;
+    }
+
+    /** Busca na descrição, no título e no endereço da tela e nos comentários das marcações (RF-ACH-02). */
+    private function buscarTexto(QueryInterface $consulta, string $busca): void
+    {
+        $termo = '%' . $this->banco->escape($busca, true) . '%';
+        $marcacoes = $this->banco->getQuery(true)
+            ->select('1')
+            ->from($this->banco->quoteName('#__achados_marcacoes', 'm'))
+            ->where('m.achado_id = a.id')
+            ->where('m.comentario LIKE :termo4');
+        $consulta->where('(a.descricao LIKE :termo1 OR a.titulo_tela LIKE :termo2 OR a.endereco LIKE :termo3'
+            . ' OR EXISTS (' . $marcacoes . '))')
+            ->bind([':termo1', ':termo2', ':termo3', ':termo4'], $termo);
     }
 
     /** @return array<int, int> respostas novas por chamado da pessoa (RN-ACH-10) */

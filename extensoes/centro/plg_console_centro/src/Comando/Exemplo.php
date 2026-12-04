@@ -23,6 +23,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 final class Exemplo extends AbstractCommand
 {
     use ComAchadosDeExemplo;
+    use ComCoordenadoresDeExemplo;
     use ComModelosDoJoomla;
     use ComListasDeOpcoes;
     use ComNoticiasDeExemplo;
@@ -89,10 +90,12 @@ final class Exemplo extends AbstractCommand
         $visitas = $this->criarVisitasDeExemplo();
         $noticias = $this->criarNoticiasDeExemplo();
         $achados = $this->criarAchadosDeExemplo();
+        $coordenadores = $this->criarCoordenadoresDeExemplo();
         (new SymfonyStyle($input, $output))->success(
             "Conteúdo fictício apagado: {$artigos} artigo(s), {$usuarios} usuário(s) e {$apagadas} visita(s). "
             . "Listas fictícias garantidas, {$visitas} visitas criadas na semana corrente, "
-            . "{$noticias} notícias publicadas, duas edições da Conecta News e {$achados} achados."
+            . "{$noticias} notícias publicadas, duas edições da Conecta News, {$achados} achados "
+            . "e {$coordenadores} coordenadores."
         );
 
         return 0;

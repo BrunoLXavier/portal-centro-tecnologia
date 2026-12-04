@@ -46,6 +46,12 @@ h2,.h4{font-size:1.375rem;margin:2.1rem 0 .75rem}
 .btn-laranja{--bs-btn-bg:var(--laranja);--bs-btn-border-color:var(--laranja);--bs-btn-color:#1a0d00;
   --bs-btn-hover-bg:#e07a14;--bs-btn-hover-border-color:#e07a14;--bs-btn-hover-color:#1a0d00}
 .form-control,.form-select{border-radius:0;border-color:#b9c5d4;background-color:#fff}
+/* Busca das listas do site (RF-53): campo e botão colados; "Limpar a busca" logo abaixo. */
+.busca{display:flex;margin:4px 0 6px}
+.busca .form-control{flex:1;min-width:0}
+.busca .btn{padding:6px 14px}
+.busca__limpar{display:inline-block;font-size:14px;margin-bottom:10px}
+.busca + :not(.busca__limpar){margin-top:10px}
 /* Escolha única em linhas (pedido de visita: tipo e sala, chamados 20 e 22). */
 .escolha{border:0;padding:0;margin:0 0 1rem}
 .escolha legend{font-size:1rem;font-weight:400;margin-bottom:.5rem}

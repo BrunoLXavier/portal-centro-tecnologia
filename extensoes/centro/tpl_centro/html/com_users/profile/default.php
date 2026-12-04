@@ -1,0 +1,43 @@
+<?php
+
+/**
+ * Tela 30, "Minha conta" (RF-52, chamado 26, mockup 2026-12-04-chamados-26-a-38): nome, usuário, e-mail e cargo,
+ * no estilo do site, sem as configurações técnicas do Joomla (editor, fuso, idioma), que seguem o padrão do site.
+ */
+
+declare(strict_types=1);
+
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Router\Route;
+
+\defined('_JEXEC') or die;
+
+/** @var \Joomla\Component\Users\Site\View\Profile\HtmlView $this */
+
+$cargo = '';
+foreach ($this->data->jcfields ?? [] as $campo) {
+    if ($campo->name === 'cargo') {
+        $cargo = trim(strip_tags((string) $campo->value));
+    }
+}
+$linhas = [
+    'TPL_CENTRO_CONTA_NOME' => (string) $this->data->name,
+    'TPL_CENTRO_CONTA_USUARIO' => (string) $this->data->username,
+    'TPL_CENTRO_CONTA_EMAIL' => (string) $this->data->email,
+    'TPL_CENTRO_CONTA_CARGO' => $cargo === '' ? Text::_('TPL_CENTRO_CONTA_SEM_CARGO') : $cargo,
+];
+$editar = Route::_('index.php?option=com_users&task=profile.edit&user_id=' . (int) $this->data->id);
+?>
+<div class="centro-conta">
+    <h1><?php echo Text::_('TPL_CENTRO_CONTA_TITULO'); ?></h1>
+    <dl class="card card-body centro-conta__dados">
+        <?php foreach ($linhas as $rotulo => $valor) : ?>
+            <dt><?php echo Text::_($rotulo); ?></dt>
+            <dd><?php echo $this->escape($valor); ?></dd>
+        <?php endforeach; ?>
+    </dl>
+    <?php if ($this->getCurrentUser()->id == $this->data->id) : ?>
+        <a class="btn btn-primary w-100" href="<?php echo $editar; ?>">
+            <?php echo Text::_('TPL_CENTRO_CONTA_EDITAR'); ?></a>
+    <?php endif; ?>
+</div>

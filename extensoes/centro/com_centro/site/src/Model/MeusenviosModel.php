@@ -11,11 +11,14 @@ use Joomla\Database\ParameterType;
 
 \defined('_JEXEC') or die;
 
-/** Tela 8 (RF-50): as visitas que a conta pediu pelo site e as pautas que enviou, com estado e motivo. */
+/**
+ * Tela 8 (RF-50): as visitas que a conta pediu pelo site e as notícias que enviou, com estado e motivo. Cada lista
+ * aceita busca por texto e traz um item a mais que o limite, para a tela saber se mostra "Ver mais" (RF-53).
+ */
 final class MeusenviosModel extends BaseDatabaseModel
 {
     /** @return list<object> */
-    public function visitas(int $contaId): array
+    public function visitas(int $contaId, string $busca, int $limite): array
     {
         $banco = $this->getDatabase();
         $origem = OrigemVisita::Site->value;
@@ -32,16 +35,24 @@ final class MeusenviosModel extends BaseDatabaseModel
             ->bind(':conta', $contaId, ParameterType::INTEGER)
             ->bind(':origem', $origem)
             ->order(['v.data DESC', 'v.inicio DESC', 'v.id DESC']);
+        if ($busca !== '') {
+            $termo = '%' . $banco->escape($busca, true) . '%';
+            $consulta->where('(o.nome LIKE :termo OR v.organizacao_texto LIKE :termo2 OR s.nome LIKE :termo3)')
+                ->bind(':termo', $termo)
+                ->bind(':termo2', $termo)
+                ->bind(':termo3', $termo);
+        }
 
-        return array_values($banco->setQuery($consulta)->loadObjectList());
+        return array_values($banco->setQuery($consulta, 0, $limite + 1)->loadObjectList());
     }
 
     /**
-     * Pautas da conta na árvore de Notícias, com o estágio do fluxo e, na não publicada, o motivo (RN-32).
+     * Notícias enviadas pela conta na árvore de Notícias, com o estágio do fluxo e, na não publicada, o motivo
+     * (RN-32). A busca procura no título e no texto.
      *
      * @return list<object>
      */
-    public function pautas(int $contaId): array
+    public function pautas(int $contaId, string $busca, int $limite): array
     {
         $banco = $this->getDatabase();
         $consulta = $banco->getQuery(true)
@@ -71,7 +82,13 @@ final class MeusenviosModel extends BaseDatabaseModel
             ->where('c.state IN (0, 1)')
             ->bind(':conta', $contaId, ParameterType::INTEGER)
             ->order(['c.created DESC', 'c.id DESC']);
+        if ($busca !== '') {
+            $termo = '%' . $banco->escape($busca, true) . '%';
+            $consulta->where('(c.title LIKE :termo OR c.introtext LIKE :termo2)')
+                ->bind(':termo', $termo)
+                ->bind(':termo2', $termo);
+        }
 
-        return array_values($banco->setQuery($consulta)->loadObjectList());
+        return array_values($banco->setQuery($consulta, 0, $limite + 1)->loadObjectList());
     }
 }

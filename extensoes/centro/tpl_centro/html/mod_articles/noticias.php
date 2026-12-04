@@ -1,8 +1,9 @@
 <?php
 
 /**
- * Bloco Notícias da página inicial: as duas mais recentes, a primeira em destaque, e como terceiro item a edição
- * publicada mais recente da Conecta News (RN-33).
+ * Bloco Notícias da página inicial, depois dos destaques: as mais recentes fora do destaque, só em texto, na
+ * quantidade do módulo, e por fim a edição publicada mais recente da Conecta News (RN-33, chamado 31).
+ * O título do bloco vem do tema.
  */
 
 declare(strict_types=1);
@@ -20,10 +21,9 @@ use Joomla\CMS\Router\Route;
 
 $todas = (int) $params->get('todas_as_noticias', 0);
 ?>
-<section class="bloco-noticias">
-    <h2><?php echo Text::_('TPL_CENTRO_NOTICIAS_TITULO'); ?></h2>
-    <?php foreach (array_values($list ?? []) as $posicao => $item) : ?>
-        <?php echo LayoutHelper::render('centro.noticia_item', Noticia::paraLista($item, $posicao === 0)); ?>
+<div class="noticias-em-texto">
+    <?php foreach (array_values($list ?? []) as $item) : ?>
+        <?php echo LayoutHelper::render('centro.noticia_item', ['imagem' => ''] + Noticia::paraLista($item)); ?>
     <?php endforeach; ?>
     <?php $edicao = CentroComponent::instancia()->edicoes()->maisRecentePublicada(); ?>
     <?php if ($edicao !== null) : ?>
@@ -33,4 +33,4 @@ $todas = (int) $params->get('todas_as_noticias', 0);
         <a class="btn btn-outline-primary mt-1" href="<?php echo Route::_('index.php?Itemid=' . $todas); ?>">
             <?php echo Text::_('TPL_CENTRO_NOTICIAS_TODAS'); ?></a>
     <?php endif; ?>
-</section>
+</div>

@@ -19,7 +19,7 @@ use Joomla\CMS\Layout\LayoutHelper;
 
 $entrada = Factory::getApplication()->getInput();
 $marca = ['logo' => (string) $this->params->get('logo', ''), 'logoAlt' => (string) $this->params->get('logo_alt', '')];
-$logoDoRodape = $marca['logo'] === '' ? '' : HTMLHelper::_('cleanImageURL', $marca['logo'])->url;
+$imagemDoLogo = $marca['logo'] === '' ? '' : HTMLHelper::_('cleanImageURL', $marca['logo'])->url;
 $inicial = $entrada->getCmd('option') === 'com_centro' && $entrada->getCmd('view') === 'agenda';
 $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
 $ativos = $this->getWebAssetManager()->useStyle('template.centro')->useScript('template.centro.ourela');
@@ -42,6 +42,11 @@ if ($inicial) {
             <div class="palco__tela"><canvas aria-hidden="true"></canvas></div>
             <div class="palco__texto">
                 <div class="palco__placa">
+                    <?php // Logo das opções do tema na placa, onde o contraste é garantido (chamado 27). ?>
+                    <?php if ($imagemDoLogo !== '') : ?>
+                        <img class="palco__logo" src="<?php echo htmlspecialchars($imagemDoLogo); ?>"
+                            alt="<?php echo htmlspecialchars($marca['logoAlt']); ?>">
+                    <?php endif; ?>
                     <p class="palco__titulo"><?php echo Text::_('TPL_CENTRO_SITE'); ?></p>
                     <div class="palco__linha"><?php echo Text::_('TPL_CENTRO_PALCO_LINHA'); ?></div>
                     <div class="palco__convite" aria-hidden="true">
@@ -55,7 +60,14 @@ if ($inicial) {
             <jdoc:include type="message" />
             <jdoc:include type="component" />
             <?php if ($inicial) : ?>
-                <?php foreach (['noticias', 'numeros', 'predio', 'participe'] as $posicao) : ?>
+                <?php // Notícias: destaques com foto e as demais em texto, sob um título só (chamado 31). ?>
+                <?php if ($this->countModules('noticias')) : ?>
+                    <section class="bloco-noticias">
+                        <h2><?php echo Text::_('TPL_CENTRO_NOTICIAS_TITULO'); ?></h2>
+                        <jdoc:include type="modules" name="noticias" style="none" />
+                    </section>
+                <?php endif; ?>
+                <?php foreach (['numeros', 'predio', 'participe'] as $posicao) : ?>
                     <?php if ($this->countModules($posicao)) : ?>
                         <jdoc:include type="modules" name="<?php echo $posicao; ?>" style="none" />
                     <?php endif; ?>
@@ -66,8 +78,8 @@ if ($inicial) {
     <?php if ($inicial && $this->countModules('rodape')) : ?>
         <footer class="rodape">
             <div class="rodape__conteudo">
-                <?php if ($logoDoRodape !== '') : ?>
-                    <img class="rodape__logo" src="<?php echo htmlspecialchars($logoDoRodape); ?>"
+                <?php if ($imagemDoLogo !== '') : ?>
+                    <img class="rodape__logo" src="<?php echo htmlspecialchars($imagemDoLogo); ?>"
                         alt="<?php echo htmlspecialchars($marca['logoAlt']); ?>">
                 <?php endif; ?>
                 <jdoc:include type="modules" name="rodape" style="none" />
