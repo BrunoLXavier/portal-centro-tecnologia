@@ -92,8 +92,12 @@ final class VisitasModel extends BaseDatabaseModel
         if ($datas === []) {
             return [];
         }
-        $doDia = $this->getDatabase()->setQuery($this->consulta()->whereIn('v.data', $datas, ParameterType::STRING))
-            ->loadObjectList();
+        [$de, $ate] = [min($datas), max($datas)];
+        $consulta = $this->consulta()
+            ->where('DATE(v.inicio_em) <= :ate AND DATE(v.fim_em) >= :de')
+            ->bind(':de', $de)
+            ->bind(':ate', $ate);
+        $doDia = $this->getDatabase()->setQuery($consulta)->loadObjectList();
         $porId = array_column($doDia, null, 'id');
         $visitas = array_map(RepositorioDeVisitasJoomla::paraVisita(...), $doDia);
         $detector = new DetectorDeConflito();
@@ -109,11 +113,13 @@ final class VisitasModel extends BaseDatabaseModel
     /** @param Filtros $filtros */
     private function consultaFiltrada(array $filtros): QueryInterface
     {
-        $consulta = $this->consulta()->order(['v.data', 'v.inicio', 'v.id']);
+        $consulta = $this->consulta()->order(['v.inicio_em', 'v.id']);
         $periodo = $this->periodo($filtros['periodo']);
         if ($periodo !== null) {
             [$de, $ate] = $periodo;
-            $consulta->where('v.data BETWEEN :de AND :ate')->bind(':de', $de)->bind(':ate', $ate);
+            $consulta->where('DATE(v.inicio_em) <= :ate AND DATE(v.fim_em) >= :de')
+                ->bind(':de', $de)
+                ->bind(':ate', $ate);
         }
         if ($filtros['sala'] > 0) {
             $consulta->where('v.sala_id = :sala')->bind(':sala', $filtros['sala'], ParameterType::INTEGER);
@@ -160,6 +166,9 @@ final class VisitasModel extends BaseDatabaseModel
 
         return $banco->getQuery(true)
             ->select('v.*')
+            // Data e horas separadas para as telas, que ainda mostram pedidos de um dia (tarefa 5 da fase 1).
+            ->select("DATE(v.inicio_em) AS data, TIME_FORMAT(v.inicio_em, '%H:%i') AS inicio")
+            ->select("TIME_FORMAT(v.fim_em, '%H:%i') AS fim")
             ->select(OrganizacoesDaVisita::nomesEmSql($banco, 'v') . ' AS organizacao')
             ->select(['s.nome AS sala', 's.complemento AS andar', 'c.nome AS cargo'])
             ->from($banco->quoteName(RepositorioDeVisitasJoomla::TABELA, 'v'))

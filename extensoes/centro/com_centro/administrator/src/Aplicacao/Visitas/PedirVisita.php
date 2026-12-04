@@ -114,8 +114,8 @@ final class PedirVisita
             $erros['data'] = 'Escolha uma data a partir de hoje.';
         } elseif (!$this->opcoes->grade->aceitaODia($inicio)) {
             $erros['data'] = 'Não há visitas neste dia da semana.';
-        } elseif (!$this->opcoes->grade->aceita($intervalo)) {
-            $erros['inicio'] = 'Escolha horários dentro do horário de funcionamento.';
+        } elseif (($mensagem = $this->opcoes->grade->confere($intervalo)) !== null) {
+            $erros['inicio'] = $mensagem;
         }
 
         return $intervalo;

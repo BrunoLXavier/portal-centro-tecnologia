@@ -107,12 +107,14 @@ final class VisitaModel extends AdminModel
                 $dados = (new OrganizacoesDaVisita($this->getDatabase()))->daVisita((int) $dados['id']) + $dados;
             }
         }
+        // O formulário ainda pede data e horas de um dia só (tarefa 5 da fase 1); a grade usa HH:MM.
+        if (!empty($dados['inicio_em']) && !empty($dados['fim_em'])) {
+            $dados['data'] = substr((string) $dados['inicio_em'], 0, 10);
+            $dados['inicio'] = substr((string) $dados['inicio_em'], 11, 5);
+            $dados['fim'] = substr((string) $dados['fim_em'], 11, 5);
+        }
         if (empty($dados['id']) && empty($dados['data'])) {
             $dados['data'] = CentroComponent::instancia()->relogio()->agora()->format('Y-m-d');
-        }
-        // A coluna TIME volta como HH:MM:SS; a grade usa HH:MM.
-        foreach (['inicio', 'fim'] as $campo) {
-            $dados[$campo] = substr((string) ($dados[$campo] ?? ''), 0, 5);
         }
         $dados['salvar_mesmo_assim'] = 0;
 

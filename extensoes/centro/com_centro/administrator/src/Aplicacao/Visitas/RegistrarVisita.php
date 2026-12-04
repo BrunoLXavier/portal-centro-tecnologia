@@ -70,8 +70,8 @@ final class RegistrarVisita
         }
         if (!$this->grade->aceitaODia($inicio)) {
             $erros['data'] = 'Não há visitas neste dia da semana.';
-        } elseif (!$this->grade->aceita($intervalo)) {
-            $erros['inicio'] = 'Escolha horários de 30 em 30 minutos, dentro do horário de funcionamento.';
+        } elseif (($mensagem = $this->grade->confere($intervalo)) !== null) {
+            $erros['inicio'] = $mensagem;
         }
 
         return $intervalo;
