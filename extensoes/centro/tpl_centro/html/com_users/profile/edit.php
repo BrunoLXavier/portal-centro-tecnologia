@@ -2,8 +2,8 @@
 
 /**
  * Editar "Minha conta" (tela 30, chamado 26, RN-95): só nome, e-mail, cargo, unidade e senha nova. Com senha
- * provisória (tela 19, recurso nativo "exigir troca de senha"), só a senha nova. Os demais campos seguem ocultos no formulário, para o
- * salvar nativo manter os valores e passar na validação.
+ * provisória (tela 19, recurso nativo "exigir troca de senha"), só a senha nova. Os demais campos seguem ocultos
+ * no formulário, para o salvar nativo manter os valores e passar na validação.
  */
 
 declare(strict_types=1);
