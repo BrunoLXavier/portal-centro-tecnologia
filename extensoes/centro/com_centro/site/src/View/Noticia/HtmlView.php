@@ -9,6 +9,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Infra\Noticias\EdicoesDaConecta;
 use Firjan\Component\Centro\Site\Helper\Noticia;
+use Firjan\Component\Centro\Site\Helper\Unidades;
 use Firjan\Component\Centro\Site\Model\NoticiaModel;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Component\ComponentHelper;
@@ -29,14 +30,17 @@ final class HtmlView extends BaseHtmlView
     /** @var array<string, string> mensagem por nome de campo */
     public array $erros = [];
 
-    /** @var list<object{id: int, title: string, level: int}> */
+    /** @var list<array{valor: string, texto: string}> categorias de Notícias */
     public array $categorias = [];
 
-    /** @var array<int, string> rótulo de cada edição aberta, pelo ID */
+    /** @var list<array{valor: string, texto: string}> edições abertas da Conecta News */
     public array $edicoes = [];
 
-    /** @var list<Opcao> cargos ativos (RN-37) */
+    /** @var list<array{valor: string, texto: string}> cargos ativos (RN-37) */
     public array $cargos = [];
+
+    /** @var list<array{valor: string, texto: string}> unidades de "Quem está no prédio" (chamado 65) */
+    public array $unidades = [];
 
     public string $prazo = '';
 
@@ -68,11 +72,19 @@ final class HtmlView extends BaseHtmlView
         /** @var array<string, string> $erros */
         $erros = is_array($modelo->guardado()['erros'] ?? null) ? $modelo->guardado()['erros'] : [];
         $this->erros = $erros;
-        $this->categorias = Noticia::categoriasDaPauta();
-        $this->cargos = CentroComponent::instancia()->repositorioDeOpcoes()->ativas(Lista::Cargos);
-        foreach (CentroComponent::instancia()->edicoes()->abertas() as $edicao) {
-            $this->edicoes[(int) $edicao->id] = EdicoesDaConecta::rotulo($edicao);
-        }
+        $this->categorias = array_map(static fn (object $categoria): array => [
+            'valor' => (string) $categoria->id,
+            'texto' => str_repeat('– ', max(0, (int) $categoria->level - 2)) . $categoria->title,
+        ], Noticia::categoriasDaPauta());
+        $this->edicoes = array_map(static fn (object $edicao): array => [
+            'valor' => (string) $edicao->id,
+            'texto' => EdicoesDaConecta::rotulo($edicao),
+        ], CentroComponent::instancia()->edicoes()->abertas());
+        $this->cargos = array_map(
+            static fn (Opcao $cargo): array => ['valor' => (string) $cargo->id, 'texto' => $cargo->nome],
+            CentroComponent::instancia()->repositorioDeOpcoes()->ativas(Lista::Cargos)
+        );
+        $this->unidades = Unidades::paraEscolha();
         // RN-35: o prazo da próxima edição, configurável nas opções do site.
         $proxima = Factory::getDate('first day of next month', Factory::getApplication()->get('offset'));
         $mes = mb_strtolower((string) HTMLHelper::_('date', $proxima->toSql(), 'F'));

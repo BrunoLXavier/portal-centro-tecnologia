@@ -1,0 +1,75 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Firjan\Component\Centro\Site\Helper;
+
+use Joomla\CMS\Language\Text;
+
+\defined('_JEXEC') or die;
+
+/**
+ * RN-06 (chamado 60): lista com até 8 opções aparece como escolha única em linhas, com a explicação de cada opção
+ * quando houver; com mais, como seleção. A forma acompanha a lista sozinha, conforme a administração a mantém.
+ */
+final class Escolha
+{
+    public const LIMITE_EM_LINHAS = 8;
+
+    /**
+     * @param list<array{valor: string, texto: string, definicao?: ?string}> $opcoes texto e definição sem escapar
+     * @param string $vazio rótulo da opção vazia; '' quando o campo é obrigatório
+     */
+    public static function campo(
+        string $nome,
+        string $rotulo,
+        array $opcoes,
+        string $selecionado,
+        string $vazio = '',
+        string $erro = '',
+    ): string {
+        $obrigatorio = $vazio === '';
+        $legenda = htmlspecialchars($rotulo) . ($obrigatorio ? ' *' : '');
+        $id = 'jform_' . $nome;
+        if (count($opcoes) > self::LIMITE_EM_LINHAS) {
+            return self::selecao($nome, $id, $legenda, $opcoes, $selecionado, $vazio, $erro);
+        }
+        if (!$obrigatorio) {
+            array_unshift($opcoes, ['valor' => '', 'texto' => $vazio]);
+        }
+        $html = '<fieldset class="escolha" id="' . $id . '"><legend>' . $legenda . '</legend>';
+        foreach ($opcoes as $opcao) {
+            $valor = htmlspecialchars($opcao['valor']);
+            $definicao = ($opcao['definicao'] ?? null) === null || $opcao['definicao'] === '' ? ''
+                : '<small class="escolha__definicao">' . htmlspecialchars((string) $opcao['definicao']) . '</small>';
+            $html .= '<label class="escolha__item"><input type="radio" name="jform[' . $nome . ']" value="' . $valor
+                . '"' . ($obrigatorio ? ' required' : '') . ($opcao['valor'] === $selecionado ? ' checked' : '')
+                . '><span class="escolha__texto">' . htmlspecialchars($opcao['texto']) . $definicao . '</span></label>';
+        }
+
+        return $html . $erro . '</fieldset>';
+    }
+
+    /** @param list<array{valor: string, texto: string, definicao?: ?string}> $opcoes */
+    private static function selecao(
+        string $nome,
+        string $id,
+        string $legenda,
+        array $opcoes,
+        string $selecionado,
+        string $vazio,
+        string $erro,
+    ): string {
+        $primeira = $vazio === '' ? Text::_('COM_CENTRO_SELECIONE') : $vazio;
+        $html = '<div class="control-group"><label for="' . $id . '">' . $legenda . '</label><select class="form-select'
+            . ($erro === '' ? '' : ' is-invalid') . '" id="' . $id . '" name="jform[' . $nome . ']"'
+            . ($vazio === '' ? ' required' : '') . '><option value="">' . htmlspecialchars($primeira) . '</option>';
+        foreach ($opcoes as $opcao) {
+            $html .= '<option value="' . htmlspecialchars($opcao['valor']) . '"'
+                . ($opcao['valor'] === $selecionado ? ' selected' : '') . '>' . htmlspecialchars($opcao['texto'])
+                . '</option>';
+        }
+
+        return $html . '</select>' . $erro . '</div>';
+    }
+}

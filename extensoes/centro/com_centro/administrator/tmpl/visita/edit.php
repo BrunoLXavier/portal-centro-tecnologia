@@ -64,6 +64,12 @@ $origem = match (true) {
             <?php echo $campo('sala_id') . $campo('tipo_solicitacao_id'); ?>
             <?php echo $campo('objetivo_id') . $veioDaSugestao($item->objetivo_texto ?? null); ?>
             <?php echo $campo('motivo_id') . $campo('unidade_id'); ?>
+            <?php // Visita gravada antes da lista de unidades mudar (chamado 59): o nome antigo fica à vista. ?>
+            <?php $unidadeAnterior = (string) ($this->item->unidade_nome ?? ''); ?>
+            <?php if ($unidadeAnterior !== '' && (int) ($this->item->unidade_id ?? 0) === 0) : ?>
+                <?php $anterior = Text::sprintf('COM_CENTRO_VISITA_UNIDADE_ANTERIOR', $unidadeAnterior); ?>
+                <p class="small text-muted"><?php echo $this->escape($anterior); ?></p>
+            <?php endif; ?>
             <?php echo $emDuasColunas($campo('demandante'), $campo('cargo_id')) . $campo('email'); ?>
             <div class="control-group">
                 <div class="control-label">

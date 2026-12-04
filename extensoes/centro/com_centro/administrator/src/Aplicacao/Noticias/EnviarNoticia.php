@@ -10,7 +10,8 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
 
 /**
  * Tela 7: qualquer pessoa envia notícia (RN-30). O envio vira notícia enviada, que a administração transforma ou
- * descarta. Nome, cargo e e-mail obrigatórios (RN-37); sem login, valem a armadilha e o limite (RN-23, RN-38).
+ * descarta. Nome, unidade, cargo e e-mail obrigatórios (RN-37, chamado 65); sem login, valem a armadilha e o
+ * limite (RN-23, RN-38).
  */
 final class EnviarNoticia
 {
@@ -109,6 +110,9 @@ final class EnviarNoticia
             || filter_var($noticia->email, FILTER_VALIDATE_EMAIL) === false
         ) {
             $erros['email'] = 'Informe um e-mail válido, como nome@exemplo.invalid.';
+        }
+        if (!in_array($noticia->unidadeId, $this->repositorio->unidadesAceitas(), true)) {
+            $erros['unidade_id'] = 'Escolha a unidade na lista.';
         }
         if (!in_array($noticia->cargoId, $this->repositorio->cargosAceitos(), true)) {
             $erros['cargo_id'] = 'Escolha o cargo na lista.';

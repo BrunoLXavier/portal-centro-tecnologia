@@ -5,7 +5,6 @@
             <field name="lista" type="list" label="PLG_FIELDS_CENTRO_PARAMS_LISTA_LABEL" required="true">
                 <option value="Salas">Salas</option>
                 <option value="TiposSolicitacao">Tipos de solicitação</option>
-                <option value="UnidadesSolicitantes">Unidades solicitantes</option>
                 <option value="ObjetivosVisita">Objetivos da visita</option>
                 <option value="OrganizacoesVisitantes">Organizações visitantes</option>
                 <option value="Cargos">Cargos</option>

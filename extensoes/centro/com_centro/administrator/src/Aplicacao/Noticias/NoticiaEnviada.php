@@ -19,6 +19,7 @@ final readonly class NoticiaEnviada
     public string $nome;
     public string $email;
     public ?int $cargoId;
+    public ?int $unidadeId;
     public bool $caiuNaArmadilha;
 
     /** @param array<string, mixed> $campos com os nomes dos campos do formulário */
@@ -35,6 +36,8 @@ final readonly class NoticiaEnviada
         $this->email = self::texto($campos, 'email');
         $cargo = (int) self::texto($campos, 'cargo_id');
         $this->cargoId = $cargo > 0 ? $cargo : null;
+        $unidade = (int) self::texto($campos, 'unidade_id');
+        $this->unidadeId = $unidade > 0 ? $unidade : null;
         $this->caiuNaArmadilha = self::texto($campos, self::ARMADILHA) !== '';
     }
 

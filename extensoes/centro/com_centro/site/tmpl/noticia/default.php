@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\NoticiaEnviada;
+use Firjan\Component\Centro\Site\Helper\Escolha;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -31,6 +32,15 @@ $texto = function (string $nome, string $chave, string $extra = '') use ($valor,
         . '<input class="' . $classe($nome, 'form-control') . '" type="text" id="jform_' . $nome . '" name="jform['
         . $nome . ']" value="' . $valor($nome) . '" required ' . $extra . '>' . $erro($nome) . '</div>';
 };
+// Lista em linhas ou em seleção, conforme o tamanho (RN-06, chamado 60).
+$lista = fn (string $nome, string $rotulo, array $opcoes, string $vazio = ''): string => Escolha::campo(
+    $nome,
+    Text::_($rotulo),
+    $opcoes,
+    (string) ($this->dados[$nome] ?? ''),
+    $vazio === '' ? '' : Text::_($vazio),
+    $erro($nome)
+);
 $autorizacoes = ['sem-pessoas' => 'COM_CENTRO_NOTICIA_SEM_PESSOAS', 'autorizada' => 'COM_CENTRO_NOTICIA_AUTORIZADA'];
 ?>
 <div class="centro-pedido centro-noticia">
@@ -47,33 +57,8 @@ $autorizacoes = ['sem-pessoas' => 'COM_CENTRO_NOTICIA_SEM_PESSOAS', 'autorizada'
             <div class="form-text" id="texto-dica"><?php echo Text::_('COM_CENTRO_NOTICIA_TEXTO_DICA'); ?></div>
             <?php echo $erro('texto'); ?>
         </div>
-        <div class="control-group">
-            <?php echo $rotulo('jform_categoria_id', 'COM_CENTRO_NOTICIA_CATEGORIA', true); ?>
-            <select class="<?php echo $classe('categoria_id', 'form-select'); ?>" id="jform_categoria_id"
-                name="jform[categoria_id]" required>
-                <option value=""><?php echo Text::_('COM_CENTRO_SELECIONE'); ?></option>
-                <?php foreach ($this->categorias as $categoria) : ?>
-                    <?php $marcada = (string) $categoria->id === $valor('categoria_id'); ?>
-                    <?php $nome = str_repeat('– ', max(0, (int) $categoria->level - 2)) . $categoria->title; ?>
-                    <option value="<?php echo (int) $categoria->id; ?>"<?php echo $marcada ? ' selected' : ''; ?>>
-                        <?php echo $this->escape($nome); ?></option>
-                <?php endforeach; ?>
-            </select>
-            <?php echo $erro('categoria_id'); ?>
-        </div>
-        <div class="control-group">
-            <?php echo $rotulo('jform_edicao_id', 'COM_CENTRO_NOTICIA_EDICAO'); ?>
-            <select class="<?php echo $classe('edicao_id', 'form-select'); ?>" id="jform_edicao_id"
-                name="jform[edicao_id]">
-                <option value=""><?php echo Text::_('COM_CENTRO_NOTICIA_SEM_EDICAO'); ?></option>
-                <?php foreach ($this->edicoes as $id => $nome) : ?>
-                    <?php $marcada = (string) $id === $valor('edicao_id'); ?>
-                    <option value="<?php echo $id; ?>"<?php echo $marcada ? ' selected' : ''; ?>>
-                        <?php echo $this->escape($nome); ?></option>
-                <?php endforeach; ?>
-            </select>
-            <?php echo $erro('edicao_id'); ?>
-        </div>
+        <?php echo $lista('categoria_id', 'COM_CENTRO_NOTICIA_CATEGORIA', $this->categorias); ?>
+        <?php echo $lista('edicao_id', 'COM_CENTRO_NOTICIA_EDICAO', $this->edicoes, 'COM_CENTRO_NOTICIA_SEM_EDICAO'); ?>
         <div class="control-group">
             <?php echo $rotulo('jform_foto', 'COM_CENTRO_NOTICIA_FOTO'); ?>
             <input class="<?php echo $classe('foto', 'form-control'); ?>" type="file" id="jform_foto"
@@ -105,19 +90,8 @@ $autorizacoes = ['sem-pessoas' => 'COM_CENTRO_NOTICIA_SEM_PESSOAS', 'autorizada'
 
         <h2><?php echo Text::_('COM_CENTRO_NOTICIA_QUEM_ENVIA'); ?></h2>
         <?php echo $texto('nome', 'COM_CENTRO_PEDIDO_NOME', 'maxlength="150" autocomplete="name"'); ?>
-        <div class="control-group">
-            <?php echo $rotulo('jform_cargo_id', 'COM_CENTRO_PEDIDO_CARGO', true); ?>
-            <select class="<?php echo $classe('cargo_id', 'form-select'); ?>" id="jform_cargo_id"
-                name="jform[cargo_id]" required>
-                <option value=""><?php echo Text::_('COM_CENTRO_SELECIONE'); ?></option>
-                <?php foreach ($this->cargos as $cargo) : ?>
-                    <?php $marcado = (string) $cargo->id === $valor('cargo_id'); ?>
-                    <option value="<?php echo (int) $cargo->id; ?>"<?php echo $marcado ? ' selected' : ''; ?>>
-                        <?php echo $this->escape($cargo->nome); ?></option>
-                <?php endforeach; ?>
-            </select>
-            <?php echo $erro('cargo_id'); ?>
-        </div>
+        <?php echo $lista('unidade_id', 'COM_CENTRO_PEDIDO_UNIDADE', $this->unidades); ?>
+        <?php echo $lista('cargo_id', 'COM_CENTRO_PEDIDO_CARGO', $this->cargos); ?>
         <?php echo $texto('email', 'COM_CENTRO_PEDIDO_EMAIL', 'maxlength="150" autocomplete="email"'); ?>
         <p class="small"><?php echo Text::_('COM_CENTRO_PEDIDO_DADOS_SO_ADMINISTRACAO'); ?></p>
 

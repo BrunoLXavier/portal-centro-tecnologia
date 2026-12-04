@@ -32,8 +32,8 @@
             label="COM_CENTRO_VISITA_MOTIVO">
             <option value="">COM_CENTRO_ESCOLHA_AO_RECUSAR</option>
         </field>
-        <field name="unidade_id" type="listacentro" lista="UnidadesSolicitantes" filter="integer"
-            label="COM_CENTRO_VISITA_UNIDADE"/>
+        <!-- As unidades de "Quem está no prédio" (chamado 59). -->
+        <field name="unidade_id" type="unidadedopredio" filter="integer" label="COM_CENTRO_VISITA_UNIDADE"/>
         <field name="demandante" type="text" maxlength="150" label="COM_CENTRO_VISITA_DEMANDANTE"
             description="COM_CENTRO_VISITA_DEMANDANTE_DESC"/>
         <field name="cargo_id" type="listacentro" lista="Cargos" filter="integer" label="COM_CENTRO_VISITA_CARGO"/>

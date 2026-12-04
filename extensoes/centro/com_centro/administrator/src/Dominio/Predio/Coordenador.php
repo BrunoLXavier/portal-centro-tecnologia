@@ -12,12 +12,26 @@ final readonly class Coordenador
         public string $nome,
         public string $email,
         public string $ramal,
+        public string $celular = '',
+        public string $whatsapp = '',
     ) {
     }
 
-    /** RN-43: o ramal só aparece para quem entrou; nome e e-mail institucional, para todos. */
+    /** RN-43: o ramal só aparece para quem entrou; nome, e-mail, celular e WhatsApp, para todos (chamado 56). */
     public function paraQuem(bool $entrou): self
     {
-        return $entrou ? $this : new self($this->unidadeId, $this->nome, $this->email, '');
+        return $entrou ? $this
+            : new self($this->unidadeId, $this->nome, $this->email, '', $this->celular, $this->whatsapp);
+    }
+
+    /** Endereço da conversa no WhatsApp: só dígitos, com o 55 do Brasil quando o número vem sem ele. */
+    public function linkDoWhatsapp(): string
+    {
+        $digitos = preg_replace('/\D+/', '', $this->whatsapp) ?? '';
+        if ($digitos === '') {
+            return '';
+        }
+
+        return 'https://wa.me/' . (strlen($digitos) <= 11 ? '55' . $digitos : $digitos);
     }
 }

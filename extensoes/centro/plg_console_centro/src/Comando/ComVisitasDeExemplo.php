@@ -8,6 +8,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DadosDaVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\OrigemVisita;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
+use Firjan\Component\Centro\Administrator\Infra\Predio\RepositorioDoPredioJoomla;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\RepositorioDeVisitasJoomla;
 use Joomla\Database\DatabaseInterface;
 use RuntimeException;
@@ -120,7 +121,7 @@ trait ComVisitasDeExemplo
                 'organizacao_id' => $this->idDaOpcao(Lista::OrganizacoesVisitantes, $organizacao),
                 'objetivo_id' => $this->idDaOpcao(Lista::ObjetivosVisita, 'Reunião de projeto'),
                 'tipo_solicitacao_id' => $this->idDaOpcao(Lista::TiposSolicitacao, 'Visita técnica'),
-                'unidade_id' => $this->idDaOpcao(Lista::UnidadesSolicitantes, 'Firjan Parque Tecnológico'),
+                'unidade_id' => $this->primeiraUnidade(),
                 'motivo_id' => $motivo === null ? null : $this->idDaOpcao(Lista::MotivosRecusaCancelamento, $motivo),
                 'demandante' => "Pessoa Exemplo {$pessoa}",
                 'cargo_id' => $this->idDaOpcao(Lista::Cargos, $cargo),
@@ -142,6 +143,22 @@ trait ComVisitasDeExemplo
             }
         }
         throw new RuntimeException("A opção \"{$nome}\" não existe na lista {$lista->value}. Rode centro:configurar.");
+    }
+
+    /** A unidade solicitante vem de "Quem está no prédio" (chamado 59); o centro:configurar cria as iniciais. */
+    private function primeiraUnidade(): int
+    {
+        $banco = $this->banco();
+        $consulta = $banco->getQuery(true)
+            ->select('id')
+            ->from($banco->quoteName(RepositorioDoPredioJoomla::UNIDADES))
+            ->order(['ordem ASC', 'id ASC']);
+        $id = (int) $banco->setQuery($consulta, 0, 1)->loadResult();
+        if ($id === 0) {
+            throw new RuntimeException('Não há unidades em "Quem está no prédio". Rode centro:configurar.');
+        }
+
+        return $id;
     }
 
     private function marcarAberta(int $id): void

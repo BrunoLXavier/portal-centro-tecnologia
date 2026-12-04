@@ -8,6 +8,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Conta;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
+use Firjan\Component\Centro\Site\Helper\Unidades;
 use Firjan\Component\Centro\Site\Model\PedidoModel;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Component\ComponentHelper;
@@ -40,6 +41,12 @@ final class HtmlView extends BaseHtmlView
 
     /** @var list<Opcao> objetivos ativos, com a explicação em "complemento" (chamado 64) */
     public array $objetivos = [];
+
+    /** @var list<array{valor: string, texto: string}> unidades de "Quem está no prédio" (chamado 59) */
+    public array $unidades = [];
+
+    /** @var list<Opcao> cargos ativos */
+    public array $cargos = [];
 
     /** @var list<Opcao> salas ativas, todas à vista (chamado 22) */
     public array $salas = [];
@@ -77,6 +84,8 @@ final class HtmlView extends BaseHtmlView
         $opcoes = CentroComponent::instancia()->repositorioDeOpcoes();
         $this->tipos = $opcoes->ativas(Lista::TiposSolicitacao);
         $this->objetivos = $opcoes->ativas(Lista::ObjetivosVisita);
+        $this->cargos = $opcoes->ativas(Lista::Cargos);
+        $this->unidades = Unidades::paraEscolha();
         $this->salas = $opcoes->ativas(Lista::Salas);
         $usuario = Factory::getApplication()->getIdentity();
         $this->ehGerente = $usuario !== null && !$usuario->guest

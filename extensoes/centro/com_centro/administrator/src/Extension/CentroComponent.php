@@ -22,6 +22,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RegistrarVisita;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RegistroDeEnvios;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RepositorioDeVisitas;
+use Firjan\Component\Centro\Administrator\Dominio\Predio\Unidade;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\DetectorDeConflito;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\GradeDeHorarios;
 use Firjan\Component\Centro\Administrator\Infra\Noticias\EdicoesDaConecta;
@@ -127,6 +128,12 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
     public function ligarPredio(RepositorioDoPredio $predio): void
     {
         $this->predio = $predio;
+    }
+
+    /** @return list<Unidade> as unidades publicadas, também a lista "Unidade solicitante" (chamado 59) */
+    public function unidadesDoPredio(): array
+    {
+        return $this->predio->unidadesPublicadas();
     }
 
     /** Bloco "Quem está no prédio" da página inicial (6.5, chamado 33). */
