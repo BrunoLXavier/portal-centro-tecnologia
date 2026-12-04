@@ -1,0 +1,48 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Firjan\Component\Centro\Administrator\Aplicacao\Noticias;
+
+/** Os campos do formulário "Enviar notícia" (tela 7) como vêm do site (RN-30, RN-37). */
+final readonly class NoticiaEnviada
+{
+    /** Nome do campo escondido que só robôs preenchem (RN-23, RN-38). */
+    public const ARMADILHA = 'site_web';
+
+    public string $titulo;
+    public string $texto;
+    public int $categoriaId;
+    public ?int $edicaoId;
+    public string $fotoDescricao;
+    public string $autorizacao;
+    public string $nome;
+    public string $email;
+    public ?int $cargoId;
+    public bool $caiuNaArmadilha;
+
+    /** @param array<string, mixed> $campos com os nomes dos campos do formulário */
+    public function __construct(array $campos)
+    {
+        $this->titulo = self::texto($campos, 'titulo');
+        $this->texto = self::texto($campos, 'texto');
+        $this->categoriaId = (int) self::texto($campos, 'categoria_id');
+        $edicao = (int) self::texto($campos, 'edicao_id');
+        $this->edicaoId = $edicao > 0 ? $edicao : null;
+        $this->fotoDescricao = self::texto($campos, 'foto_descricao');
+        $this->autorizacao = self::texto($campos, 'autorizacao');
+        $this->nome = self::texto($campos, 'nome');
+        $this->email = self::texto($campos, 'email');
+        $cargo = (int) self::texto($campos, 'cargo_id');
+        $this->cargoId = $cargo > 0 ? $cargo : null;
+        $this->caiuNaArmadilha = self::texto($campos, self::ARMADILHA) !== '';
+    }
+
+    /** @param array<string, mixed> $campos */
+    private static function texto(array $campos, string $nome): string
+    {
+        $valor = $campos[$nome] ?? '';
+
+        return is_scalar($valor) ? trim((string) $valor) : '';
+    }
+}

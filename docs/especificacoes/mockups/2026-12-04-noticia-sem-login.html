@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: enviar notícia sem login</title>
+<!-- Mockup de referência, como os de 2026-12-03. No site, as fontes ficam no próprio tema. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500&family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500&display=swap">
+<style>
+body{margin:0;background:#e9edf2;font-family:Barlow,Arial,sans-serif;color:#0d1a2b}
+.nota{max-width:780px;margin:20px auto 6px;font-size:14px;color:#3b4a5e;line-height:1.5;padding:0 10px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px 12px;max-width:1360px;margin:0 auto;padding:18px 6px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cell.largo{grid-column:span 2}
+.cap{font-size:14px;color:#1c2430;max-width:300px;text-align:center;line-height:1.4}
+.largo .cap{max-width:620px}
+.ph{width:300px;height:880px;border:7px solid #03080f;border-radius:24px;overflow:hidden;background:#eef2f7;position:relative}
+.hd{background:#0a1430;color:#fff;padding:9px 12px;display:flex;align-items:center;gap:10px}
+.logo{height:24px;width:80px;border:1px dashed #8da0bd;color:#cfd9e6;font-size:9px;display:flex;align-items:center;justify-content:center;flex:none}
+.hd .nome{flex:1}
+.hd a{font-size:13px;color:#cfd9e6;text-decoration:underline}
+.hd .minha{text-decoration:none;border:1px solid #3d5bd9;padding:3px 8px;color:#fff}
+.bd{padding:14px 14px 0 40px}
+.bd h1{font-family:'Chakra Petch';font-weight:500;font-size:21px;margin:0 0 6px}
+.bd h3{font-family:'Chakra Petch';font-weight:500;font-size:16px;margin:12px 0 6px}
+.mt{font-size:12px;color:#55657a;line-height:1.4}
+.lb{font-size:13px;margin:8px 0 3px}
+.in{border:1px solid #b9c5d4;background:#fff;padding:7px 10px;font-size:14px}
+.in.alto{height:54px}
+.c{background:#fff;border:1px solid #d3dbe6;padding:9px 11px;margin-bottom:7px;font-size:14px}
+.aviso{background:#fff6ec;border:1px solid #f2c18f;padding:8px 10px;font-size:13px;margin:6px 0 4px}
+.bt{border:0;padding:10px 12px;font-family:'Chakra Petch';font-size:14px;width:100%;margin-top:10px}
+.bd h2{font-family:'Chakra Petch';font-weight:500;font-size:17px;margin:12px 0 4px}
+.dupla{display:flex;gap:8px}.dupla .bt{flex:1}.dupla .bt.f{flex:none;width:auto;background:#fff;color:#2b3fa6;border:1px solid #2b3fa6}
+.est{font-size:12px;font-family:'Barlow Condensed';font-weight:500}
+.adm{width:640px;height:440px;border:1px solid #9aa7b8;background:#f4f6f9;font-family:Arial,sans-serif;font-size:13px;color:#22262a;overflow:hidden}
+.adm .top{background:#132f53;color:#fff;padding:8px 12px;font-size:14px}
+.adm .bar{display:flex;gap:6px;padding:8px 12px;background:#fff;border-bottom:1px solid #d6dbe1}
+.adm .bar span{border:1px solid #2a69b8;color:#2a69b8;padding:4px 8px;font-size:12px}
+.adm .bar span.p{background:#2a69b8;color:#fff}
+.adm .bar span.d{border-color:#b3261e;color:#b3261e}
+.adm table{width:calc(100% - 24px);margin:10px 12px;border-collapse:collapse;background:#fff}
+.adm th,.adm td{border-bottom:1px solid #e1e5ea;padding:7px 8px;text-align:left}
+.adm th{background:#eef1f4;font-weight:600}
+.adm .det{display:grid;grid-template-columns:140px 1fr;gap:6px 12px;padding:12px;background:#fff;margin:10px 12px;border:1px solid #d6dbe1}
+.adm .det b{color:#3b4a5e;font-weight:400}
+.foto{height:54px;width:96px;background:linear-gradient(135deg,#c9d6e6,#8da0bd)}
+</style>
+</head>
+<body>
+<p class="nota">Enviar notícia sem login, respostas 1D 2A 3A 4A 5A. O envio vira uma sugestão no painel; a administração transforma em notícia ou descarta. Conteúdo fictício.</p>
+<div class="gal">
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo</div><span class="nome"></span><a>Entrar</a></div>
+<div class="bd">
+<h1>Enviar notícia</h1>
+<div class="mt">A administração revisa antes de publicar e responde pelo e-mail que você informar. Notícias para a Conecta News de dezembro até 5 de dezembro.</div>
+<h2>A notícia</h2>
+<div class="lb">Título *</div><div class="in">&nbsp;</div>
+<div class="lb">Texto *</div><div class="in alto">&nbsp;</div>
+<div class="lb">Categoria sugerida *</div><div class="in">Selecione ▾</div>
+<div class="lb">Edição da Conecta News</div><div class="in">Dezembro de 2026 ▾</div>
+<div class="lb">Foto (opcional)</div><div class="in">Escolher arquivo</div>
+<div class="mt">JPEG, PNG ou WebP, até 5 MB. A foto é reduzida no envio.</div>
+<h2>Quem envia</h2>
+<div class="lb">Nome *</div><div class="in">&nbsp;</div>
+<div class="lb">Cargo *</div><div class="in">Selecione ▾</div>
+<div class="lb">E-mail *</div><div class="in">&nbsp;</div>
+<div class="mt">Seus dados aparecem só para a administração.</div>
+<div class="dupla"><button class="bt" style="background:#2b3fa6;color:#fff">Enviar notícia</button><button class="bt f">Cancelar</button></div>
+</div>
+</div><div class="cap">1. Sem login: o formulário abre direto e segue o "Pedir visita": "A notícia" primeiro, "Quem envia" (nome, cargo e e-mail obrigatórios) no fim, e "Enviar" ao lado de "Cancelar". Descrição e autorização da foto aparecem quando há foto. Armadilha e limite de envios ficam invisíveis.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo</div><span class="nome"></span><a class="minha">Minha área</a></div>
+<div class="bd">
+<h1>Enviar notícia</h1>
+<h2>A notícia</h2>
+<div class="lb">Título *</div><div class="in">Novo equipamento no laboratório</div>
+<div class="lb">Foto (opcional)</div><div class="in">laboratorio.jpg</div>
+<div class="lb">Descrição da foto *</div><div class="in">Equipamento de ensaio na bancada</div>
+<div class="lb">Autorização de uso de imagem *</div><div class="in">Não há pessoas na foto ▾</div>
+<h2>Quem envia</h2>
+<div class="lb">Nome *</div><div class="in">Ana Exemplo</div>
+<div class="lb">Cargo *</div><div class="in">Analista ▾</div>
+<div class="lb">E-mail *</div><div class="in">ana@exemplo.invalid</div>
+<div class="dupla"><button class="bt" style="background:#2b3fa6;color:#fff">Enviar notícia</button><button class="bt f">Cancelar</button></div>
+</div>
+</div><div class="cap">2. Quem entrou: nome, cargo e e-mail já vêm da conta e podem ser corrigidos. Com foto, a descrição e a autorização ficam obrigatórias (RN-31).</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo</div><span class="nome"></span><a>Entrar</a></div>
+<div class="bd">
+<h1>Notícia enviada</h1>
+<p style="font-size:14px;margin:0 0 6px">A administração vai revisar e, se tiver dúvida, escrever para pessoa.f@exemplo.invalid.</p>
+<h2>Resumo da notícia</h2>
+<div class="c">
+<div class="mt">Título</div>Semana de portas abertas recebe escolas
+<div class="mt" style="margin-top:6px">Categoria sugerida</div>Eventos
+<div class="mt" style="margin-top:6px">Conecta News</div>Dezembro de 2026
+<div class="mt" style="margin-top:6px">Foto</div>Enviada
+</div>
+<p style="font-size:14px">Quem entra com uma conta acompanha os envios em "Minhas notícias".</p>
+<div class="dupla"><button class="bt" style="background:#2b3fa6;color:#fff">Voltar ao início</button><button class="bt f">Enviar outra</button></div>
+</div>
+</div><div class="cap">3. Confirmação, como a do pedido de visita: para quem a administração responde, o resumo e "Voltar ao início" ao lado de "Enviar outra". Sem login, não há acompanhamento depois.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo</div><span class="nome"></span><a class="minha">Minha área</a></div>
+<div class="bd">
+<h1>Minhas notícias</h1>
+<div class="c"><div class="est" style="color:#2b3fa6">Recebida</div>Novo equipamento no laboratório<div class="mt">Enviada em 4 dez</div></div>
+<div class="c"><div class="est" style="color:#55657a">Em revisão</div>Semana de portas abertas recebe escolas<div class="mt">Enviada em 2 dez</div></div>
+<div class="c"><div class="est" style="color:#2b3fa6">Publicada</div>Dois projetos concluem mudanças de escopo<div class="mt">Publicada em 2 dez</div></div>
+<div class="c"><div class="est" style="color:#a3500a">Não publicada</div>Resultado do torneio interno<div class="mt">Motivo: fora do escopo da Conecta News</div></div>
+</div>
+</div><div class="cap">4. "Minhas notícias", para quem entrou: "Recebida" enquanto a sugestão espera a administração; depois, o estágio da notícia. Descartada aparece como "Não publicada", com o motivo.</div></div>
+
+<div class="cell largo"><div class="adm">
+<div class="top">Centro de Tecnologia › Notícias enviadas</div>
+<div class="bar"><span>Recebidas</span><span>Transformadas</span><span>Descartadas</span></div>
+<table><tr><th>Título</th><th>Enviada por</th><th>Categoria sugerida</th><th>Foto</th><th>Recebida em</th></tr>
+<tr><td><b>Novo equipamento no laboratório</b></td><td>Ana Exemplo<br><span style="color:#55657a">ana@exemplo.invalid, com conta</span></td><td>Eventos</td><td>Sim</td><td>04/12, 09:12</td></tr>
+<tr><td><b>Semana de portas abertas recebe escolas</b></td><td>Pessoa Exemplo F<br><span style="color:#55657a">pessoa.f@exemplo.invalid, sem conta</span></td><td>Eventos</td><td>Não</td><td>03/12, 16:40</td></tr>
+<tr><td><b>Campanha de doação de agasalhos</b></td><td>Pessoa Exemplo G<br><span style="color:#55657a">pessoa.g@exemplo.invalid, sem conta</span></td><td>Comunicados</td><td>Não</td><td>03/12, 11:05</td></tr></table>
+</div><div class="cap">5. Painel, Centro › Notícias enviadas: as recebidas primeiro, com quem enviou e se tinha conta. Abas para as transformadas e as descartadas.</div></div>
+
+<div class="cell largo"><div class="adm">
+<div class="top">Centro de Tecnologia › Notícias enviadas › Novo equipamento no laboratório</div>
+<div class="bar"><span class="p">Transformar em notícia</span><span class="d">Descartar</span><span>Fechar</span></div>
+<div class="det">
+<b>Enviada por</b><span>Ana Exemplo, ana@exemplo.invalid (com conta)</span>
+<b>Título</b><span>Novo equipamento no laboratório</span>
+<b>Texto</b><span>O laboratório de fibras recebeu um equipamento novo de ensaio de tração…</span>
+<b>Categoria sugerida</b><span>Eventos</span>
+<b>Conecta News</b><span>Dezembro de 2026</span>
+<b>Foto</b><span><span class="foto" style="display:inline-block;vertical-align:middle"></span> "Equipamento de ensaio na bancada"; sem pessoas</span>
+</div>
+<div style="padding:0 12px;color:#3b4a5e">"Transformar em notícia" cria o artigo em Em revisão, com tudo preenchido, e abre a edição dele. "Descartar" pede o motivo da lista de motivos de não publicação.</div>
+</div><div class="cap">6. Painel: a sugestão aberta, com as duas ações. Depois de transformada, a notícia segue o fluxo de sempre (revisar, publicar).</div></div>
+
+</div>
+</body>
+</html>

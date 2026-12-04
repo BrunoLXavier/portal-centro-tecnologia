@@ -53,21 +53,10 @@ final class Noticia
         return Route::_(RouteHelper::getArticleRoute((int) $artigo->id, (int) $artigo->catid, $artigo->language));
     }
 
-    /**
-     * "Enviar pauta" pelo item de menu: sem login, o Joomla leva a Entrar e volta ao formulário (RF-40). Pelo
-     * endereço do componente, sem o item, quem não entrou recebe 403.
-     */
+    /** "Enviar notícia", aberto também a quem não entrou (RF-40, RN-30). */
     public static function linkDeEnviarPauta(): string
     {
-        // Pelo banco: o menu carregado para quem não entrou não traz itens restritos ao Contribuidor.
-        $banco = Factory::getContainer()->get(DatabaseInterface::class);
-        $consulta = $banco->getQuery(true)
-            ->select('id')
-            ->from($banco->quoteName('#__menu'))
-            ->where("client_id = 0 AND published = 1 AND link = 'index.php?option=com_content&view=form&layout=edit'");
-        $item = (int) $banco->setQuery($consulta)->loadResult();
-
-        return Route::_($item > 0 ? 'index.php?Itemid=' . $item : 'index.php?option=com_content&view=form&layout=edit');
+        return Route::_('index.php?option=com_centro&view=noticia');
     }
 
     /**

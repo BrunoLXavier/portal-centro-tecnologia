@@ -153,9 +153,10 @@ Cada módulo é uma entrega separada.
 
 - **Categorias iniciais:** Comunicados, Reconhecimentos, Eventos e Colunas. As colunas são subcategorias, por exemplo "Além do Crachá".
 - **Nome no site:** quem envia vê sempre "notícia": "Enviar notícia" e "Minhas notícias", com o estado dizendo a fase; "pauta" fica só como termo interno da administração (chamado 28).
-- **Envio de notícia:** o contribuidor logado envia título (texto), texto da notícia (texto), categoria sugerida (lista de categorias do Joomla), edição da Conecta News (lista das edições abertas, opcional), foto opcional, descrição da foto (texto, obrigatória se houver foto) e autorização de uso de imagem (sim ou não). A notícia enviada entra como não publicada.
+- **Envio de notícia:** qualquer pessoa, com ou sem login (Bruno, 04/12/2026), envia nome, cargo e e-mail (obrigatórios; já preenchidos para quem entrou), título, texto da notícia, categoria sugerida, edição da Conecta News (das abertas, opcional), foto opcional (JPEG, PNG ou WebP, até 5 MB), descrição da foto (obrigatória se houver foto) e autorização de uso de imagem. O formulário é do componente do centro, com a armadilha e o limite do pedido de visita (RN-23), e não dá a ninguém permissão de criar artigo.
+- **Sugestão de notícia:** o envio fica guardado à parte, numa lista do painel. A administração abre a sugestão e escolhe "Transformar em notícia", que cria o artigo no estágio Em revisão com os campos preenchidos e o autor da sugestão como crédito, ou "Descartar", com motivo da lista de motivos de não publicação.
 - **Publicação:** a administração edita e publica. A aprovação usa o fluxo de trabalho nativo do Joomla.
-- **Acompanhamento:** o contribuidor vê as próprias notícias enviadas com o estado (Em revisão, Publicada, Não publicada). Quando a notícia não é publicada, vê o motivo escolhido pela administração na lista de motivos de não publicação.
+- **Acompanhamento:** quem entrou vê, em "Minhas notícias", as próprias notícias enviadas com o estado (Recebida, Em revisão, Publicada, Não publicada); quem não entrou vê só o resumo na confirmação. Quando a notícia não é publicada, vê o motivo escolhido pela administração na lista de motivos de não publicação.
 - **Na página inicial:** com foto, as notícias marcadas "Em destaque" no Joomla; depois, só em texto, as mais recentes seguintes, na quantidade configurada no módulo Notícias; por fim, a edição mais recente da Conecta News (ver 6.3; chamado 31).
 - **Fotos:** toda notícia pode ter uma foto. Ela é opcional, e o layout funciona com e sem ela.
   - **Notícia em destaque** (marcada "Em destaque"): a foto ocupa o topo do cartão, na largura inteira, em proporção 16:9.
@@ -203,7 +204,7 @@ A seção "Projetos da casa" e os cases saíram do site a pedido do Bruno (chama
 ### 6.7 Participe
 
 - **"Pedir visita":** abre o formulário de pedido, sem exigir login. A página também traz o e-mail do setor para quem preferir pedir por e-mail (e-mail do setor, nunca pessoal).
-- **"Enviar notícia":** sem login, leva à tela de entrada e depois ao formulário "Enviar notícia".
+- **"Enviar notícia":** abre o formulário direto, também sem login (Bruno, 04/12/2026).
 
 ### 6.8 Contas e permissões
 
@@ -366,7 +367,7 @@ A página inicial é a página única. As demais telas públicas usam o estilo d
 4. **Pedir visita:** formulário com data, início, fim, tipo (escolha única, com a definição de cada um), organização, objetivo, sala desejada (opcional, em escolha única, com as salas ocupadas marcadas depois de data e horário), unidade solicitante, nome, cargo e e-mail. Todos são de seleção, exceto nome e e-mail. Logado, nome e e-mail já vêm preenchidos. Mostra o aviso de conflito com visitas aprovadas e, no fim, o e-mail do setor como alternativa. Mockup em [`mockups/2026-12-04-pedido-e-entrar.html`](mockups/2026-12-04-pedido-e-entrar.html) (chamados 16, 20 e 22, aprovado em 04/12/2026).
 5. **Pedido de visita enviado:** confirmação com o resumo do pedido e o aviso de que a administração responde pelo e-mail informado e de que a visita aparece na agenda quando for aprovada.
 6. **Entrar:** usuário e senha, a ligação "Esqueci minha senha" e o aviso de que as contas são criadas pela administração.
-7. **Enviar notícia:** título, texto, categoria sugerida (lista), edição da Conecta News (lista), foto opcional, descrição da foto (obrigatória se houver foto) e confirmação de autorização de uso de imagem. Mostra o prazo da próxima edição e os erros ao lado do campo.
+7. **Enviar notícia:** aberto a todos, em `/enviar-noticia`; nome, cargo, e-mail, título, texto, categoria sugerida (lista), edição da Conecta News (lista), foto opcional, descrição da foto (obrigatória se houver foto) e confirmação de autorização de uso de imagem. Mostra o prazo da próxima edição e os erros ao lado do campo. Depois do envio, uma confirmação com o resumo (RN-39).
 8. **Meus envios:** para quem está logado. Lista as notícias enviadas (Em revisão, Publicada, Não publicada, com o motivo) e as visitas pedidas logado (Solicitada, Aprovada, Recusada, Cancelada).
 18. **Esqueci minha senha:** explica que a senha nova vem da administração, com o e-mail do setor, porque o site não envia e-mail (ver 6.8).
 19. **Trocar senha provisória:** aparece no primeiro acesso com senha provisória, pelo recurso nativo do Joomla que exige a troca.
@@ -380,6 +381,7 @@ Listas do site (Todas as notícias, Meus envios, Meus achados): busca por texto 
 9. **Visitas:** lista com filtros (período, sala, estado, origem, só com conflito, busca), ações em lote (aprovar, recusar, cancelar), coluna de origem, pedidos novos em destaque e conflitos destacados em cada linha envolvida.
 10. **Registrar ou editar visita:** formulário com todos os campos de 6.1, inclusive origem e e-mail de contato, e o aviso de conflito no topo, sem impedir o salvamento.
 11. **Listas de opções:** uma tela única para manter todas as listas de 6.0. A pessoa escolhe a lista, vê as opções com ordem, situação e quantas vezes cada uma foi usada, e pode criar, ordenar, ativar e desativar. Opção já usada não pode ser excluída. Os textos digitados em "Não está na lista" aparecem como sugestões pendentes, para virar opção nova ou ser associados a uma opção existente.
+31. **Notícias enviadas:** lista das sugestões de notícia (Recebida, Transformada, Descartada), com quem enviou, e a tela de cada uma com "Transformar em notícia" e "Descartar" (ver 6.2).
 21. **Sugestões de "Não está na lista":** cada texto digitado vira opção nova, é associado a uma opção existente ou é descartado (o texto continua no registro).
 22. **Opções do site:** horário de funcionamento, dias com visitas, tipo de solicitação já marcado nos pedidos do site, e-mail do setor, início da exibição da semana seguinte, prazo das pautas e limite de envios do formulário sem login.
 

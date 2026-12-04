@@ -111,34 +111,4 @@ final class LeitorDoArtigo
 
         return array_map('strval', $this->banco->setQuery($consulta)->loadAssocList('name', 'value'));
     }
-
-    public function guardarCategoriaSugerida(int $artigo, int $categoria): void
-    {
-        $campo = $this->idDoCampo('categoria-sugerida');
-        $consulta = $this->banco->getQuery(true)
-            ->select('title')
-            ->from($this->banco->quoteName('#__categories'))
-            ->where('id = :id')
-            ->bind(':id', $categoria, ParameterType::INTEGER);
-        $titulo = (string) $this->banco->setQuery($consulta)->loadResult();
-        if ($campo === 0 || $titulo === '') {
-            return;
-        }
-        $valor = (object) ['field_id' => $campo, 'item_id' => (string) $artigo, 'value' => $titulo];
-        $this->banco->insertObject('#__fields_values', $valor);
-    }
-
-    private function idDoCampo(string $nome): int
-    {
-        $contexto = self::CONTEXTO;
-        $consulta = $this->banco->getQuery(true)
-            ->select('id')
-            ->from($this->banco->quoteName('#__fields'))
-            ->where('context = :contexto')
-            ->where('name = :nome')
-            ->bind(':contexto', $contexto)
-            ->bind(':nome', $nome);
-
-        return (int) $this->banco->setQuery($consulta)->loadResult();
-    }
 }

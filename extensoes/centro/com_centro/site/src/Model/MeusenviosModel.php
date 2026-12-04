@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Site\Model;
 
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\OrigemVisita;
+use Firjan\Component\Centro\Administrator\Infra\Noticias\RepositorioDeNoticiasEnviadasJoomla;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\RepositorioDeVisitasJoomla;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\Database\ParameterType;
 
@@ -88,7 +90,44 @@ final class MeusenviosModel extends BaseDatabaseModel
                 ->bind(':termo', $termo)
                 ->bind(':termo2', $termo);
         }
+        $artigos = $banco->setQuery($consulta, 0, $limite + 1)->loadObjectList();
+        $todas = array_merge($artigos, $this->enviadas($contaId, $busca, $limite));
+        usort($todas, static fn (object $a, object $b): int => strcmp((string) $b->created, (string) $a->created));
 
-        return array_values($banco->setQuery($consulta, 0, $limite + 1)->loadObjectList());
+        return array_slice($todas, 0, $limite + 1);
+    }
+
+    /**
+     * RN-39: o que a conta enviou e ainda não virou notícia: "Recebida" ou, se descartada, "Não publicada" com o
+     * motivo. As transformadas já aparecem como artigo.
+     *
+     * @return list<object>
+     */
+    private function enviadas(int $contaId, string $busca, int $limite): array
+    {
+        $banco = $this->getDatabase();
+        $descartada = RepositorioDeNoticiasEnviadasJoomla::DESCARTADA;
+        $consulta = $banco->getQuery(true)
+            ->select(['n.id', 'n.titulo AS title', 'n.criada_em AS created', 'NULL AS publish_up', '0 AS state'])
+            ->select(['n.estado', 'o.nome AS motivo'])
+            ->from($banco->quoteName(RepositorioDeNoticiasEnviadasJoomla::TABELA, 'n'))
+            ->join('LEFT', $banco->quoteName('#__centro_opcoes', 'o'), 'o.id = n.motivo_id')
+            ->where('n.conta_id = :conta')
+            ->whereIn('n.estado', [RepositorioDeNoticiasEnviadasJoomla::RECEBIDA, $descartada], ParameterType::STRING)
+            ->bind(':conta', $contaId, ParameterType::INTEGER)
+            ->order('n.criada_em DESC');
+        if ($busca !== '') {
+            $termo = '%' . $banco->escape($busca, true) . '%';
+            $consulta->where('(n.titulo LIKE :termo OR n.texto LIKE :termo2)')
+                ->bind(':termo', $termo)
+                ->bind(':termo2', $termo);
+        }
+        $linhas = $banco->setQuery($consulta, 0, $limite + 1)->loadObjectList();
+        foreach ($linhas as $linha) {
+            $chave = $linha->estado === $descartada ? 'NAO_PUBLICADA' : 'RECEBIDA';
+            $linha->estagio = Text::_('COM_CENTRO_MEUS_ENVIOS_' . $chave);
+        }
+
+        return array_values($linhas);
     }
 }
