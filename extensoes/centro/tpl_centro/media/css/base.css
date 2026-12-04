@@ -86,6 +86,9 @@ h2,.h4{font-size:1.375rem;margin:2.1rem 0 .75rem}
 .mais-fotos legend{font-size:1rem;font-weight:400;margin-bottom:.25rem}
 .mais-fotos__linha{display:grid;gap:6px;padding:8px;margin-bottom:6px;border:1px solid #b9c5d4;background:#fff}
 .mais-fotos__tirar{justify-self:end;padding:0;font-size:14px}
+/* A primeira foto é a capa (achado 86). */
+.mais-fotos__capa{display:none;font-size:12px;font-weight:500;color:var(--azul)}
+.mais-fotos__linha:first-child .mais-fotos__capa{display:block}
 .escolha__item.ocupada{background:#f6f8fb;color:var(--texto-secundario)}
 .escolha__item:has(input:disabled){cursor:not-allowed}
 .escolha__aviso{font-size:14px;color:var(--texto-secundario);margin:4px 0 0}

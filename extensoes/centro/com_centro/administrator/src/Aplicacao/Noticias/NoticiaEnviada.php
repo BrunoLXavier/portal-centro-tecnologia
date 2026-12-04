@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Noticias;
 
-/** Os campos do formulário "Enviar notícia" (tela 7) como vêm do site (RN-30, RN-37, RN-44). */
+/**
+ * Os campos do formulário "Enviar notícia" (tela 7) como vêm do site (RN-30, RN-37, RN-44). A categoria é
+ * opcional e edição e seção da Conecta News ficam com a administração (achados 84 e 85); cada foto traz a própria
+ * descrição e autorização (achado 86).
+ */
 final readonly class NoticiaEnviada
 {
     /** Nome do campo escondido que só robôs preenchem (RN-23, RN-38). */
@@ -12,13 +16,12 @@ final readonly class NoticiaEnviada
 
     public string $titulo;
     public string $texto;
-    public int $categoriaId;
-    public ?int $edicaoId;
-    public ?int $secaoId;
-    public string $fotoDescricao;
-    public string $autorizacao;
-    /** @var list<string> uma descrição para cada foto de "Mais fotos", pela posição */
-    public array $maisFotosDescricoes;
+    /** nulo: "Não sei; a administração escolhe" */
+    public ?int $categoriaId;
+    /** @var list<string> uma descrição por linha de foto do formulário, pela posição */
+    public array $fotosDescricoes;
+    /** @var list<string> uma autorização por linha de foto do formulário, pela posição */
+    public array $fotosAutorizacoes;
     public string $botaoTexto;
     public string $botaoEndereco;
     public string $nome;
@@ -32,18 +35,10 @@ final readonly class NoticiaEnviada
     {
         $this->titulo = self::texto($campos, 'titulo');
         $this->texto = self::texto($campos, 'texto');
-        $this->categoriaId = (int) self::texto($campos, 'categoria_id');
-        $edicao = (int) self::texto($campos, 'edicao_id');
-        $this->edicaoId = $edicao > 0 ? $edicao : null;
-        $secao = (int) self::texto($campos, 'secao_id');
-        $this->secaoId = $secao > 0 ? $secao : null;
-        $this->fotoDescricao = self::texto($campos, 'foto_descricao');
-        $this->autorizacao = self::texto($campos, 'autorizacao');
-        $descricoes = is_array($campos['mais_fotos_descricao'] ?? null) ? $campos['mais_fotos_descricao'] : [];
-        $this->maisFotosDescricoes = array_values(array_map(
-            static fn (mixed $descricao): string => is_scalar($descricao) ? trim((string) $descricao) : '',
-            $descricoes
-        ));
+        $categoria = (int) self::texto($campos, 'categoria_id');
+        $this->categoriaId = $categoria > 0 ? $categoria : null;
+        $this->fotosDescricoes = self::lista($campos, 'fotos_descricao');
+        $this->fotosAutorizacoes = self::lista($campos, 'fotos_autorizacao');
         $this->botaoTexto = self::texto($campos, 'botao_texto');
         $this->botaoEndereco = self::texto($campos, 'botao_endereco');
         $this->nome = self::texto($campos, 'nome');
@@ -61,5 +56,19 @@ final readonly class NoticiaEnviada
         $valor = $campos[$nome] ?? '';
 
         return is_scalar($valor) ? trim((string) $valor) : '';
+    }
+
+    /**
+     * @param array<string, mixed> $campos
+     * @return list<string>
+     */
+    private static function lista(array $campos, string $nome): array
+    {
+        $valores = is_array($campos[$nome] ?? null) ? $campos[$nome] : [];
+
+        return array_values(array_map(
+            static fn (mixed $valor): string => is_scalar($valor) ? trim((string) $valor) : '',
+            $valores
+        ));
     }
 }

@@ -5,11 +5,10 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Site\Model;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\NoticiaEnviada;
-use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
-use Firjan\Component\Centro\Administrator\Infra\Noticias\EdicoesDaConecta;
 use Firjan\Component\Centro\Site\Helper\Perfil;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\Database\ParameterType;
 
@@ -69,20 +68,18 @@ final class NoticiaModel extends BaseDatabaseModel
     }
 
     /**
-     * Confirmação: título, categoria, edição e se houve foto; o mesmo para o envio descartado (RN-23).
+     * Confirmação: título, categoria e se houve foto; o mesmo para o envio descartado (RN-23).
      *
      * @return array<string, string|bool>
      */
     public function resumo(NoticiaEnviada $noticia, bool $comFoto): array
     {
-        $edicao = $noticia->edicaoId === null ? null
-            : CentroComponent::instancia()->edicoes()->edicao($noticia->edicaoId);
 
         return [
             'email' => $noticia->email,
             'titulo' => $noticia->titulo,
-            'categoria' => $this->nomeDaCategoria($noticia->categoriaId),
-            'edicao' => $edicao === null ? '' : EdicoesDaConecta::rotulo($edicao),
+            'categoria' => $noticia->categoriaId === null ? Text::_('COM_CENTRO_NOTICIA_SEM_CATEGORIA')
+                : $this->nomeDaCategoria($noticia->categoriaId),
             'foto' => $comFoto,
         ];
     }

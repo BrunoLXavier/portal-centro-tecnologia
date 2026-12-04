@@ -17,6 +17,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
+use Joomla\CMS\Uri\Uri;
 
 \defined('_JEXEC') or die;
 
@@ -57,6 +58,10 @@ $banner = Noticia::fotos($item, [])[0] ?? null;
         <?php if ($banner !== null) : ?>
             <img class="conecta__banner" alt="<?php echo $this->escape($banner['descricao']); ?>"
                 src="<?php echo $this->escape(HTMLHelper::_('cleanImageURL', $banner['foto'])->url); ?>">
+        <?php else : ?>
+            <?php // Edição sem banner: a imagem padrão do tema (achado 87). ?>
+            <img class="conecta__banner" alt=""
+                src="<?php echo Uri::root(true); ?>/media/templates/site/centro/images/conecta-padrao.svg">
         <?php endif; ?>
         <h1 class="conecta__nome"><?php echo Text::_('TPL_CENTRO_CONECTA_NOME'); ?></h1>
         <p class="conecta__lema"><?php echo Text::_('TPL_CENTRO_CONECTA_LEMA'); ?><br>

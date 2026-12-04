@@ -62,7 +62,8 @@ $maisFotos = NoticiaenviadaModel::maisFotos($item);
                     <figure class="mb-0" style="width:120px">
                         <img src="<?php echo Uri::root() . $this->escape($foto['foto']); ?>" alt=""
                             class="d-block w-100">
-                        <figcaption class="small"><?php echo $this->escape($foto['descricao']); ?></figcaption>
+                        <figcaption class="small"><?php echo $this->escape($foto['descricao']); ?>;
+                            <?php echo Text::_($autorizacao[$foto['autorizacao']] ?? 'JNONE'); ?></figcaption>
                     </figure>
                 <?php endforeach; ?>
             </dd>

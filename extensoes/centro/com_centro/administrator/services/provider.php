@@ -50,7 +50,7 @@ return new class () implements ServiceProviderInterface {
                 $edicoes = new EdicoesDaConecta($container->get(DatabaseInterface::class));
                 $componente->ligarEdicoes($edicoes);
                 $componente->ligarNoticiasEnviadas(
-                    new RepositorioDeNoticiasEnviadasJoomla($container->get(DatabaseInterface::class), $edicoes)
+                    new RepositorioDeNoticiasEnviadasJoomla($container->get(DatabaseInterface::class))
                 );
                 $componente->ligarPredio(new RepositorioDoPredioJoomla($container->get(DatabaseInterface::class)));
 
