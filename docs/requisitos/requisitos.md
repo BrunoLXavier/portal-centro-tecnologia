@@ -40,23 +40,25 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 
 | ID | Regra | Seção |
 | --- | --- | --- |
-| RN-30 | Só quem está logado envia pauta. A pauta entra como não publicada, no estágio Em revisão. | 6.2, 6.7 |
+| RN-30 | Só quem está logado envia notícia. A notícia enviada entra como não publicada, no estágio Em revisão. No site, o nome é sempre "notícia" ("Enviar notícia", "Minhas notícias"); "pauta" fica só como termo interno (chamado 28). | 6.2, 6.7 |
 | RN-31 | Foto é opcional. Com foto, a descrição (texto alternativo) é obrigatória, e a notícia só é publicada com autorização de uso de imagem. | 6.2, 12 |
-| RN-32 | O contribuidor vê as próprias pautas como Em revisão, Publicada ou Não publicada; na não publicada, vê o motivo escolhido na lista. | 6.2 |
-| RN-33 | A página inicial mostra as duas notícias mais recentes, a primeira em destaque, e como terceiro item a edição mais recente da Conecta News. | 6.2, 6.3 |
+| RN-32 | O contribuidor vê as próprias notícias enviadas como Em revisão, Publicada ou Não publicada; na não publicada, vê o motivo escolhido na lista. | 6.2 |
+| RN-33 | A página inicial mostra, com foto, as notícias marcadas "Em destaque" no Joomla e, só em texto, as mais recentes seguintes, na quantidade configurada no módulo Notícias; como último item, a edição mais recente da Conecta News (chamado 31). | 6.2, 6.3 |
 | RN-34 | Cada edição é um artigo da categoria Conecta News. Sua página lista as notícias publicadas marcadas com aquela edição, agrupadas por categoria ou coluna. | 6.3 |
-| RN-35 | O formulário de pauta mostra o prazo configurável (padrão: dia 5) e oferece só as edições abertas. | 6.3 |
+| RN-35 | O formulário "Enviar notícia" mostra o prazo configurável (padrão: dia 5) e oferece só as edições abertas. | 6.3 |
 | RN-36 | As fotos são reduzidas no envio; o recorte é pelo centro e a administração pode ajustá-lo. | 6.2 |
-| RF-30 | Página da notícia e "Todas as notícias" (filtro por categoria, carregar mais, lista de edições). | 7.8 (1, 2) |
+| RF-30 | Página da notícia e "Todas as notícias" (filtro por categoria, busca por texto, "Ver mais", lista de edições). | 7.8 (1, 2) |
 | RF-31 | Página da edição e "Copiar link da edição" na administração. | 7.8 (3, 25) |
 
 ## Blocos da unidade (6.4 a 6.7)
 
 | ID | Regra | Seção |
 | --- | --- | --- |
-| RN-40 | Números (valor e rótulo) e "Quem está no prédio" (nome, tipo de unidade, competências) são editáveis pela administração. | 6.4, 6.5 |
+| RN-40 | Números (valor e rótulo) são editáveis pela administração. | 6.4 |
+| RN-42 | "Quem está no prédio" vem de duas listas do painel: Unidades (nome, tipo: Instituto SENAI, Centro SESI ou Área; competências; ordem) e Coordenadores (nome, e-mail institucional, ramal, unidade), com vários coordenadores por unidade (chamado 33). | 6.5 |
+| RN-43 | Nome e e-mail institucional dos coordenadores aparecem para todos; o ramal, só para quem entrou (chamado 33). | 6.5 |
 | RN-41 | Retirada com a seção "Projetos da casa" (chamado 34). | 6.6 |
-| RF-40 | Participe: "Pedir visita" sem login, com o e-mail do setor; "Enviar pauta" leva à entrada e depois ao formulário. | 6.7 |
+| RF-40 | Participe: "Pedir visita" sem login, com o e-mail do setor; "Enviar notícia" leva à entrada e depois ao formulário. | 6.7 |
 
 ## Contas (6.8)
 
@@ -65,8 +67,10 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | RN-50 | Cadastro aberto desligado; contas criadas pela administração, nos grupos Contribuidor ou Administração. | 6.8 |
 | RN-51 | Sem recuperação de senha por e-mail: a administração define senha provisória e exige a troca no próximo acesso. | 6.8 |
 | RN-52 | O site não envia e-mail. | 3, 9 |
-| RF-50 | Meus envios: pautas e visitas pedidas logado, com estado e motivo. | 6.8, 7.8 (8) |
+| RF-50 | Meus envios: notícias enviadas e visitas pedidas logado, com estado e motivo. | 6.8, 7.8 (8) |
 | RF-51 | Entrar, Esqueci minha senha, Trocar senha provisória e Página não encontrada. | 7.8 (6, 18, 19, 20) |
+| RF-52 | Minha conta no estilo do site: nome, usuário, e-mail e cargo, com "Editar"; sem as configurações técnicas do Joomla (chamado 26). | 7.8 (30) |
+| RF-53 | Listas do site (Meus achados, Meus envios, Todas as notícias) têm busca por texto no servidor e "Ver mais", de 10 em 10 (chamados 28 e 38). | 7.8 (2, 8, 14) |
 
 ## Achados (6.9)
 
