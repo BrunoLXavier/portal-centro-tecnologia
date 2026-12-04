@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Acesso;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarSeguranca;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Conta;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DocumentoDoEnvio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\LimitadorDeEnvios;
@@ -21,6 +22,7 @@ final class PedirAcesso
         private readonly GuardaDoAcesso $guarda,
         private readonly LimitadorDeEnvios $limitador,
         private readonly Relogio $relogio,
+        private readonly AvisarSeguranca $aviso,
     ) {
     }
 
@@ -61,6 +63,7 @@ final class PedirAcesso
         if ($conta === null) {
             $this->limitador->registrar($chaveDoEnvio, $agora);
         }
+        $this->aviso->avisar($numero, $pedido);
 
         return ResultadoDoPedido::enviado($numero, []);
     }

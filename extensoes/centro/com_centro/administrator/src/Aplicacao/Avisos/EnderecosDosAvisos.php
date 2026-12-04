@@ -13,7 +13,14 @@ final readonly class EnderecosDosAvisos
         private string $manutencaoPredial,
         private string $manutencaoLaboratorio,
         private string $administracao,
+        private string $seguranca = '',
     ) {
+    }
+
+    /** RN-92: pedidos de acesso ao Parque. */
+    public function seguranca(): ?string
+    {
+        return trim($this->seguranca) === '' ? null : trim($this->seguranca);
     }
 
     /** RN-61: o do tipo de serviço; o de laboratório vazio usa o predial. */

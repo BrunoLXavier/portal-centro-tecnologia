@@ -6,6 +6,7 @@ namespace Firjan\Component\Centro\Administrator\Extension;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarAdministracao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarManutencao;
+use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarSeguranca;
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\EnderecosDosAvisos;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RepositorioDeVisitas;
 use Firjan\Component\Centro\Administrator\Infra\Avisos\AvisoPeloJoomla;
@@ -30,6 +31,11 @@ final class ComposicaoDosAvisos
         return new AvisarAdministracao(self::email(), self::enderecos(), $visitas);
     }
 
+    public static function seguranca(): AvisarSeguranca
+    {
+        return new AvisarSeguranca(self::email(), self::enderecos());
+    }
+
     private static function email(): AvisoPeloJoomla
     {
         $container = Factory::getContainer();
@@ -48,7 +54,8 @@ final class ComposicaoDosAvisos
         return new EnderecosDosAvisos(
             (string) $opcoes->get('email_manutencao_predial', ''),
             (string) $opcoes->get('email_manutencao_laboratorio', ''),
-            (string) $opcoes->get('email_administracao', '')
+            (string) $opcoes->get('email_administracao', ''),
+            (string) $opcoes->get('email_seguranca', '')
         );
     }
 }

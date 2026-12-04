@@ -60,6 +60,9 @@
         <field name="email_administracao" type="email" validate="email" default=""
             label="E-mail da administração (visitas e eventos)"
             description="Recebe os pedidos de visita e de evento feitos pelo site."/>
+        <field name="email_seguranca" type="email" validate="email" default=""
+            label="E-mail da segurança (acesso ao Parque)"
+            description="Recebe os pedidos de acesso feitos pelo site, com todos os dados, CPF inclusive (RN-92)."/>
     </fieldset>
     <fieldset name="protecao" label="Proteção do formulário">
         <field name="limite_envios" type="number" min="1" filter="integer" default="10"

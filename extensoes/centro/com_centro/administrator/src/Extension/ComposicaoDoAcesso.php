@@ -28,7 +28,7 @@ final class ComposicaoDoAcesso
 
     public function pedir(): PedirAcesso
     {
-        return new PedirAcesso($this->guarda(), $this->limitador, $this->relogio);
+        return new PedirAcesso($this->guarda(), $this->limitador, $this->relogio, ComposicaoDosAvisos::seguranca());
     }
 
     public function guarda(): GuardaDoAcesso
