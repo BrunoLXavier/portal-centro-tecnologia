@@ -40,6 +40,18 @@ final class HtmlView extends BaseHtmlView
 
     public string $prazo = '';
 
+    /** @var list<array{valor: string, texto: string}> pedidos realizados da conta (RN-53) */
+    public array $pedidos = [];
+
+    /** @var list<array{valor: string, texto: string}> formatos de evento externo (RN-53) */
+    public array $formatos = [];
+
+    /** @var list<array{valor: string, texto: string}> participações em evento externo (RN-53) */
+    public array $participacoes = [];
+
+    /** Só quem entrou conta sobre um pedido seu (RN-53). */
+    public bool $entrou = false;
+
     public string $emailSetor = '';
 
     /** @var array<string, string|bool> */
@@ -79,11 +91,27 @@ final class HtmlView extends BaseHtmlView
             CentroComponent::instancia()->repositorioDeOpcoes()->ativas(Lista::Cargos)
         );
         $this->unidades = Unidades::paraEscolha();
+        $this->prepararSobre($modelo);
         // RN-35: o prazo da próxima edição, configurável nas opções do site.
         $proxima = Factory::getDate('first day of next month', Factory::getApplication()->get('offset'));
         $mes = mb_strtolower((string) HTMLHelper::_('date', $proxima->toSql(), 'F'));
         $dia = (int) ComponentHelper::getParams('com_centro')->get('prazo_pautas_dia', 5);
         $this->prazo = Text::sprintf('COM_CENTRO_NOTICIA_PRAZO', $mes, $dia);
+    }
+
+    /** RN-53: as escolhas de "Sobre o quê?". */
+    private function prepararSobre(NoticiaModel $modelo): void
+    {
+        $usuario = Factory::getApplication()->getIdentity();
+        $this->entrou = $usuario !== null && !$usuario->guest;
+        $this->pedidos = $this->entrou ? $modelo->pedidosParaContar((int) $usuario->id) : [];
+        $opcoes = CentroComponent::instancia()->repositorioDeOpcoes();
+        $escolhas = static fn (Lista $lista): array => array_map(
+            static fn (Opcao $opcao): array => ['valor' => (string) $opcao->id, 'texto' => $opcao->nome],
+            $opcoes->ativas($lista)
+        );
+        $this->formatos = $escolhas(Lista::FormatosEventoExterno);
+        $this->participacoes = $escolhas(Lista::Participacoes);
     }
 
     /** O resumo vale uma vez: recarregar a confirmação leva de volta ao formulário. */

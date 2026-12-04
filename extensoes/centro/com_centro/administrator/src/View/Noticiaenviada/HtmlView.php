@@ -7,11 +7,13 @@ namespace Firjan\Component\Centro\Administrator\View\Noticiaenviada;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
+use Firjan\Component\Centro\Administrator\Infra\Noticias\AtividadesExternas;
 use Firjan\Component\Centro\Administrator\Model\NoticiaenviadaModel;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
+use Joomla\Database\DatabaseInterface;
 
 \defined('_JEXEC') or die;
 
@@ -25,6 +27,9 @@ final class HtmlView extends BaseHtmlView
 
     public bool $podeTratar = false;
 
+    /** RN-53: a atividade fora do prédio, quando a notícia é sobre uma; fica mesmo com a notícia descartada. */
+    public ?object $atividade = null;
+
     public function display($tpl = null): void
     {
         $modelo = $this->getModel();
@@ -36,6 +41,8 @@ final class HtmlView extends BaseHtmlView
             throw new \RuntimeException(Text::_('COM_CENTRO_NOTICIA_NAO_ENCONTRADA'), 404);
         }
         $this->item = $item;
+        $this->atividade = (new AtividadesExternas(Factory::getContainer()->get(DatabaseInterface::class)))
+            ->daNoticia((int) $item->id);
         $this->motivos = CentroComponent::instancia()->repositorioDeOpcoes()->ativas(Lista::MotivosNaoPublicacao);
         $this->podeTratar = Factory::getApplication()->getIdentity()?->authorise('core.create', 'com_content')
             ?? false;

@@ -14,6 +14,11 @@ final readonly class NoticiaEnviada
     /** Nome do campo escondido que só robôs preenchem (RN-23, RN-38). */
     public const ARMADILHA = 'site_web';
 
+    /** RN-53: "Sobre o quê?". */
+    public const SOBRE_PEDIDO = 'pedido';
+    public const SOBRE_ATIVIDADE = 'atividade';
+    public const SOBRE_OUTRO = 'outro';
+
     public string $titulo;
     public string $texto;
     /** nulo: "Não sei; a administração escolhe" */
@@ -29,6 +34,11 @@ final readonly class NoticiaEnviada
     public ?int $cargoId;
     public ?int $unidadeId;
     public bool $caiuNaArmadilha;
+    public string $sobre;
+    /** O pedido realizado de que a notícia fala, com "Visita ou evento no prédio". */
+    public ?int $visitaId;
+    /** Só com "Atividade fora do prédio". */
+    public ?AtividadeExterna $atividade;
 
     /** @param array<string, mixed> $campos com os nomes dos campos do formulário */
     public function __construct(array $campos)
@@ -48,6 +58,10 @@ final readonly class NoticiaEnviada
         $unidade = (int) self::texto($campos, 'unidade_id');
         $this->unidadeId = $unidade > 0 ? $unidade : null;
         $this->caiuNaArmadilha = self::texto($campos, self::ARMADILHA) !== '';
+        $this->sobre = self::texto($campos, 'sobre');
+        $visita = (int) self::texto($campos, 'visita_id');
+        $this->visitaId = $this->sobre === self::SOBRE_PEDIDO && $visita > 0 ? $visita : null;
+        $this->atividade = $this->sobre === self::SOBRE_ATIVIDADE ? new AtividadeExterna($campos) : null;
     }
 
     /** @param array<string, mixed> $campos */

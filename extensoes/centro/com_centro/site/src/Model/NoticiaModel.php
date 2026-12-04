@@ -5,6 +5,10 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Site\Model;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\NoticiaEnviada;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\OrigemVisita;
+use Firjan\Component\Centro\Administrator\Infra\Visitas\OrganizacoesDaVisita;
+use Firjan\Component\Centro\Administrator\Infra\Visitas\RepositorioDeVisitasJoomla;
 use Firjan\Component\Centro\Site\Helper\Perfil;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
@@ -82,6 +86,33 @@ final class NoticiaModel extends BaseDatabaseModel
                 : $this->nomeDaCategoria($noticia->categoriaId),
             'foto' => $comFoto,
         ];
+    }
+
+    /**
+     * RN-53: os pedidos que a conta fez pelo site e já foram realizados, do mais recente, como "Nome, 10/12".
+     *
+     * @return list<array{valor: string, texto: string}>
+     */
+    public function pedidosParaContar(int $contaId): array
+    {
+        $banco = $this->getDatabase();
+        [$realizada, $site] = [EstadoVisita::Realizada->value, OrigemVisita::Site->value];
+        $consulta = $banco->getQuery(true)
+            ->select(['v.id', 'v.natureza', 'v.evento_nome', 'v.inicio_em'])
+            ->select(OrganizacoesDaVisita::nomesEmSql($banco, 'v') . ' AS organizacoes')
+            ->from($banco->quoteName(RepositorioDeVisitasJoomla::TABELA, 'v'))
+            ->where('v.registrado_por = :conta AND v.estado = :estado AND v.origem = :origem')
+            ->bind(':conta', $contaId, ParameterType::INTEGER)
+            ->bind(':estado', $realizada)
+            ->bind(':origem', $site)
+            ->order('v.inicio_em DESC');
+
+        return array_map(static fn (object $pedido): array => [
+            'valor' => (string) $pedido->id,
+            'texto' => ($pedido->natureza === 'evento' ? (string) $pedido->evento_nome
+                : OrganizacoesDaVisita::juntar($pedido->organizacoes))
+                . ', ' . (new \DateTimeImmutable((string) $pedido->inicio_em))->format('d/m'),
+        ], $banco->setQuery($consulta)->loadObjectList());
     }
 
     private function nomeDaCategoria(int $id): string

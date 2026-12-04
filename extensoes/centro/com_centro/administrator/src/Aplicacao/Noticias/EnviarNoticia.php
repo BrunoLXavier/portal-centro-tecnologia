@@ -43,7 +43,8 @@ final class EnviarNoticia
             return ResultadoDoEnvio::bloqueado();
         }
         $erros = $this->conferirTexto($noticia) + $this->conferirFotos($noticia, $fotos)
-            + $this->conferirBotao($noticia) + $this->conferirQuem($noticia);
+            + $this->conferirBotao($noticia) + $this->conferirQuem($noticia)
+            + (new ConferenciaDoSobre($this->repositorio))->erros($noticia, $conta);
         if ($erros !== []) {
             return ResultadoDoEnvio::invalido($erros);
         }
