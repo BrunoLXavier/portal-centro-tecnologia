@@ -28,7 +28,9 @@ document.addEventListener('DOMContentLoaded', () => {
             caminho.disabled = !ativo;
             caminho.querySelectorAll('[data-mostra-se]').forEach((bloco) => {
                 const [campo, valores] = bloco.dataset.mostraSe.split('=');
-                const mostra = valores.split('|').includes(valorDe(caminho, campo));
+                // Desvio dentro de desvio: escondido o de fora, o de dentro também fica (vêm em ordem no documento).
+                const pai = bloco.parentElement.closest('[data-mostra-se]');
+                const mostra = valores.split('|').includes(valorDe(caminho, campo)) && !(pai && pai.hidden);
                 bloco.hidden = !mostra;
                 bloco.querySelectorAll('input, select, textarea').forEach((entrada) => { entrada.disabled = !mostra; });
             });

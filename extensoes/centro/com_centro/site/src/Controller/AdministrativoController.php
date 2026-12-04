@@ -51,6 +51,10 @@ final class AdministrativoController extends BaseController
             $resultado->foiBloqueado() ? 'warning' : 'error'
         );
         unset($dados[PedidoAdministrativo::ARMADILHA]);
+        // RN-111: dado sensível não volta pela sessão; a pessoa digita de novo.
+        foreach ($pedido->respostas->sensiveis as $campo) {
+            unset($dados['caminho'][$campo]);
+        }
         $erros = $resultado->erros;
         foreach ($anexos as $campo => $documentos) {
             $escolheu = array_filter($documentos, static fn (DocumentoEnviado $arquivo): bool => $arquivo->enviada());

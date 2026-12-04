@@ -19,6 +19,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\Cadast
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\CompraDireta;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\Correios;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\Malote;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\Pagamentos;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\RegistroDeCaminhos;
 use Firjan\Component\Centro\Administrator\Infra\Administrativo\AnexosDoAdministrativoEmDisco;
 use Firjan\Component\Centro\Administrator\Infra\Administrativo\RepositorioDeAdministrativosJoomla;
@@ -30,7 +31,7 @@ use Joomla\Database\DatabaseInterface;
 
 /**
  * Os casos de uso do pedido administrativo (formulários, fase 5), ligados aos adaptadores; sai de CentroComponent.
- * Os caminhos registrados aqui são os tipos que o site já atende (RN-107): a entrega 5a.
+ * Os caminhos registrados aqui são os tipos que o site já atende (RN-107).
  */
 final class ComposicaoDoAdministrativo
 {
@@ -86,7 +87,8 @@ final class ComposicaoDoAdministrativo
             new Armazem(),
             new CompraDireta(),
             new Correios(),
-            new Malote()
+            new Malote(),
+            new Pagamentos()
         );
     }
 
