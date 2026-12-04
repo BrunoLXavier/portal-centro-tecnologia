@@ -28,7 +28,7 @@ use Joomla\Utilities\ArrayHelper;
 /** @var \Joomla\Component\Content\Administrator\View\Articles\HtmlView $this */
 
 /*
- * Centro de Tecnologia (tela 23): cópia da lista nativa do Joomla 6.2 com a coluna "Foto" e o destaque
+ * Centro de Tecnologia (tela 23): cópia da lista nativa do Joomla 6.2 com as colunas "Edição" e "Foto" e o destaque
  * "Nova" para a pauta em revisão que ninguém além do autor salvou. As mudanças estão marcadas com "Centro".
  */
 $centro = \Firjan\Component\Centro\Administrator\Helper\ListaDeArtigos::colunas($this->items);
@@ -123,7 +123,10 @@ $assoc = Associations::isEnabled();
                                 <th scope="col" style="min-width:100px">
                                     <?php echo HTMLHelper::_('searchtools.sort', 'JGLOBAL_TITLE', 'a.title', $listDirn, $listOrder); ?>
                                 </th>
-                                <?php // Centro: coluna Foto. ?>
+                                <?php // Centro: colunas Edição e Foto. ?>
+                                <th scope="col" class="w-10 d-none d-md-table-cell">
+                                    <?php echo Text::_('TPL_ATUM_CENTRO_EDICAO'); ?>
+                                </th>
                                 <th scope="col" class="w-10 d-none d-md-table-cell">
                                     <?php echo Text::_('TPL_ATUM_CENTRO_FOTO'); ?>
                                 </th>
@@ -340,7 +343,10 @@ $assoc = Associations::isEnabled();
                                         </div>
                                     </div>
                                 </th>
-                                <?php // Centro: coluna Foto. ?>
+                                <?php // Centro: colunas Edição e Foto. ?>
+                                <td class="small d-none d-md-table-cell">
+                                    <?php echo $this->escape($centro['edicoes'][$item->id] ?? ''); ?>
+                                </td>
                                 <td class="small d-none d-md-table-cell">
                                     <?php echo Text::_($centro['fotos'][$item->id] ?? 'TPL_ATUM_CENTRO_SEM_FOTO'); ?>
                                 </td>

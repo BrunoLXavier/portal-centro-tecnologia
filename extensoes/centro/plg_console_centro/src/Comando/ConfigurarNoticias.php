@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Firjan\Plugin\Console\Centro\Comando;
 
+use Joomla\CMS\Access\Rules;
+use Joomla\CMS\Table\Asset;
 use Joomla\CMS\Table\Table;
 use Joomla\Registry\Registry;
 use RuntimeException;
@@ -39,6 +41,7 @@ trait ConfigurarNoticias
             'assigned_cat_ids' => $noticias,
         ]);
         $this->ligarFluxoEPermissao($noticias[0]);
+        $this->permitirPreencherCampos();
         $redacao = $this->criarMenusDasNoticias($noticias[0]);
         $this->criarModuloDasNoticias($noticias[0], $redacao);
     }
@@ -63,6 +66,24 @@ trait ConfigurarNoticias
         ];
         if (!$categorias->save($dados)) {
             throw new RuntimeException('Falha ao ligar o fluxo às Notícias: ' . $categorias->getError());
+        }
+    }
+
+    /**
+     * Sem "Editar valor do campo" nos artigos, o Joomla mostra os campos da pauta desativados e descarta o que
+     * o Contribuidor escolher (AGENTS.md, 15).
+     */
+    private function permitirPreencherCampos(): void
+    {
+        $ativo = new Asset($this->banco);
+        if (!$ativo->loadByName('com_content')) {
+            throw new RuntimeException('Permissões do com_content não encontradas.');
+        }
+        $regras = new Rules($ativo->rules);
+        $regras->mergeAction('core.edit.value', [$this->grupo('Contribuidor') => 1]);
+        $ativo->rules = (string) $regras;
+        if (!$ativo->store()) {
+            throw new RuntimeException('Falha ao gravar as permissões do com_content.');
         }
     }
 

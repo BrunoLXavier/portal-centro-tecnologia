@@ -45,6 +45,7 @@ $destino = 'index.php?option=com_content&a_id=' . (int) $this->item->id
         <?php echo $this->form->renderField('title'); ?>
         <?php echo $this->form->renderField('articletext'); ?>
         <?php echo $this->form->renderField('catid'); ?>
+        <?php echo $this->form->renderField('edicao-conecta', 'com_fields'); ?>
         <div class="control-group">
             <label class="form-label" for="jform_foto"><?php echo Text::_('TPL_CENTRO_PAUTA_FOTO'); ?></label>
             <input class="form-control" type="file" id="jform_foto" name="jform[foto]" aria-describedby="foto-dica"

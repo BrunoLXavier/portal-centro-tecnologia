@@ -307,7 +307,7 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 
 ### Tarefa 10: Conecta News
 
-**Arquivos:** `plg_fields_centro` (tipo `edicaoconecta`), `plg_content_centro/src/Field/NoticiasDaEdicaoField.php`, sobreposições `tpl_centro/html/com_content/article/edicao.php` e `html/mod_articles/edicao.php`.
+**Arquivos:** `plg_fields_centro` (tipos `edicaoconecta` e `noticiasdaedicao`), `com_centro/administrator/src/Field/{EdicaoconectaField.php,NoticiasdaedicaoField.php}`, `com_centro/administrator/src/Infra/Noticias/EdicoesDaConecta.php`, sobreposição `tpl_centro/html/com_content/article/default_edicao.php` (chamada pela página do artigo quando a categoria é Conecta News) e o terceiro item em `html/mod_articles/noticias.php`. A edição guarda o mês no campo "Mês da edição".
 
 **Produz:**
 - Campo `edicaoconecta`: guarda o ID do artigo da edição e mostra "mês de ano". No site, só edições não publicadas (abertas); no painel, todas (RN-35).
@@ -315,10 +315,10 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 - Página da edição (tela 3): título com mês e ano, data, apresentação, notícias publicadas agrupadas por categoria ou coluna, ligação para a anterior e para todas (RN-34). Layout alternativo de artigo definido na categoria Conecta News.
 - Terceiro item fixo do bloco Notícias: edição publicada mais recente (RN-33).
 
-- [ ] **Passo 1:** campo, sobreposições e acréscimos ao `centro:configurar` e ao `centro:exemplo` (duas edições, uma publicada e uma aberta).
-- [ ] **Passo 2:** `composer verificar`, `atualizar.ps1`.
+- [x] **Passo 1:** campo, sobreposições e acréscimos ao `centro:configurar` e ao `centro:exemplo` (duas edições, uma publicada e uma aberta).
+- [x] **Passo 2:** `composer verificar`, `atualizar.ps1`.
 - [ ] **Passo 3: verificação do Bruno.** Marcar duas notícias com a edição aberta, publicar a edição: a página agrupa as duas, a página inicial mostra a edição como terceiro item, "Copiar link" copia o endereço; no formulário de pauta, a edição publicada sai da lista.
-- [ ] **Passo 4:** commit e PR.
+- [x] **Passo 4:** commit e PR.
 
 **Testes (depois do ok):** `RN-34: notícia não publicada não aparece na edição`; `RN-35: no site, o campo só oferece edições abertas`.
 

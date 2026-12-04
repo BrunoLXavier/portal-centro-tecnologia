@@ -1,9 +1,13 @@
 <?php
 
-/** Bloco Notícias da página inicial: as duas mais recentes, a primeira em destaque (RN-33, tela inicial). */
+/**
+ * Bloco Notícias da página inicial: as duas mais recentes, a primeira em destaque, e como terceiro item a edição
+ * publicada mais recente da Conecta News (RN-33).
+ */
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Site\Helper\Noticia;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
@@ -21,6 +25,10 @@ $todas = (int) $params->get('todas_as_noticias', 0);
     <?php foreach (array_values($list ?? []) as $posicao => $item) : ?>
         <?php echo LayoutHelper::render('centro.noticia_item', Noticia::paraLista($item, $posicao === 0)); ?>
     <?php endforeach; ?>
+    <?php $edicao = CentroComponent::instancia()->edicoes()->maisRecentePublicada(); ?>
+    <?php if ($edicao !== null) : ?>
+        <?php echo LayoutHelper::render('centro.noticia_item', Noticia::edicaoParaLista($edicao)); ?>
+    <?php endif; ?>
     <?php if ($todas > 0) : ?>
         <p class="mt-2"><a href="<?php echo Route::_('index.php?Itemid=' . $todas); ?>">
             <?php echo Text::_('TPL_CENTRO_NOTICIAS_TODAS'); ?></a></p>

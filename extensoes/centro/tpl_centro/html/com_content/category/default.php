@@ -7,6 +7,8 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
+use Firjan\Component\Centro\Administrator\Infra\Noticias\EdicoesDaConecta;
 use Firjan\Component\Centro\Site\Helper\Noticia;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
@@ -56,4 +58,15 @@ $temMais = $this->pagination->pagesTotal > 1;
         <a class="btn btn-outline-primary w-100 mt-2" href="<?php echo $this->escape($mais->toString()); ?>">
             <?php echo Text::_('TPL_CENTRO_NOTICIAS_MAIS'); ?></a>
     <?php endif; ?>
+    <?php $edicoes = CentroComponent::instancia()->edicoes(); ?>
+    <?php $quantas = $edicoes->quantasPublicadas(); ?>
+    <h2 id="edicoes"><?php echo Text::_('TPL_CENTRO_EDICOES_TITULO'); ?></h2>
+    <?php foreach ($edicoes->publicadas() as $edicao) : ?>
+        <div class="card card-body mb-2 d-flex flex-row justify-content-between gap-3">
+            <a class="noticia__titulo" href="<?php echo Noticia::link($edicao); ?>">
+                <?php echo $this->escape(EdicoesDaConecta::rotulo($edicao)); ?></a>
+            <?php $total = $quantas[(int) $edicao->id] ?? 0; ?>
+            <span class="small"><?php echo Text::plural('TPL_CENTRO_EDICOES_N_NOTICIAS', $total); ?></span>
+        </div>
+    <?php endforeach; ?>
 </div>

@@ -19,6 +19,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RepositorioDeVisitas;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\DetectorDeConflito;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\GradeDeHorarios;
+use Firjan\Component\Centro\Administrator\Infra\Noticias\EdicoesDaConecta;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Component\Router\RouterServiceInterface;
 use Joomla\CMS\Component\Router\RouterServiceTrait;
@@ -37,6 +38,7 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
     private RepositorioDeVisitas $repositorioDeVisitas;
     private Relogio $relogio;
     private RegistroDeEnvios $registroDeEnvios;
+    private EdicoesDaConecta $edicoes;
 
     /** Para quem está fora do componente, como o campo listacentro num formulário de outro componente. */
     public static function instancia(): self
@@ -101,6 +103,17 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
     public function registrarVisita(): RegistrarVisita
     {
         return new RegistrarVisita($this->repositorioDeVisitas, $this->gradeDeHorarios(), new DetectorDeConflito());
+    }
+
+    public function ligarEdicoes(EdicoesDaConecta $edicoes): void
+    {
+        $this->edicoes = $edicoes;
+    }
+
+    /** Edições da Conecta News, para as telas do site, os campos e o painel (tarefa 10). */
+    public function edicoes(): EdicoesDaConecta
+    {
+        return $this->edicoes;
     }
 
     public function ligarRegistroDeEnvios(RegistroDeEnvios $registro): void

@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\Helper;
 
+use Firjan\Component\Centro\Administrator\Infra\Noticias\EdicoesDaConecta;
+use Joomla\CMS\Factory;
 use Joomla\CMS\Router\Route;
 use Joomla\Component\Content\Site\Helper\RouteHelper;
+use Joomla\Database\DatabaseInterface;
 use Joomla\Registry\Registry;
 
 \defined('_JEXEC') or die;
@@ -17,15 +20,49 @@ final class Noticia
     public static function paraLista(object $item, bool $destaque = false): array
     {
         $imagens = new Registry($item->images ?? '{}');
-        $slug = $item->slug ?? ($item->id . ':' . $item->alias);
 
         return [
             'titulo' => (string) $item->title,
-            'link' => Route::_(RouteHelper::getArticleRoute($slug, $item->catid, $item->language)),
+            'link' => self::link($item),
             'meta' => $item->category_title . ', ' . Formato::dataCurta((string) $item->publish_up),
             'imagem' => (string) $imagens->get('image_intro', ''),
             'alt' => (string) $imagens->get('image_intro_alt', ''),
             'destaque' => $destaque,
         ];
+    }
+
+    /**
+     * Edição da Conecta News como item de lista (terceiro item do bloco Notícias, RN-33).
+     *
+     * @return array{titulo: string, link: string, meta: string, imagem: string, alt: string, destaque: bool}
+     */
+    public static function edicaoParaLista(object $edicao): array
+    {
+        return [
+            'titulo' => (string) $edicao->title,
+            'link' => self::link($edicao),
+            'meta' => 'Conecta News, ' . mb_strtolower(EdicoesDaConecta::rotulo($edicao)),
+            'imagem' => '',
+            'alt' => '',
+            'destaque' => false,
+        ];
+    }
+
+    public static function link(object $artigo): string
+    {
+        return Route::_(RouteHelper::getArticleRoute((int) $artigo->id, (int) $artigo->catid, $artigo->language));
+    }
+
+    /** "Todas as notícias" (tela 2): a lista da categoria Notícias, com a âncora opcional. */
+    public static function linkDeTodas(string $ancora = ''): string
+    {
+        $banco = Factory::getContainer()->get(DatabaseInterface::class);
+        $consulta = $banco->getQuery(true)
+            ->select('id')
+            ->from($banco->quoteName('#__categories'))
+            ->where("extension = 'com_content' AND path = 'noticias'");
+        $id = (int) $banco->setQuery($consulta)->loadResult();
+
+        return Route::_(RouteHelper::getCategoryRoute($id)) . ($ancora === '' ? '' : '#' . $ancora);
     }
 }

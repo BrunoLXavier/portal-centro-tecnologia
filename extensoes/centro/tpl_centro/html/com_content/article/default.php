@@ -2,11 +2,14 @@
 
 /**
  * Tela 1: notícia, com a foto no topo na largura da coluna, categoria e data, título, texto e mais duas notícias
- * (RF-30). A ligação para a edição da Conecta News chega na tarefa 10. Fora da árvore de Notícias, vale a nativa.
+ * (RF-30), com a ligação para a edição da Conecta News de que faz parte. Na categoria Conecta News, a página da
+ * edição (default_edicao.php). Fora dessas duas, vale a nativa.
  */
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
+use Firjan\Component\Centro\Administrator\Infra\Noticias\EdicoesDaConecta;
 use Firjan\Component\Centro\Site\Helper\Formato;
 use Firjan\Component\Centro\Site\Helper\Noticia;
 use Joomla\CMS\Categories\Categories;
@@ -23,12 +26,18 @@ use Joomla\Registry\Registry;
 $item = $this->item;
 $categoria = Categories::getInstance('Content')->get((int) $item->catid);
 $caminho = (string) $categoria?->path;
+if ($caminho === 'conecta-news') {
+    echo $this->loadTemplate('edicao');
+
+    return;
+}
 if ($caminho !== 'noticias' && !str_starts_with($caminho, 'noticias/')) {
     require JPATH_SITE . '/components/com_content/tmpl/article/default.php';
 
     return;
 }
 
+$edicao = CentroComponent::instancia()->edicoes()->edicaoDaNoticia((int) $item->id);
 $imagens = new Registry($item->images);
 $foto = (string) $imagens->get('image_fulltext', $imagens->get('image_intro', ''));
 $alt = (string) $imagens->get('image_fulltext_alt', $imagens->get('image_intro_alt', ''));
@@ -60,6 +69,13 @@ $outras->setState('list.limit', 2);
     ); ?></div>
     <h1><?php echo $this->escape($item->title); ?></h1>
     <div class="centro-noticia__texto"><?php echo $item->text; ?></div>
+    <?php if ($edicao !== null && (int) $edicao->state === 1) : ?>
+        <div class="card card-body mb-2">
+            <div class="noticia__meta"><?php echo Text::_('TPL_CENTRO_EDICAO_FAZ_PARTE'); ?></div>
+            <?php $nome = Text::sprintf('TPL_CENTRO_EDICAO_DE', mb_strtolower(EdicoesDaConecta::rotulo($edicao))); ?>
+            <a href="<?php echo Noticia::link($edicao); ?>"><?php echo $this->escape($nome); ?></a>
+        </div>
+    <?php endif; ?>
 </article>
 <?php $maisNoticias = $outras->getItems(); ?>
 <?php if ($maisNoticias !== []) : ?>
