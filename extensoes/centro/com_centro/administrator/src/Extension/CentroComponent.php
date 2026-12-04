@@ -226,6 +226,12 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
         );
     }
 
+    /** Formulários, fase 4: visitantes dos pedidos e lista da recepção (RN-98 a RN-104). */
+    public function visitantes(): ComposicaoDosVisitantes
+    {
+        return new ComposicaoDosVisitantes(Factory::getContainer()->get(DatabaseInterface::class), $this->relogio);
+    }
+
     /** RN-23: lido a cada uso, porque a administração muda o limite nas opções do site. */
     private function limitadorDeEnvios(): LimitadorDeEnvios
     {
