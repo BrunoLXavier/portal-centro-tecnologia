@@ -1,4 +1,2 @@
-/* Ourela (especificação, 7.4): desenhada pelo ourela.js; só o indicador acompanha a rolagem (7.7). */
+/* Ourela (especificação, 7.4): desenhada pelo ourela.js, sem nada que acompanhe a rolagem (chamado 12). */
 .ourela{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.ourela__indicador{position:fixed;z-index:2;top:50%;width:28px;height:24px;margin-top:-12px;pointer-events:none;opacity:0}
-.ourela__indicador.visivel{opacity:1}

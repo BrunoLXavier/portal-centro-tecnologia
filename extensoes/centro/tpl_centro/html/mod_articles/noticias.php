@@ -30,7 +30,7 @@ $todas = (int) $params->get('todas_as_noticias', 0);
         <?php echo LayoutHelper::render('centro.noticia_item', Noticia::edicaoParaLista($edicao)); ?>
     <?php endif; ?>
     <?php if ($todas > 0) : ?>
-        <p class="mt-2"><a href="<?php echo Route::_('index.php?Itemid=' . $todas); ?>">
-            <?php echo Text::_('TPL_CENTRO_NOTICIAS_TODAS'); ?></a></p>
+        <a class="btn btn-outline-primary mt-1" href="<?php echo Route::_('index.php?Itemid=' . $todas); ?>">
+            <?php echo Text::_('TPL_CENTRO_NOTICIAS_TODAS'); ?></a>
     <?php endif; ?>
 </section>

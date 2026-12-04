@@ -186,7 +186,8 @@ final class Configurar extends AbstractCommand
     /** Fuso de São Paulo, sem e-mail (RN-52), sem cadastro aberto (RN-50), sem envio de estatísticas (RN-82). */
     private function ajustarConfiguracaoGlobal(OutputInterface $saida): void
     {
-        $opcoes = new ArrayInput(['options' => ['mailonline=false', 'offset=America/Sao_Paulo']]);
+        // frontediting=0: sem "Editar módulo" sobre os blocos para quem tem permissão no painel (chamado 13).
+        $opcoes = new ArrayInput(['options' => ['mailonline=false', 'offset=America/Sao_Paulo', 'frontediting=0']]);
         if ($this->aplicacao()->getCommand('config:set')->execute($opcoes, $saida) !== 0) {
             throw new RuntimeException('Falha ao gravar a configuração global.');
         }

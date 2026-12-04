@@ -6,6 +6,12 @@
   "license": "GPL-2.0-or-later",
   "assets": [
     {
+      "name": "fontawesome",
+      "type": "style",
+      "uri": "system/joomla-fontawesome.min.css",
+      "description": "Como no Cassiopeia: o Font Awesome com o mapa das classes icon-* do Joomla (ícone do calendário, chamado 17)."
+    },
+    {
       "name": "template.centro",
       "type": "style",
       "uri": "leitura.css",

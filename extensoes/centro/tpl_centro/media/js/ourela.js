@@ -2,14 +2,14 @@
  * Ourela (especificação, 7.4): faixa de 28 px na borda esquerda da coluna de leitura, do topo do primeiro
  * bloco (ou de data-ourela-inicio, o primeiro cartão da página inicial) ao fim do último (ou de data-ourela-fim,
  * os botões de Participe), com arremates.
- * O traço amadurece de esboço a projeto e a operação; o fundo só escurece na metade final; um losango laranja
- * marca cada h2. Refeita quando a coluna muda de tamanho. Nada se move sozinho (RN-84): só o indicador azul
- * acompanha a rolagem, fixo no meio da tela e visível enquanto a faixa está nela.
+ * O traço amadurece de esboço a projeto e a operação; o fundo só escurece na metade final; um losango azul
+ * marca cada h2. Refeita quando a coluna muda de tamanho. Nada se move (RN-84). Losangos azuis e sem o indicador
+ * que acompanhava a rolagem, a pedido do Bruno (chamado 12).
  */
 (() => {
   const LARGURA = 28;
   const PASSO = 30;
-  const LARANJA = '#f28c28';
+  const MARCADOR = '#2b3fa6';
   const SVG = 'http://www.w3.org/2000/svg';
 
   const limitar = (v) => Math.max(0, Math.min(1, v));
@@ -89,9 +89,9 @@
       const vao = 2 * (1 - suave(0.08, 0.42, t));
       const tracejado = vao > 0.08 ? `stroke-dasharray="2 ${vao.toFixed(2)}"` : '';
       const d = `M${LARGURA / 2} ${y - 13} L${LARGURA - 2} ${y} L${LARGURA / 2} ${y + 13} L2 ${y} Z`;
-      return `<path d="${d}" fill="${LARANJA}" fill-opacity="${suave(0.3, 0.8, t).toFixed(2)}" stroke="${LARANJA}"`
+      return `<path d="${d}" fill="${MARCADOR}" fill-opacity="${suave(0.3, 0.8, t).toFixed(2)}" stroke="${MARCADOR}"`
         + ` stroke-width="1.6" ${tracejado}/><line x1="${LARGURA}" y1="${y}" x2="${LARGURA + 10}" y2="${y}"`
-        + ` stroke="${LARANJA}" stroke-width="${(1 + suave(0.3, 0.8, t)).toFixed(1)}"/>`;
+        + ` stroke="${MARCADOR}" stroke-width="${(1 + suave(0.3, 0.8, t)).toFixed(1)}"/>`;
     }).join('');
   }
 
@@ -113,40 +113,16 @@
     return faixa;
   }
 
-  function criarIndicador() {
-    const svg = document.createElementNS(SVG, 'svg');
-    svg.setAttribute('class', 'ourela__indicador');
-    svg.setAttribute('viewBox', '0 0 28 24');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.innerHTML = '<path d="M14 1 L24 12 L14 23 L4 12 Z" fill="#2b3fa6" stroke="#fff" stroke-width="1.5"/>';
-    document.body.appendChild(svg);
-    return svg;
-  }
-
   function iniciar(coluna) {
     const svg = document.createElementNS(SVG, 'svg');
     svg.setAttribute('class', 'ourela');
     svg.setAttribute('width', String(LARGURA + 12));
     svg.setAttribute('aria-hidden', 'true');
     coluna.prepend(svg);
-    const indicador = criarIndicador();
-    let faixa = null;
-
-    const posicionar = () => {
-      const topo = coluna.getBoundingClientRect().top;
-      const meio = window.innerHeight / 2 - topo;
-      const visivel = faixa !== null && meio > faixa.inicio + 4 && meio < faixa.fim - 4;
-      indicador.classList.toggle('visivel', visivel);
-      indicador.style.left = `${coluna.getBoundingClientRect().left}px`;
-    };
-    const refazer = () => {
-      faixa = desenhar(coluna, svg);
-      posicionar();
-    };
+    const refazer = () => desenhar(coluna, svg);
 
     new ResizeObserver(refazer).observe(coluna);
     window.addEventListener('resize', refazer);
-    window.addEventListener('scroll', posicionar, { passive: true });
     if (document.fonts) {
       document.fonts.ready.then(refazer);
     }

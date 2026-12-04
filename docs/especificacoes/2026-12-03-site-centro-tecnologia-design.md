@@ -329,8 +329,8 @@ A escala TRL é inspiração. Ela não aparece como régua, rótulo ou contador 
   - **projeto no meio:** linha azul precisa, com pontos de construção nos nós que aparecem e somem aos poucos;
   - **operação no fim:** aletas brancas com sombra sobre fundo grafite.
 - **Escurecimento do fundo:** acontece só na metade final.
-- **Marcadores de seção:** um losango laranja alinhado a cada título de seção, com uma pequena linha que avança até o título. Começa tracejado e vazado, termina sólido.
-- **Indicador de posição:** um losango azul fixo na altura do meio da tela, sobre a faixa, visível só enquanto a faixa está na tela.
+- **Marcadores de seção:** um losango azul alinhado a cada título de seção, com uma pequena linha que avança até o título. Começa tracejado e vazado, termina sólido (azul a pedido do Bruno, chamado 12).
+- **Sem indicador de posição:** o losango que acompanhava a rolagem saiu a pedido do Bruno (chamado 12).
 
 ### 7.5 Cores (aproximadas)
 
