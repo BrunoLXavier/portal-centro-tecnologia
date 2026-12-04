@@ -10,6 +10,7 @@
                 <option value="Cargos">Cargos</option>
                 <option value="MotivosRecusaCancelamento">Motivos de recusa ou cancelamento</option>
                 <option value="MotivosNaoPublicacao">Motivos de não publicação</option>
+                <option value="SecoesConecta">Seções da Conecta News</option>
             </field>
         </fieldset>
     </fields>

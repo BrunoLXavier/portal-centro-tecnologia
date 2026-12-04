@@ -2,7 +2,8 @@
 
 /**
  * Tela 7: enviar notícia, com ou sem login (RN-30, RN-31, RN-35, RN-37, RN-38), no padrão do pedido de visita:
- * "A notícia" primeiro, "Quem envia" no fim (mockup 2026-12-04-noticia-sem-login).
+ * "A notícia" primeiro, "Quem envia" no fim (mockup 2026-12-04-noticia-sem-login). Seção, "Mais fotos" e botão
+ * da Conecta News, opcionais (RN-44, chamado 68, mockup 2026-12-04-chamados-66-a-69).
  */
 
 declare(strict_types=1);
@@ -42,6 +43,9 @@ $lista = fn (string $nome, string $rotulo, array $opcoes, string $vazio = ''): s
     $erro($nome)
 );
 $autorizacoes = ['sem-pessoas' => 'COM_CENTRO_NOTICIA_SEM_PESSOAS', 'autorizada' => 'COM_CENTRO_NOTICIA_AUTORIZADA'];
+$opcional = fn (string $nome, string $chave, string $extra): string => '<div class="control-group">'
+    . $rotulo('jform_' . $nome, $chave) . '<input class="' . $classe($nome, 'form-control') . '" type="text" id="jform_'
+    . $nome . '" name="jform[' . $nome . ']" value="' . $valor($nome) . '" ' . $extra . '>' . $erro($nome) . '</div>';
 ?>
 <div class="centro-pedido centro-noticia">
     <h1><?php echo Text::_('COM_CENTRO_NOTICIA_TITULO'); ?></h1>
@@ -59,6 +63,7 @@ $autorizacoes = ['sem-pessoas' => 'COM_CENTRO_NOTICIA_SEM_PESSOAS', 'autorizada'
         </div>
         <?php echo $lista('categoria_id', 'COM_CENTRO_NOTICIA_CATEGORIA', $this->categorias); ?>
         <?php echo $lista('edicao_id', 'COM_CENTRO_NOTICIA_EDICAO', $this->edicoes, 'COM_CENTRO_NOTICIA_SEM_EDICAO'); ?>
+        <?php echo $lista('secao_id', 'COM_CENTRO_NOTICIA_SECAO', $this->secoes, 'COM_CENTRO_NOTICIA_SEM_SECAO'); ?>
         <div class="control-group">
             <?php echo $rotulo('jform_foto', 'COM_CENTRO_NOTICIA_FOTO'); ?>
             <input class="<?php echo $classe('foto', 'form-control'); ?>" type="file" id="jform_foto"
@@ -75,6 +80,7 @@ $autorizacoes = ['sem-pessoas' => 'COM_CENTRO_NOTICIA_SEM_PESSOAS', 'autorizada'
                 <?php echo Text::_('COM_CENTRO_NOTICIA_FOTO_DESCRICAO_DICA'); ?></div>
             <?php echo $erro('foto_descricao'); ?>
         </div>
+        <?php echo $this->loadTemplate('mais_fotos'); ?>
         <?php // Escolha única em linhas, como "Tipo" e "Sala desejada" no pedido de visita. ?>
         <fieldset class="escolha">
             <legend><?php echo Text::_('COM_CENTRO_NOTICIA_AUTORIZACAO'); ?></legend>
@@ -87,6 +93,11 @@ $autorizacoes = ['sem-pessoas' => 'COM_CENTRO_NOTICIA_SEM_PESSOAS', 'autorizada'
             <?php endforeach; ?>
             <?php echo $erro('autorizacao'); ?>
         </fieldset>
+        <h3 class="h6 mt-3"><?php echo Text::_('COM_CENTRO_NOTICIA_BOTAO'); ?></h3>
+        <p class="form-text mt-0"><?php echo Text::_('COM_CENTRO_NOTICIA_BOTAO_DICA'); ?></p>
+        <?php echo $opcional('botao_texto', 'COM_CENTRO_NOTICIA_BOTAO_TEXTO', 'maxlength="60"'); ?>
+        <?php $endereco = 'maxlength="255" inputmode="url"'; ?>
+        <?php echo $opcional('botao_endereco', 'COM_CENTRO_NOTICIA_BOTAO_ENDERECO', $endereco); ?>
 
         <h2><?php echo Text::_('COM_CENTRO_NOTICIA_QUEM_ENVIA'); ?></h2>
         <?php echo $texto('nome', 'COM_CENTRO_PEDIDO_NOME', 'maxlength="150" autocomplete="name"'); ?>

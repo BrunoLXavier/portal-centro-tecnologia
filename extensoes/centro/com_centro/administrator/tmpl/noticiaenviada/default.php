@@ -5,6 +5,7 @@
 declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Infra\Noticias\RepositorioDeNoticiasEnviadasJoomla as Enviadas;
+use Firjan\Component\Centro\Administrator\Model\NoticiaenviadaModel;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -29,7 +30,12 @@ $linhas = [
     'COM_CENTRO_NOTICIA_TEXTO' => nl2br($this->escape($item->texto)),
     'COM_CENTRO_NOTICIA_CATEGORIA_SUGERIDA' => $this->escape((string) $item->categoria),
     'COM_CENTRO_NOTICIA_EDICAO_COLUNA' => $this->escape((string) ($item->edicao ?? '')),
+    'COM_CENTRO_NOTICIA_SECAO_COLUNA' => $this->escape((string) ($item->secao ?? '')),
+    'COM_CENTRO_NOTICIA_BOTAO_COLUNA' => $this->escape(
+        implode(', ', array_filter([(string) $item->botao_texto, (string) $item->botao_endereco]))
+    ),
 ];
+$maisFotos = NoticiaenviadaModel::maisFotos($item);
 ?>
 <div class="card mb-3">
     <div class="card-body">
@@ -48,6 +54,17 @@ $linhas = [
                     "<?php echo $this->escape($item->foto_descricao); ?>";
                     <?php echo Text::_($autorizacao[$item->autorizacao] ?? 'JNONE'); ?>
                 <?php endif; ?>
+            </dd>
+            <dt class="col-sm-3"><?php echo Text::_('COM_CENTRO_NOTICIA_MAIS_FOTOS_COLUNA'); ?></dt>
+            <dd class="col-sm-9 d-flex flex-wrap gap-2">
+                <?php echo $maisFotos === [] ? '—' : ''; ?>
+                <?php foreach ($maisFotos as $foto) : ?>
+                    <figure class="mb-0" style="width:120px">
+                        <img src="<?php echo Uri::root() . $this->escape($foto['foto']); ?>" alt=""
+                            class="d-block w-100">
+                        <figcaption class="small"><?php echo $this->escape($foto['descricao']); ?></figcaption>
+                    </figure>
+                <?php endforeach; ?>
             </dd>
             <?php if (!$recebida) : ?>
                 <dt class="col-sm-3"><?php echo Text::_('COM_CENTRO_NOTICIA_SITUACAO'); ?></dt>

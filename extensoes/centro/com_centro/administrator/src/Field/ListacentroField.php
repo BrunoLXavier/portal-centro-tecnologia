@@ -74,8 +74,11 @@ final class ListacentroField extends ListField
     private function opcoesFixas(): array
     {
         $fixas = parent::getOptions();
+        if ($fixas !== [] || $this->multiple) {
+            return $fixas;
+        }
 
-        return $fixas !== [] ? $fixas : [HTMLHelper::_('select.option', '', Text::_('COM_CENTRO_SELECIONE'))];
+        return [HTMLHelper::_('select.option', '', Text::_('COM_CENTRO_SELECIONE'))];
     }
 
     private function opcaoGravadaInativa(Lista $lista): ?Opcao

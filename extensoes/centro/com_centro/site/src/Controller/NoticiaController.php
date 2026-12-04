@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\Controller;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\FotosDoEnvio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\NoticiaEnviada;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Conta;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
@@ -32,16 +33,23 @@ final class NoticiaController extends BaseController
         $dados = is_array($bruto) ? $bruto : [];
         $arquivos = (array) $this->input->files->get('jform', [], 'raw');
         $noticia = new NoticiaEnviada($dados);
-        $foto = new FotoDaNoticia((array) ($arquivos['foto'] ?? []));
+        $fotos = new FotosDoEnvio(
+            new FotoDaNoticia((array) ($arquivos['foto'] ?? [])),
+            array_values(array_map(
+                static fn (mixed $arquivo): FotoDaNoticia => new FotoDaNoticia((array) $arquivo),
+                (array) ($arquivos['mais_fotos'] ?? [])
+            ))
+        );
         $resultado = CentroComponent::instancia()->enviarNoticia()->executar(
             $noticia,
-            $foto,
+            $fotos,
             $this->conta(),
             $this->chaveDoEnvio()
         );
         if ($resultado->foiEnviado()) {
             $this->aplicacao()->setUserState(NoticiaModel::ESTADO_FORMULARIO, null);
-            $this->aplicacao()->setUserState(NoticiaModel::ESTADO_ENVIADO, $modelo->resumo($noticia, $foto->enviada()));
+            $resumo = $modelo->resumo($noticia, $fotos->algumaEnviada());
+            $this->aplicacao()->setUserState(NoticiaModel::ESTADO_ENVIADO, $resumo);
             $this->setRedirect(Route::_('index.php?option=com_centro&view=noticia&layout=enviado', false));
 
             return;

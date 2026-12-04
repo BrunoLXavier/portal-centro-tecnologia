@@ -26,15 +26,18 @@ trait ConfigurarBlocos
     {
         foreach (self::SUBFORMULARIOS as $categoria => [$nome, $titulo, $filhos]) {
             $caminho = 'blocos-da-pagina-inicial/' . $categoria;
-            $this->garantirSubformulario($nome, $titulo, $filhos, $this->categoria($caminho));
+            $this->garantirSubformulario($nome, $titulo, $filhos, [$this->categoria($caminho)]);
         }
         $this->criarArtigosFixos();
         $this->garantirUnidadesIniciais();
         $this->criarModulosDosBlocos();
     }
 
-    /** @param list<array{string, string, string, list<string>}> $filhos */
-    private function garantirSubformulario(string $nome, string $titulo, array $filhos, int $categoria): void
+    /**
+     * @param list<array{string, string, string, list<string>}> $filhos
+     * @param list<int> $categorias
+     */
+    private function garantirSubformulario(string $nome, string $titulo, array $filhos, array $categorias): void
     {
         $opcoes = [];
         foreach ($filhos as $posicao => [$filho, $rotulo, $tipo, $lista]) {
@@ -42,14 +45,14 @@ trait ConfigurarBlocos
                 'type' => $tipo,
                 'fieldparams' => $lista === [] ? [] : ['options' => $this->opcoesDeLista($lista)],
                 'params' => ['only_use_in_subform' => 1],
-                'assigned_cat_ids' => [$categoria],
+                'assigned_cat_ids' => $categorias,
             ]);
             $opcoes['option' . $posicao] = ['customfield' => $this->idDoCampoPeloNome($filho), 'render_values' => 1];
         }
         $this->garantirCampo('com_content.article', $nome, $titulo, [
             'type' => 'subform',
             'fieldparams' => ['repeat' => 1, 'options' => $opcoes],
-            'assigned_cat_ids' => [$categoria],
+            'assigned_cat_ids' => $categorias,
         ]);
     }
 
