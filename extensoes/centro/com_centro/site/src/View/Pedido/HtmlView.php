@@ -1,0 +1,81 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Firjan\Component\Centro\Site\View\Pedido;
+
+use Firjan\Component\Centro\Site\Model\PedidoModel;
+use Joomla\CMS\Application\CMSApplication;
+use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Factory;
+use Joomla\CMS\Form\Form;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use Joomla\CMS\Router\Route;
+
+\defined('_JEXEC') or die;
+
+/** Tela 4 (layout default) e tela 5 (layout enviado). */
+final class HtmlView extends BaseHtmlView
+{
+    public Form $form;
+
+    /** @var array<string, string> mensagem por nome de campo */
+    public array $erros = [];
+
+    /** @var list<array<string, string>> sala, início e fim das visitas aprovadas em conflito */
+    public array $conflitos = [];
+
+    /** @var array<string, string|bool> */
+    public array $resumo = [];
+
+    public string $emailSetor = '';
+
+    public function display($tpl = null): void
+    {
+        $this->emailSetor = (string) ComponentHelper::getParams('com_centro')->get('email_setor', '');
+        if ($this->getLayout() === 'enviado') {
+            $this->prepararConfirmacao();
+            $this->getDocument()->setTitle(Text::_('COM_CENTRO_ENVIADO_TITULO'));
+        } else {
+            $this->prepararFormulario();
+            $this->getDocument()->setTitle(Text::_('COM_CENTRO_PEDIDO_TITULO'));
+        }
+        parent::display($tpl);
+    }
+
+    private function prepararFormulario(): void
+    {
+        $modelo = $this->getModel();
+        if (!$modelo instanceof PedidoModel) {
+            throw new \RuntimeException('Modelo do pedido ausente.');
+        }
+        $this->form = $modelo->getForm();
+        $guardado = $modelo->guardado();
+        /** @var array<string, string> $erros */
+        $erros = is_array($guardado['erros'] ?? null) ? $guardado['erros'] : [];
+        /** @var list<array<string, string>> $conflitos */
+        $conflitos = is_array($guardado['conflitos'] ?? null) ? $guardado['conflitos'] : [];
+        $this->erros = $erros;
+        $this->conflitos = $conflitos;
+        foreach (array_keys($this->erros) as $campo) {
+            $this->form->setFieldAttribute($campo, 'class', 'is-invalid');
+        }
+    }
+
+    /** O resumo vale uma vez: recarregar a confirmação leva de volta ao formulário. */
+    private function prepararConfirmacao(): void
+    {
+        $aplicacao = Factory::getApplication();
+        if (!$aplicacao instanceof CMSApplication) {
+            return;
+        }
+        $resumo = $aplicacao->getUserState(PedidoModel::ESTADO_ENVIADO);
+        $aplicacao->setUserState(PedidoModel::ESTADO_ENVIADO, null);
+        if (!is_array($resumo) || $resumo === []) {
+            $aplicacao->redirect(Route::_('index.php?option=com_centro&view=pedido', false));
+        }
+        /** @var array<string, string|bool> $resumo */
+        $this->resumo = $resumo;
+    }
+}

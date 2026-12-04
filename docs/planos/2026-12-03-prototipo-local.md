@@ -193,21 +193,21 @@ Namespaces: `Firjan\Component\Centro\Administrator\…` e `Blx\Component\Achados
 
 ### Tarefa 5: Pedido de visita pelo site e "Meus envios" (parte das visitas)
 
-**Arquivos:** `Aplicacao/Visitas/{PedirVisita.php,LimitadorDeEnvios.php}`, `Infra/Visitas/LimitadorDeEnviosJoomla.php` (tabela `#__centro_envios`: `chave CHAR(64)`, `criado_em`), `site/src/{Controller/PedidoController.php,View/Pedido,View/MeusEnvios}`, `site/tmpl/pedido/{default.php,enviado.php}`, `site/tmpl/meusenvios/default.php`, `site/forms/pedido.xml`.
+**Arquivos:** `Aplicacao/Visitas/{PedirVisita.php,PedidoDeVisita.php,ResultadoDoPedido.php,VisitaPublica.php,Conta.php,OpcoesDoPedido.php,LimitadorDeEnvios.php,RegistroDeEnvios.php}`, `Infra/Visitas/{RegistroDeEnviosJoomla.php,ChaveDoEnvio.php}` (tabela `#__centro_envios`: `chave CHAR(64)`, `criado_em`), `site/src/{Controller/DisplayController.php,Controller/PedidoController.php,Model,View/Pedido,View/Meusenvios,Helper/Formato.php,Service/Router.php}`, `site/tmpl/pedido/{default.php,enviado.php}`, `site/tmpl/meusenvios/default.php`, `site/forms/pedido.xml`.
 
 **Consome:** `DetectorDeConflito` com `SoAprovadas`, `GradeDeHorarios`, `RepositorioDeVisitas`, `ListaCentroField`.
 
 **Produz:**
 - `PedirVisita::executar(PedidoDeVisita $pedido, ?Conta $conta, bool $enviarMesmoComConflito, string $chaveDoEnvio): ResultadoDoPedido` = enviado (id) | conflito (lista de `VisitaPublica`) | bloqueado | inválido (erros por campo). Grava estado solicitada, origem "Pedido pelo site", tipo padrão da configuração e `registrado_por` (RN-21).
 - `VisitaPublica`: só data, início, fim, organização ou evento, sala e conflito (RN-18). É o único tipo que sai para telas públicas.
-- `LimitadorDeEnvios::permite(string $chave, DateTimeImmutable $agora): bool` e `registrar(...)`. A chave é o SHA-256 do IP somado a um cookie `centro_envio` aleatório e ao segredo do site (ponto 4); registros mais velhos que o intervalo são apagados a cada chamada.
+- `LimitadorDeEnvios::permite(string $chave, DateTimeImmutable $agora): bool` e `registrar(...)`, com a regra do limite em PHP puro sobre a porta `RegistroDeEnvios`. A chave (`ChaveDoEnvio`) é o HMAC-SHA-256 do IP somado a um cookie `centro_envio` aleatório, com o segredo do site (ponto 4); quem não devolve o cookie cai num balde único por IP; registros mais velhos que o intervalo são apagados a cada chamada. Só pedidos sem login contam no limite.
 - Campo escondido `site_web`: preenchido, o envio é descartado em silêncio e a tela de confirmação aparece igual (RN-23).
 
-- [ ] **Passo 1:** caso de uso e limitador; controlador com token CSRF do Joomla.
-- [ ] **Passo 2:** telas 4 e 5 conforme o mockup. Campos de seleção para tudo, exceto nome e e-mail (RN-01); e-mail com `validate="email"` (RN-24); sala com "Sem preferência"; organização e objetivo com "Não está na lista", que abre o texto curto e cria a sugestão; logado, nome, e-mail e cargo vêm da conta (RN-22). Com conflito, a tela volta com o aviso textual e o botão "Enviar mesmo assim". O e-mail do setor aparece no fim.
-- [ ] **Passo 3:** "Meus envios" (tela 8, RF-50), parte das visitas: só logado; visitas com `registrado_por` igual à conta, com estado e motivo. A parte das pautas entra na tarefa 9.
-- [ ] **Passo 4:** item de menu "Pedir visita" e "Meus envios" pelo `centro:configurar`.
-- [ ] **Passo 5:** `composer verificar`, `atualizar.ps1`.
+- [x] **Passo 1:** caso de uso e limitador; controlador com token CSRF do Joomla.
+- [x] **Passo 2:** telas 4 e 5 conforme o mockup. Campos de seleção para tudo, exceto nome e e-mail (RN-01); e-mail com `validate="email"` (RN-24); sala com "Sem preferência"; organização e objetivo com "Não está na lista", que abre o texto curto e cria a sugestão; logado, nome, e-mail e cargo vêm da conta (RN-22). Com conflito, a tela volta com o aviso textual e o botão "Enviar mesmo assim". O e-mail do setor aparece no fim.
+- [x] **Passo 3:** "Meus envios" (tela 8, RF-50), parte das visitas: só logado; visitas com `registrado_por` igual à conta, com estado e motivo. A parte das pautas entra na tarefa 9.
+- [x] **Passo 4:** item de menu "Pedir visita" e "Meus envios" pelo `centro:configurar`.
+- [x] **Passo 5:** `composer verificar`, `atualizar.ps1`.
 - [ ] **Passo 6: verificação do Bruno** (critérios 1, 2 e 6). Sem login, pedir na sala e hora de uma visita aprovada: aviso, enviar mesmo assim; no painel, o pedido está como solicitada, origem "Pedido pelo site", com conflito destacado. Pedir na sala e hora de uma visita só solicitada: nenhum aviso. Logado como `exemplo-contribuidor`, nome e e-mail vêm preenchidos. Inspecionar o código-fonte da página com conflito: nenhum nome ou e-mail de demandante.
 - [ ] **Passo 7:** commit e PR.
 

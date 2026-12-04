@@ -8,6 +8,8 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DadosDaVisita;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RepositorioDeVisitas;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\VisitaPublica;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\OrigemVisita;
@@ -19,6 +21,9 @@ use Joomla\Database\QueryInterface;
 final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
 {
     public const TABELA = '#__centro_visitas';
+
+    private const OPCOES = '#__centro_opcoes';
+    private const SUGESTOES = '#__centro_sugestoes';
 
     public function __construct(private readonly DatabaseInterface $banco)
     {
@@ -55,9 +60,63 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
         $linha->criada_em = $agora;
         // Só o pedido vindo do site fica em destaque até alguém abri-lo (6.1, Administração).
         $linha->aberta_em = $origem === OrigemVisita::Administracao ? $agora : null;
-        $this->banco->insertObject(self::TABELA, $linha, 'id');
+        $this->banco->transactionStart();
+        try {
+            $this->banco->insertObject(self::TABELA, $linha, 'id');
+            $this->registrarSugestoes($dados, (int) $linha->id, $agora);
+            $this->banco->transactionCommit();
+        } catch (\Throwable $erro) {
+            $this->banco->transactionRollback();
+            throw $erro;
+        }
 
         return (int) $linha->id;
+    }
+
+    public function publicas(array $ids): array
+    {
+        if ($ids === []) {
+            return [];
+        }
+        $consulta = $this->banco->getQuery(true)
+            ->select(['v.data', 'v.inicio', 'v.fim', 's.nome AS sala', 's.complemento AS andar'])
+            ->select('COALESCE(o.nome, v.organizacao_texto) AS organizacao')
+            ->from($this->banco->quoteName(self::TABELA, 'v'))
+            ->join('LEFT', $this->banco->quoteName(self::OPCOES, 'o'), 'o.id = v.organizacao_id')
+            ->join('LEFT', $this->banco->quoteName(self::OPCOES, 's'), 's.id = v.sala_id')
+            ->whereIn('v.id', array_map('intval', $ids))
+            ->order(['v.data', 'v.inicio']);
+
+        return array_map(
+            static fn (object $linha): VisitaPublica => new VisitaPublica(
+                new Intervalo(
+                    new DateTimeImmutable("{$linha->data} {$linha->inicio}"),
+                    new DateTimeImmutable("{$linha->data} {$linha->fim}")
+                ),
+                (string) $linha->organizacao,
+                $linha->sala === null ? null : implode(', ', array_filter([$linha->sala, $linha->andar])),
+                false
+            ),
+            $this->banco->setQuery($consulta)->loadObjectList()
+        );
+    }
+
+    /** RN-04: o texto de "Não está na lista" fica no registro e vira sugestão pendente. */
+    private function registrarSugestoes(DadosDaVisita $dados, int $visitaId, string $agora): void
+    {
+        $textos = [
+            Lista::OrganizacoesVisitantes->value => $dados->organizacaoTexto,
+            Lista::ObjetivosVisita->value => $dados->objetivoTexto,
+        ];
+        foreach (array_filter($textos) as $lista => $texto) {
+            $sugestao = (object) [
+                'lista' => $lista,
+                'texto' => $texto,
+                'visita_id' => $visitaId,
+                'recebida_em' => $agora,
+            ];
+            $this->banco->insertObject(self::SUGESTOES, $sugestao);
+        }
     }
 
     public function gravarEstado(Visita $visita): void

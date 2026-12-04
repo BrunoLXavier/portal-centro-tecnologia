@@ -82,7 +82,7 @@ $origem = match (true) {
             <?php endif; ?>
         </div>
     </div>
-    <?php echo $campo('id') . $campo('salvar_mesmo_assim'); ?>
+    <?php echo $campo('id') . $campo('salvar_mesmo_assim') . $campo('organizacao_texto') . $campo('objetivo_texto'); ?>
     <input type="hidden" name="task" value="">
     <?php echo HTMLHelper::_('form.token'); ?>
 </form>

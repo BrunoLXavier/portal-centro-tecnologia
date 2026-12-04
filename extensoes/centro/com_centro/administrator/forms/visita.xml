@@ -4,6 +4,9 @@
     <fieldset name="visita">
         <field name="id" type="hidden" filter="integer"/>
         <field name="salvar_mesmo_assim" type="hidden" filter="integer" default="0"/>
+        <!-- O texto de "Não está na lista" vem do site e volta ao salvar, para não se perder (RN-04). -->
+        <field name="organizacao_texto" type="hidden" filter="string"/>
+        <field name="objetivo_texto" type="hidden" filter="string"/>
         <field name="organizacao_id" type="listacentro" lista="OrganizacoesVisitantes" filter="integer"
             label="COM_CENTRO_VISITA_ORGANIZACAO"/>
         <field name="estado" type="list" label="COM_CENTRO_VISITA_ESTADO" default="aprovada"
