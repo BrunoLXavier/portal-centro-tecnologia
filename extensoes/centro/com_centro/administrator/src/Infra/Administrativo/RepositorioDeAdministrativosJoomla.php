@@ -8,6 +8,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\PedidoGuardado;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\RepositorioDeAdministrativos;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\MudancaDeEstadoDoAdministrativo;
 use Joomla\Database\DatabaseInterface;
 
 \defined('_JEXEC') or die;
@@ -49,6 +50,17 @@ final class RepositorioDeAdministrativosJoomla implements RepositorioDeAdministr
         $this->banco->insertObject(self::TABELA, $linha, 'id');
 
         return (int) $linha->id;
+    }
+
+    public function mudarEstado(int $numero, MudancaDeEstadoDoAdministrativo $mudanca, DateTimeImmutable $quando): void
+    {
+        $linha = (object) [
+            'id' => $numero,
+            'estado' => $mudanca->estado->value,
+            'texto_financeiro' => $mudanca->texto,
+            'estado_em' => self::utc($quando),
+        ];
+        $this->banco->updateObject(self::TABELA, $linha, 'id', true);
     }
 
     private static function utc(DateTimeImmutable $quando): string

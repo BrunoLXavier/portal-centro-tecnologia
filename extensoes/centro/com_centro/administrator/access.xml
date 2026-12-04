@@ -10,6 +10,7 @@
         <action name="centro.acesso.decifrar" title="Ver CPF e arquivos do acesso" description="Ver o CPF inteiro e abrir os arquivos do de acordo dos pedidos de acesso (ADR 0007, RF-56)."/>
         <action name="centro.acesso.estado" title="Mudar o estado do acesso" description="Mudar o estado dos pedidos de acesso (RN-91)."/>
         <action name="centro.visitantes.ver" title="Ver a lista da recepção" description="Ver os visitantes do dia, com o CPF inteiro, e cadastrar visitantes avulsos (RN-102, RN-103, RF-58)."/>
+        <action name="centro.administrativo.gerir" title="Tratar pedidos administrativos" description="Ver a lista e a ficha dos pedidos administrativos, com dados sensíveis e anexos, e mudar o estado (RF-60, RF-61)."/>
         <action name="centro.listas.gerir" title="Gerir listas de opções" description="Criar, ordenar, ativar e desativar opções das listas e tratar as sugestões."/>
     </section>
 </access>

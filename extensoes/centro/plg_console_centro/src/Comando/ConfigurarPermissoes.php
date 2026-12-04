@@ -34,6 +34,7 @@ trait ConfigurarPermissoes
             'centro.manutencao.gerir',
             'centro.acesso.ver',
             'centro.visitantes.ver',
+            'centro.administrativo.gerir',
         ],
         'com_achados' => ['core.manage', 'achados.gerir'],
     ];
@@ -84,7 +85,11 @@ trait ConfigurarPermissoes
         $recepcao = $this->grupo('Recepção');
         $this->permitir('root.1', ['core.login.admin'], $recepcao);
         $this->permitir('com_centro', ['core.manage', 'centro.visitantes.ver'], $recepcao);
-        $this->abrirMolduraDoPainel([$manutencao, $seguranca, $recepcao]);
+        // RF-61: o Financeiro vê só o administrativo, com os dados sensíveis, e muda o estado.
+        $financeiro = $this->grupo('Financeiro');
+        $this->permitir('root.1', ['core.login.admin'], $financeiro);
+        $this->permitir('com_centro', ['core.manage', 'centro.administrativo.gerir'], $financeiro);
+        $this->abrirMolduraDoPainel([$manutencao, $seguranca, $recepcao, $financeiro]);
         // RN-95: quem entrou grava cargo e unidade em Minha conta; sem "Editar valor do campo", o Joomla descarta
         // os campos do perfil em silêncio (seção 15 do AGENTS.md). Vai no Público porque o Gerente, pai da
         // Administração, não descende de Registrado; visitante não tem perfil para editar.
