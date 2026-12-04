@@ -157,7 +157,7 @@ Cada módulo é uma entrega separada.
 - **Sugestão de notícia:** o envio fica guardado à parte, numa lista do painel. A administração abre a sugestão e escolhe "Transformar em notícia", que cria o artigo no estágio Em revisão com os campos preenchidos e o autor da sugestão como crédito, ou "Descartar", com motivo da lista de motivos de não publicação.
 - **Publicação:** a administração edita e publica. A aprovação usa o fluxo de trabalho nativo do Joomla.
 - **Acompanhamento:** quem entrou vê, em "Minhas notícias", as próprias notícias enviadas com o estado (Recebida, Em revisão, Publicada, Não publicada); quem não entrou vê só o resumo na confirmação. Quando a notícia não é publicada, vê o motivo escolhido pela administração na lista de motivos de não publicação.
-- **Na página inicial:** com foto, as notícias marcadas "Em destaque" no Joomla; depois, só em texto, as mais recentes seguintes, na quantidade configurada no módulo Notícias; por fim, a edição mais recente da Conecta News (ver 6.3; chamado 31).
+- **Na página inicial:** com foto, as notícias marcadas "Em destaque" no Joomla; depois, só em texto, as mais recentes seguintes, na quantidade configurada no módulo Notícias (chamado 31). Notícia de uma edição da Conecta News já publicada sai daqui e dá lugar à seguinte (ver 6.3).
 - **Fotos:** toda notícia pode ter uma foto. Ela é opcional, e o layout funciona com e sem ela.
   - **Notícia em destaque** (marcada "Em destaque"): a foto ocupa o topo do cartão, na largura inteira, em proporção 16:9.
   - **Demais notícias na página inicial:** só texto (chamado 31).
@@ -174,10 +174,9 @@ Decisões minhas nesta seção:
 - **Na notícia:** campo "Seção da Conecta News" (lista), "Mais fotos" (até 10, cada uma com descrição) e "Botão" (texto e endereço), opcionais, no envio pelo site e no painel.
 - **Marcação:** cada notícia tem um campo personalizado "Edição da Conecta News" (mês e ano, opcional). A página da edição lista as notícias publicadas que têm aquele mês nesse campo.
 - **Publicação das notícias:** elas seguem o próprio fluxo e aparecem no site quando publicadas, sem esperar a edição sair. A edição é a compilação mensal, não uma porta de entrada.
-- **Página inicial:** o bloco "Notícias" termina com a edição mais recente da Conecta News (ver 6.2).
+- **Página inicial:** a Conecta News não aparece; as edições ficam em "Todas as notícias" (seção "Conecta News", no fim da página) e em /conecta-news. Quando a edição é publicada, as notícias dela saem dos blocos de notícias da página inicial: a página inicial é o dia a dia, a edição é a revista do mês (ver 6.2).
 - O prazo de envio (dia 5) fica configurável e aparece no formulário "Enviar notícia".
 - A administração publica a edição, copia o link e envia o e-mail pelo Outlook.
-- A página inicial mostra a edição mais recente na lista de notícias.
 
 ### 6.4 A unidade em números
 
