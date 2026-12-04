@@ -62,13 +62,13 @@ final class Noticia
     /**
      * Categorias que a pauta pode sugerir: as da árvore Notícias, sem a raiz nem "Uncategorized" (chamado 25).
      *
-     * @return list<object{id: int, title: string, level: int}>
+     * @return list<object{id: int, title: string, level: int, description: string}>
      */
     public static function categoriasDaPauta(): array
     {
         $banco = Factory::getContainer()->get(DatabaseInterface::class);
         $consulta = $banco->getQuery(true)
-            ->select(['id', 'title', 'level'])
+            ->select(['id', 'title', 'level', 'description'])
             ->from($banco->quoteName('#__categories'))
             ->where("extension = 'com_content' AND published = 1 AND path LIKE 'noticias/%'")
             ->order('lft');

@@ -30,7 +30,7 @@ final class HtmlView extends BaseHtmlView
     /** @var array<string, string> mensagem por nome de campo */
     public array $erros = [];
 
-    /** @var list<array{valor: string, texto: string}> categorias de Notícias */
+    /** @var list<array{valor: string, texto: string, definicao: string}> categorias, com o resumo (chamado 69) */
     public array $categorias = [];
 
     /** @var list<array{valor: string, texto: string}> edições abertas da Conecta News */
@@ -75,6 +75,8 @@ final class HtmlView extends BaseHtmlView
         $this->categorias = array_map(static fn (object $categoria): array => [
             'valor' => (string) $categoria->id,
             'texto' => str_repeat('– ', max(0, (int) $categoria->level - 2)) . $categoria->title,
+            // A descrição da categoria, editável em Conteúdo › Categorias, vira o resumo de cada opção.
+            'definicao' => trim(html_entity_decode(strip_tags((string) $categoria->description))),
         ], Noticia::categoriasDaPauta());
         $this->edicoes = array_map(static fn (object $edicao): array => [
             'valor' => (string) $edicao->id,
