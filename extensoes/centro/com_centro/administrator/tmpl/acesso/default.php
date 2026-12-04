@@ -31,7 +31,7 @@ $arquivos = array_map(
         . $arquivo->id . '&' . Session::getFormToken() . '=1') . '">' . $this->escape($arquivo->nomeOriginal) . '</a>',
     $this->arquivos
 );
-$quantos = count($this->arquivos);
+$quantos = $this->quantosArquivos;
 $linhas = [
     'COM_CENTRO_MANUTENCAO_ENVIADO' => $this->escape(NoticiaenviadaModel::quando((string) $item->criado_em)),
     'COM_CENTRO_SOLICITANTE' => $this->escape($solicitante) . '<br>' . $this->escape($contato) . " ({$conta})",

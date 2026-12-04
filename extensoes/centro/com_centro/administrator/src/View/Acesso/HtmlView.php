@@ -30,6 +30,8 @@ final class HtmlView extends BaseHtmlView
     /** @var list<DocumentoGuardado> */
     public array $arquivos = [];
 
+    public int $quantosArquivos = 0;
+
     /** O CPF para a tela: inteiro, mascarado, "não informado", "apagado" ou "ilegível". */
     public string $cpf = '';
 
@@ -57,7 +59,10 @@ final class HtmlView extends BaseHtmlView
         $this->item = $item;
         $this->escolhas = $modelo->escolhas($numero);
         $guarda = CentroComponent::instancia()->acesso()->guarda();
-        $this->arquivos = $this->podeDecifrar ? $guarda->arquivos->doAcesso($numero) : [];
+        $arquivos = $guarda->arquivos->doAcesso($numero);
+        // Sem decifrar, a tela diz só quantos há; nem os nomes aparecem (RF-56).
+        $this->quantosArquivos = count($arquivos);
+        $this->arquivos = $this->podeDecifrar ? $arquivos : [];
         $this->cpf = $this->textoDoCpf($item, $guarda->cifra);
         ToolbarHelper::title(Text::sprintf('COM_CENTRO_ACESSO_NUMERO', $numero));
         ToolbarHelper::back('JTOOLBAR_BACK', 'index.php?option=com_centro&view=acessos');
