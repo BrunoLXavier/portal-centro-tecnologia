@@ -163,6 +163,28 @@ final class RepositorioDeVisitantesJoomla implements RepositorioDeVisitantes
         $this->banco->insertObject(self::TABELA, $linha);
     }
 
+    public function apagarDadosVencidos(DateTimeImmutable $limite, DateTimeImmutable $quando): int
+    {
+        $antesDe = $limite->format('Y-m-d H:i:s');
+        $apagadoEm = self::utc($quando);
+        $terminados = $this->banco->getQuery(true)
+            ->select('v.id')
+            ->from($this->banco->quoteName(self::VISITAS, 'v'))
+            ->where('v.fim_em < :limite');
+        $consulta = $this->banco->getQuery(true)
+            ->update($this->banco->quoteName(self::TABELA))
+            ->set(['cpf_cifrado = NULL', 'cpf_finais = NULL', 'telefone = NULL', 'dados_apagados_em = :quando'])
+            ->where('dados_apagados_em IS NULL')
+            ->where('(cpf_cifrado IS NOT NULL OR telefone IS NOT NULL)')
+            ->where('(visita_id IN (' . $terminados . ') OR avulso_em < :limite2)')
+            ->bind(':limite', $antesDe)
+            ->bind(':limite2', $antesDe)
+            ->bind(':quando', $apagadoEm);
+        $this->banco->setQuery($consulta)->execute();
+
+        return $this->banco->getAffectedRows();
+    }
+
     /** @return list<object> visitantes dos pedidos aprovados que ocupam ao menos parte do dia (RN-102) */
     private function dosPedidos(string $inicio, string $fim, string $busca): array
     {

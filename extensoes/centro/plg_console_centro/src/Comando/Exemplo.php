@@ -30,6 +30,7 @@ final class Exemplo extends AbstractCommand
     use ComListasDeOpcoes;
     use ComManutencaoDeExemplo;
     use ComNoticiasDeExemplo;
+    use ComVisitantesDeExemplo;
     use ComVisitasDeExemplo;
 
     public const NOTA_DOS_ARTIGOS = 'exemplo';
@@ -92,8 +93,10 @@ final class Exemplo extends AbstractCommand
         $this->apagarFormulariosDeExemplo();
         $this->apagarManutencoesDeExemplo();
         $this->apagarAcessosDeExemplo();
+        $this->apagarVisitantesDeExemplo();
         $apagadas = $this->apagarVisitasDeExemplo();
         $visitas = $this->criarVisitasDeExemplo() + $this->criarFormulariosDeExemplo();
+        $visitantes = $this->criarVisitantesDeExemplo();
         $noticias = $this->criarNoticiasDeExemplo();
         $achados = $this->criarAchadosDeExemplo();
         $coordenadores = $this->criarCoordenadoresDeExemplo();
@@ -103,8 +106,8 @@ final class Exemplo extends AbstractCommand
             "Conteúdo fictício apagado: {$artigos} artigo(s), {$usuarios} usuário(s) e {$apagadas} visita(s). "
             . "Listas fictícias garantidas, {$visitas} pedidos criados na semana corrente, uma atividade externa, "
             . "{$noticias} notícias publicadas, duas edições da Conecta News, {$achados} achados, "
-            . "{$coordenadores} coordenadores, {$manutencoes} pedidos de manutenção e {$acessos} pedidos de acesso, "
-            . "com as contas das equipes."
+            . "{$coordenadores} coordenadores, {$manutencoes} pedidos de manutenção, {$acessos} pedidos de acesso "
+            . "e {$visitantes} visitantes, com as contas das equipes."
         );
 
         return 0;

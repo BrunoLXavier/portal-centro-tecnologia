@@ -14,7 +14,14 @@ final readonly class EnderecosDosAvisos
         private string $manutencaoLaboratorio,
         private string $administracao,
         private string $seguranca = '',
+        private string $recepcao = '',
     ) {
+    }
+
+    /** RN-104: o resumo diário dos visitantes. */
+    public function recepcao(): ?string
+    {
+        return trim($this->recepcao) === '' ? null : trim($this->recepcao);
     }
 
     /** RN-92: pedidos de acesso ao Parque. */

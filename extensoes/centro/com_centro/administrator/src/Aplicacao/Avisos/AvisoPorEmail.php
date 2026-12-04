@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Avisos;
 
+use DateTimeImmutable;
 use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\PedidoDeAcesso;
 
 /**
@@ -19,4 +20,7 @@ interface AvisoPorEmail
 
     /** RN-92: o pedido inteiro, com o CPF em claro, que só existe na memória do envio; sem os arquivos. */
     public function pedidoDeAcesso(int $numero, PedidoDeAcesso $pedido, string $para): void;
+
+    /** RN-104: o resumo do dia à recepção, só com as contagens e o link da lista, sem nomes. */
+    public function resumoDaRecepcao(DateTimeImmutable $dia, int $visitantes, int $pedidos, string $para): void;
 }

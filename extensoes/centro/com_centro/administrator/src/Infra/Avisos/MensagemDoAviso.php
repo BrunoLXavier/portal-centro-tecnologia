@@ -18,6 +18,7 @@ final readonly class MensagemDoAviso
         public string $frase,
         public array $linhas,
         public string $caminhoNoPainel,
+        public string $botao = 'COM_CENTRO_SITE_AVISO_ABRIR',
     ) {
     }
 
@@ -33,7 +34,7 @@ final readonly class MensagemDoAviso
         return '<div style="font-family:Arial,sans-serif;font-size:14px;color:#1c2430">'
             . '<p>' . htmlspecialchars($this->frase) . '</p><table>' . $linhas . '</table>'
             . '<p><a href="' . htmlspecialchars($link) . '" style="display:inline-block;background:#2b3fa6;'
-            . 'color:#fff;padding:9px 14px;text-decoration:none">' . Text::_('COM_CENTRO_SITE_AVISO_ABRIR') . '</a></p>'
+            . 'color:#fff;padding:9px 14px;text-decoration:none">' . Text::_($this->botao) . '</a></p>'
             . '<p style="font-size:12px;color:#5b6b80">' . Text::_('COM_CENTRO_SITE_AVISO_AUTOMATICO') . '</p></div>';
     }
 }
