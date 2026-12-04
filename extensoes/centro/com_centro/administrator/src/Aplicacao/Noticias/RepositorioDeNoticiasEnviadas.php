@@ -14,6 +14,9 @@ interface RepositorioDeNoticiasEnviadas
     /** @return list<int> as categorias que o envio pode sugerir (árvore Notícias) */
     public function categoriasAceitas(): array;
 
+    /** @return list<int> as opções ativas da lista Cargos (RN-37) */
+    public function cargosAceitos(): array;
+
     /** @return list<int> as edições da Conecta News abertas (RN-35) */
     public function edicoesAbertas(): array;
 }

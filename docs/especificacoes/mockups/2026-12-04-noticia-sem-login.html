@@ -14,7 +14,7 @@ body{margin:0;background:#e9edf2;font-family:Barlow,Arial,sans-serif;color:#0d1a
 .cell.largo{grid-column:span 2}
 .cap{font-size:14px;color:#1c2430;max-width:300px;text-align:center;line-height:1.4}
 .largo .cap{max-width:620px}
-.ph{width:300px;height:820px;border:7px solid #03080f;border-radius:24px;overflow:hidden;background:#eef2f7;position:relative}
+.ph{width:300px;height:880px;border:7px solid #03080f;border-radius:24px;overflow:hidden;background:#eef2f7;position:relative}
 .hd{background:#0a1430;color:#fff;padding:9px 12px;display:flex;align-items:center;gap:10px}
 .logo{height:24px;width:80px;border:1px dashed #8da0bd;color:#cfd9e6;font-size:9px;display:flex;align-items:center;justify-content:center;flex:none}
 .hd .nome{flex:1}
@@ -65,11 +65,12 @@ body{margin:0;background:#e9edf2;font-family:Barlow,Arial,sans-serif;color:#0d1a
 <div class="mt">JPEG, PNG ou WebP, até 5 MB. A foto é reduzida no envio.</div>
 <h2>Quem envia</h2>
 <div class="lb">Nome *</div><div class="in">&nbsp;</div>
+<div class="lb">Cargo *</div><div class="in">Selecione ▾</div>
 <div class="lb">E-mail *</div><div class="in">&nbsp;</div>
 <div class="mt">Seus dados aparecem só para a administração.</div>
 <div class="dupla"><button class="bt" style="background:#2b3fa6;color:#fff">Enviar notícia</button><button class="bt f">Cancelar</button></div>
 </div>
-</div><div class="cap">1. Sem login: o formulário abre direto e segue o "Pedir visita": "A notícia" primeiro, "Quem envia" (nome e e-mail obrigatórios) no fim, e "Enviar" ao lado de "Cancelar". Descrição e autorização da foto aparecem quando há foto. Armadilha e limite de envios ficam invisíveis.</div></div>
+</div><div class="cap">1. Sem login: o formulário abre direto e segue o "Pedir visita": "A notícia" primeiro, "Quem envia" (nome, cargo e e-mail obrigatórios) no fim, e "Enviar" ao lado de "Cancelar". Descrição e autorização da foto aparecem quando há foto. Armadilha e limite de envios ficam invisíveis.</div></div>
 
 <div class="cell"><div class="ph">
 <div class="hd"><div class="logo">logo</div><span class="nome"></span><a class="minha">Minha área</a></div>
@@ -82,10 +83,11 @@ body{margin:0;background:#e9edf2;font-family:Barlow,Arial,sans-serif;color:#0d1a
 <div class="lb">Autorização de uso de imagem *</div><div class="in">Não há pessoas na foto ▾</div>
 <h2>Quem envia</h2>
 <div class="lb">Nome *</div><div class="in">Ana Exemplo</div>
+<div class="lb">Cargo *</div><div class="in">Analista ▾</div>
 <div class="lb">E-mail *</div><div class="in">ana@exemplo.invalid</div>
 <div class="dupla"><button class="bt" style="background:#2b3fa6;color:#fff">Enviar notícia</button><button class="bt f">Cancelar</button></div>
 </div>
-</div><div class="cap">2. Quem entrou: nome e e-mail já vêm da conta e podem ser corrigidos. Com foto, a descrição e a autorização ficam obrigatórias (RN-31).</div></div>
+</div><div class="cap">2. Quem entrou: nome, cargo e e-mail já vêm da conta e podem ser corrigidos. Com foto, a descrição e a autorização ficam obrigatórias (RN-31).</div></div>
 
 <div class="cell"><div class="ph">
 <div class="hd"><div class="logo">logo</div><span class="nome"></span><a>Entrar</a></div>

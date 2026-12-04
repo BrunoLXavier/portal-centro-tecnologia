@@ -90,8 +90,9 @@ trait ConfigurarNoticias
     /** @return int ID do item "Todas as notícias" */
     private function criarMenusDasNoticias(int $noticias): int
     {
-        // O endereço segue /enviar-pauta; o formulário é do centro e aberto a todos (RN-30).
-        $this->garantirItemDeMenu('Enviar notícia', 'enviar-pauta', 'index.php?option=com_centro&view=noticia', []);
+        // Formulário do centro, aberto a todos (RN-30), em /enviar-noticia; o item antigo, /enviar-pauta, é renomeado.
+        $this->renomearItemDeMenu('enviar-pauta', 'enviar-noticia');
+        $this->garantirItemDeMenu('Enviar notícia', 'enviar-noticia', 'index.php?option=com_centro&view=noticia', []);
 
         return $this->garantirItemDeMenu(
             'Todas as notícias',
@@ -180,6 +181,17 @@ trait ConfigurarNoticias
             'menuordering' => 0,
             'params' => [],
         ]);
+    }
+
+    private function renomearItemDeMenu(string $antigo, string $novo): void
+    {
+        $item = $this->modelo('com_menus', 'Item')->getTable();
+        if (!$item->load(['menutype' => self::MENU_DO_SITE, 'alias' => $antigo, 'client_id' => 0])) {
+            return;
+        }
+        $item->set('alias', $novo);
+        $item->set('path', $novo);
+        $item->store();
     }
 
     private function idDoItem(string $apelido): int

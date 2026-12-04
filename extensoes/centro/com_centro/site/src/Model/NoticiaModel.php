@@ -7,6 +7,7 @@ namespace Firjan\Component\Centro\Site\Model;
 use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\NoticiaEnviada;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Infra\Noticias\EdicoesDaConecta;
+use Firjan\Component\Centro\Site\Helper\Perfil;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
@@ -44,7 +45,7 @@ final class NoticiaModel extends BaseDatabaseModel
     }
 
     /**
-     * RN-37: quem entrou já vê nome e e-mail da conta, e pode corrigir.
+     * RN-37: quem entrou já vê nome, e-mail e cargo da conta, e pode corrigir.
      *
      * @return array<string, mixed>
      */
@@ -56,7 +57,15 @@ final class NoticiaModel extends BaseDatabaseModel
         }
         $usuario = Factory::getApplication()->getIdentity();
 
-        return $usuario === null || $usuario->guest ? [] : ['nome' => $usuario->name, 'email' => $usuario->email];
+        if ($usuario === null || $usuario->guest) {
+            return [];
+        }
+
+        return [
+            'nome' => $usuario->name,
+            'email' => $usuario->email,
+            'cargo_id' => Perfil::cargo((int) $usuario->id),
+        ];
     }
 
     /**

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\View\Noticia;
 
+use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Infra\Noticias\EdicoesDaConecta;
 use Firjan\Component\Centro\Site\Helper\Noticia;
@@ -32,6 +34,9 @@ final class HtmlView extends BaseHtmlView
 
     /** @var array<int, string> rótulo de cada edição aberta, pelo ID */
     public array $edicoes = [];
+
+    /** @var list<Opcao> cargos ativos (RN-37) */
+    public array $cargos = [];
 
     public string $prazo = '';
 
@@ -64,6 +69,7 @@ final class HtmlView extends BaseHtmlView
         $erros = is_array($modelo->guardado()['erros'] ?? null) ? $modelo->guardado()['erros'] : [];
         $this->erros = $erros;
         $this->categorias = Noticia::categoriasDaPauta();
+        $this->cargos = CentroComponent::instancia()->repositorioDeOpcoes()->ativas(Lista::Cargos);
         foreach (CentroComponent::instancia()->edicoes()->abertas() as $edicao) {
             $this->edicoes[(int) $edicao->id] = EdicoesDaConecta::rotulo($edicao);
         }

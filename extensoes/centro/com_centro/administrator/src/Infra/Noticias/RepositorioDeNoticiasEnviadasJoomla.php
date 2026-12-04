@@ -36,6 +36,7 @@ final class RepositorioDeNoticiasEnviadasJoomla implements RepositorioDeNoticias
             'autorizacao' => $foto === '' ? '' : $noticia->autorizacao,
             'nome' => $noticia->nome,
             'email' => $noticia->email,
+            'cargo_id' => $noticia->cargoId,
             'conta_id' => $contaId,
             'estado' => self::RECEBIDA,
             'criada_em' => $quando->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i:s'),
@@ -52,6 +53,17 @@ final class RepositorioDeNoticiasEnviadasJoomla implements RepositorioDeNoticias
             ->select('id')
             ->from($this->banco->quoteName('#__categories'))
             ->where("extension = 'com_content' AND published = 1 AND path LIKE 'noticias/%'");
+
+        return array_values(array_map('intval', $this->banco->setQuery($consulta)->loadColumn()));
+    }
+
+    /** @return list<int> */
+    public function cargosAceitos(): array
+    {
+        $consulta = $this->banco->getQuery(true)
+            ->select('id')
+            ->from($this->banco->quoteName('#__centro_opcoes'))
+            ->where("lista = 'Cargos' AND ativa = 1");
 
         return array_values(array_map('intval', $this->banco->setQuery($consulta)->loadColumn()));
     }

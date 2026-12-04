@@ -105,6 +105,19 @@ $autorizacoes = ['sem-pessoas' => 'COM_CENTRO_NOTICIA_SEM_PESSOAS', 'autorizada'
 
         <h2><?php echo Text::_('COM_CENTRO_NOTICIA_QUEM_ENVIA'); ?></h2>
         <?php echo $texto('nome', 'COM_CENTRO_PEDIDO_NOME', 'maxlength="150" autocomplete="name"'); ?>
+        <div class="control-group">
+            <?php echo $rotulo('jform_cargo_id', 'COM_CENTRO_PEDIDO_CARGO', true); ?>
+            <select class="<?php echo $classe('cargo_id', 'form-select'); ?>" id="jform_cargo_id"
+                name="jform[cargo_id]" required>
+                <option value=""><?php echo Text::_('COM_CENTRO_SELECIONE'); ?></option>
+                <?php foreach ($this->cargos as $cargo) : ?>
+                    <?php $marcado = (string) $cargo->id === $valor('cargo_id'); ?>
+                    <option value="<?php echo (int) $cargo->id; ?>"<?php echo $marcado ? ' selected' : ''; ?>>
+                        <?php echo $this->escape($cargo->nome); ?></option>
+                <?php endforeach; ?>
+            </select>
+            <?php echo $erro('cargo_id'); ?>
+        </div>
         <?php echo $texto('email', 'COM_CENTRO_PEDIDO_EMAIL', 'maxlength="150" autocomplete="email"'); ?>
         <p class="small"><?php echo Text::_('COM_CENTRO_PEDIDO_DADOS_SO_ADMINISTRACAO'); ?></p>
 

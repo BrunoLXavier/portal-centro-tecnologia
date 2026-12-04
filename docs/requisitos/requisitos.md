@@ -41,7 +41,7 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | ID | Regra | Seção |
 | --- | --- | --- |
 | RN-30 | Qualquer pessoa envia notícia, com ou sem login (Bruno, 04/12/2026). O envio vira uma sugestão de notícia, guardada à parte; a administração a transforma em notícia (que entra como não publicada, no estágio Em revisão) ou a descarta. No site, o nome é sempre "notícia" ("Enviar notícia", "Minhas notícias"); "pauta" fica só como termo interno (chamado 28). | 6.2, 6.7 |
-| RN-37 | Quem envia informa nome e e-mail, obrigatórios e com validação de formato; para quem entrou, já vêm preenchidos da conta. | 6.2 |
+| RN-37 | Quem envia informa nome, cargo (lista Cargos) e e-mail, obrigatórios, com validação do formato do e-mail; para quem entrou, já vêm preenchidos da conta. | 6.2 |
 | RN-38 | O envio sem login aceita foto só em JPEG, PNG ou WebP, até 5 MB, reduzida no envio; tem o campo escondido contra robôs e o limite de envios por navegador do pedido de visita (RN-23). | 6.2 |
 | RN-39 | Depois do envio, a tela mostra o resumo. Só quem entrou acompanha o estado, em "Minhas notícias": Recebida enquanto é sugestão, depois o estágio da notícia; descartada aparece como Não publicada. | 6.2, 7.8 (8) |
 | RN-31 | Foto é opcional. Com foto, a descrição (texto alternativo) é obrigatória, e a notícia só é publicada com autorização de uso de imagem. | 6.2, 12 |

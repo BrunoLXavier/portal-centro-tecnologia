@@ -9,6 +9,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ResultadoDoPedido;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\VisitaPublica;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Site\Helper\Formato;
+use Firjan\Component\Centro\Site\Helper\Perfil;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
@@ -145,33 +146,17 @@ final class PedidoModel extends FormModel
         return [
             'demandante' => $usuario->name,
             'email' => $usuario->email,
-            'cargo_id' => $this->cargoDoPerfil((int) $usuario->id),
+            'cargo_id' => Perfil::cargo((int) $usuario->id),
         ];
     }
 
     /** O nome do cargo do perfil, para saber se a conta é de gerente (chamado 22). */
     public function nomeDoCargo(int $usuarioId): ?string
     {
-        $id = (int) $this->cargoDoPerfil($usuarioId);
+        $id = (int) Perfil::cargo($usuarioId);
         $opcao = $id > 0 ? CentroComponent::instancia()->repositorioDeOpcoes()->opcao($id) : null;
 
         return $opcao?->nome;
-    }
-
-    private function cargoDoPerfil(int $usuarioId): ?string
-    {
-        $banco = $this->getDatabase();
-        $consulta = $banco->getQuery(true)
-            ->select('v.value')
-            ->from($banco->quoteName('#__fields_values', 'v'))
-            ->join('INNER', $banco->quoteName('#__fields', 'f'), 'f.id = v.field_id')
-            ->where("f.context = 'com_users.user'")
-            ->where("f.name = 'cargo'")
-            ->where('v.item_id = :usuario')
-            ->bind(':usuario', $usuarioId, ParameterType::INTEGER);
-        $valor = $banco->setQuery($consulta)->loadResult();
-
-        return $valor === null ? null : (string) $valor;
     }
 
     private function nomeOuTexto(int $opcaoId, string $texto): string

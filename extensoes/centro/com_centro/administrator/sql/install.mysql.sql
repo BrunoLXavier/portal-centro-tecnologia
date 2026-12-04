@@ -95,6 +95,7 @@ CREATE TABLE IF NOT EXISTS `#__centro_noticias_enviadas` (
   `autorizacao` VARCHAR(20) NOT NULL DEFAULT '',
   `nome` VARCHAR(150) NOT NULL,
   `email` VARCHAR(150) NOT NULL,
+  `cargo_id` INT UNSIGNED NULL DEFAULT NULL,
   `conta_id` INT UNSIGNED NULL DEFAULT NULL,
   `estado` VARCHAR(20) NOT NULL DEFAULT 'recebida',
   `artigo_id` INT UNSIGNED NULL DEFAULT NULL,
