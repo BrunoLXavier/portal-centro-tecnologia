@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\View\Visita;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DocumentoGuardado;
+use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Model\VisitaModel;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
@@ -30,6 +32,9 @@ final class HtmlView extends BaseHtmlView
 
     public string $registradoPor = '';
 
+    /** @var list<DocumentoGuardado> documentos do evento (RN-49, RF-13) */
+    public array $documentos = [];
+
     public function display($tpl = null): void
     {
         $modelo = $this->getModel();
@@ -46,6 +51,7 @@ final class HtmlView extends BaseHtmlView
         $this->pedeConfirmacao = $this->lerEApagarConfirmacao() && $this->conflitos !== [];
         if (!empty($item->id)) {
             $modelo->marcarAberta((int) $item->id);
+            $this->documentos = CentroComponent::instancia()->anexosDoPedido()->daVisita((int) $item->id);
         }
         if (!empty($item->registrado_por)) {
             $this->registradoPor = Factory::getContainer()->get(UserFactoryInterface::class)

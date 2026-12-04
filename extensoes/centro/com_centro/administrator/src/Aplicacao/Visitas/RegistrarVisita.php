@@ -56,22 +56,21 @@ final class RegistrarVisita
     {
         $instantes = $dados->instantes();
         if ($instantes === null) {
-            $erros['data'] = 'Informe a data, o início e o fim.';
+            $erros['inicio_em'] = 'Informe a data e a hora do início e do fim.';
 
             return null;
         }
-        [$inicio, $fim] = $instantes;
         try {
-            $intervalo = new Intervalo($inicio, $fim);
+            $intervalo = new Intervalo(...$instantes);
         } catch (InvalidArgumentException $erro) {
-            $erros['fim'] = $erro->getMessage();
+            $erros['fim_em'] = $erro->getMessage();
 
             return null;
         }
-        if (!$this->grade->aceitaODia($inicio)) {
-            $erros['data'] = 'Não há visitas neste dia da semana.';
-        } elseif (($mensagem = $this->grade->confere($intervalo)) !== null) {
-            $erros['inicio'] = $mensagem;
+        // RN-13: as duas pontas no horário de funcionamento; o pedido pode atravessar dias.
+        $mensagem = $this->grade->confere($intervalo);
+        if ($mensagem !== null) {
+            $erros[str_starts_with($mensagem, 'O fim') ? 'fim_em' : 'inicio_em'] = $mensagem;
         }
 
         return $intervalo;

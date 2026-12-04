@@ -42,9 +42,9 @@ $origem = match (true) {
                     'COM_CENTRO_CONFLITO_AVISO',
                     implode(', ', array_filter([(string) $outra->sala, $outra->andar])),
                     (string) $outra->estado,
-                    VisitasModel::horario($outra->inicio),
-                    VisitasModel::horario($outra->fim),
-                    OrganizacoesDaVisita::juntar($outra->organizacao)
+                    VisitasModel::periodoEmUmaLinha($outra),
+                    $outra->natureza === 'evento'
+                        ? (string) $outra->evento_nome : OrganizacoesDaVisita::juntar($outra->organizacao)
                 )); ?>
             <?php endforeach; ?>
             <?php echo Text::_('COM_CENTRO_CONFLITO_PODE_SALVAR'); ?>
@@ -60,8 +60,9 @@ $origem = match (true) {
     <?php endif; ?>
     <div class="card">
         <div class="card-body">
-            <?php echo $campo('organizacoes') . $campo('organizacoes_texto'); ?>
-            <?php echo $campo('estado') . $campo('data') . $emDuasColunas($campo('inicio'), $campo('fim')); ?>
+            <?php echo $campo('natureza') . $campo('organizacoes') . $campo('organizacoes_texto')
+                . $campo('evento_nome'); ?>
+            <?php echo $campo('estado') . $emDuasColunas($campo('inicio_em'), $campo('fim_em')); ?>
             <?php echo $campo('sala_id') . $campo('tipo_solicitacao_id'); ?>
             <?php echo $campo('objetivo_id') . $veioDaSugestao($item->objetivo_texto ?? null); ?>
             <?php echo $campo('motivo_id') . $campo('unidade_id'); ?>
@@ -71,7 +72,8 @@ $origem = match (true) {
                 <?php $anterior = Text::sprintf('COM_CENTRO_VISITA_UNIDADE_ANTERIOR', $unidadeAnterior); ?>
                 <p class="small text-muted"><?php echo $this->escape($anterior); ?></p>
             <?php endif; ?>
-            <?php echo $emDuasColunas($campo('demandante'), $campo('cargo_id')) . $campo('email'); ?>
+            <?php echo $emDuasColunas($campo('demandante'), $campo('cargo_id'))
+                . $emDuasColunas($campo('email'), $campo('telefone')); ?>
             <div class="control-group">
                 <div class="control-label">
                     <span class="form-label"><?php echo Text::_('COM_CENTRO_VISITA_ORIGEM'); ?></span>
@@ -79,6 +81,7 @@ $origem = match (true) {
                 <div class="controls"><p class="form-control-plaintext"><?php echo $this->escape($origem); ?></p></div>
             </div>
             <?php echo $campo('observacoes'); ?>
+            <?php echo $this->loadTemplate('forms'); ?>
             <?php if (!empty($item->id)) : ?>
                 <p class="small text-muted">
                     <?php echo Text::sprintf('COM_CENTRO_RECEBIDO_EM', $quando($item->criada_em)); ?>

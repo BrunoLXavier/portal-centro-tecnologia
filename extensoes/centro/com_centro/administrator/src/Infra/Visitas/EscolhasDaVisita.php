@@ -42,6 +42,26 @@ final class EscolhasDaVisita
         }
     }
 
+    /** @return array<string, list<int>> IDs escolhidos por campo de DetalhesDoPedido::LISTAS_MULTIPLAS */
+    public function daVisita(int $visitaId): array
+    {
+        $consulta = $this->banco->getQuery(true)
+            ->select(['lista', 'opcao_id'])
+            ->from($this->banco->quoteName(self::TABELA))
+            ->where('visita_id = :visita')
+            ->bind(':visita', $visitaId, ParameterType::INTEGER);
+        $porLista = [];
+        foreach ($this->banco->setQuery($consulta)->loadObjectList() as $linha) {
+            $porLista[(string) $linha->lista][] = (int) $linha->opcao_id;
+        }
+        $escolhas = [];
+        foreach (DetalhesDoPedido::LISTAS_MULTIPLAS as $campo => $lista) {
+            $escolhas[$campo] = $porLista[$lista->value] ?? [];
+        }
+
+        return $escolhas;
+    }
+
     /** Subconsulta com os nomes das opções escolhidas na lista, em ordem de lista, para o pedido com o apelido dado. */
     public static function nomesEmSql(DatabaseInterface $banco, string $visita, Lista $lista): string
     {

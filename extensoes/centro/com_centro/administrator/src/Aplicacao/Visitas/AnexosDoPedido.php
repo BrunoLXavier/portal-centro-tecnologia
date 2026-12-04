@@ -10,4 +10,10 @@ interface AnexosDoPedido
     public function guardar(int $visitaId, DocumentoDoEnvio $documento): DocumentoGuardado;
 
     public function abrir(int $documentoId): ?DocumentoGuardado;
+
+    /** @return list<DocumentoGuardado> na ordem em que chegaram */
+    public function daVisita(int $visitaId): array;
+
+    /** O caminho do arquivo no disco, para o painel entregar o documento. */
+    public function caminho(DocumentoGuardado $documento): string;
 }

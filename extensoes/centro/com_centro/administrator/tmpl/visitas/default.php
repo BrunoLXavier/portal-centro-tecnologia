@@ -5,10 +5,10 @@
 declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\NaturezaPedido;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\OrganizacoesDaVisita;
 use Firjan\Component\Centro\Administrator\Model\VisitasModel;
 use Firjan\Component\Centro\Administrator\View\Visitas\HtmlView;
-use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -22,8 +22,10 @@ $cores = ['solicitada' => 'bg-info text-dark', 'aprovada' => 'bg-success', 'real
 $selecionado = fn (string $filtro, string $valor): string
     => (string) $this->filtros[$filtro] === $valor ? ' selected' : '';
 $juntar = static fn (?string ...$partes): string => implode(', ', array_filter($partes));
-$horario = static fn (object $visita): string
-    => Text::sprintf('COM_CENTRO_DAS_AS', VisitasModel::horario($visita->inicio), VisitasModel::horario($visita->fim));
+$periodo = static fn (object $visita): string => VisitasModel::periodoEmUmaLinha($visita);
+// RN-17: o evento aparece pelo nome; a visita, pelas organizações.
+$titulo = static fn (object $visita): string => $visita->natureza === 'evento'
+    ? (string) $visita->evento_nome : OrganizacoesDaVisita::juntar($visita->organizacao);
 $novos = count(array_filter($this->linhas, HtmlView::ehNovo(...)));
 $editar = 'index.php?option=com_centro&task=visita.edit&id=';
 // Recusar e cancelar pedem o motivo numa janela antes de enviar (RN-11).
@@ -91,6 +93,16 @@ JS);
                     <?php echo Text::_('COM_CENTRO_ORIGEM_' . strtoupper($origem)); ?></option>
             <?php endforeach; ?>
         </select>
+        <label class="visually-hidden" for="filtro-natureza">
+            <?php echo Text::_('COM_CENTRO_VISITA_NATUREZA'); ?></label>
+        <select id="filtro-natureza" name="natureza" class="form-select w-auto" onchange="this.form.submit()">
+            <option value=""><?php echo Text::_('COM_CENTRO_TODAS_AS_NATUREZAS'); ?></option>
+            <?php foreach (NaturezaPedido::cases() as $natureza) : ?>
+                <option value="<?php echo $natureza->value; ?>"
+                    <?php echo $selecionado('natureza', $natureza->value); ?>>
+                    <?php echo Text::_('COM_CENTRO_NATUREZA_' . strtoupper($natureza->value)); ?></option>
+            <?php endforeach; ?>
+        </select>
         <label class="visually-hidden" for="filtro-conflito">
             <?php echo Text::_('COM_CENTRO_SO_COM_CONFLITO'); ?></label>
         <select id="filtro-conflito" name="conflito" class="form-select w-auto" onchange="this.form.submit()">
@@ -115,8 +127,8 @@ JS);
             <thead>
                 <tr>
                     <td class="w-1 text-center"><?php echo HTMLHelper::_('grid.checkall'); ?></td>
-                    <th scope="col"><?php echo Text::_('COM_CENTRO_VISITA_DATA'); ?></th>
-                    <th scope="col"><?php echo Text::_('COM_CENTRO_HORARIO'); ?></th>
+                    <th scope="col"><?php echo Text::_('COM_CENTRO_PERIODO'); ?></th>
+                    <th scope="col"><?php echo Text::_('COM_CENTRO_VISITA_NATUREZA'); ?></th>
                     <th scope="col"><?php echo Text::_('COM_CENTRO_EVENTO_OU_EMPRESA'); ?></th>
                     <th scope="col"><?php echo Text::_('COM_CENTRO_VISITA_SALA'); ?></th>
                     <th scope="col"><?php echo Text::_('COM_CENTRO_VISITA_DEMANDANTE'); ?></th>
@@ -133,12 +145,12 @@ JS);
                     <tr class="<?php echo $classes; ?>">
                         <td class="text-center">
                             <?php
-                            $nomes = OrganizacoesDaVisita::juntar($linha->organizacao);
+                            $nomes = $titulo($linha);
                             echo HTMLHelper::_('grid.id', $i, $linha->id, false, 'cid', 'cb', $nomes);
                             ?>
                         </td>
-                        <td><?php echo Factory::getDate($linha->data)->format('D d/m'); ?></td>
-                        <td><?php echo $horario($linha); ?></td>
+                        <td class="text-nowrap"><?php echo $this->escape($periodo($linha)); ?></td>
+                        <td><?php echo Text::_('COM_CENTRO_NATUREZA_' . strtoupper($linha->natureza)); ?></td>
                         <th scope="row" class="<?php echo $novo ? '' : 'fw-normal'; ?>">
                             <?php if ($novo) : ?>
                                 <span class="badge bg-info text-dark me-1">
@@ -154,8 +166,8 @@ JS);
                                 <div class="small text-danger-emphasis fw-semibold">
                                     <?php echo $this->escape(Text::sprintf(
                                         'COM_CENTRO_CONFLITO_COM',
-                                        OrganizacoesDaVisita::juntar($outra->organizacao),
-                                        $horario($outra)
+                                        $titulo($outra),
+                                        $periodo($outra)
                                     )); ?></div>
                             <?php endforeach; ?>
                         </th>

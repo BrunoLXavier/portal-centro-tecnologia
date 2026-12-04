@@ -26,8 +26,8 @@ final class MeusenviosModel extends BaseDatabaseModel
         $banco = $this->getDatabase();
         $origem = OrigemVisita::Site->value;
         $consulta = $banco->getQuery(true)
-            ->select("v.id, DATE(v.inicio_em) AS data, TIME_FORMAT(v.inicio_em, '%H:%i') AS inicio")
-            ->select(["TIME_FORMAT(v.fim_em, '%H:%i') AS fim", 'v.estado', 's.nome AS sala', 's.complemento AS andar'])
+            ->select(['v.id', 'v.natureza', 'v.evento_nome', 'v.inicio_em', 'v.fim_em', 'v.estado'])
+            ->select(['s.nome AS sala', 's.complemento AS andar'])
             ->select([OrganizacoesDaVisita::nomesEmSql($banco, 'v') . ' AS organizacao', 'm.nome AS motivo'])
             ->from($banco->quoteName(RepositorioDeVisitasJoomla::TABELA, 'v'))
             ->join('LEFT', $banco->quoteName('#__centro_opcoes', 's'), 's.id = v.sala_id')
