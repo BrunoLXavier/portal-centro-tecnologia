@@ -62,6 +62,11 @@ td{padding:9px 10px;border-bottom:1px solid #e5eaf0;vertical-align:top}
 .st{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;background:#e9edfb;color:#24358f}
 .st.ok{background:#e3f1e6;color:#2f6b3b}
 .capd{width:min(1080px,96vw);margin:0 auto;font-weight:600;font-size:15px}
+.ag{display:flex;gap:10px}.ag b{font-family:'Barlow Condensed';font-weight:500;color:#55657a;flex:none;width:40px;line-height:1.2}
+.seta{font-size:10px;color:#55657a;margin-right:5px}
+.det{border-top:1px solid #e3e8ef;margin-top:8px;padding-top:6px;display:grid;grid-template-columns:78px 1fr;gap:3px 8px;font-size:13px}
+.det span:nth-child(odd){color:#55657a}
+.dias{display:inline-block;font-size:11px;padding:1px 6px;border:1px solid #2b3fa6;color:#2b3fa6;margin-top:3px}
 </style>
 </head>
 <body>
@@ -120,13 +125,13 @@ td{padding:9px 10px;border-bottom:1px solid #e5eaf0;vertical-align:top}
 <div class="mt" style="margin-bottom:6px">A recepção libera a entrada com estes dados. Peça-os a cada visitante antes do envio.</div>
 <div class="c"><b>Visitante 1</b>
 <div class="lb">Nome *</div><div class="in">Visitante Fictício</div>
-<div class="duas"><div><div class="lb">CPF *</div><div class="in">000.000.000-00</div></div><div><div class="lb">Cargo *</div><div class="in">Engenheiro</div></div></div>
-<div class="duas"><div><div class="lb">Telefone *</div><div class="in">(21) 0000-0000</div></div><div><div class="lb">Primeira vez? *</div><div class="in">Sim</div></div></div>
+<div class="duas"><div><div class="lb">CPF</div><div class="in">000.000.000-00</div></div><div><div class="lb">Cargo</div><div class="in">Engenheiro</div></div></div>
+<div class="duas"><div><div class="lb">Telefone</div><div class="in">(21) 0000-0000</div></div><div><div class="lb">Primeira vez?</div><div class="in">Sim</div></div></div>
 <div class="lb">E-mail *</div><div class="in">visitante@exemplo.invalid</div></div>
 <div class="bt sec">Adicionar visitante</div>
 <div class="radio ck on" style="margin-top:8px"><i></i><div>Os visitantes sabem que estes dados servem para liberar a entrada. *</div></div>
 </div>
-</div><div class="cap">4. Fase 4, respostas 9C, 14B e 15A: quem pede preenche os visitantes, CPF incluído, porque o visitante de fora não alcança a rede interna. Empresa e data vêm do pedido. O CPF fica cifrado no banco.</div></div>
+</div><div class="cap">4. Fase 4, respostas 9C, 14B e 15A: quem pede preenche os visitantes, porque o visitante de fora não alcança a rede interna. Só nome e e-mail são obrigatórios (Bruno, 04/12); o CPF, quando informado, fica cifrado no banco.</div></div>
 
 <div class="cell"><div class="ph">
 <div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
@@ -162,12 +167,13 @@ td{padding:9px 10px;border-bottom:1px solid #e5eaf0;vertical-align:top}
 <div class="cell"><div class="ph">
 <div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
 <div class="bd"><h1>Agenda da semana</h1>
-<div class="dia"><b>Qui 10</b><div>09h → sex 12h · Empresa do setor de energia<span class="tag">2 dias</span></div></div>
-<div class="dia"><b>Sex 11</b><div>até 12h · Empresa do setor de energia<span class="tag">continua</span></div></div>
-<div class="dia"><b>Sex 11</b><div>14h–17h · Encontro fictício de inovação<span class="tag">evento</span></div></div>
-<div class="aviso">Um pedido que atravessa dias aparece em cada dia, com o pedaço daquele dia. Visitantes e dados de quem pediu continuam escondidos.</div>
+<div class="c"><div class="ag"><b>Qui<br>9h</b><div style="flex:1"><span class="seta">▲</span>Empresa do setor de energia<div class="mt">Sala do Conselho, 5º andar</div><span class="dias">2 dias, até sex 12h</span></div></div>
+<div class="det"><span>Horário</span><span>De quinta, 10 de dezembro, às 9h, a sexta, 11 de dezembro, às 12h</span><span>Tipo</span><span>Visita técnica</span><span>Objetivo</span><span>Conhecer a infraestrutura</span><span>Interesse</span><span>Óleo e gás</span><span>Laboratórios</span><span>3º andar: Processos Químicos</span><span>Unidade</span><span>Química Verde</span></div></div>
+<div class="c"><div class="ag"><b>Sex<br>até 12h</b><div style="flex:1"><span class="seta">▼</span>Empresa do setor de energia<div class="mt">Sala do Conselho, 5º andar</div><span class="dias">2º dia de 2</span></div></div></div>
+<div class="c"><div class="ag"><b>Sex<br>14h</b><div style="flex:1"><span class="seta">▲</span>Encontro fictício de inovação<div class="mt">Evento, Inovateca</div></div></div>
+<div class="det"><span>Horário</span><span>Sexta, 11 de dezembro, das 14h às 17h</span><span>Público</span><span>Clientes<br>Parceiros externos</span><span>Unidade</span><span>Fibras</span></div></div>
 </div>
-</div><div class="cap">7. Resposta 5D: o período é contínuo. A agenda corta o intervalo por dia e o conflito de sala compara intervalos inteiros.</div></div>
+</div><div class="cap">7. Resposta 5D, no padrão da agenda de hoje (chamado 66): cada dia tocado ganha um cartão, com a marca de quantos dias. Aberto, o cartão mostra o período inteiro e os campos novos sem dado pessoal; o evento mostra nome e público.</div></div>
 
 <div class="cell"><div class="ph">
 <div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>

@@ -53,7 +53,7 @@ Data: 2026-12-04 · Especificação: `docs/especificacoes/2026-12-04-formularios
 - `PedacoDoDia` (domínio): `PedacoDoDia::doIntervalo(Intervalo $intervalo, Periodo $semana): list<PedacoDoDia>`, com `dia`, `inicio`, `fim`, `ehPrimeiro`, `ehUltimo` e `totalDeDias`. Corta na meia-noite e pula os dias fora da janela.
 - `ConsultarAgendaPublica` e `ItemDaAgenda` passam a trabalhar com pedaços; o cartão aberto mostra o período inteiro. "Agora / A seguir" (RN-19) usa o intervalo inteiro.
 - `MarcarRealizadas` usa `fim_em`; `ConsultarSalasOcupadas` recebe o `Intervalo` do pedido.
-- Leiaute da agenda: "09h → sex 12h" no primeiro pedaço, "até 12h" no último, "dia inteiro" no meio, e a marca "N dias" (mockup, tela 7).
+- Leiaute da agenda no padrão do chamado 66 (mockup, tela 7): coluna da esquerda com dia e início, ou "até 12h" no último dia; marca "N dias, até sex 12h" no primeiro e "Nº dia de N" nos demais; cartão aberto com o período inteiro, área de interesse, laboratórios e, no evento, nome e público (RN-17). `VisitaPublica` ganha `natureza`, `nomeDoEvento`, `areaDeInteresse`, `laboratorios` e `publicos`, e só esses.
 - Verificação: pedido fictício de quinta 9h a segunda 12h aparece na quinta e na sexta da semana e na segunda da semana seguinte, quando ela entra (RN-20).
 
 ### Tarefa 3: Pedir visita com os campos do Forms

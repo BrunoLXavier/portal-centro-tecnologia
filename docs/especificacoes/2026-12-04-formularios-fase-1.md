@@ -15,7 +15,7 @@ Um plano e um pull request (PR) por fase, nesta ordem:
 1. Visita, evento, atividade externa e lembrete (esta especificação).
 2. Manutenção: pedido, lista da equipe no painel, estados e aviso por e-mail (ADR 0006).
 3. Acesso ao Parque: pedido com CPF e crachá, cifra dos dados sensíveis (ADR 0007), lista da segurança.
-4. Visitantes: dados dos visitantes no pedido de visita e de evento, preenchidos por quem pede (resposta 15A), lista da recepção.
+4. Visitantes: dados dos visitantes no pedido de visita e de evento, preenchidos por quem pede (resposta 15A), lista da recepção. Só nome e e-mail do visitante são obrigatórios; CPF, telefone, cargo e "primeira vez" são opcionais (Bruno, 04/12/2026).
 5. Administrativo: os nove tipos de pedido, com anexos e dados bancários, lista do financeiro.
 
 Cada fase tem especificação, mockup e plano próprios antes de começar. O Microsoft Forms de cada assunto continua no ar até a fase dele ser validada.
@@ -39,7 +39,8 @@ Origem de todas: o questionário de 04/12/2026, com a letra entre parênteses. A
 
 - **RN-13 (alterada):** início e fim são data e hora (5D). Cada um cai num dia com visitas, dentro do horário de funcionamento e no passo de minutos das opções do site; o fim vem depois do início. Um pedido pode atravessar dias e noites. Minha decisão: a regra vale para as duas pontas, não para o intervalo inteiro.
 - **RN-14 (alterada):** o conflito compara os intervalos inteiros, inclusive os que atravessam dias.
-- **RN-20 (alterada):** a agenda mostra o pedido em cada dia que ele toca, com o pedaço daquele dia ("09h → sex 12h" no primeiro, "até 12h" no último) e a marca de quantos dias tem.
+- **RN-20 (alterada):** a agenda mostra o pedido em cada dia que ele toca, no cartão de hoje (chamado 66): na coluna da esquerda, o dia e a hora de início, ou "até 12h" no último dia; abaixo da sala, a marca "2 dias, até sex 12h" no primeiro dia e "2º dia de 2" nos seguintes.
+- **RN-17 (alterada):** o cartão aberto mostra o período inteiro ("De quinta, 10 de dezembro, às 9h, a sexta, 11 de dezembro, às 12h") e, além de organizações, tipo, objetivo e unidade, a área de interesse e os laboratórios da visita. No evento, o título é o nome do evento, a linha de baixo diz "Evento" e a sala, e o cartão aberto mostra o público. Nada de quem pediu, placas, dados contábeis nem pessoas previstas (RN-18). Pedido do Bruno em 04/12/2026: agenda padronizada e completa.
 - **RN-25:** "Pedir visita" e "Pedir evento" são páginas separadas, com itens de menu próprios (2B). O registro guarda a natureza (visita ou evento). "Tipo de solicitação" continua só na visita, sem a opção Evento. Minha decisão: a opção Evento da lista é desativada pelo `centro:configurar`, sem apagar os registros antigos.
 - **RN-26:** a visita pede, além dos campos de hoje: telefone (opcional), origem (Nacional ou Internacional), área de interesse (lista), laboratórios que vão visitar (lista, várias, opcional), se é de um projeto em andamento (Sim abre "Qual projeto?", obrigatório) e de quem foi a iniciativa (Interna ou Cliente).
 - **RN-27:** o evento pede: nome, como vai ser, cronograma, público (lista, várias), do que o evento precisa (lista, várias, opcional), documentos (opcional), projeto, iniciativa, telefone, unidade solicitante, nome, cargo e e-mail.
@@ -62,7 +63,7 @@ Origem de todas: o questionário de 04/12/2026, com a letra entre parênteses. A
 - [ ] `RN-25`: o menu tem "Pedir visita" e "Pedir evento"; cada um abre a própria página, e a visita não oferece o tipo Evento.
 - [ ] `RN-13`: um pedido de quinta às 9h a sexta às 12h é aceito; um que termina às 22h, fora do horário de funcionamento, é recusado com a mensagem do fim.
 - [ ] `RN-14`: dois pedidos na mesma sala, de quinta 9h a sexta 12h e de sexta 10h a 11h, aparecem em conflito.
-- [ ] `RN-20`: o pedido de dois dias aparece na quinta e na sexta da agenda, com o pedaço de cada dia e a marca "2 dias".
+- [ ] `RN-20`, `RN-17`: o pedido de dois dias aparece na quinta ("2 dias, até sex 12h") e na sexta ("2º dia de 2"); aberto, mostra o período inteiro, área de interesse e laboratórios; o evento mostra o nome e o público.
 - [ ] `RN-26`, `RN-27`: cada campo obrigatório vazio impede o envio com mensagem no campo; "Qual projeto?" e "Placa e modelo" só aparecem e só são exigidos com Sim.
 - [ ] `RN-28`: sem sala, a alimentação continua disponível; Coffee break exige dados contábeis; café e água não.
 - [ ] `RN-29`: as listas novas aparecem na tela de listas com as opções do Forms, e uma opção nova aparece no pedido sem mudar código.
