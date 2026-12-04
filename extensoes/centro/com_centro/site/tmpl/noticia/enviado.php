@@ -18,7 +18,6 @@ $foto = ($resumo['foto'] ?? false) === true ? Text::_('COM_CENTRO_NOTICIA_FOTO_E
 $linhas = array_filter([
     'COM_CENTRO_NOTICIA_CAMPO_TITULO' => $texto('titulo'),
     'COM_CENTRO_NOTICIA_CATEGORIA' => $texto('categoria'),
-    'COM_CENTRO_NOTICIA_EDICAO' => $texto('edicao'),
     'COM_CENTRO_NOTICIA_FOTO_RESUMO' => $foto,
 ]);
 ?>

@@ -2,8 +2,8 @@
 
 /**
  * Tela 7: enviar notícia, com ou sem login (RN-30, RN-31, RN-35, RN-37, RN-38), no padrão do pedido de visita:
- * "A notícia" primeiro, "Quem envia" no fim (mockup 2026-12-04-noticia-sem-login). Seção, "Mais fotos" e botão
- * da Conecta News, opcionais (RN-44, chamado 68, mockup 2026-12-04-chamados-66-a-69).
+ * "A notícia" primeiro, "Quem envia" no fim (mockup 2026-12-04-noticia-sem-login). Categoria opcional, sem
+ * edição nem seção da Conecta News, e um campo só de fotos, cada uma com a sua autorização (achados 84 a 86).
  */
 
 declare(strict_types=1);
@@ -42,7 +42,6 @@ $lista = fn (string $nome, string $rotulo, array $opcoes, string $vazio = ''): s
     $vazio === '' ? '' : Text::_($vazio),
     $erro($nome)
 );
-$autorizacoes = ['sem-pessoas' => 'COM_CENTRO_NOTICIA_SEM_PESSOAS', 'autorizada' => 'COM_CENTRO_NOTICIA_AUTORIZADA'];
 $opcional = fn (string $nome, string $chave, string $extra): string => '<div class="control-group">'
     . $rotulo('jform_' . $nome, $chave) . '<input class="' . $classe($nome, 'form-control') . '" type="text" id="jform_'
     . $nome . '" name="jform[' . $nome . ']" value="' . $valor($nome) . '" ' . $extra . '>' . $erro($nome) . '</div>';
@@ -61,38 +60,9 @@ $opcional = fn (string $nome, string $chave, string $extra): string => '<div cla
             <div class="form-text" id="texto-dica"><?php echo Text::_('COM_CENTRO_NOTICIA_TEXTO_DICA'); ?></div>
             <?php echo $erro('texto'); ?>
         </div>
-        <?php echo $lista('categoria_id', 'COM_CENTRO_NOTICIA_CATEGORIA', $this->categorias); ?>
-        <?php echo $lista('edicao_id', 'COM_CENTRO_NOTICIA_EDICAO', $this->edicoes, 'COM_CENTRO_NOTICIA_SEM_EDICAO'); ?>
-        <?php echo $lista('secao_id', 'COM_CENTRO_NOTICIA_SECAO', $this->secoes, 'COM_CENTRO_NOTICIA_SEM_SECAO'); ?>
-        <div class="control-group">
-            <?php echo $rotulo('jform_foto', 'COM_CENTRO_NOTICIA_FOTO'); ?>
-            <input class="<?php echo $classe('foto', 'form-control'); ?>" type="file" id="jform_foto"
-                name="jform[foto]" accept="image/jpeg,image/png,image/webp" aria-describedby="foto-dica">
-            <div class="form-text" id="foto-dica"><?php echo Text::_('COM_CENTRO_NOTICIA_FOTO_DICA'); ?></div>
-            <?php echo $erro('foto'); ?>
-        </div>
-        <div class="control-group">
-            <?php echo $rotulo('jform_foto_descricao', 'COM_CENTRO_NOTICIA_FOTO_DESCRICAO'); ?>
-            <input class="<?php echo $classe('foto_descricao', 'form-control'); ?>" type="text"
-                id="jform_foto_descricao" name="jform[foto_descricao]" maxlength="150"
-                value="<?php echo $valor('foto_descricao'); ?>" aria-describedby="descricao-dica">
-            <div class="form-text" id="descricao-dica">
-                <?php echo Text::_('COM_CENTRO_NOTICIA_FOTO_DESCRICAO_DICA'); ?></div>
-            <?php echo $erro('foto_descricao'); ?>
-        </div>
-        <?php echo $this->loadTemplate('mais_fotos'); ?>
-        <?php // Escolha única em linhas, como "Tipo" e "Sala desejada" no pedido de visita. ?>
-        <fieldset class="escolha">
-            <legend><?php echo Text::_('COM_CENTRO_NOTICIA_AUTORIZACAO'); ?></legend>
-            <?php foreach ($autorizacoes as $opcao => $chave) : ?>
-                <label class="escolha__item">
-                    <input type="radio" name="jform[autorizacao]" value="<?php echo $opcao; ?>"
-                        <?php echo $valor('autorizacao') === $opcao ? 'checked' : ''; ?>>
-                    <span class="escolha__texto"><?php echo Text::_($chave); ?></span>
-                </label>
-            <?php endforeach; ?>
-            <?php echo $erro('autorizacao'); ?>
-        </fieldset>
+        <?php $semCategoria = 'COM_CENTRO_NOTICIA_SEM_CATEGORIA'; ?>
+        <?php echo $lista('categoria_id', 'COM_CENTRO_NOTICIA_CATEGORIA', $this->categorias, $semCategoria); ?>
+        <?php echo $this->loadTemplate('fotos'); ?>
         <h3 class="h6 mt-3"><?php echo Text::_('COM_CENTRO_NOTICIA_BOTAO'); ?></h3>
         <p class="form-text mt-0"><?php echo Text::_('COM_CENTRO_NOTICIA_BOTAO_DICA'); ?></p>
         <?php echo $opcional('botao_texto', 'COM_CENTRO_NOTICIA_BOTAO_TEXTO', 'maxlength="60"'); ?>
