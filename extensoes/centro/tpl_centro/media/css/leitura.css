@@ -34,6 +34,11 @@
 .leitura .card .small{color:var(--texto-secundario)}
 .leitura p{max-width:65ch}
 
+.predio__coordenador{border-top:1px solid var(--borda);margin-top:8px;padding-top:6px;font-size:15px;line-height:1.45}
+.centro-conta__dados{margin-bottom:12px}
+.centro-conta__dados dt{font-weight:400;font-size:13px;color:var(--texto-secundario)}
+.centro-conta__dados dd{font-size:16px;margin:0 0 10px}
+.centro-conta__dados dd:last-child{margin-bottom:0}
 .centro-conta__intro{color:var(--texto-secundario);font-size:15px}
 .centro-conta__aviso{background:#fff6ec!important;border-color:#f2c18f!important;margin-bottom:12px}
 

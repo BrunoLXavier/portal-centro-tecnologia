@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tela 27: coordenador de uma unidade (RN-42); o ramal só aparece no site para quem entrou (RN-43). -->
+<form>
+    <fieldset name="coordenador">
+        <field name="id" type="hidden" filter="integer"/>
+        <field name="ordem" type="hidden" filter="integer"/>
+        <field name="nome" type="text" label="COM_CENTRO_COORDENADOR_NOME" required="true" maxlength="150"
+            filter="string"/>
+        <field name="unidade_id" type="sql" label="COM_CENTRO_COORDENADOR_UNIDADE" required="true"
+            query="SELECT id, nome FROM #__centro_unidades ORDER BY ordem, id" key_field="id" value_field="nome"
+            filter="integer" validate="options">
+            <option value="">COM_CENTRO_SELECIONE</option>
+        </field>
+        <field name="email" type="email" label="COM_CENTRO_COORDENADOR_EMAIL" required="true" maxlength="150"
+            validate="email" filter="string"/>
+        <field name="ramal" type="text" label="COM_CENTRO_COORDENADOR_RAMAL"
+            description="COM_CENTRO_COORDENADOR_RAMAL_DESC" maxlength="20" filter="string"/>
+    </fieldset>
+</form>

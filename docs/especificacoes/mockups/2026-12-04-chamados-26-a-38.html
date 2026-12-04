@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: chamados 26, 27, 28, 31, 33, 35 e 38</title>
+<!-- Mockup de referência, como os de 2026-12-03. No site, as fontes ficam no próprio tema. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500&family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500&display=swap">
+<style>
+body{margin:0;background:#e9edf2;font-family:Barlow,Arial,sans-serif;color:#0d1a2b}
+.nota{max-width:780px;margin:20px auto 6px;font-size:14px;color:#3b4a5e;line-height:1.5;padding:0 10px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px 12px;max-width:1360px;margin:0 auto;padding:18px 6px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cell.largo{grid-column:span 2}
+.cap{font-size:14px;color:#1c2430;max-width:300px;text-align:center;line-height:1.4}
+.largo .cap{max-width:620px}
+.ph{width:300px;height:620px;border:7px solid #03080f;border-radius:24px;overflow:hidden;background:#eef2f7;position:relative}
+.hd{background:#0a1430;color:#fff;padding:9px 12px;display:flex;align-items:center;gap:10px}
+.logo{height:24px;width:80px;border:1px dashed #8da0bd;color:#cfd9e6;font-size:9px;display:flex;align-items:center;justify-content:center;text-align:center;flex:none}
+.hd .nome{font-family:'Chakra Petch';font-size:12px;flex:1}
+.hd a{font-size:13px;color:#cfd9e6;text-decoration:underline}
+.hd .minha{text-decoration:none;border:1px solid #3d5bd9;padding:3px 8px;color:#fff}
+.palco{height:330px;background:repeating-linear-gradient(60deg,transparent 0 22px,rgba(95,124,240,.35) 22px 25px),repeating-linear-gradient(-60deg,transparent 0 22px,rgba(242,140,40,.25) 22px 25px),#0a1430;display:flex;align-items:flex-end;padding:0 12px 16px}
+.placa{background:rgba(5,11,24,.86);padding:12px 12px 12px;color:#fff}
+.placa .logo{height:30px;width:104px;margin-bottom:10px}
+.placa b{font-family:'Chakra Petch';font-weight:500;font-size:28px;line-height:1.05;display:block}
+.placa span{font-size:12px;color:#cfd9e6}
+.bd{padding:14px 14px 0 40px;position:relative}
+.rail{position:absolute;left:10px;top:14px;bottom:0;width:18px;background:repeating-linear-gradient(45deg,transparent 0 6px,#9fb0c8 6px 7px),repeating-linear-gradient(-45deg,transparent 0 6px,#9fb0c8 6px 7px),#e2e8f0}
+.bd h1{font-family:'Chakra Petch';font-weight:500;font-size:21px;margin:0 0 8px}
+.bd h3{font-family:'Chakra Petch';font-weight:500;font-size:16px;margin:12px 0 6px;position:relative}
+.mk{position:absolute;left:-12px;top:50%;width:8px;height:8px;background:#2b3fa6;transform:translateY(-50%) rotate(45deg)}
+.c{background:#fff;border:1px solid #d3dbe6;padding:9px 11px;margin-bottom:7px;font-size:14px}
+.mt{font-size:12px;color:#55657a}
+.foto{height:96px;background:linear-gradient(135deg,#c9d6e6,#8da0bd);margin:-9px -11px 8px}
+.busca{display:flex;border:1px solid #b9c5d4;background:#fff;margin:4px 0 10px}
+.busca span{flex:1;padding:8px 10px;font-size:14px;color:#55657a}
+.busca b{background:#2b3fa6;color:#fff;font-weight:500;font-size:13px;padding:8px 12px;font-family:'Chakra Petch'}
+.mais{border:1px solid #2b3fa6;color:#2b3fa6;text-align:center;padding:9px;font-family:'Chakra Petch';font-size:14px;background:#fff}
+.est{font-size:12px;font-family:'Barlow Condensed';font-weight:500}
+.coord{border-top:1px solid #e3e8ef;margin-top:7px;padding-top:6px;font-size:13px;line-height:1.45}
+.coord a{color:#2b3fa6}
+.campo{margin-bottom:9px}
+.campo .r{font-size:12px;color:#55657a}
+.campo .v{font-size:15px}
+.in{border:1px solid #b9c5d4;background:#fff;padding:8px 10px;font-size:14px;margin:3px 0 9px}
+.bt{border:0;padding:10px 12px;font-family:'Chakra Petch';font-size:14px;width:100%}
+.menu{position:absolute;right:10px;top:44px;background:#fff;border:1px solid #9aa7b8;box-shadow:0 6px 18px rgba(5,11,24,.25);width:170px;z-index:2}
+.menu a{display:block;padding:8px 12px;font-size:14px;color:#0d1a2b;border-bottom:1px solid #e3e8ef}
+.menu .s{font-size:12px;color:#55657a;padding:7px 12px 3px}
+.zoom{display:flex;gap:16px;padding:16px 12px}
+.zoom div{flex:1}
+.zoom p{font-size:12px;color:#55657a;margin:6px 0 0}
+.adm{width:640px;height:420px;border:1px solid #9aa7b8;background:#f4f6f9;font-family:Arial,sans-serif;font-size:13px;color:#22262a;overflow:hidden}
+.adm .top{background:#132f53;color:#fff;padding:8px 12px;font-size:14px}
+.adm .bar{display:flex;gap:6px;padding:8px 12px;background:#fff;border-bottom:1px solid #d6dbe1}
+.adm .bar span{border:1px solid #2a69b8;color:#2a69b8;padding:4px 8px;font-size:12px}
+.adm .bar span.p{background:#2a69b8;color:#fff}
+.adm table{width:calc(100% - 24px);margin:10px 12px;border-collapse:collapse;background:#fff}
+.adm th,.adm td{border-bottom:1px solid #e1e5ea;padding:7px 8px;text-align:left}
+.adm th{background:#eef1f4;font-weight:600}
+.adm .form{display:grid;grid-template-columns:150px 1fr;gap:8px 12px;padding:12px}
+.adm .form label{padding-top:6px;text-align:right;color:#3b4a5e}
+.adm .form div{border:1px solid #c5ccd5;background:#fff;padding:6px 8px}
+</style>
+</head>
+<body>
+<p class="nota">Chamados 26, 27, 28, 31, 33, 35 e 38, respostas 26A 27A 28aA 28bA 31D 33A 33bC 35B 9A. Retângulos tracejados: lugar do logo das opções do tema. Conteúdo fictício.</p>
+<div class="gal">
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo</div><span class="nome"></span><a>Entrar</a></div>
+<div class="palco"><div class="placa"><div class="logo">logo Firjan SENAI SESI</div><b>Centro de Tecnologia</b><span>Firjan SENAI SESI, Parque Tecnológico da UFRJ</span></div></div>
+<div class="bd"><div class="rail"></div><div class="c" style="border-color:#2b3fa6"><div class="mt">Quinta, 3 de dezembro</div>Nenhuma visita agora nem marcada para os próximos dias.</div></div>
+</div><div class="cap">1. Chamado 27: o logo das opções do tema entra acima do título, dentro da placa escura, onde o contraste é garantido.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo</div><span class="nome"></span><a>Entrar</a></div>
+<div class="bd"><div class="rail"></div>
+<h3><i class="mk"></i>Notícias</h3>
+<div class="c"><div class="foto"></div><div class="mt" style="color:#2b3fa6">Reconhecimentos, 2 dez</div>Dois projetos concluem mudanças de escopo em até quatro dias</div>
+<div class="c"><div class="foto"></div><div class="mt" style="color:#2b3fa6">Eventos, 1 dez</div>Semana de portas abertas recebe escolas da Ilha do Fundão</div>
+<div class="c"><div class="mt" style="color:#2b3fa6">Comunicados, 30 nov</div>Manutenção predial programada de fim de ano</div>
+<div class="c"><div class="mt" style="color:#2b3fa6">Colunas, 28 nov</div>Além do Crachá: a equipe do laboratório de fibras</div>
+<div class="c" style="border-color:#2b3fa6"><div class="mt">Conecta News</div>Edição de novembro de 2026</div>
+</div>
+</div><div class="cap">2. Chamado 31: com foto, as notícias marcadas "Em destaque" no painel (aqui, duas). Depois, só em texto, as mais recentes seguintes, na quantidade do módulo Notícias (aqui, duas). Por fim, a Conecta News.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo</div><span class="nome"></span><a>Entrar</a></div>
+<div class="bd"><div class="rail"></div>
+<h3><i class="mk"></i>Quem está no prédio</h3>
+<div class="c"><b style="font-weight:500">Instituto SENAI de Inovação em Química Verde e Biossintéticos</b><div class="mt">Instituto SENAI. Bioprocessos e química de renováveis</div>
+<div class="coord">Pessoa Exemplo A<br><a>pessoa.a@exemplo.invalid</a></div>
+<div class="coord">Pessoa Exemplo B<br><a>pessoa.b@exemplo.invalid</a></div></div>
+<div class="c"><b style="font-weight:500">Gerência de Operações</b><div class="mt">Área. Infraestrutura e serviços do prédio</div>
+<div class="coord">Pessoa Exemplo C<br><a>pessoa.c@exemplo.invalid</a></div></div>
+</div>
+</div><div class="cap">3. Chamado 33, quem não entrou: cada unidade com os coordenadores, nome e e-mail institucional. "Área" cobre o que não é instituto nem centro.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo</div><span class="nome"></span><a class="minha">Minha área</a></div>
+<div class="bd"><div class="rail"></div>
+<h3><i class="mk"></i>Quem está no prédio</h3>
+<div class="c"><b style="font-weight:500">Instituto SENAI de Inovação em Química Verde e Biossintéticos</b><div class="mt">Instituto SENAI. Bioprocessos e química de renováveis</div>
+<div class="coord">Pessoa Exemplo A<br><a>pessoa.a@exemplo.invalid</a><br><span class="mt">Ramal 1234</span></div>
+<div class="coord">Pessoa Exemplo B<br><a>pessoa.b@exemplo.invalid</a><br><span class="mt">Ramal 1235</span></div></div>
+<div class="c"><b style="font-weight:500">Gerência de Operações</b><div class="mt">Área. Infraestrutura e serviços do prédio</div>
+<div class="coord">Pessoa Exemplo C<br><a>pessoa.c@exemplo.invalid</a><br><span class="mt">Ramal 1300</span></div></div>
+</div>
+</div><div class="cap">4. Chamado 33, quem entrou: o ramal aparece abaixo do e-mail.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo</div><span class="nome"></span><a class="minha">Minha área</a></div>
+<div class="bd"><div class="rail"></div>
+<h1>Minha conta</h1>
+<div class="c">
+<div class="campo"><div class="r">Nome</div><div class="v">Ana Exemplo</div></div>
+<div class="campo"><div class="r">Usuário</div><div class="v">ana.exemplo</div></div>
+<div class="campo"><div class="r">E-mail</div><div class="v">ana@exemplo.invalid</div></div>
+<div class="campo" style="margin:0"><div class="r">Cargo</div><div class="v">Analista</div></div>
+</div>
+<button class="bt" style="background:#2b3fa6;color:#fff">Editar</button>
+</div>
+</div><div class="cap">5. Chamado 26: "Minha conta" no estilo do site, só com o que importa ao colaborador. Sem editor, fuso, idioma nem datas técnicas.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo</div><span class="nome"></span><a class="minha">Minha área</a></div>
+<div class="bd"><div class="rail"></div>
+<h1>Editar minha conta</h1>
+<div class="mt">Nome</div><div class="in">Ana Exemplo</div>
+<div class="mt">E-mail</div><div class="in">ana@exemplo.invalid</div>
+<div class="mt">Cargo</div><div class="in">Analista ▾</div>
+<div class="mt">Senha nova (deixe em branco para manter)</div><div class="in">&nbsp;</div>
+<div class="mt">Repita a senha nova</div><div class="in">&nbsp;</div>
+<div style="display:flex;gap:8px"><button class="bt" style="background:#2b3fa6;color:#fff">Salvar</button><button class="bt" style="background:#fff;color:#2b3fa6;border:1px solid #2b3fa6">Cancelar</button></div>
+</div>
+</div><div class="cap">6. Chamado 26: a edição mostra os mesmos campos e a troca de senha. O usuário não muda.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo</div><span class="nome"></span><a class="minha">Minha área</a></div>
+<div class="menu"><div class="s">Ana Exemplo</div><a>Minhas visitas</a><a>Minhas notícias</a><a>Meus achados</a><a>Minha conta</a><a style="color:#a3500a;border:0">Sair</a></div>
+<div class="bd" style="padding-top:240px"><div class="rail"></div>
+<h3><i class="mk"></i>Participe</h3>
+<div style="display:flex;gap:8px"><button class="bt" style="background:#f28c28;color:#1a0d00">Pedir visita</button><button class="bt" style="background:#2b3fa6;color:#fff">Enviar notícia</button></div>
+</div>
+</div><div class="cap">7. Chamado 28: "pauta" sai do site. O menu diz "Minhas notícias", e o botão, "Enviar notícia".</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo</div><span class="nome"></span><a class="minha">Minha área</a></div>
+<div class="bd"><div class="rail"></div>
+<h1>Minhas notícias</h1>
+<div class="busca"><span>Buscar no título ou no texto</span><b>Buscar</b></div>
+<div class="c"><div class="est" style="color:#2b3fa6">Publicada</div>Semana de portas abertas recebe escolas<div class="mt">Enviada em 25 nov</div></div>
+<div class="c"><div class="est" style="color:#55657a">Em revisão</div>Novo equipamento no laboratório de fibras<div class="mt">Enviada em 2 dez</div></div>
+<div class="c"><div class="est" style="color:#a3500a">Não publicada</div>Resultado do torneio interno<div class="mt">Motivo: fora do escopo da Conecta News</div></div>
+<div class="mais">Ver mais</div>
+</div>
+</div><div class="cap">8. Chamados 28 e 38: em "Meus envios", a parte "Minhas notícias" ganha a busca e o "Ver mais", que traz mais 10. "Minhas visitas" segue o mesmo padrão.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo</div><span class="nome"></span><a class="minha">Minha área</a></div>
+<div class="bd"><div class="rail"></div>
+<h1>Meus achados</h1>
+<div class="busca"><span>Buscar na descrição ou na tela</span><b>Buscar</b></div>
+<div class="c"><div class="est" style="color:#2b3fa6">Em desenvolvimento</div>Rodapé com pouco contraste<div class="mt">Página inicial, 4 dez</div></div>
+<div class="c"><div class="est" style="color:#55657a">Em análise</div>Filtro de texto nas listas<div class="mt">Meus achados, 4 dez</div></div>
+<div class="c"><div class="est" style="color:#55657a">Implantado</div>Barra na página inicial<div class="mt">Página inicial, 3 dez</div></div>
+<div class="mais">Ver mais</div>
+</div>
+</div><div class="cap">9. Chamados 28 e 38: "Meus achados" com a busca e o "Ver mais". Sem resultado, a lista diz "Nenhum achado com esse texto" e oferece limpar a busca.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo</div><span class="nome"></span><a>Entrar</a></div>
+<div class="bd"><div class="rail"></div>
+<h1>Todas as notícias</h1>
+<div class="in" style="margin-bottom:6px">Todas as categorias ▾</div>
+<div class="busca"><span>Buscar notícias</span><b>Buscar</b></div>
+<div class="c"><div class="mt" style="color:#2b3fa6">Reconhecimentos, 2 dez</div>Dois projetos concluem mudanças de escopo</div>
+<div class="c"><div class="mt" style="color:#2b3fa6">Comunicados, 30 nov</div>Manutenção predial programada de fim de ano</div>
+<div class="mais">Ver mais</div>
+</div>
+</div><div class="cap">10. Chamado 28: "Todas as notícias" ganha a busca ao lado do filtro de categoria; o "Ver mais" já existia.</div></div>
+
+<div class="cell"><div class="ph" style="height:300px">
+<div class="zoom">
+<div><div style="position:relative;height:120px;background:#eef2f7"><div style="position:absolute;left:0;top:0;bottom:0;width:28px;background:repeating-linear-gradient(45deg,transparent 0 6px,#9fb0c8 6px 7px),repeating-linear-gradient(-45deg,transparent 0 6px,#9fb0c8 6px 7px),#e2e8f0"></div><i style="position:absolute;left:3px;top:48px;width:20px;height:20px;background:#2b3fa6;transform:rotate(45deg)"></i><span style="position:absolute;left:44px;top:46px;font-family:'Chakra Petch';font-size:16px">Participe</span></div><p>Hoje: o losango cobre a faixa.</p></div>
+<div><div style="position:relative;height:120px;background:#eef2f7"><div style="position:absolute;left:0;top:0;bottom:0;width:28px;background:repeating-linear-gradient(45deg,transparent 0 6px,#9fb0c8 6px 7px),repeating-linear-gradient(-45deg,transparent 0 6px,#9fb0c8 6px 7px),#e2e8f0"></div><i style="position:absolute;left:32px;top:54px;width:8px;height:8px;background:#2b3fa6;transform:rotate(45deg)"></i><span style="position:absolute;left:44px;top:46px;font-family:'Chakra Petch';font-size:16px">Participe</span></div><p>Proposta: losango pequeno no vão entre a faixa e o título.</p></div>
+</div>
+</div><div class="cap">11. Chamado 35: o marcador encolhe e sai de cima da faixa. No celular, o vão é o mesmo (16 px).</div></div>
+
+<div class="cell largo"><div class="adm">
+<div class="top">Centro de Tecnologia › Quem está no prédio › Unidades</div>
+<div class="bar"><span class="p">Novo</span><span>Editar</span><span>Publicar</span><span>Despublicar</span><span>Coordenadores</span></div>
+<table><tr><th>Ordem</th><th>Unidade</th><th>Tipo</th><th>Coordenadores</th><th>Situação</th></tr>
+<tr><td>1</td><td>Instituto SENAI de Inovação em Química Verde e Biossintéticos</td><td>Instituto SENAI</td><td>2</td><td>Publicada</td></tr>
+<tr><td>2</td><td>Instituto SENAI de Inovação em Fibras e Integridade de Materiais</td><td>Instituto SENAI</td><td>1</td><td>Publicada</td></tr>
+<tr><td>3</td><td>Centro de Inovação SESI em Saúde Ocupacional</td><td>Centro SESI</td><td>1</td><td>Publicada</td></tr>
+<tr><td>4</td><td>Gerência de Operações</td><td>Área</td><td>1</td><td>Publicada</td></tr></table>
+<div class="form" style="border-top:1px solid #d6dbe1;margin-top:6px">
+<label>Unidade</label><div>Instituto SENAI de Inovação em Química Verde e Biossintéticos</div>
+<label>Tipo</label><div>Instituto SENAI ▾ (Instituto SENAI, Centro SESI, Área)</div>
+<label>Competências</label><div>Bioprocessos e química de renováveis</div>
+</div>
+</div><div class="cap">12. Chamado 33, painel: a lista de Unidades, com ordem por arrastar, e o formulário da unidade (abaixo). O botão "Coordenadores" abre a outra lista.</div></div>
+
+<div class="cell largo"><div class="adm">
+<div class="top">Centro de Tecnologia › Quem está no prédio › Coordenadores</div>
+<div class="bar"><span class="p">Novo</span><span>Editar</span><span>Excluir</span><span>Unidades</span></div>
+<table><tr><th>Nome</th><th>Unidade</th><th>E-mail</th><th>Ramal</th></tr>
+<tr><td>Pessoa Exemplo A</td><td>Instituto SENAI de Inovação em Química Verde…</td><td>pessoa.a@exemplo.invalid</td><td>1234</td></tr>
+<tr><td>Pessoa Exemplo B</td><td>Instituto SENAI de Inovação em Química Verde…</td><td>pessoa.b@exemplo.invalid</td><td>1235</td></tr>
+<tr><td>Pessoa Exemplo C</td><td>Gerência de Operações</td><td>pessoa.c@exemplo.invalid</td><td>1300</td></tr></table>
+<div class="form" style="border-top:1px solid #d6dbe1;margin-top:6px">
+<label>Nome</label><div>Pessoa Exemplo A</div>
+<label>Unidade</label><div>Instituto SENAI de Inovação em Química Verde e Biossintéticos ▾</div>
+<label>E-mail institucional</label><div>pessoa.a@exemplo.invalid</div>
+<label>Ramal</label><div>1234 (só quem entrou vê)</div>
+</div>
+</div><div class="cap">13. Chamado 33, painel: Coordenadores, com unidade, e-mail e ramal. Uma pessoa que coordena duas unidades entra duas vezes, uma por unidade.</div></div>
+
+</div>
+</body>
+</html>

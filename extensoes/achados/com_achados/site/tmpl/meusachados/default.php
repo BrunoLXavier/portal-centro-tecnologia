@@ -1,6 +1,6 @@
 <?php
 
-/** Tela 14: meus achados, com filtro e o aviso de respostas novas (RF-ACH-02, RN-ACH-10). */
+/** Tela 14: meus achados, com filtro, busca, "Ver mais" e o aviso de respostas novas (RF-ACH-02, RN-ACH-10). */
 
 declare(strict_types=1);
 
@@ -17,6 +17,9 @@ use Joomla\CMS\Router\Route;
 /** @var HtmlView $this */
 
 $listas = AchadosComponent::instancia()->listas();
+$base = 'index.php?option=com_achados&view=meusachados&filtro=' . $this->filtro;
+$comBusca = $this->busca === '' ? $base : $base . '&buscar=' . rawurlencode($this->busca);
+$verMais = Route::_($comBusca . '&ver=' . ($this->limite + HtmlView::PASSO));
 ?>
 <div class="achados-meus">
     <h1><?php echo Text::_('COM_ACHADOS_MEUS'); ?></h1>
@@ -28,8 +31,22 @@ $listas = AchadosComponent::instancia()->listas();
                 <?php echo Text::_('COM_ACHADOS_MEUS_' . strtoupper($filtro)); ?></a>
         <?php endforeach; ?>
     </nav>
+    <?php // Formulário GET descarta a consulta do endereço da ação: os parâmetros da tela vão ocultos. ?>
+    <form class="busca" method="get" action="<?php echo Route::_($base); ?>" role="search">
+        <input type="hidden" name="option" value="com_achados">
+        <input type="hidden" name="view" value="meusachados">
+        <input type="hidden" name="filtro" value="<?php echo $this->escape($this->filtro); ?>">
+        <input class="form-control" type="search" name="buscar" value="<?php echo $this->escape($this->busca); ?>"
+            placeholder="<?php echo Text::_('COM_ACHADOS_MEUS_BUSCA'); ?>"
+            aria-label="<?php echo Text::_('COM_ACHADOS_MEUS_BUSCA'); ?>">
+        <button class="btn btn-primary" type="submit"><?php echo Text::_('COM_ACHADOS_MEUS_BUSCAR'); ?></button>
+    </form>
+    <?php if ($this->busca !== '') : ?>
+        <a class="busca__limpar" href="<?php echo Route::_($base); ?>">
+            <?php echo Text::_('COM_ACHADOS_MEUS_LIMPAR'); ?></a>
+    <?php endif; ?>
     <?php if ($this->achados === []) : ?>
-        <p><?php echo Text::_('COM_ACHADOS_MEUS_VAZIO'); ?></p>
+        <p><?php echo Text::_($this->busca === '' ? 'COM_ACHADOS_MEUS_VAZIO' : 'COM_ACHADOS_MEUS_NADA'); ?></p>
     <?php endif; ?>
     <?php foreach ($this->achados as $achado) : ?>
         <?php $novas = $this->novas[(int) $achado->id] ?? 0; ?>
@@ -47,4 +64,8 @@ $listas = AchadosComponent::instancia()->listas();
             <?php endif; ?>
         </div>
     <?php endforeach; ?>
+    <?php if ($this->temMais) : ?>
+        <a class="btn btn-outline-primary w-100" href="<?php echo $verMais; ?>">
+            <?php echo Text::_('COM_ACHADOS_MEUS_VER_MAIS'); ?></a>
+    <?php endif; ?>
 </div>

@@ -152,13 +152,14 @@ Cada módulo é uma entrega separada.
 ### 6.2 Notícias (artigos nativos do Joomla)
 
 - **Categorias iniciais:** Comunicados, Reconhecimentos, Eventos e Colunas. As colunas são subcategorias, por exemplo "Além do Crachá".
-- **Pauta:** o contribuidor logado envia título (texto), texto da notícia (texto), categoria sugerida (lista de categorias do Joomla), edição da Conecta News (lista das edições abertas, opcional), foto opcional, descrição da foto (texto, obrigatória se houver foto) e autorização de uso de imagem (sim ou não). A pauta entra como não publicada.
+- **Nome no site:** quem envia vê sempre "notícia": "Enviar notícia" e "Minhas notícias", com o estado dizendo a fase; "pauta" fica só como termo interno da administração (chamado 28).
+- **Envio de notícia:** o contribuidor logado envia título (texto), texto da notícia (texto), categoria sugerida (lista de categorias do Joomla), edição da Conecta News (lista das edições abertas, opcional), foto opcional, descrição da foto (texto, obrigatória se houver foto) e autorização de uso de imagem (sim ou não). A notícia enviada entra como não publicada.
 - **Publicação:** a administração edita e publica. A aprovação usa o fluxo de trabalho nativo do Joomla.
-- **Acompanhamento:** o contribuidor vê as próprias pautas com o estado (Em revisão, Publicada, Não publicada). Quando a pauta não é publicada, vê o motivo escolhido pela administração na lista de motivos de não publicação.
-- **Na página inicial:** as duas notícias mais recentes, com a primeira em destaque, mais a edição mais recente da Conecta News (ver 6.3).
+- **Acompanhamento:** o contribuidor vê as próprias notícias enviadas com o estado (Em revisão, Publicada, Não publicada). Quando a notícia não é publicada, vê o motivo escolhido pela administração na lista de motivos de não publicação.
+- **Na página inicial:** com foto, as notícias marcadas "Em destaque" no Joomla; depois, só em texto, as mais recentes seguintes, na quantidade configurada no módulo Notícias; por fim, a edição mais recente da Conecta News (ver 6.3; chamado 31).
 - **Fotos:** toda notícia pode ter uma foto. Ela é opcional, e o layout funciona com e sem ela.
-  - **Notícia em destaque:** a foto ocupa o topo do cartão, na largura inteira, em proporção 16:9.
-  - **Demais notícias na página inicial:** miniatura quadrada de cerca de 72 px ao lado do título.
+  - **Notícia em destaque** (marcada "Em destaque"): a foto ocupa o topo do cartão, na largura inteira, em proporção 16:9.
+  - **Demais notícias na página inicial:** só texto (chamado 31).
   - **Página da notícia:** a foto aparece no topo, na largura da coluna de leitura.
   - **Recorte e peso:** o recorte é automático pelo centro e pode ser ajustado pela administração. As imagens são reduzidas no envio para um tamanho adequado ao celular.
   - **Texto alternativo:** é obrigatório quando houver foto.
@@ -171,8 +172,8 @@ Decisões minhas nesta seção:
 - **Edição:** cada edição é um artigo próprio na categoria "Conecta News".
 - **Marcação:** cada notícia tem um campo personalizado "Edição da Conecta News" (mês e ano, opcional). A página da edição lista as notícias publicadas que têm aquele mês nesse campo.
 - **Publicação das notícias:** elas seguem o próprio fluxo e aparecem no site quando publicadas, sem esperar a edição sair. A edição é a compilação mensal, não uma porta de entrada.
-- **Página inicial:** o bloco "Notícias" mostra as duas notícias mais recentes e, como terceiro item fixo, a edição mais recente da Conecta News, como no mockup.
-- O prazo de pautas (dia 5) fica configurável e aparece no formulário de pauta.
+- **Página inicial:** o bloco "Notícias" termina com a edição mais recente da Conecta News (ver 6.2).
+- O prazo de envio (dia 5) fica configurável e aparece no formulário "Enviar notícia".
 - A administração publica a edição, copia o link e envia o e-mail pelo Outlook.
 - A página inicial mostra a edição mais recente na lista de notícias.
 
@@ -188,12 +189,12 @@ Decisões minhas nesta seção:
 
 ### 6.5 Quem está no prédio
 
-Bloco editável, com nome, tipo de unidade e uma linha de competências para cada unidade:
+Duas listas no painel do componente do centro (chamado 33, mockup `mockups/2026-12-04-chamados-26-a-38.html`):
 
-- Instituto SENAI de Inovação em Química Verde e Biossintéticos;
-- Instituto SENAI de Inovação em Fibras e Integridade de Materiais;
-- Instituto SENAI de Inovação em Sistemas Virtuais de Produção;
-- Centro de Inovação SESI em Saúde Ocupacional.
+- **Unidades:** nome, tipo (Instituto SENAI, Centro SESI ou Área, para áreas fora dos institutos), uma linha de competências e ordem.
+- **Coordenadores:** nome, e-mail institucional, ramal e unidade. Cada unidade pode ter vários.
+- **Exibição:** cada unidade em um cartão, com os coordenadores abaixo do nome. Nome e e-mail aparecem para todos; o ramal, só para quem entrou.
+- **Unidades iniciais:** Instituto SENAI de Inovação em Química Verde e Biossintéticos; Instituto SENAI de Inovação em Fibras e Integridade de Materiais; Instituto SENAI de Inovação em Sistemas Virtuais de Produção; Centro de Inovação SESI em Saúde Ocupacional.
 
 ### 6.6 Projetos da casa (retirada)
 
@@ -202,13 +203,13 @@ A seção "Projetos da casa" e os cases saíram do site a pedido do Bruno (chama
 ### 6.7 Participe
 
 - **"Pedir visita":** abre o formulário de pedido, sem exigir login. A página também traz o e-mail do setor para quem preferir pedir por e-mail (e-mail do setor, nunca pessoal).
-- **"Enviar pauta":** sem login, leva à tela de entrada e depois ao formulário de pauta.
+- **"Enviar notícia":** sem login, leva à tela de entrada e depois ao formulário "Enviar notícia".
 
 ### 6.8 Contas e permissões
 
 - **Leitor:** acesso público na rede, sem login.
 - **Qualquer pessoa na rede:** pede visitas pelo formulário.
-- **Contribuidor:** envia pautas e acompanha, em "Meus envios", o estado das próprias pautas e das visitas que pediu logado.
+- **Contribuidor:** envia notícias e acompanha, em "Meus envios", o estado das próprias notícias e das visitas que pediu logado.
 - **Administração (inclui a divulgação científica da GPD):** registra e gerencia visitas; aprova, edita e publica notícias; mantém todas as listas de opções (ver 6.0) e os blocos editáveis.
 - **Superusuário:** configuração e manutenção.
 - As contas são criadas pela administração. Cadastro aberto fica desligado (decisão minha).
@@ -297,7 +298,7 @@ A escala TRL é inspiração. Ela não aparece como régua, rótulo ou contador 
 - **Trama (TRL 4 a 6):** os fios ficam contínuos e se entrelaçam por cima e por baixo, e a trama se fecha.
 - **Fachada (TRL 7 a 9):** os fios clareiam para branco como aletas, com borda colorida acesa. Os losangos crescem à proporção da fachada (altura cerca de 1,4 vez a largura), e surgem dois painéis em losango, um azul (SENAI) e um laranja (SESI).
 - **Cores dos fios:** três azuis do SENAI para cada fio laranja do SESI, nas duas direções da trama.
-- **Texto do palco:** "Centro de Tecnologia", com a linha "Firjan SENAI SESI, Parque Tecnológico da UFRJ" e o convite "Role para tecer".
+- **Texto do palco:** o logo das opções do tema acima do título, dentro da placa escura (chamado 27); "Centro de Tecnologia", com a linha "Firjan SENAI SESI, Parque Tecnológico da UFRJ" e o convite "Role para tecer".
 - **Fundo:** azul-noite profundo, clareando levemente na fase de fachada.
 - **Contraste do texto do palco:** o título e a linha de apoio precisam de contraste garantido sobre a trama, por exemplo com uma área escura sob o texto. Sobre os fios claros da fachada, o texto pode perder leitura.
 
@@ -314,7 +315,7 @@ A escala TRL é inspiração. Ela não aparece como régua, rótulo ou contador 
   7. rodapé com o endereço.
 - **Sem ícones nas seções.**
 - **Destaques só por cor e posição:** "Agora" em laranja-escuro, "A seguir" em azul e conflito de sala em texto laranja-escuro.
-- **Botões:** "Pedir visita" em laranja e "Enviar pauta" em azul.
+- **Botões:** "Pedir visita" em laranja e "Enviar notícia" em azul.
 
 ### 7.4 Ourela (faixa lateral)
 
@@ -324,7 +325,7 @@ A escala TRL é inspiração. Ela não aparece como régua, rótulo ou contador 
   - **projeto no meio:** linha azul precisa, com pontos de construção nos nós que aparecem e somem aos poucos;
   - **operação no fim:** aletas brancas com sombra sobre fundo grafite.
 - **Escurecimento do fundo:** acontece só na metade final.
-- **Marcadores de seção:** um losango azul alinhado a cada título de seção, com uma pequena linha que avança até o título. Começa tracejado e vazado, termina sólido (azul a pedido do Bruno, chamado 12).
+- **Marcadores de seção:** um losango azul menor, entre a faixa e o título, sem sobrepor a faixa (chamado 35). Começa tracejado e vazado, termina sólido (azul a pedido do Bruno, chamado 12).
 - **Sem indicador de posição:** o losango que acompanhava a rolagem saiu a pedido do Bruno (chamado 12).
 
 ### 7.5 Cores (aproximadas)
@@ -365,11 +366,14 @@ A página inicial é a página única. As demais telas públicas usam o estilo d
 4. **Pedir visita:** formulário com data, início, fim, tipo (escolha única, com a definição de cada um), organização, objetivo, sala desejada (opcional, em escolha única, com as salas ocupadas marcadas depois de data e horário), unidade solicitante, nome, cargo e e-mail. Todos são de seleção, exceto nome e e-mail. Logado, nome e e-mail já vêm preenchidos. Mostra o aviso de conflito com visitas aprovadas e, no fim, o e-mail do setor como alternativa. Mockup em [`mockups/2026-12-04-pedido-e-entrar.html`](mockups/2026-12-04-pedido-e-entrar.html) (chamados 16, 20 e 22, aprovado em 04/12/2026).
 5. **Pedido de visita enviado:** confirmação com o resumo do pedido e o aviso de que a administração responde pelo e-mail informado e de que a visita aparece na agenda quando for aprovada.
 6. **Entrar:** usuário e senha, a ligação "Esqueci minha senha" e o aviso de que as contas são criadas pela administração.
-7. **Enviar pauta:** título, texto, categoria sugerida (lista), edição da Conecta News (lista), foto opcional, descrição da foto (obrigatória se houver foto) e confirmação de autorização de uso de imagem. Mostra o prazo da próxima edição e os erros ao lado do campo.
-8. **Meus envios:** para quem está logado. Lista as pautas (Em revisão, Publicada, Não publicada, com o motivo) e as visitas pedidas logado (Solicitada, Aprovada, Recusada, Cancelada).
+7. **Enviar notícia:** título, texto, categoria sugerida (lista), edição da Conecta News (lista), foto opcional, descrição da foto (obrigatória se houver foto) e confirmação de autorização de uso de imagem. Mostra o prazo da próxima edição e os erros ao lado do campo.
+8. **Meus envios:** para quem está logado. Lista as notícias enviadas (Em revisão, Publicada, Não publicada, com o motivo) e as visitas pedidas logado (Solicitada, Aprovada, Recusada, Cancelada).
 18. **Esqueci minha senha:** explica que a senha nova vem da administração, com o e-mail do setor, porque o site não envia e-mail (ver 6.8).
 19. **Trocar senha provisória:** aparece no primeiro acesso com senha provisória, pelo recurso nativo do Joomla que exige a troca.
 20. **Página não encontrada:** caminhos para a agenda, as notícias e as edições, e "Relatar achado" para quem entrou.
+30. **Minha conta:** no estilo do site, com nome, usuário, e-mail e cargo e o botão "Editar"; a edição mostra só esses campos e a senha (chamado 26).
+
+Listas do site (Todas as notícias, Meus envios, Meus achados): busca por texto no topo, que procura no servidor, e "Ver mais", de 10 em 10 (chamados 28 e 38). Mockups desta rodada em [`mockups/2026-12-04-chamados-26-a-38.html`](mockups/2026-12-04-chamados-26-a-38.html).
 
 **Administração.** Usa o painel padrão do Joomla, sem a identidade visual do site. O componente de visitas cria cinco telas, com mockups em [`mockups/2026-12-03-telas-administracao.html`](mockups/2026-12-03-telas-administracao.html):
 
@@ -385,7 +389,7 @@ As telas de notícias, pautas, edições, blocos editáveis e contas são as nat
 24. **Revisar pauta ou editar notícia:** título, texto, categoria (com a sugerida pelo autor), edição da Conecta News, foto com recorte, texto alternativo, autorização de uso de imagem e motivo de não publicação.
 25. **Edição da Conecta News:** mês da edição, apresentação, lista só de leitura das notícias marcadas com aquele mês e "Copiar link da edição".
 26. **A unidade em números:** artigo fixo com um subformulário nativo (valor e rótulo), na ordem da página inicial.
-27. **Quem está no prédio:** artigo fixo com subformulário nativo (nome, tipo de unidade e competências).
+27. **Quem está no prédio:** duas listas do componente do centro, Unidades e Coordenadores, com tela de lista e de edição para cada uma (ver 6.5; chamado 33).
 28. **Case:** retirada (chamado 34).
 29. **Conta de usuário:** nome, usuário, e-mail, cargo (campo do perfil), senha provisória, troca de senha exigida no próximo acesso e grupo (Contribuidor ou Administração).
 
@@ -393,7 +397,7 @@ As telas de notícias, pautas, edições, blocos editáveis e contas são as nat
 
 12. **Relatar achado, passo 1 (marcar):** captura da tela com as ferramentas Erro, Atenção, Sugestão, Tarja e Desfazer.
 13. **Relatar achado, passo 2 (detalhar):** comentário de cada marcação, descrição geral e os dados técnicos que vão junto.
-14. **Meus achados:** lista dos próprios chamados, com estado e aviso de resposta nova.
+14. **Meus achados:** lista dos próprios chamados, com estado, aviso de resposta nova, busca por texto e "Ver mais".
 15. **Achado (visão do demandante):** captura, marcações, histórico de estados e conversa.
 16. **Achados (administração):** lista de todos os chamados, com filtros.
 17. **Achado (administração):** captura ampliada, marcações, dados técnicos, conversa e mudança de estado.

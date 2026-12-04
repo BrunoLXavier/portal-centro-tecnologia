@@ -3,7 +3,7 @@
  * bloco (ou de data-ourela-inicio, o primeiro cartão da página inicial) ao fim do último (ou de data-ourela-fim,
  * os botões de Participe), com arremates.
  * O traço amadurece de esboço a projeto e a operação; o fundo só escurece na metade final; um losango azul
- * marca cada h2. Refeita quando a coluna muda de tamanho. Nada se move (RN-84). Losangos azuis e sem o indicador
+ * pequeno, fora da faixa, marca cada h2. Refeita quando a coluna muda de tamanho. Nada se move (RN-84). Losangos azuis e sem o indicador
  * que acompanhava a rolagem, a pedido do Bruno (chamado 12).
  */
 (() => {
@@ -76,7 +76,7 @@
     return s;
   }
 
-  /** Losango laranja alinhado a cada título de seção: tracejado e vazado no topo, sólido no fim. */
+  /** Losango azul pequeno ao lado de cada título de seção: tracejado e vazado no topo, sólido no fim. */
   function marcadores(coluna, { inicio, fim }) {
     const topoDaColuna = coluna.getBoundingClientRect().top;
     return [...coluna.querySelectorAll('h2')].map((h) => {
@@ -88,10 +88,11 @@
       const t = limitar((y - inicio) / (fim - inicio));
       const vao = 2 * (1 - suave(0.08, 0.42, t));
       const tracejado = vao > 0.08 ? `stroke-dasharray="2 ${vao.toFixed(2)}"` : '';
-      const d = `M${LARGURA / 2} ${y - 13} L${LARGURA - 2} ${y} L${LARGURA / 2} ${y + 13} L2 ${y} Z`;
+      // Losango pequeno no vão entre a faixa e o título, sem cobrir a faixa (chamado 35).
+      const x = LARGURA + 8;
+      const d = `M${x} ${y - 5} L${x + 5} ${y} L${x} ${y + 5} L${x - 5} ${y} Z`;
       return `<path d="${d}" fill="${MARCADOR}" fill-opacity="${suave(0.3, 0.8, t).toFixed(2)}" stroke="${MARCADOR}"`
-        + ` stroke-width="1.6" ${tracejado}/><line x1="${LARGURA}" y1="${y}" x2="${LARGURA + 10}" y2="${y}"`
-        + ` stroke="${MARCADOR}" stroke-width="${(1 + suave(0.3, 0.8, t)).toFixed(1)}"/>`;
+        + ` stroke-width="1.4" ${tracejado}/>`;
     }).join('');
   }
 

@@ -20,11 +20,6 @@ trait ConfigurarBlocos
             ['numero-valor', 'Valor', 'text', []],
             ['numero-rotulo', 'Rótulo', 'text', []],
         ]],
-        'quem-esta-no-predio' => ['unidades', 'Unidades', [
-            ['unidade-nome', 'Nome', 'text', []],
-            ['unidade-tipo', 'Tipo de unidade', 'list', ['Instituto SENAI', 'Centro SESI']],
-            ['unidade-competencias', 'Competências (uma linha)', 'text', []],
-        ]],
     ];
 
     private function configurarBlocos(): void
@@ -34,6 +29,7 @@ trait ConfigurarBlocos
             $this->garantirSubformulario($nome, $titulo, $filhos, $this->categoria($caminho));
         }
         $this->criarArtigosFixos();
+        $this->garantirUnidadesIniciais();
         $this->criarModulosDosBlocos();
     }
 
@@ -78,14 +74,21 @@ trait ConfigurarBlocos
             'count' => 1,
             'layout' => 'centro:numeros',
         ]);
-        $this->garantirModulo('Quem está no prédio', 'mod_articles', 'predio', [
-            'catid' => [$this->categoria('blocos-da-pagina-inicial/quem-esta-no-predio')],
-            'count' => 1,
-            'layout' => 'centro:predio',
-        ]);
+        // "Quem está no prédio" vem das listas do painel (chamado 33); o módulo antigo, de artigo fixo, sai.
+        $this->retirarModulo('mod_articles', 'predio');
+        $this->garantirModulo('Quem está no prédio', 'mod_custom', 'predio', ['layout' => 'centro:predio'], '');
         $participe = ['layout' => 'centro:participe'];
         $this->garantirModulo('Participe', 'mod_custom', 'participe', $participe, self::TEXTO_PARTICIPE);
         $this->garantirModulo('Rodapé', 'mod_custom', 'rodape', [], self::TEXTO_RODAPE);
+    }
+
+    private function retirarModulo(string $modulo, string $posicao): void
+    {
+        $tabela = $this->modelo('com_modules', 'Module')->getTable();
+        if ($tabela->load(['module' => $modulo, 'position' => $posicao]) && (int) $tabela->get('published') !== -2) {
+            $tabela->set('published', -2);
+            $tabela->store();
+        }
     }
 
     /** @param array<string, mixed> $parametros */

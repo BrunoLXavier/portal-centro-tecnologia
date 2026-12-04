@@ -27,6 +27,7 @@
         <submenu>
             <menu link="option=com_centro&amp;view=visitas">COM_CENTRO_MENU_VISITAS</menu>
             <menu link="option=com_centro&amp;view=opcoes">COM_CENTRO_MENU_LISTAS</menu>
+            <menu link="option=com_centro&amp;view=unidades">COM_CENTRO_MENU_PREDIO</menu>
         </submenu>
         <files folder="administrator">
             <filename>access.xml</filename>

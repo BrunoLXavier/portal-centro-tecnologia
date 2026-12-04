@@ -22,6 +22,8 @@ trait ComNoticiasDeExemplo
 
     private const PASTA_DAS_FOTOS = 'images/exemplo';
 
+    private const DESTAQUES = [0, 2];
+
     /** Título, apelido da categoria, dias atrás e paleta da foto (null: sem foto). */
     private const NOTICIAS = [
         ['Dois projetos concluem mudanças de escopo em até quatro dias', 'reconhecimentos', 1, ['#c9d6e6', '#2b3fa6']],
@@ -88,6 +90,10 @@ trait ComNoticiasDeExemplo
             throw new RuntimeException("Falha ao publicar a notícia \"{$titulo}\": " . $modelo->getError());
         }
         $this->publicar($modelo, $id);
+        // As duas primeiras com foto vão para os destaques da página inicial (chamado 31).
+        if (in_array($posicao, self::DESTAQUES, true)) {
+            $modelo->featured([$id], 1);
+        }
 
         return $id;
     }

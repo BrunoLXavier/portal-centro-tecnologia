@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Infra\Listas\RepositorioDeOpcoesJoomla;
 use Firjan\Component\Centro\Administrator\Infra\Noticias\EdicoesDaConecta;
+use Firjan\Component\Centro\Administrator\Infra\Predio\RepositorioDoPredioJoomla;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\RegistroDeEnviosJoomla;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\RelogioDoSite;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\RepositorioDeVisitasJoomla;
@@ -46,6 +47,7 @@ return new class () implements ServiceProviderInterface {
                     new RegistroDeEnviosJoomla($container->get(DatabaseInterface::class))
                 );
                 $componente->ligarEdicoes(new EdicoesDaConecta($container->get(DatabaseInterface::class)));
+                $componente->ligarPredio(new RepositorioDoPredioJoomla($container->get(DatabaseInterface::class)));
 
                 return $componente;
             }

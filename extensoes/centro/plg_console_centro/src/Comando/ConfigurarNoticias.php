@@ -92,7 +92,8 @@ trait ConfigurarNoticias
     {
         $meusEnvios = $this->idDoItem('meus-envios');
         $formulario = 'index.php?option=com_content&view=form&layout=edit';
-        $this->garantirItemDeMenu('Enviar pauta', 'enviar-pauta', $formulario, [
+        // O endereço segue /enviar-pauta; no site, o nome é sempre "notícia" (chamado 28).
+        $this->garantirItemDeMenu('Enviar notícia', 'enviar-pauta', $formulario, [
             'access' => $this->nivel('Contribuidor'),
             'params' => ['enable_category' => 0, 'catid' => $noticias, 'redirect_menuitem' => $meusEnvios],
         ]);
@@ -107,18 +108,39 @@ trait ConfigurarNoticias
                 'orderby_sec' => 'rdate',
                 'order_date' => 'published',
                 'display_num' => self::NOTICIAS_POR_PAGINA,
-                'filter_field' => 'hide',
+                // Busca nativa no título (RF-53, chamado 28).
+                'filter_field' => 'title',
                 'show_pagination_limit' => 0,
             ]]
         );
     }
 
-    /** RN-33: as duas notícias mais recentes na posição "noticias" da página inicial. */
+    /**
+     * RN-33, chamado 31: na posição "noticias", primeiro as marcadas "Em destaque", com foto; depois as demais, só
+     * em texto. A administração ajusta as duas quantidades nos módulos.
+     */
     private function criarModuloDasNoticias(int $noticias, int $todas): void
     {
-        $chave = ['module' => 'mod_articles', 'position' => 'noticias'];
+        $this->garantirModuloDeNoticias('Notícias em destaque', 1, $noticias, [
+            'show_featured' => 'only',
+            'count' => 3,
+            'layout' => 'centro:destaques',
+        ]);
+        $this->garantirModuloDeNoticias('Notícias', 2, $noticias, [
+            'show_featured' => 'hide',
+            'count' => 2,
+            'layout' => 'centro:noticias',
+            'todas_as_noticias' => $todas,
+        ]);
+    }
+
+    /** @param array<string, mixed> $parametros */
+    private function garantirModuloDeNoticias(string $titulo, int $ordem, int $noticias, array $parametros): void
+    {
+        $chave = ['module' => 'mod_articles', 'position' => 'noticias', 'title' => $titulo];
         $this->garantir($this->modelo('com_modules', 'Module'), $chave, [
-            'title' => 'Notícias',
+            'title' => $titulo,
+            'ordering' => $ordem,
             'module' => 'mod_articles',
             'position' => 'noticias',
             'client_id' => 0,
@@ -128,17 +150,14 @@ trait ConfigurarNoticias
             'language' => '*',
             'assignment' => 0,
             'assigned' => [],
-            'params' => [
+            'params' => $parametros + [
                 'catid' => [$noticias],
                 'show_child_category_articles' => 1,
                 'levels' => 3,
-                'count' => 2,
                 'article_ordering' => 'a.publish_up',
                 'article_ordering_direction' => 'DESC',
                 'img_intro_full' => 'intro',
                 'show_category' => 1,
-                'layout' => 'centro:noticias',
-                'todas_as_noticias' => $todas,
             ],
         ]);
     }
