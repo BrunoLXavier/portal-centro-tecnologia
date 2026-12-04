@@ -10,6 +10,7 @@ declare(strict_types=1);
 use Firjan\Component\Centro\Administrator\Infra\Visitas\OrganizacoesDaVisita;
 use Firjan\Component\Centro\Site\Helper\FerramentasDaLista;
 use Firjan\Component\Centro\Site\Helper\Formato;
+use Firjan\Component\Centro\Site\Helper\Lembretes;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
@@ -22,6 +23,10 @@ $lista = $this->lista;
 ?>
 <div class="centro-meus-envios">
     <h1 id="visitas"><?php echo Text::_('COM_CENTRO_MINHAS_VISITAS_TITULO'); ?></h1>
+    <?php // RN-54: "Contar como foi" dos pedidos realizados, acima da lista (tela 8 do mockup dos formulários). ?>
+    <?php foreach ($this->lembretes as $lembrete) : ?>
+        <?php echo Lembretes::cartao($lembrete); ?>
+    <?php endforeach; ?>
     <?php echo FerramentasDaLista::busca(
         $lista,
         'COM_CENTRO_BUSCA_VISITAS',

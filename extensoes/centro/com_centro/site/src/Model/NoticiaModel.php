@@ -48,7 +48,8 @@ final class NoticiaModel extends BaseDatabaseModel
     }
 
     /**
-     * RN-37: quem entrou já vê nome, e-mail e cargo da conta, e pode corrigir.
+     * RN-37: quem entrou já vê nome, e-mail e cargo da conta, e pode corrigir. RN-54: "Contar como foi" chega com
+     * "Visita ou evento no prédio" e o pedido já escolhidos.
      *
      * @return array<string, mixed>
      */
@@ -63,12 +64,15 @@ final class NoticiaModel extends BaseDatabaseModel
         if ($usuario === null || $usuario->guest) {
             return [];
         }
+        $entrada = Factory::getApplication()->getInput();
+        $visita = $entrada->getInt('visita');
 
         return [
             'nome' => $usuario->name,
             'email' => $usuario->email,
             'cargo_id' => Perfil::cargo((int) $usuario->id),
-        ];
+        ] + ($entrada->getCmd('sobre') === NoticiaEnviada::SOBRE_PEDIDO && $visita > 0
+            ? ['sobre' => NoticiaEnviada::SOBRE_PEDIDO, 'visita_id' => (string) $visita] : []);
     }
 
     /**
