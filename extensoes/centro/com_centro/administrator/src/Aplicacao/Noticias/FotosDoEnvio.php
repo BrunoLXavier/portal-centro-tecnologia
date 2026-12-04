@@ -4,24 +4,27 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Noticias;
 
-/** A foto da notícia e as "Mais fotos" (até 10), cada uma com a descrição, na ordem do formulário (RN-44). */
+/**
+ * As fotos da notícia, num campo só (achado 86): até 10, na ordem do formulário, cada uma com a descrição e a
+ * autorização de NoticiaEnviada pela mesma posição. A primeira enviada é a capa.
+ */
 final readonly class FotosDoEnvio
 {
-    public const LIMITE_DE_MAIS_FOTOS = 10;
+    public const LIMITE = 10;
 
-    /** @param list<FotoDoEnvio> $mais na ordem das descrições de NoticiaEnviada::$maisFotosDescricoes */
-    public function __construct(public FotoDoEnvio $principal, public array $mais = [])
+    /** @param list<FotoDoEnvio> $todas uma por linha do formulário, enviada ou não */
+    public function __construct(public array $todas = [])
     {
     }
 
     public function algumaEnviada(): bool
     {
-        return $this->principal->enviada() || $this->maisEnviadas() !== [];
+        return $this->enviadas() !== [];
     }
 
     /** @return array<int, FotoDoEnvio> as que chegaram, pela posição no formulário */
-    public function maisEnviadas(): array
+    public function enviadas(): array
     {
-        return array_filter($this->mais, static fn (FotoDoEnvio $foto): bool => $foto->enviada());
+        return array_filter($this->todas, static fn (FotoDoEnvio $foto): bool => $foto->enviada());
     }
 }

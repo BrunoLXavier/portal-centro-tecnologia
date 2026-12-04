@@ -7,7 +7,6 @@ namespace Firjan\Component\Centro\Site\View\Noticia;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
-use Firjan\Component\Centro\Administrator\Infra\Noticias\EdicoesDaConecta;
 use Firjan\Component\Centro\Site\Helper\Noticia;
 use Firjan\Component\Centro\Site\Helper\Unidades;
 use Firjan\Component\Centro\Site\Model\NoticiaModel;
@@ -32,12 +31,6 @@ final class HtmlView extends BaseHtmlView
 
     /** @var list<array{valor: string, texto: string, definicao: string}> categorias, com o resumo (chamado 69) */
     public array $categorias = [];
-
-    /** @var list<array{valor: string, texto: string}> edições abertas da Conecta News */
-    public array $edicoes = [];
-
-    /** @var list<array{valor: string, texto: string}> seções da Conecta News, na ordem da lista (chamado 68) */
-    public array $secoes = [];
 
     /** @var list<array{valor: string, texto: string}> cargos ativos (RN-37) */
     public array $cargos = [];
@@ -81,16 +74,10 @@ final class HtmlView extends BaseHtmlView
             // A descrição da categoria, editável em Conteúdo › Categorias, vira o resumo de cada opção.
             'definicao' => trim(html_entity_decode(strip_tags((string) $categoria->description))),
         ], Noticia::categoriasDaPauta());
-        $this->edicoes = array_map(static fn (object $edicao): array => [
-            'valor' => (string) $edicao->id,
-            'texto' => EdicoesDaConecta::rotulo($edicao),
-        ], CentroComponent::instancia()->edicoes()->abertas());
-        $opcoes = static fn (Lista $lista): array => array_map(
+        $this->cargos = array_map(
             static fn (Opcao $opcao): array => ['valor' => (string) $opcao->id, 'texto' => $opcao->nome],
-            CentroComponent::instancia()->repositorioDeOpcoes()->ativas($lista)
+            CentroComponent::instancia()->repositorioDeOpcoes()->ativas(Lista::Cargos)
         );
-        $this->cargos = $opcoes(Lista::Cargos);
-        $this->secoes = $opcoes(Lista::SecoesConecta);
         $this->unidades = Unidades::paraEscolha();
         // RN-35: o prazo da próxima edição, configurável nas opções do site.
         $proxima = Factory::getDate('first day of next month', Factory::getApplication()->get('offset'));

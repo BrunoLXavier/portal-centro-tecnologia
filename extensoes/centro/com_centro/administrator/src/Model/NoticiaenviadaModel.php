@@ -59,7 +59,8 @@ final class NoticiaenviadaModel extends BaseDatabaseModel
         $dados = [
             'id' => 0,
             'title' => (string) $item->titulo,
-            'catid' => (int) $item->categoria_id,
+            // Sem categoria sugerida (achado 84), o artigo nasce em Notícias e a administração escolhe a certa.
+            'catid' => (int) $item->categoria_id > 0 ? (int) $item->categoria_id : $this->categoriaNoticias(),
             'articletext' => $this->paragrafos((string) $item->texto),
             'state' => 0,
             'language' => '*',
@@ -68,7 +69,7 @@ final class NoticiaenviadaModel extends BaseDatabaseModel
             // O plugin de campos grava estes valores ao salvar pelo painel.
             'com_fields' => [
                 'edicao-conecta' => (string) ($item->edicao_id ?? ''),
-                'autorizacao-imagem' => (string) $item->autorizacao,
+                'autorizacao-imagem' => self::autorizacaoDoArtigo($item),
                 'categoria-sugerida' => (string) ($item->categoria ?? ''),
                 ExtrasDaNoticia::CAMPO_SECAO => (string) ($item->secao_id ?? ''),
                 ExtrasDaNoticia::CAMPO_FOTOS => $this->maisFotosDoArtigo(self::maisFotos($item)),
@@ -138,7 +139,7 @@ final class NoticiaenviadaModel extends BaseDatabaseModel
     /**
      * "Mais fotos" como a notícia enviada guarda: JSON com foto e descrição de cada uma.
      *
-     * @return list<array{foto: string, descricao: string}>
+     * @return list<array{foto: string, descricao: string, autorizacao: string}>
      */
     public static function maisFotos(object $item): array
     {
@@ -148,9 +149,34 @@ final class NoticiaenviadaModel extends BaseDatabaseModel
             array_map(static fn (mixed $foto): array => [
                 'foto' => is_array($foto) ? (string) ($foto['foto'] ?? '') : '',
                 'descricao' => is_array($foto) ? (string) ($foto['descricao'] ?? '') : '',
+                'autorizacao' => is_array($foto) ? (string) ($foto['autorizacao'] ?? '') : '',
             ], is_array($fotos) ? $fotos : []),
             static fn (array $foto): bool => $foto['foto'] !== ''
         ));
+    }
+
+    /**
+     * O artigo tem um campo só de autorização: se alguma foto mostra pessoas, vale "autorizada" (achado 86).
+     */
+    private static function autorizacaoDoArtigo(object $item): string
+    {
+        $todas = [(string) $item->autorizacao, ...array_column(self::maisFotos($item), 'autorizacao')];
+        if (in_array('autorizada', $todas, true)) {
+            return 'autorizada';
+        }
+
+        return in_array('sem-pessoas', $todas, true) ? 'sem-pessoas' : '';
+    }
+
+    private function categoriaNoticias(): int
+    {
+        $banco = $this->getDatabase();
+        $consulta = $banco->getQuery(true)
+            ->select('id')
+            ->from($banco->quoteName('#__categories'))
+            ->where("extension = 'com_content' AND path = 'noticias'");
+
+        return (int) $banco->setQuery($consulta)->loadResult();
     }
 
     /**
