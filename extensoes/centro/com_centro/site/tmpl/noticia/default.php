@@ -52,6 +52,7 @@ $opcional = fn (string $nome, string $chave, string $extra): string => '<div cla
     <form action="<?php echo Route::_('index.php?option=com_centro&task=noticia.enviar'); ?>" method="post"
         id="centro-noticia" class="form-validate" enctype="multipart/form-data" novalidate>
         <h2><?php echo Text::_('COM_CENTRO_NOTICIA_A_NOTICIA'); ?></h2>
+        <?php echo $this->loadTemplate('sobre'); ?>
         <?php echo $texto('titulo', 'COM_CENTRO_NOTICIA_CAMPO_TITULO', 'maxlength="200"'); ?>
         <div class="control-group">
             <?php echo $rotulo('jform_texto', 'COM_CENTRO_NOTICIA_CAMPO_TEXTO', true); ?>

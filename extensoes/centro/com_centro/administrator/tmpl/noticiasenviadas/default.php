@@ -14,7 +14,7 @@ use Joomla\CMS\Router\Route;
 /** @var \Firjan\Component\Centro\Administrator\View\Noticiasenviadas\HtmlView $this */
 
 $abrir = 'index.php?option=com_centro&view=noticiaenviada&id=';
-$aba = 'index.php?option=com_centro&view=noticiasenviadas&situacao=';
+$aba = 'index.php?option=com_centro&view=noticiasenviadas&sobre=' . $this->sobre . '&situacao=';
 ?>
 <ul class="nav nav-tabs mb-3">
     <?php foreach (NoticiasenviadasModel::SITUACOES as $situacao) : ?>
@@ -26,6 +26,20 @@ $aba = 'index.php?option=com_centro&view=noticiasenviadas&situacao=';
         </li>
     <?php endforeach; ?>
 </ul>
+<?php // RN-53: filtro "Sobre o quê?"; o formulário GET repete a view e a aba (seção 15 do AGENTS.md). ?>
+<form action="<?php echo Route::_('index.php'); ?>" method="get" class="mb-3">
+    <input type="hidden" name="option" value="com_centro">
+    <input type="hidden" name="view" value="noticiasenviadas">
+    <input type="hidden" name="situacao" value="<?php echo $this->escape($this->situacao); ?>">
+    <label class="visually-hidden" for="filtro-sobre"><?php echo Text::_('COM_CENTRO_ENVIADA_SOBRE'); ?></label>
+    <select id="filtro-sobre" name="sobre" class="form-select w-auto" onchange="this.form.submit()">
+        <option value=""><?php echo Text::_('COM_CENTRO_ENVIADA_SOBRE_TODOS'); ?></option>
+        <?php foreach (NoticiasenviadasModel::SOBRE as $sobre) : ?>
+            <option value="<?php echo $sobre; ?>"<?php echo $sobre === $this->sobre ? ' selected' : ''; ?>>
+                <?php echo Text::_('COM_CENTRO_ENVIADA_SOBRE_' . strtoupper($sobre)); ?></option>
+        <?php endforeach; ?>
+    </select>
+</form>
 <?php if ($this->itens === []) : ?>
     <div class="alert alert-info"><?php echo Text::_('COM_CENTRO_NOTICIAS_ENVIADAS_VAZIA'); ?></div>
 <?php else : ?>
@@ -35,6 +49,8 @@ $aba = 'index.php?option=com_centro&view=noticiasenviadas&situacao=';
             <tr>
                 <th scope="col"><?php echo Text::_('COM_CENTRO_NOTICIA_TITULO_COLUNA'); ?></th>
                 <th scope="col"><?php echo Text::_('COM_CENTRO_NOTICIA_ENVIADA_POR'); ?></th>
+                <th scope="col"><?php echo Text::_('COM_CENTRO_ENVIADA_SOBRE'); ?></th>
+                <th scope="col" class="w-5"><?php echo Text::_('COM_CENTRO_ENVIADA_ATIVIDADE_CONTATOS'); ?></th>
                 <th scope="col"><?php echo Text::_('COM_CENTRO_NOTICIA_CATEGORIA_SUGERIDA'); ?></th>
                 <th scope="col" class="w-5"><?php echo Text::_('COM_CENTRO_NOTICIA_COM_FOTO'); ?></th>
                 <th scope="col" class="w-10"><?php echo Text::_('COM_CENTRO_NOTICIA_RECEBIDA_EM'); ?></th>
@@ -46,6 +62,11 @@ $aba = 'index.php?option=com_centro&view=noticiasenviadas&situacao=';
                     <th scope="row">
                         <a href="<?php echo Route::_($abrir . (int) $item->id); ?>">
                             <?php echo $this->escape($item->titulo); ?></a>
+                        <?php if ($item->atividade !== null) : ?>
+                            <?php $partes = [$item->atividade, (string) $item->participacao]; ?>
+                            <?php $linha = implode(', ', array_filter($partes)); ?>
+                            <div class="small text-muted fw-normal"><?php echo $this->escape($linha); ?></div>
+                        <?php endif; ?>
                     </th>
                     <td>
                         <?php echo $this->escape($item->nome); ?>
@@ -53,6 +74,8 @@ $aba = 'index.php?option=com_centro&view=noticiasenviadas&situacao=';
                             <?php echo Text::_((int) $item->conta_id > 0
                                 ? 'COM_CENTRO_NOTICIA_COM_CONTA' : 'COM_CENTRO_NOTICIA_SEM_CONTA'); ?></div>
                     </td>
+                    <td><?php echo Text::_('COM_CENTRO_ENVIADA_SOBRE_' . strtoupper((string) $item->sobre)); ?></td>
+                    <td><?php echo $item->contatos === null ? '—' : (int) $item->contatos; ?></td>
                     <td><?php echo $this->escape((string) $item->categoria); ?></td>
                     <td><?php echo Text::_($item->foto !== '' ? 'JYES' : 'JNO'); ?></td>
                     <td><?php echo NoticiaenviadaModel::quando((string) $item->criada_em); ?></td>

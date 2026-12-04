@@ -19,6 +19,9 @@ final class HtmlView extends BaseHtmlView
 
     public string $situacao = '';
 
+    /** RN-53: o filtro "Sobre o quê?"; vazio é todos. */
+    public string $sobre = '';
+
     public function display($tpl = null): void
     {
         $modelo = $this->getModel();
@@ -26,6 +29,7 @@ final class HtmlView extends BaseHtmlView
             throw new \RuntimeException('Modelo das notícias enviadas ausente.');
         }
         $this->situacao = $modelo->situacao();
+        $this->sobre = $modelo->sobre();
         $itens = $modelo->getItems();
         $this->itens = is_array($itens) ? array_values($itens) : [];
         ToolbarHelper::title(Text::_('COM_CENTRO_NOTICIAS_ENVIADAS'));

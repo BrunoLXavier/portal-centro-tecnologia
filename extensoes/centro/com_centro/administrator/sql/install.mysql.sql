@@ -130,6 +130,8 @@ CREATE TABLE IF NOT EXISTS `#__centro_noticias_enviadas` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `titulo` VARCHAR(200) NOT NULL,
   `texto` MEDIUMTEXT NOT NULL,
+  `sobre` VARCHAR(10) NOT NULL DEFAULT 'outro',
+  `visita_id` INT UNSIGNED NULL DEFAULT NULL,
   `categoria_id` INT UNSIGNED NOT NULL,
   `edicao_id` INT UNSIGNED NULL DEFAULT NULL,
   `secao_id` INT UNSIGNED NULL DEFAULT NULL,
@@ -150,7 +152,23 @@ CREATE TABLE IF NOT EXISTS `#__centro_noticias_enviadas` (
   `criada_em` DATETIME NOT NULL,
   PRIMARY KEY (`id`),
   KEY `idx_estado_criada` (`estado`, `criada_em`),
-  KEY `idx_conta` (`conta_id`)
+  KEY `idx_conta` (`conta_id`),
+  KEY `idx_visita` (`visita_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
+
+-- Atividade fora do prédio (RN-53): fica mesmo se a sugestão de notícia for descartada.
+CREATE TABLE IF NOT EXISTS `#__centro_atividades_externas` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `noticia_id` INT UNSIGNED NOT NULL,
+  `tipo` VARCHAR(10) NOT NULL,
+  `data` DATE NOT NULL,
+  `nome` VARCHAR(255) NOT NULL,
+  `formato_id` INT UNSIGNED NULL DEFAULT NULL,
+  `participacao_id` INT UNSIGNED NULL DEFAULT NULL,
+  `contatos` INT UNSIGNED NOT NULL DEFAULT 0,
+  `empresas` TEXT NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `idx_noticia` (`noticia_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
 
 -- Várias organizações por visita (RN-05, chamado 58): opção da lista ou nome digitado, que vira sugestão (RN-04).

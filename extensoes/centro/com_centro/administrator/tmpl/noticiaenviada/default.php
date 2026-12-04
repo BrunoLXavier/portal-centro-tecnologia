@@ -26,6 +26,7 @@ $linhas = [
         implode(', ', array_filter([$item->nome, (string) $item->cargo, (string) $item->unidade, $item->email]))
             . ' (' . $conta . ')'
     ),
+    'COM_CENTRO_ENVIADA_SOBRE' => Text::_('COM_CENTRO_ENVIADA_SOBRE_' . strtoupper((string) $item->sobre)),
     'COM_CENTRO_NOTICIA_TITULO_COLUNA' => $this->escape($item->titulo),
     'COM_CENTRO_NOTICIA_TEXTO' => nl2br($this->escape($item->texto)),
     'COM_CENTRO_NOTICIA_CATEGORIA_SUGERIDA' => $this->escape((string) $item->categoria),
@@ -35,6 +36,22 @@ $linhas = [
         implode(', ', array_filter([(string) $item->botao_texto, (string) $item->botao_endereco]))
     ),
 ];
+// RN-53: a atividade fora do prédio, com o rótulo do nome pelo tipo.
+$atividade = $this->atividade;
+if ($atividade !== null) {
+    $evento = $atividade->tipo === 'evento';
+    $linhas += [
+        'COM_CENTRO_ENVIADA_ATIVIDADE_TIPO'
+            => Text::_($evento ? 'COM_CENTRO_ENVIADA_ATIVIDADE_EVENTO' : 'COM_CENTRO_ENVIADA_ATIVIDADE_VISITA'),
+        'COM_CENTRO_ENVIADA_ATIVIDADE_DATA' => HTMLHelper::_('date', $atividade->data . ' 12:00', 'd/m/Y', 'UTC'),
+        $evento ? 'COM_CENTRO_ENVIADA_ATIVIDADE_EVENTO_NOME' : 'COM_CENTRO_ENVIADA_ATIVIDADE_INSTITUICAO'
+            => $this->escape($atividade->nome),
+        'COM_CENTRO_ENVIADA_ATIVIDADE_FORMATO' => $this->escape((string) $atividade->formato),
+        'COM_CENTRO_ENVIADA_ATIVIDADE_PARTICIPACAO' => $this->escape((string) $atividade->participacao),
+        'COM_CENTRO_ENVIADA_ATIVIDADE_CONTATOS' => (string) (int) $atividade->contatos,
+        'COM_CENTRO_ENVIADA_ATIVIDADE_EMPRESAS' => nl2br($this->escape((string) $atividade->empresas)),
+    ];
+}
 $maisFotos = NoticiaenviadaModel::maisFotos($item);
 ?>
 <div class="card mb-3">
