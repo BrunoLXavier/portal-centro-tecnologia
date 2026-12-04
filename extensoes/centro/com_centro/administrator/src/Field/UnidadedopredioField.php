@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Field;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
 use Firjan\Component\Centro\Administrator\Infra\Predio\RepositorioDoPredioJoomla;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Field\ListField;
@@ -38,6 +39,11 @@ final class UnidadedopredioField extends ListField
             $banco->setQuery($consulta)->loadObjectList()
         );
         Factory::getApplication()->getLanguage()->load('com_centro', JPATH_ADMINISTRATOR . '/components/com_centro');
+
+        // RN-56: nos formulários do site, "Outra" fecha a lista e abre "Qual unidade?".
+        if ((string) $this->element['outra'] === 'true') {
+            $opcoes[] = HTMLHelper::_('select.option', Solicitante::OUTRA, Text::_('COM_CENTRO_UNIDADE_OUTRA'));
+        }
 
         return array_merge([HTMLHelper::_('select.option', '', Text::_('COM_CENTRO_SELECIONE'))], $opcoes);
     }

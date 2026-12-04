@@ -10,7 +10,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
 
 /**
  * Tela 7: qualquer pessoa envia notícia (RN-30). O envio vira notícia enviada, que a administração transforma ou
- * descarta. Nome, unidade, cargo e e-mail obrigatórios (RN-37, chamado 65); sem login, valem a armadilha e o
+ * descarta. O bloco Solicitante (RN-37, RN-55, RN-56); sem login, valem a armadilha e o
  * limite (RN-23, RN-38). Seção, "Mais fotos" e botão são opcionais (RN-44, chamado 68).
  */
 final class EnviarNoticia
@@ -161,20 +161,12 @@ final class EnviarNoticia
     /** @return array<string, string> */
     private function conferirQuem(NoticiaEnviada $noticia): array
     {
-        $erros = [];
-        if ($noticia->nome === '' || mb_strlen($noticia->nome) > self::TAMANHO_CURTO) {
-            $erros['nome'] = 'Escreva seu nome, com até 150 caracteres.';
-        }
-        if (
-            mb_strlen($noticia->email) > self::TAMANHO_CURTO
-            || filter_var($noticia->email, FILTER_VALIDATE_EMAIL) === false
-        ) {
-            $erros['email'] = 'Informe um e-mail válido, como nome@exemplo.invalid.';
-        }
-        if (!in_array($noticia->unidadeId, $this->repositorio->unidadesAceitas(), true)) {
+        $quem = $noticia->solicitante;
+        $erros = $quem->erros();
+        if ($quem->unidadeId !== null && !in_array($quem->unidadeId, $this->repositorio->unidadesAceitas(), true)) {
             $erros['unidade_id'] = 'Escolha a unidade na lista.';
         }
-        if (!in_array($noticia->cargoId, $this->repositorio->cargosAceitos(), true)) {
+        if ($quem->cargoId !== null && !in_array($quem->cargoId, $this->repositorio->cargosAceitos(), true)) {
             $erros['cargo_id'] = 'Escolha o cargo na lista.';
         }
 

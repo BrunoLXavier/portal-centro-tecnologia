@@ -5,17 +5,16 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 
 use DateTimeImmutable;
+use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
 use InvalidArgumentException;
 
 /**
- * As conferências que a visita e o evento dividem (RN-13, RN-24, RN-28, RN-48): período, quem pede, apoio do
+ * As conferências que a visita e o evento dividem (RN-13, RN-24, RN-28, RN-48): período, solicitante (RN-55), apoio do
  * prédio e ciência dos prazos. Cada uma junta as mensagens por nome de campo.
  */
 final class ConferenciasDoPedido
 {
-    private const TAMANHO_MAXIMO = 150;
-    private const TELEFONE_MAXIMO = 30;
     private const PESSOAS_MAXIMO = 65535;
     private const PROJETO_MAXIMO = 255;
     private const INICIATIVAS = ['interna', 'cliente'];
@@ -54,27 +53,9 @@ final class ConferenciasDoPedido
     }
 
     /** @param array<string, string> $erros */
-    public function quemPede(QuemPede $quem, array &$erros): void
+    public function quemPede(Solicitante $quem, array &$erros): void
     {
-        $obrigatorios = [
-            'unidade_id' => $quem->unidadeId === null,
-            'cargo_id' => $quem->cargoId === null,
-            'demandante' => $quem->demandante === '',
-        ];
-        foreach (array_keys(array_filter($obrigatorios)) as $campo) {
-            $erros[$campo] = 'Preencha este campo.';
-        }
-        if (mb_strlen($quem->demandante) > self::TAMANHO_MAXIMO) {
-            $erros['demandante'] = 'Use até 150 caracteres.';
-        }
-        if (mb_strlen($quem->telefone) > self::TELEFONE_MAXIMO) {
-            $erros['telefone'] = 'Use até 30 caracteres.';
-        }
-        // RN-24: a administração responde por este e-mail.
-        $email = $quem->email;
-        if (mb_strlen($email) > self::TAMANHO_MAXIMO || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-            $erros['email'] = 'Informe um e-mail válido, como nome@exemplo.invalid.';
-        }
+        $erros = $quem->erros() + $erros;
     }
 
     /**

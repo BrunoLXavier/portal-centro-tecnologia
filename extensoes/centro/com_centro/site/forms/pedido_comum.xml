@@ -11,8 +11,9 @@
             label="COM_CENTRO_PEDIDO_TELEFONE"/>
         <field name="email" type="email" maxlength="150" filter="string" required="true" validate="email"
             autocomplete="email" label="COM_CENTRO_PEDIDO_EMAIL"/>
-        <field name="unidade_id" type="unidadedopredio" filter="string" required="true" validate="options"
-            label="COM_CENTRO_PEDIDO_UNIDADE"/>
+        <field name="unidade_id" type="unidadedopredio" outra="true" filter="string" required="true"
+            validate="options" label="COM_CENTRO_PEDIDO_UNIDADE"/>
+        <field name="unidade_nome" type="text" maxlength="150" filter="string" label="COM_CENTRO_SITE_UNIDADE_QUAL"/>
     </fieldset>
     <fieldset name="periodo">
         <!-- RN-13: data e hora contínuas; o calendário envia dd/mm/aaaa hh:mm. -->

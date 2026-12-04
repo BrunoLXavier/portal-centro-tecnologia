@@ -18,6 +18,10 @@ final class LinhaDaVisita
         if ($dados->detalhes->cienteEm === null) {
             unset($linha->ciente_em);
         }
+        // Sem "Outra", o painel não apaga o nome que visitas antigas guardam (chamado 59).
+        if ($dados->unidadeNome === null) {
+            unset($linha->unidade_nome);
+        }
 
         return $linha;
     }
@@ -35,6 +39,7 @@ final class LinhaDaVisita
             'objetivo_texto' => $dados->objetivoTexto,
             'tipo_solicitacao_id' => $dados->tipoSolicitacaoId,
             'unidade_id' => $dados->unidadeId,
+            'unidade_nome' => $dados->unidadeNome,
             'motivo_id' => $dados->estado->exigeMotivo() ? $dados->motivoId : null,
             'demandante' => $dados->demandante,
             'cargo_id' => $dados->cargoId,

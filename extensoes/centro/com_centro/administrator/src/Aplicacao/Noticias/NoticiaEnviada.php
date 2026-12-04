@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Noticias;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
+
 /**
  * Os campos do formulário "Enviar notícia" (tela 7) como vêm do site (RN-30, RN-37, RN-44). A categoria é
  * opcional e edição e seção da Conecta News ficam com a administração (achados 84 e 85); cada foto traz a própria
@@ -29,10 +31,7 @@ final readonly class NoticiaEnviada
     public array $fotosAutorizacoes;
     public string $botaoTexto;
     public string $botaoEndereco;
-    public string $nome;
-    public string $email;
-    public ?int $cargoId;
-    public ?int $unidadeId;
+    public Solicitante $solicitante;
     public bool $caiuNaArmadilha;
     public string $sobre;
     /** O pedido realizado de que a notícia fala, com "Visita ou evento no prédio". */
@@ -51,12 +50,7 @@ final readonly class NoticiaEnviada
         $this->fotosAutorizacoes = self::lista($campos, 'fotos_autorizacao');
         $this->botaoTexto = self::texto($campos, 'botao_texto');
         $this->botaoEndereco = self::texto($campos, 'botao_endereco');
-        $this->nome = self::texto($campos, 'nome');
-        $this->email = self::texto($campos, 'email');
-        $cargo = (int) self::texto($campos, 'cargo_id');
-        $this->cargoId = $cargo > 0 ? $cargo : null;
-        $unidade = (int) self::texto($campos, 'unidade_id');
-        $this->unidadeId = $unidade > 0 ? $unidade : null;
+        $this->solicitante = new Solicitante($campos);
         $this->caiuNaArmadilha = self::texto($campos, self::ARMADILHA) !== '';
         $this->sobre = self::texto($campos, 'sobre');
         $visita = (int) self::texto($campos, 'visita_id');
