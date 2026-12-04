@@ -59,27 +59,6 @@ final class EdicoesDaConecta
         return $this->lista($this->consulta()->where('c.state = ' . self::PUBLICADA));
     }
 
-    /**
-     * Notícias publicadas marcadas com uma edição já publicada: saem da página inicial (RN-33, resposta 2D).
-     *
-     * @return list<int>
-     */
-    public function noticiasDeEdicoesPublicadas(): array
-    {
-        $campo = self::CAMPO_EDICAO;
-        $consulta = $this->banco->getQuery(true)
-            ->select('c.id')
-            ->from($this->banco->quoteName('#__fields_values', 'v'))
-            ->join('INNER', $this->banco->quoteName('#__fields', 'f'), 'f.id = v.field_id AND ' . self::DO_ARTIGO)
-            ->join('INNER', $this->banco->quoteName('#__content', 'c'), 'c.id = v.item_id')
-            ->join('INNER', $this->banco->quoteName('#__content', 'e'), 'e.id = v.value')
-            ->where('c.state = ' . self::PUBLICADA)
-            ->where('e.state = ' . self::PUBLICADA)
-            ->bind(':campo', $campo);
-
-        return array_values(array_map('intval', $this->banco->setQuery($consulta)->loadColumn()));
-    }
-
     public function edicao(int $id): ?object
     {
         $linhas = $this->lista($this->consulta()->where('c.id = :id')->bind(':id', $id, ParameterType::INTEGER));
