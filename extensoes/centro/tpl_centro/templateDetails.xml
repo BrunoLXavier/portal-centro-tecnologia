@@ -27,6 +27,16 @@
         <position>participe</position>
         <position>rodape</position>
     </positions>
+    <config>
+        <fields name="params">
+            <fieldset name="advanced">
+                <field name="logo" type="media" types="images" preview="tooltip" label="TPL_CENTRO_OPCAO_LOGO"
+                    description="TPL_CENTRO_OPCAO_LOGO_DESC"/>
+                <field name="logo_alt" type="text" default="Firjan SENAI SESI" label="TPL_CENTRO_OPCAO_LOGO_ALT"
+                    description="TPL_CENTRO_OPCAO_LOGO_ALT_DESC"/>
+            </fieldset>
+        </fields>
+    </config>
     <languages folder="language">
         <language tag="pt-BR">pt-BR/tpl_centro.ini</language>
         <language tag="pt-BR">pt-BR/tpl_centro.sys.ini</language>

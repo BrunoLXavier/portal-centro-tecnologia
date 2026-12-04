@@ -35,7 +35,10 @@ $this->setTitle(Text::_($naoEncontrada ? 'TPL_CENTRO_404_TITULO' : 'TPL_CENTRO_E
     <jdoc:include type="scripts" />
 </head>
 <body class="pagina-interna">
-    <?php echo LayoutHelper::render('centro.barra'); ?>
+    <?php echo LayoutHelper::render('centro.barra', [
+        'logo' => (string) $this->params->get('logo', ''),
+        'logoAlt' => (string) $this->params->get('logo_alt', ''),
+    ]); ?>
     <main class="leitura" id="conteudo">
         <div class="leitura__coluna" data-ourela>
             <?php if ($naoEncontrada) : ?>

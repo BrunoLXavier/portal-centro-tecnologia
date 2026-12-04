@@ -362,7 +362,7 @@ Os tons finais devem vir do manual da marca Firjan SENAI SESI.
 
 ### 7.8 Telas além da página inicial
 
-A página inicial é a página única. As demais telas públicas usam o estilo da área de leitura (fundo claro, cartões, tipografia e ourela), sem o palco, com uma barra superior escura que leva de volta ao início. Essa decisão foi minha. Mockups em [`mockups/2026-12-03-telas-publicas.html`](mockups/2026-12-03-telas-publicas.html).
+A página inicial é a página única. As demais telas públicas usam o estilo da área de leitura (fundo claro, cartões, tipografia e ourela), sem o palco, com uma barra superior escura que leva de volta ao início. Essa decisão foi minha. Quem entrou vê a barra em todas as telas, inclusive na inicial, acima do palco, com "Relatar achado" e "Minha área" (Minhas visitas, Minhas pautas, Meus achados, Minha conta e Sair); quem não entrou vê "Entrar" e "Início". O logo da Firjan SENAI SESI é uma imagem só, trocada pela administração nas opções do tema, e aparece na barra e no rodapé. Mockup em [`mockups/2026-12-04-barra-e-logos.html`](mockups/2026-12-04-barra-e-logos.html) (achados 9 e 10, aprovado em 04/12/2026). Mockups em [`mockups/2026-12-03-telas-publicas.html`](mockups/2026-12-03-telas-publicas.html).
 
 1. **Notícia:** foto no topo, categoria e data, título, texto, ligação para a edição da Conecta News de que faz parte e mais duas notícias.
 2. **Todas as notícias:** filtro por categoria, lista com miniaturas quando houver foto, carregamento de mais itens e lista de edições da Conecta News. Essa tela foi decisão minha, para que notícias antigas continuem acessíveis.
