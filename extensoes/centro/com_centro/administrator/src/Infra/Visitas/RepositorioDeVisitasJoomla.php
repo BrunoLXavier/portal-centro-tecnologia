@@ -12,6 +12,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\VisitaPublica;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\NaturezaPedido;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\OrigemVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Visita;
 use Firjan\Component\Centro\Administrator\Infra\Predio\RepositorioDoPredioJoomla;
@@ -38,9 +39,9 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
         return $linha === null ? null : self::paraVisita($linha);
     }
 
-    public function doDia(DateTimeImmutable $data): array
+    public function sobrepostas(Intervalo $intervalo): array
     {
-        [$de, $ate] = [$data->format('Y-m-d 00:00:00'), $data->modify('+1 day')->format('Y-m-d 00:00:00')];
+        [$de, $ate] = [$intervalo->inicio->format('Y-m-d H:i:s'), $intervalo->fim->format('Y-m-d H:i:s')];
         $consulta = $this->selecionar()
             ->where('inicio_em < :ate AND fim_em > :de')
             ->bind(':ate', $ate)
@@ -90,7 +91,11 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
             ->select(['t.nome AS tipo', 'COALESCE(o.nome, v.objetivo_texto) AS objetivo'])
             ->select('COALESCE(u.nome, v.unidade_nome) AS unidade')
             ->select(OrganizacoesDaVisita::nomesEmSql($this->banco, 'v') . ' AS organizacoes')
+            ->select(['v.natureza', 'v.evento_nome', 'a.nome AS area_interesse'])
+            ->select(EscolhasDaVisita::nomesEmSql($this->banco, 'v', Lista::Laboratorios) . ' AS laboratorios')
+            ->select(EscolhasDaVisita::nomesEmSql($this->banco, 'v', Lista::PublicosEvento) . ' AS publicos')
             ->from($this->banco->quoteName(self::TABELA, 'v'))
+            ->join('LEFT', $this->banco->quoteName(self::OPCOES, 'a'), 'a.id = v.area_interesse_id')
             ->join('LEFT', $this->banco->quoteName(self::OPCOES, 's'), 's.id = v.sala_id')
             ->join('LEFT', $this->banco->quoteName(self::OPCOES, 't'), 't.id = v.tipo_solicitacao_id')
             ->join('LEFT', $this->banco->quoteName(self::OPCOES, 'o'), 'o.id = v.objetivo_id')
@@ -117,6 +122,11 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
             (string) $linha->tipo,
             (string) $linha->objetivo,
             (string) $linha->unidade,
+            NaturezaPedido::from((string) $linha->natureza),
+            (string) $linha->evento_nome,
+            (string) $linha->area_interesse,
+            EscolhasDaVisita::separar($linha->laboratorios),
+            EscolhasDaVisita::separar($linha->publicos),
         );
     }
 

@@ -70,7 +70,7 @@ final class VisitaModel extends AdminModel
         }
         $outras = (new DetectorDeConflito())->conflitos(
             $alvo,
-            CentroComponent::instancia()->repositorioDeVisitas()->doDia($alvo->intervalo->inicio),
+            CentroComponent::instancia()->repositorioDeVisitas()->sobrepostas($alvo->intervalo),
             EscopoDoConflito::SolicitadasEAprovadas
         );
 

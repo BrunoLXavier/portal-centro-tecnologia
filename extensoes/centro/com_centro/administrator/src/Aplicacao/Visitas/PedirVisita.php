@@ -79,7 +79,7 @@ final class PedirVisita
         $alvo = new Visita(null, $intervalo, $salaId, EstadoVisita::Solicitada);
         $conflitos = $this->detector->conflitos(
             $alvo,
-            $this->repositorio->doDia($intervalo->inicio),
+            $this->repositorio->sobrepostas($intervalo),
             EscopoDoConflito::SoAprovadas
         );
         if ($conflitos === []) {
