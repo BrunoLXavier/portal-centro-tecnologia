@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\Controller;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\EnviarOQueFalta;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\PedidoAdministrativo;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Conta;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
@@ -60,6 +61,28 @@ final class AdministrativoController extends BaseController
         $voltar = ['dados' => $dados, 'erros' => $erros];
         $this->aplicacao()->setUserState(AdministrativoModel::ESTADO_FORMULARIO, $voltar);
         $this->setRedirect(Route::_('index.php?option=com_centro&view=administrativo', false));
+    }
+
+    /** RN-110: "Enviar o que falta", só para a conta dona do pedido e só em "aguardando correção". */
+    public function corrigir(): void
+    {
+        $this->checkToken();
+        $conta = $this->conta();
+        if ($conta === null) {
+            throw new RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
+        }
+        $arquivos = (array) $this->input->files->get(EnviarOQueFalta::CAMPO, [], 'raw');
+        $erro = CentroComponent::instancia()->administrativo()->enviarOQueFalta()->executar(
+            $this->input->post->getInt('numero', 0),
+            $conta,
+            $this->input->post->getString('comentario', ''),
+            DocumentoEnviado::doCampo($arquivos)
+        );
+        $this->setRedirect(
+            Route::_('index.php?option=com_centro&view=meusadministrativos', false),
+            $erro ?? Text::_('COM_CENTRO_MEUS_ADM_ENVIADO'),
+            $erro === null ? 'message' : 'error'
+        );
     }
 
     /** @return array<string, list<DocumentoEnviado>> os arquivos de cada campo de anexo */

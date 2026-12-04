@@ -28,6 +28,13 @@ trait ConfigurarMenus
         ['Pedir manutenção', 'pedir-manutencao', 'index.php?option=com_centro&view=manutencao', self::ACESSO_PUBLICO],
         // RN-85: aberto a todos, depois da manutenção.
         ['Pedir acesso', 'pedir-acesso', 'index.php?option=com_centro&view=acesso', self::ACESSO_PUBLICO],
+        // RN-105: aberto a todos, depois do acesso.
+        [
+            'Pedido administrativo',
+            'pedido-administrativo',
+            'index.php?option=com_centro&view=administrativo',
+            self::ACESSO_PUBLICO,
+        ],
         // RN-94 (achado 89): sai do botão no fim da agenda, não da linha do menu.
         ['Agenda completa', 'agenda-completa', 'index.php?option=com_centro&view=agendacompleta', self::ACESSO_PUBLICO],
         // RN-100: aberto a todos, pelo Participe e pelo fim dos pedidos; não entra na linha do menu.
@@ -54,6 +61,12 @@ trait ConfigurarMenus
             self::ACESSO_REGISTRADOS,
         ],
         ['Meus acessos', 'meus-acessos', self::MINHA_AREA . '&layout=acessos', self::ACESSO_REGISTRADOS],
+        [
+            'Meus pedidos administrativos',
+            'meus-pedidos-administrativos',
+            'index.php?option=com_centro&view=meusadministrativos',
+            self::ACESSO_REGISTRADOS,
+        ],
     ];
 
     private function criarMenus(): void

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\Extension;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarAdministracao;
+use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarFinanceiro;
+use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\EnderecosDoFinanceiro;
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarManutencao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarSeguranca;
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\EnderecosDosAvisos;
@@ -43,6 +45,21 @@ final class ComposicaoDosAvisos
     public static function recepcao(RepositorioDeVisitantes $visitantes, Relogio $relogio): MandarResumoDaRecepcao
     {
         return new MandarResumoDaRecepcao($visitantes, self::email(), self::enderecos(), $relogio);
+    }
+
+    /** RN-112: o e-mail da equipe do tipo, ou o geral do financeiro. */
+    public static function financeiro(): AvisarFinanceiro
+    {
+        $opcoes = ComponentHelper::getParams('com_centro');
+        $porEquipe = [];
+        foreach (['compras', 'pagamentos', 'viagens', 'protocolo'] as $equipe) {
+            $porEquipe[$equipe] = (string) $opcoes->get('email_financeiro_' . $equipe, '');
+        }
+
+        return new AvisarFinanceiro(
+            self::email(),
+            new EnderecosDoFinanceiro((string) $opcoes->get('email_financeiro', ''), $porEquipe)
+        );
     }
 
     private static function email(): AvisoPeloJoomla

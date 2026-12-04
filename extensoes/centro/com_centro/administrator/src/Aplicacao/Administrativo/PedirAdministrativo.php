@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Administrativo;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarFinanceiro;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Conta;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DocumentoDoEnvio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\LimitadorDeEnvios;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ResultadoDoPedido;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\CampoDeAnexo;
-use Firjan\Component\Centro\Administrator\Dominio\Administrativo\RegistroDeCaminhos;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\RegraDosAnexos;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 
@@ -26,7 +26,7 @@ final class PedirAdministrativo
         private readonly GuardaDoAdministrativo $guarda,
         private readonly LimitadorDeEnvios $limitador,
         private readonly Relogio $relogio,
-        private readonly RegistroDeCaminhos $caminhos,
+        private readonly AvisarFinanceiro $aviso,
     ) {
     }
 
@@ -41,7 +41,7 @@ final class PedirAdministrativo
             );
         }
 
-        return new PedidoAdministrativo($campos, $this->caminhos, $ativas);
+        return new PedidoAdministrativo($campos, $this->guarda->caminhos, $ativas);
     }
 
     /** @param array<string, list<DocumentoDoEnvio>> $anexos os escolhidos em cada campo de anexo */
@@ -75,6 +75,10 @@ final class PedirAdministrativo
         }
         if ($conta === null) {
             $this->limitador->registrar($chaveDoEnvio, $agora);
+        }
+        // RN-112: o tipo já existe aqui, porque o pedido sem erros tem tipo.
+        if ($pedido->tipo !== null) {
+            $this->aviso->avisar($numero, $pedido->tipo, false);
         }
 
         return ResultadoDoPedido::enviado($numero, []);

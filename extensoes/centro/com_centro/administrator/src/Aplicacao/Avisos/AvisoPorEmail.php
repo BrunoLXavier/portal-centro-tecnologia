@@ -6,6 +6,7 @@ namespace Firjan\Component\Centro\Administrator\Aplicacao\Avisos;
 
 use DateTimeImmutable;
 use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\PedidoDeAcesso;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\TipoAdministrativo;
 
 /**
  * O aviso por e-mail de pedido novo à equipe que atende (ADR 0006, RN-61, RN-62). Falha no envio não volta como
@@ -23,4 +24,7 @@ interface AvisoPorEmail
 
     /** RN-104: o resumo do dia à recepção, só com as contagens e o link da lista, sem nomes. */
     public function resumoDaRecepcao(DateTimeImmutable $dia, int $visitantes, int $pedidos, string $para): void;
+
+    /** RN-112: o número, o tipo e a plataforma, e o link da ficha; sem nome, dado sensível nem anexo. */
+    public function pedidoAdministrativo(int $numero, TipoAdministrativo $tipo, bool $corrigido, string $para): void;
 }

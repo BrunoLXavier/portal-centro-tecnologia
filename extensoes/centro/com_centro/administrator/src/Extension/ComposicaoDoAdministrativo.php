@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Extension;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\ConsultarMeusAdministrativos;
+use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\EnviarOQueFalta;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\GuardaDoAdministrativo;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\MudarEstadoDoAdministrativo;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\PedirAdministrativo;
@@ -42,7 +44,22 @@ final class ComposicaoDoAdministrativo
 
     public function pedir(): PedirAdministrativo
     {
-        return new PedirAdministrativo($this->guarda(), $this->limitador, $this->relogio, $this->caminhos());
+        return new PedirAdministrativo(
+            $this->guarda(),
+            $this->limitador,
+            $this->relogio,
+            ComposicaoDosAvisos::financeiro()
+        );
+    }
+
+    public function meus(): ConsultarMeusAdministrativos
+    {
+        return new ConsultarMeusAdministrativos(new RepositorioDeAdministrativosJoomla($this->banco));
+    }
+
+    public function enviarOQueFalta(): EnviarOQueFalta
+    {
+        return new EnviarOQueFalta($this->guarda(), $this->relogio, ComposicaoDosAvisos::financeiro());
     }
 
     public function mudarEstado(): MudarEstadoDoAdministrativo
@@ -53,6 +70,7 @@ final class ComposicaoDoAdministrativo
     public function guarda(): GuardaDoAdministrativo
     {
         return new GuardaDoAdministrativo(
+            $this->caminhos(),
             new RepositorioDeAdministrativosJoomla($this->banco),
             new AnexosDoAdministrativoEmDisco($this->banco),
             $this->opcoes,
