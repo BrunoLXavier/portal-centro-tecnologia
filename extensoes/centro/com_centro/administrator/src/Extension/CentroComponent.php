@@ -215,6 +215,16 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
         );
     }
 
+    /** Formulários, fase 3: pedido, painel e acompanhamento do acesso ao Parque (RN-85 a RN-93). */
+    public function acesso(): ComposicaoDoAcesso
+    {
+        return new ComposicaoDoAcesso(
+            Factory::getContainer()->get(DatabaseInterface::class),
+            $this->limitadorDeEnvios(),
+            $this->relogio
+        );
+    }
+
     /** RN-23: lido a cada uso, porque a administração muda o limite nas opções do site. */
     private function limitadorDeEnvios(): LimitadorDeEnvios
     {

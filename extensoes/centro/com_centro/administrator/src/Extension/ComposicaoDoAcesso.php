@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Firjan\Component\Centro\Administrator\Extension;
+
+use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\GuardaDoAcesso;
+use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\PedirAcesso;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\LimitadorDeEnvios;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
+use Firjan\Component\Centro\Administrator\Infra\Acesso\ArquivosEmDisco;
+use Firjan\Component\Centro\Administrator\Infra\Acesso\RepositorioDeAcessosJoomla;
+use Firjan\Component\Centro\Administrator\Infra\Cifra\CifraSodium;
+use Firjan\Component\Centro\Administrator\Infra\Listas\DetalhesDoAcesso;
+use Joomla\Database\DatabaseInterface;
+
+\defined('_JEXEC') or die;
+
+/** Os casos de uso do acesso (formulários, fase 3), ligados aos adaptadores; sai de CentroComponent. */
+final class ComposicaoDoAcesso
+{
+    public function __construct(
+        private readonly DatabaseInterface $banco,
+        private readonly LimitadorDeEnvios $limitador,
+        private readonly Relogio $relogio,
+    ) {
+    }
+
+    public function pedir(): PedirAcesso
+    {
+        return new PedirAcesso($this->guarda(), $this->limitador, $this->relogio);
+    }
+
+    public function guarda(): GuardaDoAcesso
+    {
+        return new GuardaDoAcesso(
+            new RepositorioDeAcessosJoomla($this->banco),
+            new ArquivosEmDisco($this->banco),
+            new CifraSodium(),
+            new DetalhesDoAcesso($this->banco)
+        );
+    }
+}
