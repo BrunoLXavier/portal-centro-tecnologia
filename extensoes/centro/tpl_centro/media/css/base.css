@@ -46,6 +46,16 @@ h2,.h4{font-size:1.375rem;margin:2.1rem 0 .75rem}
 .btn-laranja{--bs-btn-bg:var(--laranja);--bs-btn-border-color:var(--laranja);--bs-btn-color:#1a0d00;
   --bs-btn-hover-bg:#e07a14;--bs-btn-hover-border-color:#e07a14;--bs-btn-hover-color:#1a0d00}
 .form-control,.form-select{border-radius:0;border-color:#b9c5d4;background-color:#fff}
+/* Formulários do site com o mesmo ritmo (chamado 62): 16 px entre campos, 6 px entre rótulo e campo, dica e erro
+   colados abaixo. O aviso da validação do Joomla, que entra no rótulo, vira linha própria. */
+.leitura form .control-group,.leitura form .mb-3,.leitura form .escolha{margin:0 0 16px}
+.leitura form .control-group:has(+ .invalid-feedback){margin-bottom:4px}
+.leitura form .control-label,.leitura form .control-group > label,.leitura form .mb-3 > label,
+.leitura form .escolha legend{display:block;margin:0 0 6px;font-weight:400;font-size:1rem}
+.leitura form .control-label label{margin:0}
+.leitura form .form-text,.leitura form small.form-text{display:block;margin-top:4px}
+.leitura form .invalid-feedback{margin:4px 0 12px}
+.form-control-feedback{display:block;font-size:14px;color:var(--laranja-texto-escuro)}
 /* Busca das listas do site (RF-53): campo e botão colados; "Limpar a busca" logo abaixo. */
 .busca{display:flex;margin:4px 0 6px}
 .busca .form-control{flex:1;min-width:0}

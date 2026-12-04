@@ -18,10 +18,19 @@ use Joomla\CMS\Layout\LayoutHelper;
 /** @var \Joomla\CMS\Document\HtmlDocument $this */
 
 $entrada = Factory::getApplication()->getInput();
-$marca = ['logo' => (string) $this->params->get('logo', ''), 'logoAlt' => (string) $this->params->get('logo_alt', '')];
+$texto = fn (string $nome, string $padrao): string => trim((string) $this->params->get($nome, '')) ?: Text::_($padrao);
+$marca = [
+    'logo' => (string) $this->params->get('logo', ''),
+    'logoAlt' => (string) $this->params->get('logo_alt', ''),
+    'nome' => $texto('nome_do_site', 'TPL_CENTRO_SITE'),
+];
 $imagemDoLogo = $marca['logo'] === '' ? '' : HTMLHelper::_('cleanImageURL', $marca['logo'])->url;
 $inicial = $entrada->getCmd('option') === 'com_centro' && $entrada->getCmd('view') === 'agenda';
 $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
+$favicon = (string) $this->params->get('favicon', '');
+if ($favicon !== '') {
+    $this->addHeadLink(HTMLHelper::_('cleanImageURL', $favicon)->url, 'icon', 'rel');
+}
 $ativos = $this->getWebAssetManager()->useStyle('template.centro')->useScript('template.centro.ourela');
 if ($inicial) {
     $ativos->useStyle('template.centro.palco')->useScript('template.centro.palco');
@@ -47,10 +56,13 @@ if ($inicial) {
                         <img class="palco__logo" src="<?php echo htmlspecialchars($imagemDoLogo); ?>"
                             alt="<?php echo htmlspecialchars($marca['logoAlt']); ?>">
                     <?php endif; ?>
-                    <p class="palco__titulo"><?php echo Text::_('TPL_CENTRO_SITE'); ?></p>
-                    <div class="palco__linha"><?php echo Text::_('TPL_CENTRO_PALCO_LINHA'); ?></div>
+                    <?php // Textos editáveis nas opções do tema (chamado 63). ?>
+                    <p class="palco__titulo">
+                        <?php echo htmlspecialchars($texto('palco_titulo', 'TPL_CENTRO_SITE')); ?></p>
+                    <div class="palco__linha">
+                        <?php echo htmlspecialchars($texto('palco_linha', 'TPL_CENTRO_PALCO_LINHA')); ?></div>
                     <div class="palco__convite" aria-hidden="true">
-                        <?php echo Text::_('TPL_CENTRO_PALCO_CONVITE'); ?></div>
+                        <?php echo htmlspecialchars($texto('palco_convite', 'TPL_CENTRO_PALCO_CONVITE')); ?></div>
                 </div>
             </div>
         </div>

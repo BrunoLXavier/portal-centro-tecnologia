@@ -35,7 +35,7 @@ final readonly class PedidoDeVisita
     /** @param array<string, mixed> $campos com os nomes dos campos do formulário */
     public function __construct(array $campos)
     {
-        $this->data = self::texto($campos, 'data');
+        $this->data = self::dataIso(self::texto($campos, 'data'));
         $this->inicio = self::texto($campos, 'inicio');
         $this->fim = self::texto($campos, 'fim');
         $this->salaId = self::id($campos, 'sala_id');
@@ -87,6 +87,14 @@ final readonly class PedidoDeVisita
         $id = self::inteiro($campos, $nome);
 
         return $id > 0 ? $id : null;
+    }
+
+    /** O calendário mostra e envia dd/mm/aaaa (chamado 57); por dentro, a data fica em aaaa-mm-dd. */
+    private static function dataIso(string $data): string
+    {
+        return preg_match('#^(\d{2})/(\d{2})/(\d{4})$#', $data, $partes) === 1
+            ? "{$partes[3]}-{$partes[2]}-{$partes[1]}"
+            : $data;
     }
 
     /** @param array<string, mixed> $campos */

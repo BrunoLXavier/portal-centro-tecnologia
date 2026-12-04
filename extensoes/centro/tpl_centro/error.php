@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use Firjan\Component\Centro\Site\Helper\Noticia;
+use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Uri\Uri;
@@ -24,6 +25,10 @@ $caminhos = $naoEncontrada ? [
     'TPL_CENTRO_EDICOES' => Noticia::linkDeTodas('edicoes'),
 ] : [];
 $this->setMetaData('viewport', 'width=device-width, initial-scale=1');
+$favicon = (string) $this->params->get('favicon', '');
+if ($favicon !== '') {
+    $this->addHeadLink(HTMLHelper::_('cleanImageURL', $favicon)->url, 'icon', 'rel');
+}
 $this->getWebAssetManager()->useStyle('template.centro')->useScript('template.centro.ourela');
 $this->setTitle(Text::_($naoEncontrada ? 'TPL_CENTRO_404_TITULO' : 'TPL_CENTRO_ERRO_TITULO'));
 ?>
@@ -38,6 +43,7 @@ $this->setTitle(Text::_($naoEncontrada ? 'TPL_CENTRO_404_TITULO' : 'TPL_CENTRO_E
     <?php echo LayoutHelper::render('centro.barra', [
         'logo' => (string) $this->params->get('logo', ''),
         'logoAlt' => (string) $this->params->get('logo_alt', ''),
+        'nome' => trim((string) $this->params->get('nome_do_site', '')) ?: Text::_('TPL_CENTRO_SITE'),
     ]); ?>
     <main class="leitura" id="conteudo">
         <div class="leitura__coluna" data-ourela>

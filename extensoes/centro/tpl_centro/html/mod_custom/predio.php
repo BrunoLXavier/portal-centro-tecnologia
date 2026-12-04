@@ -17,7 +17,6 @@ $usuario = Factory::getApplication()->getIdentity();
 $unidades = CentroComponent::instancia()->consultarQuemEstaNoPredio()->executar(
     $usuario !== null && !$usuario->guest
 );
-Factory::getApplication()->getLanguage()->load('com_centro', JPATH_ADMINISTRATOR . '/components/com_centro');
 ?>
 <?php if ($unidades !== []) : ?>
     <section class="bloco-predio">
@@ -26,10 +25,10 @@ Factory::getApplication()->getLanguage()->load('com_centro', JPATH_ADMINISTRATOR
             <?php $unidade = $naTela->unidade; ?>
             <div class="card card-body mb-2">
                 <div class="fw-medium"><?php echo htmlspecialchars($unidade->nome); ?></div>
-                <div class="small"><?php echo htmlspecialchars(implode('. ', array_filter([
-                    Text::_('COM_CENTRO_TIPO_' . strtoupper($unidade->tipo->value)),
-                    $unidade->competencias,
-                ]))); ?></div>
+                <?php // Sem o tipo, que repetia o nome (chamado 54). ?>
+                <?php if ($unidade->competencias !== '') : ?>
+                    <div class="small"><?php echo htmlspecialchars($unidade->competencias); ?></div>
+                <?php endif; ?>
                 <?php foreach ($naTela->coordenadores as $coordenador) : ?>
                     <div class="predio__coordenador">
                         <?php echo htmlspecialchars($coordenador->nome); ?><br>

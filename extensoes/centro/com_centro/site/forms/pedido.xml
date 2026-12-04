@@ -2,7 +2,7 @@
 <!-- Tela 4: só nome e e-mail são texto livre, além do texto de "Não está na lista" (RN-01, RN-04). -->
 <form addfieldprefix="Firjan\Component\Centro\Administrator\Field">
     <fieldset name="visita">
-        <field name="data" type="calendar" label="COM_CENTRO_PEDIDO_DATA" required="true" format="%Y-%m-%d"
+        <field name="data" type="calendar" label="COM_CENTRO_PEDIDO_DATA" required="true" format="%d/%m/%Y"
             translateformat="false" showtime="false" weeknumbers="false" filter="raw"/>
         <field name="inicio" type="horario" filter="string" label="COM_CENTRO_PEDIDO_INICIO" required="true"
             validate="options"/>
@@ -18,7 +18,7 @@
             label="COM_CENTRO_PEDIDO_ORGANIZACAO_TEXTO"/>
         <field name="objetivo_id" type="listacentro" lista="ObjetivosVisita" naoestanalista="true"
             filter="string" required="true" validate="options" label="COM_CENTRO_PEDIDO_OBJETIVO"/>
-        <field name="objetivo_texto" type="text" maxlength="150" filter="string" showon="objetivo_id:-1"
+        <field name="objetivo_texto" type="text" maxlength="150" filter="string"
             label="COM_CENTRO_PEDIDO_OBJETIVO_TEXTO"/>
         <field name="sala_id" type="listacentro" lista="Salas" filter="string" validate="options"
             label="COM_CENTRO_PEDIDO_SALA" description="COM_CENTRO_PEDIDO_SALA_DICA">

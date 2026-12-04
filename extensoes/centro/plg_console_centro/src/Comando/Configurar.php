@@ -86,6 +86,7 @@ final class Configurar extends AbstractCommand
         $this->definirAgendaComoInicial();
         $this->criarTarefaDasRealizadas();
         $this->definirTemaPadrao();
+        $this->prepararEntradaDoPainel();
         (new SymfonyStyle($input, $output))->success('Site configurado.');
 
         return 0;

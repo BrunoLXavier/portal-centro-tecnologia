@@ -33,6 +33,17 @@
                     description="TPL_CENTRO_OPCAO_LOGO_DESC"/>
                 <field name="logo_alt" type="text" default="Firjan SENAI SESI" label="TPL_CENTRO_OPCAO_LOGO_ALT"
                     description="TPL_CENTRO_OPCAO_LOGO_ALT_DESC"/>
+                <field name="favicon" type="media" types="images" preview="tooltip" label="TPL_CENTRO_OPCAO_FAVICON"
+                    description="TPL_CENTRO_OPCAO_FAVICON_DESC"/>
+                <!-- Textos da barra e do palco (chamado 63). -->
+                <field name="nome_do_site" type="text" default="Centro de Tecnologia" filter="string"
+                    label="TPL_CENTRO_OPCAO_NOME" description="TPL_CENTRO_OPCAO_NOME_DESC"/>
+                <field name="palco_titulo" type="text" default="Centro de Tecnologia" filter="string"
+                    label="TPL_CENTRO_OPCAO_PALCO_TITULO" description="TPL_CENTRO_OPCAO_PALCO_TITULO_DESC"/>
+                <field name="palco_linha" type="text" default="Firjan SENAI SESI, Parque Tecnológico da UFRJ"
+                    filter="string" label="TPL_CENTRO_OPCAO_PALCO_LINHA" description="TPL_CENTRO_OPCAO_PALCO_LINHA_DESC"/>
+                <field name="palco_convite" type="text" default="Role para tecer" filter="string"
+                    label="TPL_CENTRO_OPCAO_PALCO_CONVITE" description="TPL_CENTRO_OPCAO_PALCO_CONVITE_DESC"/>
             </fieldset>
         </fields>
     </config>

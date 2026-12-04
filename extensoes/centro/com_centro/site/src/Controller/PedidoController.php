@@ -38,6 +38,8 @@ final class PedidoController extends BaseController
             return;
         }
         $pedido = new PedidoDeVisita($dados);
+        // A volta ao formulário recebe a data em aaaa-mm-dd, que o calendário sabe mostrar como dd/mm/aaaa.
+        $dados['data'] = $pedido->data;
         $resultado = CentroComponent::instancia()->pedirVisita()->executar(
             $pedido,
             $this->conta($modelo),

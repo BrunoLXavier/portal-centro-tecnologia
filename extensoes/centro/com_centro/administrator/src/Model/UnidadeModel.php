@@ -46,6 +46,14 @@ final class UnidadeModel extends AdminModel
         return parent::getTable($name, $prefix, $options);
     }
 
+    /** Unidade nova entra no fim da lista, e não antes das outras com ordem zero (chamado 55). */
+    protected function prepareTable($table): void
+    {
+        if ((int) $table->get('id') === 0 && (int) $table->get('ordem') === 0) {
+            $table->set('ordem', $table->getNextOrder());
+        }
+    }
+
     /** @return array<string, mixed> */
     protected function loadFormData(): array
     {
