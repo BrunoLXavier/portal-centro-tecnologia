@@ -6,6 +6,9 @@
         <action name="core.manage" title="JACTION_MANAGE" description="JACTION_MANAGE_COMPONENT_DESC"/>
         <action name="centro.visitas.gerir" title="Gerir visitas" description="Registrar, aprovar, recusar e cancelar visitas."/>
         <action name="centro.manutencao.gerir" title="Gerir manutenção" description="Ver os pedidos de manutenção e mudar o estado deles (RN-60)."/>
+        <action name="centro.acesso.ver" title="Ver pedidos de acesso" description="Ver a lista e a ficha dos pedidos de acesso, com o CPF mascarado (RF-56)."/>
+        <action name="centro.acesso.decifrar" title="Ver CPF e arquivos do acesso" description="Ver o CPF inteiro e abrir os arquivos do de acordo dos pedidos de acesso (ADR 0007, RF-56)."/>
+        <action name="centro.acesso.estado" title="Mudar o estado do acesso" description="Mudar o estado dos pedidos de acesso (RN-91)."/>
         <action name="centro.listas.gerir" title="Gerir listas de opções" description="Criar, ordenar, ativar e desativar opções das listas e tratar as sugestões."/>
     </section>
 </access>

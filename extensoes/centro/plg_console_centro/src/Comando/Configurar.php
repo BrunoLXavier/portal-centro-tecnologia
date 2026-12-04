@@ -114,6 +114,12 @@ final class Configurar extends AbstractCommand
             ['title' => 'Manutenção'],
             ['title' => 'Manutenção', 'parent_id' => self::GRUPO_REGISTRADOS]
         );
+        // RF-56: a Segurança segue o mesmo desenho e entra só no acesso.
+        $this->garantir(
+            $grupos,
+            ['title' => 'Segurança'],
+            ['title' => 'Segurança', 'parent_id' => self::GRUPO_REGISTRADOS]
+        );
         $niveis = $this->modelo('com_users', 'Level');
         $this->garantir($niveis, ['title' => 'Contribuidor'], [
             'title' => 'Contribuidor',
