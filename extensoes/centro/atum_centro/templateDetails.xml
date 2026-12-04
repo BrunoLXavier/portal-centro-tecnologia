@@ -11,6 +11,86 @@
         <filename>templateDetails.xml</filename>
         <folder>html</folder>
     </files>
+    <!-- Os logos do painel (chamado 36): o formulário do estilo filho lê só este arquivo, então repete os campos
+         de imagem do Atum, com os textos dele. -->
+    <config>
+        <fields name="params">
+            <fieldset name="images" label="TPL_ATUM_IMAGE_SETTINGS_LABEL">
+                <fieldset
+                    name="loginLogo"
+                    label="TPL_ATUM_LOGIN_LOGO_LABEL"
+                    description="TPL_ATUM_LOGIN_LOGO_DESCRIPTION">
+                    <field
+                        name="loginLogo"
+                        type="media"
+                        schemes="http,https,ftp,ftps,data,file"
+                        validate="url"
+                        relative="true"
+                        label="TPL_ATUM_IMAGE_LABEL"
+                    />
+                    <field
+                        name="loginLogoAlt"
+                        type="text"
+                        label="TPL_ATUM_LOGO_ALT_LABEL"
+                    />
+                    <field
+                        name="emptyLoginLogoAlt"
+                        type="checkbox"
+                        label="TPL_ATUM_LOGO_ALT_EMPTY_LABEL"
+                        description="TPL_ATUM_LOGO_ALT_EMPTY_DESC"
+                    />
+                </fieldset>
+                <fieldset
+                    name="logoBrandLarge"
+                    label="TPL_ATUM_SITE_LOGO_LABEL"
+                    description="TPL_ATUM_SITE_LOGO_DESCRIPTION">
+                    <field
+                        name="logoBrandLarge"
+                        type="media"
+                        schemes="http,https,ftp,ftps,data,file"
+                        validate="url"
+                        relative="true"
+                        label="TPL_ATUM_IMAGE_LABEL"
+                    />
+                    <field
+                        name="logoBrandLargeAlt"
+                        type="text"
+                        label="TPL_ATUM_LOGO_ALT_LABEL"
+                    />
+                    <field
+                        name="emptyLogoBrandLargeAlt"
+                        type="checkbox"
+                        label="TPL_ATUM_LOGO_ALT_EMPTY_LABEL"
+                        description="TPL_ATUM_LOGO_ALT_EMPTY_DESC"
+                    />
+                </fieldset>
+                <fieldset
+                    name="logoBrandSmall"
+                    label="TPL_ATUM_SITE_LOGO_SMALL_LABEL"
+                    description="TPL_ATUM_SITE_LOGO_SMALL_DESCRIPTION">
+                    <field
+                        name="logoBrandSmall"
+                        type="media"
+                        schemes="http,https,ftp,ftps,data,file"
+                        validate="url"
+                        relative="true"
+                        label="TPL_ATUM_IMAGE_LABEL"
+                    />
+                    <field
+                        name="logoBrandSmallAlt"
+                        type="text"
+                        label="TPL_ATUM_LOGO_ALT_LABEL"
+                    />
+                    <field
+                        name="emptyLogoBrandSmallAlt"
+                        type="checkbox"
+                        label="TPL_ATUM_LOGO_ALT_EMPTY_LABEL"
+                        description="TPL_ATUM_LOGO_ALT_EMPTY_DESC"
+                    />
+                </fieldset>
+            </fieldset>
+        </fields>
+    </config>
     <languages folder="language">
         <language tag="pt-BR">pt-BR/tpl_atum_centro.ini</language>
         <language tag="pt-BR">pt-BR/tpl_atum_centro.sys.ini</language>

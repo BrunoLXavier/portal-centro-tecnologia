@@ -18,7 +18,6 @@ use RuntimeException;
  */
 trait ComNoticiasDeExemplo
 {
-    use ComCasesDeExemplo;
     use ComEdicoesDeExemplo;
 
     private const PASTA_DAS_FOTOS = 'images/exemplo';
@@ -58,7 +57,6 @@ trait ComNoticiasDeExemplo
                 $this->gravarCampo('edicao-conecta', $id, (string) $edicao);
             }
         }
-        $this->criarCasesDeExemplo($modelo);
 
         return count(self::NOTICIAS);
     }

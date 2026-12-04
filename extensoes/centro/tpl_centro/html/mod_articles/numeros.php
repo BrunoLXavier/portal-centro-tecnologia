@@ -1,6 +1,6 @@
 <?php
 
-/** Bloco "A unidade em números" (6.4, RN-40): o subformulário do artigo fixo, na ordem do painel. */
+/** Bloco "A unidade em números" (6.4, RN-40): valor e rótulo do artigo fixo, sem fonte (chamado 32). */
 
 declare(strict_types=1);
 
@@ -13,11 +13,6 @@ use Joomla\CMS\Language\Text;
 
 $artigo = array_values($list ?? [])[0] ?? null;
 $linhas = $artigo === null ? [] : Blocos::linhas($artigo, 'numeros');
-$fonte = static fn (array $linha): string => implode(', ', array_filter([
-    $linha['numero-fonte'] ?? '',
-    $linha['numero-data'] ?? '',
-]));
-$fontes = array_unique(array_filter(array_map($fonte, $linhas)));
 ?>
 <?php if ($linhas !== []) : ?>
     <section class="bloco-numeros">
@@ -30,9 +25,5 @@ $fontes = array_unique(array_filter(array_map($fonte, $linhas)));
                 </div>
             <?php endforeach; ?>
         </div>
-        <?php if ($fontes !== []) : ?>
-            <?php $texto = Text::sprintf('TPL_CENTRO_NUMEROS_FONTE', implode('; ', $fontes)); ?>
-            <p class="small mt-2"><?php echo htmlspecialchars($texto); ?></p>
-        <?php endif; ?>
     </section>
 <?php endif; ?>

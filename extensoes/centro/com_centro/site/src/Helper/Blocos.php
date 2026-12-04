@@ -8,7 +8,7 @@ use Joomla\Component\Fields\Administrator\Helper\FieldsHelper;
 
 \defined('_JEXEC') or die;
 
-/** Valores dos campos personalizados dos blocos da página inicial (números, unidades e cases, tarefa 11). */
+/** Valores dos campos personalizados dos blocos da página inicial (números e unidades, tarefa 11). */
 final class Blocos
 {
     /** @return array<string, string> valor gravado de cada campo, pelo nome */

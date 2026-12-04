@@ -57,7 +57,6 @@ final class Exemplo extends AbstractCommand
             ['Informação a confirmar', null],
             ['Foto sem autorização de uso', null],
         ],
-        'SetoresCases' => [['Siderurgia', null], ['Óleo e gás', null], ['Saúde', null], ['Energia', null]],
     ];
 
     /** @var string */
@@ -93,7 +92,7 @@ final class Exemplo extends AbstractCommand
         (new SymfonyStyle($input, $output))->success(
             "Conteúdo fictício apagado: {$artigos} artigo(s), {$usuarios} usuário(s) e {$apagadas} visita(s). "
             . "Listas fictícias garantidas, {$visitas} visitas criadas na semana corrente, "
-            . "{$noticias} notícias publicadas, duas edições da Conecta News, quatro cases e {$achados} achados."
+            . "{$noticias} notícias publicadas, duas edições da Conecta News e {$achados} achados."
         );
 
         return 0;

@@ -8,7 +8,7 @@ namespace Firjan\Plugin\Console\Centro\Comando;
 
 /**
  * Parte do centro:configurar da tarefa 11: os blocos editáveis da página inicial (especificação, 6.4 a 6.7):
- * números e unidades em artigos fixos com subformulário nativo, cases, Participe e rodapé.
+ * números e unidades em artigos fixos com subformulário nativo, Participe e rodapé.
  */
 trait ConfigurarBlocos
 {
@@ -19,8 +19,6 @@ trait ConfigurarBlocos
         'numeros' => ['numeros', 'Números', [
             ['numero-valor', 'Valor', 'text', []],
             ['numero-rotulo', 'Rótulo', 'text', []],
-            ['numero-fonte', 'Fonte', 'text', []],
-            ['numero-data', 'Data da fonte', 'text', []],
         ]],
         'quem-esta-no-predio' => ['unidades', 'Unidades', [
             ['unidade-nome', 'Nome', 'text', []],
@@ -35,15 +33,6 @@ trait ConfigurarBlocos
             $caminho = 'blocos-da-pagina-inicial/' . $categoria;
             $this->garantirSubformulario($nome, $titulo, $filhos, $this->categoria($caminho));
         }
-        $this->garantirCampo('com_content.article', 'nivel-trl', 'Nível de maturidade alcançado', [
-            'type' => 'list',
-            'description' => 'No site aparece como texto: "Siderurgia, TRL 7".',
-            'fieldparams' => ['options' => $this->opcoesDeLista(array_map(
-                static fn (int $nivel): string => "TRL {$nivel}",
-                range(1, 9)
-            ))],
-            'assigned_cat_ids' => [$this->categoria('cases')],
-        ]);
         $this->criarArtigosFixos();
         $this->criarModulosDosBlocos();
     }
@@ -93,13 +82,6 @@ trait ConfigurarBlocos
             'catid' => [$this->categoria('blocos-da-pagina-inicial/quem-esta-no-predio')],
             'count' => 1,
             'layout' => 'centro:predio',
-        ]);
-        $this->garantirModulo('Projetos da casa', 'mod_articles', 'projetos', [
-            'catid' => [$this->categoria('cases')],
-            'count' => 3,
-            'article_ordering' => 'a.publish_up',
-            'article_ordering_direction' => 'DESC',
-            'layout' => 'centro:cases',
         ]);
         $participe = ['layout' => 'centro:participe'];
         $this->garantirModulo('Participe', 'mod_custom', 'participe', $participe, self::TEXTO_PARTICIPE);

@@ -3,7 +3,8 @@
 /**
  * Barra superior escura (especificação, 7.8; achados 9 e 10, mockup 2026-12-04-barra-e-logos): logo das opções do
  * tema, "Relatar achado" e "Minha área" (Minhas visitas, Minhas pautas, Meus achados, Minha conta, Sair) para quem
- * entrou; "Entrar" e "Início" para quem não entrou. Com senha provisória, só "Sair" (tela 19).
+ * entrou; só "Entrar" para quem não entrou, porque o logo já leva ao início (chamado 37). Com senha provisória,
+ * só "Sair" (tela 19).
  */
 
 declare(strict_types=1);
@@ -63,7 +64,6 @@ $sair = static fn (string $classe): string => '<form action="' . Route::_('index
         <?php else : ?>
             <a class="barra__link" href="<?php echo Route::_('index.php?option=com_users&view=login'); ?>">
                 <?php echo Text::_('TPL_CENTRO_ENTRAR_BOTAO'); ?></a>
-            <a class="barra__link" href="<?php echo Uri::root(); ?>"><?php echo Text::_('TPL_CENTRO_INICIO'); ?></a>
         <?php endif; ?>
     </div>
 </header>

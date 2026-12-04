@@ -15,14 +15,13 @@ use RuntimeException;
 final class LeitorDoArtigo
 {
     public const NOTICIA = 'noticia';
-    public const CASE = 'case';
     private const CONTEXTO = 'com_content.article';
 
     public function __construct(private readonly DatabaseInterface $banco)
     {
     }
 
-    /** Notícia é qualquer categoria da árvore "noticias"; case, a categoria "cases". */
+    /** Notícia é qualquer categoria da árvore "noticias". */
     public function tipo(int $categoria): ?string
     {
         $consulta = $this->banco->getQuery(true)
@@ -34,7 +33,6 @@ final class LeitorDoArtigo
 
         return match (true) {
             $caminho === 'noticias' || str_starts_with($caminho, 'noticias/') => self::NOTICIA,
-            $caminho === 'cases' => self::CASE,
             default => null,
         };
     }

@@ -133,10 +133,6 @@ final class RegrasDePublicacao extends CMSPlugin implements SubscriberInterface
                 ),
                 RegraDoMotivo::violacoes($destino['estagio'], $motivo > 0 ? $motivo : null)
             ),
-            LeitorDoArtigo::CASE => RegraDoCase::violacoes(
-                (string) ($campos['liberado-divulgacao'] ?? '0') === '1',
-                $destino['publicando']
-            ),
             default => [],
         };
     }

@@ -37,7 +37,9 @@
 .centro-conta__intro{color:var(--texto-secundario);font-size:15px}
 .centro-conta__aviso{background:#fff6ec!important;border-color:#f2c18f!important;margin-bottom:12px}
 
-.rodape{border-top:1px solid var(--borda);background:#e6ebf2;color:var(--texto-secundario);font-size:13px}
+/* Rodapé escuro, como a barra, para o logo claro aparecer (chamado 30). */
+.rodape{background:var(--noite-clara);color:#cfd9e6;font-size:13px}
+.rodape a{color:#fff}
 .rodape__conteudo{max-width:720px;margin:0 auto;padding:16px 16px 24px 44px;display:flex;gap:12px;align-items:center}
 .rodape__logo{height:32px;width:auto;max-width:150px;object-fit:contain;flex:none}
 
