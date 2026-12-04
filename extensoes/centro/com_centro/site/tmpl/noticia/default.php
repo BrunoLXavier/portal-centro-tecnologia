@@ -23,7 +23,8 @@ $erro = fn (string $nome): string => isset($this->erros[$nome])
     ? '<div class="invalid-feedback d-block" id="erro-' . $nome . '">' . $this->escape($this->erros[$nome]) . '</div>'
     : '';
 $classe = fn (string $nome, string $base): string => $base . (isset($this->erros[$nome]) ? ' is-invalid' : '');
-$rotulo = static fn (string $id, string $chave, bool $obrigatorio = false): string => '<label class="form-label" for="'
+// Rótulo como o do formulário do Joomla no pedido de visita, colado ao campo.
+$rotulo = static fn (string $id, string $chave, bool $obrigatorio = false): string => '<label for="'
     . $id . '">' . Text::_($chave) . ($obrigatorio ? ' *' : '') . '</label>';
 $texto = function (string $nome, string $chave, string $extra = '') use ($valor, $erro, $classe, $rotulo): string {
     return '<div class="control-group">' . $rotulo('jform_' . $nome, $chave, true)
@@ -89,16 +90,15 @@ $autorizacoes = ['sem-pessoas' => 'COM_CENTRO_NOTICIA_SEM_PESSOAS', 'autorizada'
                 <?php echo Text::_('COM_CENTRO_NOTICIA_FOTO_DESCRICAO_DICA'); ?></div>
             <?php echo $erro('foto_descricao'); ?>
         </div>
-        <fieldset class="control-group">
-            <legend class="form-label fs-6"><?php echo Text::_('COM_CENTRO_NOTICIA_AUTORIZACAO'); ?></legend>
+        <?php // Escolha única em linhas, como "Tipo" e "Sala desejada" no pedido de visita. ?>
+        <fieldset class="escolha">
+            <legend><?php echo Text::_('COM_CENTRO_NOTICIA_AUTORIZACAO'); ?></legend>
             <?php foreach ($autorizacoes as $opcao => $chave) : ?>
-                <div class="form-check">
-                    <input class="form-check-input" type="radio" name="jform[autorizacao]"
-                        id="jform_autorizacao_<?php echo $opcao; ?>" value="<?php echo $opcao; ?>"
+                <label class="escolha__item">
+                    <input type="radio" name="jform[autorizacao]" value="<?php echo $opcao; ?>"
                         <?php echo $valor('autorizacao') === $opcao ? 'checked' : ''; ?>>
-                    <label class="form-check-label" for="jform_autorizacao_<?php echo $opcao; ?>">
-                        <?php echo Text::_($chave); ?></label>
-                </div>
+                    <span class="escolha__texto"><?php echo Text::_($chave); ?></span>
+                </label>
             <?php endforeach; ?>
             <?php echo $erro('autorizacao'); ?>
         </fieldset>
