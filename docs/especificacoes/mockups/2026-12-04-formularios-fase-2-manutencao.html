@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: fase 2 dos formulários do Microsoft Forms no site (Solicitação de Manutenção)</title>
+<!-- Mockup de referência, como os de 2026-12-03. No site, as fontes ficam no próprio tema. Conteúdo fictício. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500&family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500&display=swap">
+<style>
+body{margin:0;background:#e9edf2;font-family:Barlow,Arial,sans-serif;color:#0d1a2b}
+.nota{max-width:760px;margin:20px auto 6px;font-size:14px;color:#3b4a5e;line-height:1.5;padding:0 10px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px 12px;max-width:1360px;margin:0 auto;padding:18px 6px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cap{font-size:14px;color:#1c2430;max-width:300px;text-align:center;line-height:1.4}
+.ph{width:300px;min-height:620px;border:7px solid #03080f;border-radius:24px;overflow:hidden;background:#eef2f7;position:relative;padding-bottom:14px}
+.hd{background:#0a1430;color:#fff;padding:9px 12px;display:flex;align-items:center;gap:10px}
+.logo{height:24px;width:80px;border:1px dashed #8da0bd;color:#cfd9e6;font-size:9px;display:flex;align-items:center;justify-content:center;text-align:center;flex:none}
+.hd .nome{flex:1}
+.hd a{font-size:13px;color:#fff;border:1px solid #3d5bd9;padding:3px 8px}
+.bd{padding:14px 14px 0 40px}
+.bd h1{font-family:'Chakra Petch';font-weight:500;font-size:21px;margin:0 0 8px}
+.bd h3{font-family:'Chakra Petch';font-weight:500;font-size:16px;margin:14px 0 6px}
+.c{background:#fff;border:1px solid #d3dbe6;padding:9px 11px;margin-bottom:7px;font-size:14px}
+.mt{font-size:12px;color:#55657a}
+.lb{font-size:13px;font-weight:500;margin:10px 0 4px}
+.in{border:1px solid #b9c5d4;background:#fff;padding:8px 10px;font-size:14px;min-height:18px}
+.in.area{min-height:52px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.radio{display:flex;gap:8px;align-items:flex-start;border:1px solid #b9c5d4;background:#fff;padding:8px 10px;margin-bottom:6px;font-size:14px}
+.radio.on{border-color:#2b3fa6;box-shadow:inset 3px 0 0 #2b3fa6}
+.radio i{flex:none;width:14px;height:14px;border:2px solid #55657a;border-radius:50%;margin-top:2px}
+.radio.on i{border-color:#2b3fa6;background:radial-gradient(#2b3fa6 40%,#fff 45%)}
+.radio.ck i{border-radius:2px}
+.radio.ck.on i{background:#2b3fa6;box-shadow:inset 0 0 0 2px #fff}
+.radio small{display:block;font-size:12px;color:#55657a;line-height:1.35}
+.revela{border-left:3px solid #f28c28;padding-left:9px;margin:4px 0 8px}
+.aviso{font-size:12px;color:#55657a;margin-top:4px;line-height:1.4}
+.prazo{background:#fff4e6;border:1px solid #e3b27a;color:#6b3a06;padding:8px 10px;font-size:13px;line-height:1.4;margin-bottom:8px}
+.bt{display:inline-block;background:#2b3fa6;color:#fff;padding:9px 14px;font-size:14px;margin-top:10px}
+.bt.sec{background:#fff;color:#2b3fa6;border:1px solid #2b3fa6}
+.arq{border:1px dashed #8da0bd;background:#fff;padding:10px;font-size:13px;color:#3b4a5e}
+.dia{display:flex;gap:10px;align-items:baseline;border-top:1px solid #d3dbe6;padding:7px 0}
+.dia b{font-family:'Barlow Condensed';font-weight:500;font-size:15px;width:58px;flex:none}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border:1px solid #2b3fa6;color:#2b3fa6;margin-left:4px}
+.lk{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #d3dbe6;padding:10px 11px;margin-bottom:7px;font-size:14px}
+.lk small{display:block;color:#55657a;font-size:12px}
+.lk em{font-style:normal;color:#2b3fa6;font-size:13px;white-space:nowrap}
+/* painel */
+.tela{width:min(1080px,96vw);margin:10px auto 34px;border:1px solid #c9d1dc;background:#fff;font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:14px;color:#1c2430}
+.top{background:#132f53;color:#fff;padding:10px 18px}
+.lay{display:flex;min-height:380px}
+.side{width:200px;background:#1c3d66;color:#dbe4ef;padding:14px 0;font-size:13px}
+.side div{padding:8px 18px}.side .on{background:#2a5185;color:#fff;font-weight:600}
+.main{flex:1;padding:18px 22px;background:#f4f6f9;overflow:auto}
+.main h1{font-size:20px;margin:0 0 12px;font-weight:600}
+.tb{display:flex;gap:6px;margin-bottom:12px}
+.b{border:1px solid #b7c2d0;background:#fff;padding:7px 12px;border-radius:4px;font-size:13px}
+.b.pri{background:#2a5185;color:#fff;border-color:#2a5185}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d6dde6;font-size:13px}
+th{background:#eef2f7;text-align:left;padding:9px 10px;font-weight:600;border-bottom:1px solid #d6dde6}
+td{padding:9px 10px;border-bottom:1px solid #e5eaf0;vertical-align:top}
+.st{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;background:#e9edfb;color:#24358f}
+.st.ok{background:#e3f1e6;color:#2f6b3b}
+.capd{width:min(1080px,96vw);margin:0 auto;font-weight:600;font-size:15px}
+.ag{display:flex;gap:10px}.ag b{font-family:'Barlow Condensed';font-weight:500;color:#55657a;flex:none;width:40px;line-height:1.2}
+.seta{font-size:10px;color:#55657a;margin-right:5px}
+.det{border-top:1px solid #e3e8ef;margin-top:8px;padding-top:6px;display:grid;grid-template-columns:78px 1fr;gap:3px 8px;font-size:13px}
+.det span:nth-child(odd){color:#55657a}
+.dias{display:inline-block;font-size:11px;padding:1px 6px;border:1px solid #2b3fa6;color:#2b3fa6;margin-top:3px}
+
+.st.and{background:#fff4e6;color:#6b3a06}
+.st.na{background:#f6e3e3;color:#7a2323}
+.pri-u{color:#9b1c1c;font-weight:600}
+.novo td{background:#f3f6ff}
+.novo td:first-child{box-shadow:inset 3px 0 0 #2b3fa6}
+.campo{display:grid;grid-template-columns:170px 1fr;gap:6px 14px;background:#fff;border:1px solid #d6dde6;padding:14px;margin-bottom:12px}
+.campo span:nth-child(odd){color:#5b6b80}
+.mail{width:min(620px,96vw);margin:10px auto 34px;background:#fff;border:1px solid #c9d1dc;font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:14px;color:#1c2430}
+.mail .cab{background:#eef2f7;padding:10px 16px;font-size:13px;line-height:1.6;border-bottom:1px solid #d6dde6}
+.mail .corpo{padding:16px 20px;line-height:1.5}
+.mail .corpo p{margin:0 0 10px}
+.mail .grade{display:grid;grid-template-columns:140px 1fr;gap:4px 10px;margin:8px 0 14px}
+.mail .grade span:nth-child(odd){color:#5b6b80}
+.mail a.bt{color:#fff;text-decoration:none}
+.minha{font-size:13px;margin:0 0 10px}
+.minha a{color:#2b3fa6;margin-right:10px}
+</style>
+</head>
+<body>
+<p class="nota">Fase 2 dos formulários do Microsoft Forms no site: Solicitação de Manutenção. Respostas da fase 2: 1A 2A 3A 4A 5A 6A 7A 8A 9A; do padrão dos formulários: 1A 2A 3A 4D 5A 6A (04/12/2026). As marcadas "minha decisão" você confere aqui. Conteúdo fictício.</p>
+<p class="capd">1. Padrão de todos os formulários do site (respostas 1A 2A 3A 4D 5A 6A, 04/12/2026)</p>
+<div class="tela"><div class="main" style="background:#fff">
+<table><tr><th>Formulário</th><th>Seções, nesta ordem (cada um usa só as que tem)</th></tr>
+<tr><td>Pedir visita</td><td>Solicitante · Quando · A visita · Apoio do prédio · Ciência dos prazos</td></tr>
+<tr><td>Pedir evento</td><td>Solicitante · Quando · O evento · Apoio do prédio · Ciência dos prazos</td></tr>
+<tr><td>Enviar notícia</td><td>Solicitante · A notícia</td></tr>
+<tr><td>Pedir manutenção</td><td>Solicitante · O pedido · Prioridade</td></tr>
+<tr><td>Fases 3 a 5</td><td>Solicitante primeiro, depois as seções do assunto</td></tr>
+</table>
+<p style="font-size:13px;margin:12px 0 0">Bloco <b>Solicitante</b>, igual em todos: Nome *, Unidade solicitante *, Cargo *, E-mail *, Telefone (opcional). A unidade é a lista de "Fale com as nossas equipes", com Outra. No painel, a ficha de cada pedido e de cada notícia enviada mostra o Solicitante primeiro, na mesma ordem (resposta 6A: primeira tarefa da fase 2).</p>
+</div></div>
+<div class="gal">
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Entrar</a></div>
+<div class="bd"><h1>Pedir manutenção</h1>
+<div class="prazo">Manutenção predial ou de equipamentos de laboratório, inclusive peças. Cabeamento e telefonia vão para o Service Desk.</div>
+<h3>Solicitante</h3>
+<div class="lb">Nome *</div><div class="in">Pessoa Fictícia</div>
+<div class="lb">Unidade solicitante *</div><div class="in">Química Verde</div>
+<div class="lb">Cargo *</div><div class="in">Pesquisador</div>
+<div class="lb">E-mail *</div><div class="in">pessoa@exemplo.invalid</div>
+<div class="lb">Telefone</div><div class="in">(21) 0000-0000</div>
+<div class="aviso">Com login, os campos vêm preenchidos da sua conta e você acompanha o pedido em Minhas solicitações.</div>
+<h3>O pedido</h3>
+<div class="lb">Tipo de serviço *</div>
+<div class="radio on"><i></i><div>Manutenção predial</div></div>
+<div class="radio"><i></i><div>Equipamento de laboratório ou peças<small>Só P&amp;D</small></div></div>
+</div>
+</div><div class="cap">2. Respostas 1A e 2A da fase 2 e 2A, 3A e 4D do padrão: aberto a todos, com o bloco Solicitante igual ao dos outros formulários. "Coordenação requisitante" virou "Unidade solicitante".</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd">
+<div class="lb">Descrição da demanda *</div><div class="in area">Ar-condicionado da sala fictícia pingando sobre a bancada.</div>
+<div class="lb">Equipamento a ser atendido</div><div class="in">Nome, marca, modelo e número de série</div>
+<h3>Prioridade</h3>
+<div class="radio"><i></i><div>Baixa<small>Primeiro atendimento em até 4 dias úteis</small></div></div>
+<div class="radio"><i></i><div>Média<small>Em até 3 dias úteis</small></div></div>
+<div class="radio"><i></i><div>Alta<small>Em até 2 dias úteis</small></div></div>
+<div class="radio on"><i></i><div>Urgente<small>Em até 2 horas. Em caso extremo, ligue para a manutenção.</small></div></div>
+<div class="revela"><div class="lb">Por que é urgente? *</div><div class="in area">Risco de dano ao equipamento.</div></div>
+<span class="bt">Enviar pedido</span>
+</div>
+</div><div class="cap">3. Respostas 4A e 5A: as quatro prioridades com o prazo escrito. A justificativa só aparece em Alta e Urgente e é obrigatória em Urgente. O equipamento continua opcional, como no Forms.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h1>Enviar notícia</h1>
+<h3>Solicitante</h3>
+<div class="lb">Nome *</div><div class="in">Pessoa Fictícia</div>
+<div class="lb">Unidade solicitante *</div><div class="in">Outra</div>
+<div class="revela"><div class="lb">Qual unidade? *</div><div class="in">Unidade fictícia</div></div>
+<div class="lb">Cargo *</div><div class="in">Analista</div>
+<div class="lb">E-mail *</div><div class="in">pessoa@exemplo.invalid</div>
+<div class="lb">Telefone</div><div class="in"></div>
+<h3>A notícia</h3>
+<div class="lb">Sobre o quê? *</div><div class="in">Atividade fora do prédio</div>
+<div class="aviso">Depois: título, texto, fotos e botão, como hoje.</div>
+</div>
+</div><div class="cap">4. Respostas 1A e 2A do padrão: o Enviar notícia passa a começar pelo Solicitante e ganha o telefone opcional. Minha decisão: "Outra" com "Qual unidade?" entra na lista em todos os formulários, já que o campo é o mesmo (resposta 2A da fase 2).</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h1>Pedido enviado</h1>
+<div class="c"><b>Pedido de manutenção nº 27</b><div class="mt">Urgente · Manutenção predial</div></div>
+<p style="font-size:14px;line-height:1.45">A equipe de manutenção já foi avisada. Para falar sobre este pedido, cite o número 27.</p>
+<p style="font-size:14px;line-height:1.45">Você acompanha o andamento em Minhas solicitações.</p>
+<span class="bt">Ver Minhas solicitações</span>
+<p class="aviso" style="margin-top:14px">Sem login, a página mostra só o número e o aviso, sem o botão.</p>
+</div>
+</div><div class="cap">5. Confirmação. Minha decisão: o pedido ganha um número, para quem pediu sem login poder citá-lo ao falar com a equipe.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h1>Minhas solicitações</h1>
+<p class="minha"><a>Minhas visitas</a><a>Minhas notícias</a><b>Minhas solicitações</b></p>
+<div class="c"><b>nº 27 · Ar-condicionado pingando</b><div class="mt">Manutenção predial · Urgente · enviado hoje, 09:12</div><span class="st and">em andamento</span></div>
+<div class="c"><b>nº 21 · Troca de tomada da bancada</b><div class="mt">Manutenção predial · Baixa · 28/11</div><span class="st ok">concluído</span></div>
+<div class="c"><b>nº 19 · Ponto de rede na sala 402</b><div class="mt">Manutenção predial · Média · 25/11</div><span class="st na">não atendido</span><div class="aviso">Motivo: cabeamento é com o Service Desk. Abra um chamado lá.</div></div>
+<div class="c"><b>nº 30 · Peça da bomba de vácuo</b><div class="mt">Equipamento de laboratório · Alta · enviado hoje</div><span class="st">recebido</span></div>
+</div>
+</div><div class="cap">6. Respostas 3A e 9A: Minhas solicitações em Minha área, que receberá também os pedidos das fases 3 e 5. "Não atendido" mostra o motivo a quem pediu.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h1>Participe</h1>
+<div class="lk"><div>Pedir visita<small>Visitas de clientes e parceiros</small></div><em>Abrir</em></div>
+<div class="lk"><div>Pedir evento<small>Eventos no prédio</small></div><em>Abrir</em></div>
+<div class="lk"><div>Pedir manutenção<small>Predial ou de laboratório</small></div><em>Abrir</em></div>
+<div class="lk"><div>Enviar notícia<small>Conte o que a sua equipe fez</small></div><em>Abrir</em></div>
+</div>
+</div><div class="cap">7. Minha decisão: "Pedir manutenção" entra no bloco Participe e no menu do site, depois de "Pedir evento", com item de menu próprio.</div></div>
+
+</div>
+
+<p class="capd">8. Painel, Centro › Manutenção, visto pelo grupo Manutenção (resposta 7A: a Administração vê o mesmo, com os outros itens do menu)</p>
+<div class="tela">
+<div class="top"><b>Painel do Centro de Tecnologia</b></div>
+<div class="lay"><div class="side"><div class="on">Manutenção</div></div>
+<div class="main"><h1>Pedidos de manutenção</h1>
+<div class="tb"><span class="b">Estado: abertos</span><span class="b">Tipo: todos</span><span class="b">Prioridade: todas</span><span class="b">Unidade: todas</span><span class="b">Buscar</span></div>
+<table><tr><th>Nº</th><th>Prioridade</th><th>Enviado</th><th>Demanda</th><th>Tipo</th><th>Unidade</th><th>Estado</th></tr>
+<tr class="novo"><td>27</td><td class="pri-u">Urgente</td><td>hoje 09:12</td><td>Ar-condicionado pingando<br><small>Pessoa Fictícia</small></td><td>Predial</td><td>Química Verde</td><td><span class="st">recebido</span></td></tr>
+<tr class="novo"><td>30</td><td>Alta</td><td>hoje 10:40</td><td>Peça da bomba de vácuo<br><small>Outra Pessoa</small></td><td>Laboratório</td><td>Biotecnologia</td><td><span class="st">recebido</span></td></tr>
+<tr><td>24</td><td>Média</td><td>02/12</td><td>Porta do laboratório emperrada<br><small>Terceira Pessoa</small></td><td>Predial</td><td>Fibras</td><td><span class="st and">em andamento</span></td></tr>
+<tr><td>22</td><td>Baixa</td><td>01/12</td><td>Lâmpada queimada no corredor<br><small>Pessoa Fictícia</small></td><td>Predial</td><td>Outra: Operações</td><td><span class="st and">em andamento</span></td></tr>
+</table>
+<p style="font-size:12px;color:#5b6b80">Resposta 4A: ordem por prioridade e depois por data de envio. Pedido novo fica em destaque até alguém abri-lo, como nas visitas. O filtro "abertos" junta recebido e em andamento.</p>
+</div></div></div>
+
+<p class="capd">9. Painel, pedido aberto (respostas 3A e 7A)</p>
+<div class="tela">
+<div class="top"><b>Painel do Centro de Tecnologia</b></div>
+<div class="lay"><div class="side"><div class="on">Manutenção</div></div>
+<div class="main"><h1>Pedido de manutenção nº 19</h1>
+<div class="campo"><span>Enviado</span><span>25/11/2026, 14:03, pelo site</span><span>Solicitante</span><span>Pessoa Fictícia, Química Verde, Pesquisador<br>pessoa@exemplo.invalid · (21) 0000-0000</span><span>Tipo de serviço</span><span>Manutenção predial</span><span>Prioridade</span><span>Média</span><span>Descrição</span><span>Ponto de rede na sala 402 sem sinal.</span><span>Equipamento</span><span>—</span></div>
+<div class="lb">Estado</div>
+<div class="tb"><span class="b">Recebido</span><span class="b">Em andamento</span><span class="b">Concluído</span><span class="b pri">Não atendido</span></div>
+<div class="lb">Motivo, que quem pediu vai ler *</div>
+<div class="in area" style="max-width:520px">Cabeamento é com o Service Desk. Abra um chamado lá.</div>
+<div class="tb" style="margin-top:12px"><span class="b pri">Salvar</span><span class="b">Fechar</span></div>
+<p style="font-size:12px;color:#5b6b80">Só a equipe e a Administração mudam o estado. Os dados do pedido não se editam no painel. Minha decisão: o estado pode voltar (de concluído para em andamento, por exemplo), para corrigir engano.</p>
+</div></div></div>
+
+<p class="capd">10. Painel, Centro › Opções › Avisos por e-mail (respostas 6A e 8A)</p>
+<div class="tela">
+<div class="top"><b>Painel do Centro de Tecnologia</b></div>
+<div class="lay"><div class="side"><div>Visitas</div><div>Manutenção</div><div class="on">Opções</div></div>
+<div class="main"><h1>Opções: avisos por e-mail</h1>
+<div class="lb">E-mail da manutenção predial</div><div class="in" style="max-width:420px">manutencao@exemplo.invalid</div>
+<div class="lb">E-mail da manutenção de laboratório</div><div class="in" style="max-width:420px;color:#8796aa">vazio: usa o da manutenção predial</div>
+<div class="lb">E-mail da administração (visitas e eventos)</div><div class="in" style="max-width:420px">administracao@exemplo.invalid</div>
+<p style="font-size:12px;color:#5b6b80;margin-top:12px">Campo vazio: o pedido é gravado e aparece no painel, sem aviso. Falha no envio também não perde o pedido: vai para o registro do Joomla (ADR 0006).</p>
+</div></div></div>
+
+<p class="capd">11. E-mail de aviso à manutenção (ADR 0006)</p>
+<div class="mail">
+<div class="cab">De: Site do Centro de Tecnologia<br>Para: manutencao@exemplo.invalid<br>Assunto: <b>Pedido de manutenção nº 27: Urgente, manutenção predial</b></div>
+<div class="corpo">
+<p>Chegou um pedido de manutenção pelo site.</p>
+<div class="grade"><span>Prioridade</span><span>Urgente (primeiro atendimento em até 2 horas)</span><span>Tipo de serviço</span><span>Manutenção predial</span><span>Unidade</span><span>Química Verde</span><span>Enviado</span><span>04/12/2026, 09:12</span></div>
+<a class="bt">Abrir o pedido no painel</a>
+<p style="font-size:12px;color:#5b6b80;margin-top:14px">Minha decisão: o e-mail não leva o nome de quem pediu nem a descrição, que ficam no painel (o ADR 0006 manda só o tipo e o link). Este é um aviso automático; responder a ele não chega a ninguém.</p>
+</div></div>
+
+<p class="capd">12. E-mail de aviso à administração, visita ou evento (resposta 8A, PEN-007)</p>
+<div class="mail">
+<div class="cab">De: Site do Centro de Tecnologia<br>Para: administracao@exemplo.invalid<br>Assunto: <b>Pedido de evento: 10/12 a 11/12, Sala do Conselho</b></div>
+<div class="corpo">
+<p>Chegou um pedido de evento pelo site.</p>
+<div class="grade"><span>Período</span><span>De quinta, 10 de dezembro, às 9h, a sexta, 11 de dezembro, às 12h</span><span>Sala</span><span>Sala do Conselho, 5º andar</span><span>Unidade</span><span>Química Verde</span><span>Conflito</span><span>Nenhum</span></div>
+<a class="bt">Abrir o pedido no painel</a>
+<p style="font-size:12px;color:#5b6b80;margin-top:14px">O pedido de visita sai igual, com "Pedido de visita" no assunto. Minha decisão: o aviso diz se há conflito de sala, que é o que a administração confere primeiro.</p>
+</div></div>
+
+</body>
+</html>

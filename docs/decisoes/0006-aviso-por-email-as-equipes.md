@@ -8,8 +8,8 @@ A especificação de 03/12/2026 tinha "envio de e-mail pelo site" como não obje
 
 ## Decisão
 
-- Cada equipe que atende pedidos ganha um grupo no Joomla e uma lista no painel só com os seus pedidos, com os estados recebido, em andamento e concluído. Quem pede acompanha em Minha área.
-- A cada pedido novo, o site envia um e-mail de aviso ao endereço da equipe, guardado nas opções do site. O e-mail diz o tipo do pedido e traz o link para o painel. Não leva dado pessoal sensível (CPF, RG, dados bancários), que fica só no painel.
+- Cada equipe que atende pedidos ganha um grupo no Joomla e uma lista no painel só com os seus pedidos, com os estados recebido, em andamento, concluído e não atendido; não atendido exige um motivo, que quem pediu lê (resposta 3A da fase 2, 04/12/2026). Quem pede acompanha em Minha área.
+- A cada pedido novo, o site envia um e-mail de aviso ao endereço da equipe, guardado nas opções do site (na manutenção, um endereço para o predial e outro para o laboratório). Os pedidos de visita e de evento feitos pelo site avisam o endereço da administração (resposta 8A da fase 2, que resolveu a `PEN-007`). O e-mail diz o tipo do pedido e traz o link para o painel. Não leva dado pessoal sensível (CPF, RG, dados bancários), que fica só no painel.
 - O site continua sem enviar e-mail a quem pede, a visitantes ou a leitores. A recuperação de senha por e-mail (RN-51) e a Conecta News (seção 3) continuam como estão.
 - O envio usa o correio nativo do Joomla (SMTP), configurado por variáveis de ambiente fora do repositório. No protótipo local, um Mailpit no Docker Compose recebe os e-mails na porta 8027, sem sair da máquina.
 - Falha no envio não impede o pedido: o pedido é gravado, a falha vai para o registro do Joomla e o pedido aparece no painel do mesmo jeito.
@@ -24,4 +24,4 @@ A especificação de 03/12/2026 tinha "envio de e-mail pelo site" como não obje
 
 - RN-52 muda para "o site só envia o aviso de pedido novo à equipe que atende (ADR 0006)". O `centro:configurar` deixa de desligar o correio por completo: liga o envio com os dados do ambiente e mantém `mailonline` desligado enquanto não houver servidor configurado.
 - Antes da segunda etapa da hospedagem (ADR 0002), a TI da Firjan precisa dizer qual servidor de e-mail a máquina da rede interna pode usar (PEN-002).
-- O aviso entra a partir da fase 2 (manutenção). Se visitas e eventos também avisam a administração por e-mail, fica em `PEN-007`.
+- O aviso entra a partir da fase 2 (manutenção), junto com o de visitas e eventos à administração (`docs/especificacoes/2026-12-04-formularios-fase-2.md`).

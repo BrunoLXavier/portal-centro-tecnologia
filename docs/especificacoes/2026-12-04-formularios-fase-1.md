@@ -29,7 +29,7 @@ Cada fase tem especificação, mockup e plano próprios antes de começar. O Mic
   - O painel de visitas e o de notícias enviadas com os campos novos.
 - Fora:
   - A divulgação dentro do pedido (7C): quem quer divulgar usa o "Enviar notícia" depois.
-  - Os visitantes e o CPF (fase 4); a cifra (fase 3); o aviso por e-mail (fase 2; `PEN-007` decide se visitas e eventos também avisam).
+  - Os visitantes e o CPF (fase 4); a cifra (fase 3); o aviso por e-mail (fase 2, que inclui o aviso de visitas e eventos à administração).
   - Mudar a lista de unidades solicitantes (resposta 10B): continua a de "Fale com as nossas equipes".
   - Desligar o Microsoft Forms: decisão da administração, depois da validação.
 
