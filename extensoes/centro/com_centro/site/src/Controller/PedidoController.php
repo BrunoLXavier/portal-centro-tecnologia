@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\Controller;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\CamposDoFormulario;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Conta;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DadosDaVisita;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\PedidoDeVisita;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ResultadoDoPedido;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
@@ -32,6 +34,10 @@ final class PedidoController extends BaseController
         }
         $bruto = $this->input->post->get('jform', [], 'array');
         $dados = $modelo->filtrar(is_array($bruto) ? $bruto : []);
+        // A volta ao formulário recebe aaaa-mm-dd hh:mm: o calendário lê dd/mm/aaaa como mês/dia.
+        foreach (['inicio_em', 'fim_em'] as $campo) {
+            $dados[$campo] = CamposDoFormulario::instante(trim((string) ($dados[$campo] ?? '')));
+        }
         $erros = $modelo->errosDoFormulario($dados);
         if ($erros !== []) {
             $this->voltarAoFormulario($dados, ['erros' => $erros]);
@@ -39,8 +45,6 @@ final class PedidoController extends BaseController
             return;
         }
         $pedido = new PedidoDeVisita($dados);
-        // A volta ao formulário recebe a data em aaaa-mm-dd, que o calendário sabe mostrar como dd/mm/aaaa.
-        $dados['data'] = $pedido->data;
         $resultado = CentroComponent::instancia()->pedirVisita()->executar(
             $pedido,
             $this->conta($modelo),
@@ -106,11 +110,10 @@ final class PedidoController extends BaseController
     /** O período escolhido no formulário; nulo enquanto ele não se lê ou o fim não vem depois do início. */
     private function intervaloPedido(): ?Intervalo
     {
-        $instantes = (new PedidoDeVisita([
-            'data' => $this->input->getString('data', ''),
-            'inicio' => $this->input->getString('inicio', ''),
-            'fim' => $this->input->getString('fim', ''),
-        ]))->paraDados(null, null)->instantes();
+        $instantes = (new DadosDaVisita([
+            'inicio_em' => CamposDoFormulario::instante($this->input->getString('inicio_em', '')),
+            'fim_em' => CamposDoFormulario::instante($this->input->getString('fim_em', '')),
+        ]))->instantes();
         if ($instantes === null || $instantes[1] <= $instantes[0]) {
             return null;
         }

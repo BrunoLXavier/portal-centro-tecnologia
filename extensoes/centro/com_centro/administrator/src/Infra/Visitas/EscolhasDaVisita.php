@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Infra\Visitas;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DetalhesDoPedido;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Database\ParameterType;
 
 \defined('_JEXEC') or die;
 
@@ -15,6 +17,30 @@ final class EscolhasDaVisita
     public const TABELA = '#__centro_visitas_escolhas';
 
     private const SEPARADOR = "\n";
+
+    public function __construct(private readonly DatabaseInterface $banco)
+    {
+    }
+
+    /**
+     * Troca as escolhas do pedido pelas do formulário.
+     *
+     * @param array<string, list<int>> $escolhas IDs por campo de DetalhesDoPedido::LISTAS_MULTIPLAS
+     */
+    public function gravar(int $visitaId, array $escolhas): void
+    {
+        $apagar = $this->banco->getQuery(true)
+            ->delete($this->banco->quoteName(self::TABELA))
+            ->where('visita_id = :visita')
+            ->bind(':visita', $visitaId, ParameterType::INTEGER);
+        $this->banco->setQuery($apagar)->execute();
+        foreach (DetalhesDoPedido::LISTAS_MULTIPLAS as $campo => $lista) {
+            foreach ($escolhas[$campo] ?? [] as $opcaoId) {
+                $linha = (object) ['visita_id' => $visitaId, 'lista' => $lista->value, 'opcao_id' => $opcaoId];
+                $this->banco->insertObject(self::TABELA, $linha);
+            }
+        }
+    }
 
     /** Subconsulta com os nomes das opções escolhidas na lista, em ordem de lista, para o pedido com o apelido dado. */
     public static function nomesEmSql(DatabaseInterface $banco, string $visita, Lista $lista): string

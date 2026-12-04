@@ -4,14 +4,13 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 
-use DateTimeImmutable;
+use DateTimeZone;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\DetectorDeConflito;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EscopoDoConflito;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\OrigemVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Visita;
-use InvalidArgumentException;
 
 /**
  * Tela 4: qualquer pessoa pede uma visita pelo site. O aviso de conflito considera só visitas aprovadas,
@@ -21,8 +20,11 @@ use InvalidArgumentException;
 final class PedirVisita
 {
     private const TAMANHO_MAXIMO = 150;
+    private const PROCEDENCIAS = ['nacional', 'internacional'];
+    private const INICIATIVAS = ['interna', 'cliente'];
 
     private readonly DetectorDeConflito $detector;
+    private readonly ConferenciasDoPedido $conferencias;
 
     public function __construct(
         private readonly RepositorioDeVisitas $repositorio,
@@ -31,6 +33,7 @@ final class PedirVisita
         private readonly OpcoesDoPedido $opcoes,
     ) {
         $this->detector = new DetectorDeConflito();
+        $this->conferencias = new ConferenciasDoPedido($opcoes);
     }
 
     public function executar(
@@ -48,7 +51,7 @@ final class PedirVisita
             return ResultadoDoPedido::bloqueado();
         }
         $erros = [];
-        $intervalo = $this->intervalo($pedido, $agora, $erros);
+        $intervalo = $this->conferencias->periodo($pedido->inicioEm, $pedido->fimEm, $agora, $erros);
         $this->conferirCampos($pedido, $erros);
         if ($erros !== [] || $intervalo === null) {
             return ResultadoDoPedido::invalido($erros);
@@ -62,10 +65,9 @@ final class PedirVisita
         if ($conflitos !== [] && !$enviarMesmoComConflito) {
             return ResultadoDoPedido::conflito($conflitos);
         }
-        $id = $this->repositorio->registrar(
-            $pedido->paraDados($pedido->tipoId, $conta),
-            OrigemVisita::Site
-        );
+        // RN-48: o registro guarda o instante da ciência, em UTC como os outros instantes do registro.
+        $cienteEm = $agora->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i:s');
+        $id = $this->repositorio->registrar($pedido->paraDados($pedido->tipoId, $conta, $cienteEm), OrigemVisita::Site);
         if ($conta === null) {
             $this->limitador->registrar($chaveDoEnvio, $agora);
         }
@@ -94,56 +96,37 @@ final class PedirVisita
     }
 
     /** @param array<string, string> $erros */
-    private function intervalo(PedidoDeVisita $pedido, DateTimeImmutable $agora, array &$erros): ?Intervalo
-    {
-        $instantes = $pedido->paraDados(null, null)->instantes();
-        if ($instantes === null) {
-            $erros['data'] = 'Escolha a data, o início e o fim.';
-
-            return null;
-        }
-        [$inicio, $fim] = $instantes;
-        try {
-            $intervalo = new Intervalo($inicio, $fim);
-        } catch (InvalidArgumentException) {
-            $erros['fim'] = 'O fim precisa vir depois do início.';
-
-            return null;
-        }
-        if ($pedido->data < $agora->format('Y-m-d')) {
-            $erros['data'] = 'Escolha uma data a partir de hoje.';
-        } elseif (!$this->opcoes->grade->aceitaODia($inicio)) {
-            $erros['data'] = 'Não há visitas neste dia da semana.';
-        } elseif (($mensagem = $this->opcoes->grade->confere($intervalo)) !== null) {
-            $erros['inicio'] = $mensagem;
-        }
-
-        return $intervalo;
-    }
-
-    /** @param array<string, string> $erros */
     private function conferirCampos(PedidoDeVisita $pedido, array &$erros): void
     {
         $this->conferirOrganizacoes($pedido, $erros);
         $this->conferirLista($pedido->objetivoId, $pedido->objetivoTexto, 'objetivo', $erros);
-        $obrigatorios = [
-            'tipo_id' => $pedido->tipoId === null,
-            'unidade_id' => $pedido->unidadeId === null,
-            'cargo_id' => $pedido->cargoId === null,
-            'demandante' => $pedido->demandante === '',
-        ];
-        foreach (array_keys(array_filter($obrigatorios)) as $campo) {
-            $erros[$campo] = 'Preencha este campo.';
+        $this->conferirOForms($pedido, $erros);
+        if ($pedido->tipoId === null) {
+            $erros['tipo_id'] = 'Preencha este campo.';
         }
-        if (mb_strlen($pedido->demandante) > self::TAMANHO_MAXIMO) {
-            $erros['demandante'] = 'Use até 150 caracteres.';
+        $this->conferencias->quemPede($pedido->quem, $erros);
+        $this->conferencias->apoio($pedido->apoio, $erros);
+        $this->conferencias->ciencia($pedido->ciente, $erros);
+    }
+
+    /**
+     * RN-26: origem e iniciativa são escolhas fixas; "Qual projeto?" só com Sim.
+     *
+     * @param array<string, string> $erros
+     */
+    private function conferirOForms(PedidoDeVisita $pedido, array &$erros): void
+    {
+        if (!in_array($pedido->procedencia, self::PROCEDENCIAS, true)) {
+            $erros['procedencia'] = 'Escolha Nacional ou Internacional.';
         }
-        // RN-24: a administração responde por este e-mail.
-        if (
-            mb_strlen($pedido->email) > self::TAMANHO_MAXIMO
-            || filter_var($pedido->email, FILTER_VALIDATE_EMAIL) === false
-        ) {
-            $erros['email'] = 'Informe um e-mail válido, como nome@exemplo.invalid.';
+        if ($pedido->areaInteresseId === null) {
+            $erros['area_interesse_id'] = 'Escolha a área de interesse.';
+        }
+        if ($pedido->deProjeto === true && ($pedido->projeto === '' || mb_strlen($pedido->projeto) > 255)) {
+            $erros['projeto'] = 'Diga qual projeto, com até 255 caracteres.';
+        }
+        if (!in_array($pedido->iniciativa, self::INICIATIVAS, true)) {
+            $erros['iniciativa'] = 'Escolha de quem foi a iniciativa.';
         }
     }
 

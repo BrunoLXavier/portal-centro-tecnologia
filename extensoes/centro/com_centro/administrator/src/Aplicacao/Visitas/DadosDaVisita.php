@@ -6,17 +6,18 @@ namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 
 use DateTimeImmutable;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\NaturezaPedido;
 
 /**
- * Os campos de uma visita (6.1) como vêm do formulário: data AAAA-MM-DD e horários HH:MM, no horário local.
- * IDs de opção vazios ou zero viram nulo.
+ * Os campos de um pedido de visita ou de evento (6.1, RN-25 a RN-28) com os nomes das colunas: início e fim como
+ * AAAA-MM-DD HH:MM no relógio de parede (RN-13). IDs de opção vazios ou zero e textos vazios viram nulo.
  */
 final readonly class DadosDaVisita
 {
     public ?int $id;
-    public string $data;
-    public string $inicio;
-    public string $fim;
+    public NaturezaPedido $natureza;
+    public string $inicioEm;
+    public string $fimEm;
     public EstadoVisita $estado;
     public ?int $salaId;
     /** @var list<int> organizações escolhidas na lista (RN-05, chamado 58) */
@@ -31,16 +32,18 @@ final readonly class DadosDaVisita
     public string $demandante;
     public ?int $cargoId;
     public string $email;
+    public ?string $telefone;
     public string $observacoes;
     public ?int $registradoPor;
+    public DetalhesDoPedido $detalhes;
 
     /** @param array<string, mixed> $campos com os nomes das colunas da visita */
     public function __construct(array $campos)
     {
         $this->id = self::id($campos, 'id');
-        $this->data = self::texto($campos, 'data');
-        $this->inicio = self::texto($campos, 'inicio');
-        $this->fim = self::texto($campos, 'fim');
+        $this->natureza = NaturezaPedido::tryFrom(self::texto($campos, 'natureza')) ?? NaturezaPedido::Visita;
+        $this->inicioEm = self::texto($campos, 'inicio_em');
+        $this->fimEm = self::texto($campos, 'fim_em');
         $this->estado = EstadoVisita::tryFrom(self::texto($campos, 'estado')) ?? EstadoVisita::Solicitada;
         $this->salaId = self::id($campos, 'sala_id');
         $this->organizacoes = self::ids($campos['organizacoes'] ?? []);
@@ -53,22 +56,27 @@ final readonly class DadosDaVisita
         $this->demandante = self::texto($campos, 'demandante');
         $this->cargoId = self::id($campos, 'cargo_id');
         $this->email = self::texto($campos, 'email');
+        $this->telefone = self::textoOuNulo($campos, 'telefone');
         $this->observacoes = self::texto($campos, 'observacoes');
         $this->registradoPor = self::id($campos, 'registrado_por');
+        $this->detalhes = new DetalhesDoPedido($campos);
     }
 
-    /** @return ?array{DateTimeImmutable, DateTimeImmutable} início e fim; nulo quando a data ou um horário não se lê */
+    /** @return ?array{DateTimeImmutable, DateTimeImmutable} início e fim; nulo quando um dos dois não se lê */
     public function instantes(): ?array
     {
-        $inicio = DateTimeImmutable::createFromFormat('!Y-m-d H:i', "{$this->data} {$this->inicio}");
-        $fim = DateTimeImmutable::createFromFormat('!Y-m-d H:i', "{$this->data} {$this->fim}");
-        if ($inicio === false || $fim === false || $inicio->format('Y-m-d') !== $this->data) {
-            return null;
-        }
+        $inicio = self::instante($this->inicioEm);
+        $fim = self::instante($this->fimEm);
 
-        return [$inicio, $fim];
+        return $inicio === null || $fim === null ? null : [$inicio, $fim];
     }
 
+    private static function instante(string $texto): ?DateTimeImmutable
+    {
+        $instante = DateTimeImmutable::createFromFormat('!Y-m-d H:i', substr($texto, 0, 16));
+
+        return $instante === false || $instante->format('Y-m-d H:i') !== substr($texto, 0, 16) ? null : $instante;
+    }
     /** @return list<int> IDs positivos, sem repetir, na ordem em que vieram */
     public static function ids(mixed $valores): array
     {

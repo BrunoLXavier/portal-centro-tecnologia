@@ -56,4 +56,36 @@ final class Formato
     {
         return Text::sprintf('COM_CENTRO_DAS_AS', self::hora($inicio), self::hora($fim));
     }
+
+    /**
+     * RN-17: "Quinta-feira, 10 de dezembro, das 9h às 12h" ou, quando atravessa dias, "De quinta-feira, 10 de
+     * dezembro, às 9h, a sexta-feira, 11 de dezembro, às 12h". Relógio de parede, sem fuso.
+     */
+    public static function periodo(\DateTimeImmutable $inicio, \DateTimeImmutable $fim): string
+    {
+        [$diaDoInicio, $diaDoFim] = [$inicio->format('Y-m-d'), $fim->format('Y-m-d')];
+        if ($diaDoInicio === $diaDoFim) {
+            return Text::sprintf(
+                'COM_CENTRO_AGENDA_DIA_HORARIO',
+                self::dia($diaDoInicio),
+                self::hora($inicio->format('H:i')),
+                self::hora($fim->format('H:i'))
+            );
+        }
+
+        return Text::sprintf(
+            'COM_CENTRO_AGENDA_PERIODO',
+            mb_strtolower(self::dia($diaDoInicio)),
+            self::hora($inicio->format('H:i')),
+            mb_strtolower(self::dia($diaDoFim)),
+            self::hora($fim->format('H:i'))
+        );
+    }
+
+    /** "qui 10/12, 9h", para avisos que cabem numa linha. */
+    public static function instanteCurto(\DateTimeImmutable $instante): string
+    {
+        return mb_strtolower(self::diaCurto($instante->format('Y-m-d'))) . ' ' . $instante->format('d/m') . ', '
+            . self::hora($instante->format('H:i'));
+    }
 }

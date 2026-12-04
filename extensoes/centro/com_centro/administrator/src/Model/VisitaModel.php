@@ -39,7 +39,7 @@ final class VisitaModel extends AdminModel
     public function save($data): bool
     {
         $aplicacao = Factory::getApplication();
-        $dados = new DadosDaVisita(['registrado_por' => $aplicacao->getIdentity()?->id] + $data);
+        $dados = new DadosDaVisita(['registrado_por' => $aplicacao->getIdentity()?->id] + self::comPeriodo($data));
         $resultado = CentroComponent::instancia()->registrarVisita()
             ->executar($dados, (int) ($data['salvar_mesmo_assim'] ?? 0) === 1);
         $this->lembrarConflito($resultado->esperaConfirmacao());
@@ -57,6 +57,22 @@ final class VisitaModel extends AdminModel
     }
 
     /**
+     * O formulário do painel ainda pede data e horas de um dia só (tarefa 5 da fase 1).
+     *
+     * @param array<string, mixed> $dados
+     * @return array<string, mixed>
+     */
+    private static function comPeriodo(array $dados): array
+    {
+        $data = (string) ($dados['data'] ?? '');
+
+        return [
+            'inicio_em' => $data . ' ' . (string) ($dados['inicio'] ?? ''),
+            'fim_em' => $data . ' ' . (string) ($dados['fim'] ?? ''),
+        ] + $dados;
+    }
+
+    /**
      * As visitas que ocupam a mesma sala no horário do formulário, com os nomes para o aviso.
      *
      * @param array<string, mixed> $dados
@@ -64,7 +80,7 @@ final class VisitaModel extends AdminModel
      */
     public function conflitos(array $dados): array
     {
-        $alvo = self::visitaDoFormulario(new DadosDaVisita($dados));
+        $alvo = self::visitaDoFormulario(new DadosDaVisita(self::comPeriodo($dados)));
         if ($alvo === null) {
             return [];
         }

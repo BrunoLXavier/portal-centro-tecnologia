@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\Model;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DadosDaVisita;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\PedidoDeVisita;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ResultadoDoPedido;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\VisitaPublica;
@@ -96,8 +97,8 @@ final class PedidoModel extends FormModel
     {
         return array_map(static fn (VisitaPublica $visita): array => [
             'sala' => (string) $visita->sala,
-            'inicio' => Formato::hora($visita->intervalo->inicio->format('H:i')),
-            'fim' => Formato::hora($visita->intervalo->fim->format('H:i')),
+            'inicio' => Formato::instanteCurto($visita->intervalo->inicio),
+            'fim' => Formato::instanteCurto($visita->intervalo->fim),
         ], $conflitos);
     }
 
@@ -109,9 +110,8 @@ final class PedidoModel extends FormModel
     public function resumo(PedidoDeVisita $pedido, ResultadoDoPedido $resultado): array
     {
         return [
-            'email' => $pedido->email,
-            'quando' => Formato::dia($pedido->data) . ', '
-                . Formato::horario($pedido->inicio, $pedido->fim),
+            'email' => $pedido->quem->email,
+            'quando' => self::quando($pedido->inicioEm, $pedido->fimEm),
             'organizacao' => OrganizacoesDaVisita::juntar(implode("\n", array_merge(
                 array_map(fn (int $id): string => $this->nomeOuTexto($id, ''), $pedido->organizacoes),
                 $pedido->organizacoesTexto
@@ -120,6 +120,21 @@ final class PedidoModel extends FormModel
             'objetivo' => $this->nomeOuTexto($pedido->objetivoId, $pedido->objetivoTexto),
             'conflito' => $resultado->conflitos !== [],
         ];
+    }
+
+    /** O período do resumo; vazio quando não se lê, como no envio de robô (RN-23). */
+    public static function quando(string $inicioEm, string $fimEm): string
+    {
+        $instantes = (new DadosDaVisita(['inicio_em' => $inicioEm, 'fim_em' => $fimEm]))->instantes();
+
+        return $instantes === null ? '' : Formato::periodo(...$instantes);
+    }
+
+    /** Os campos de quem pede, do período, do apoio e da ciência são os mesmos do pedido de evento. */
+    protected function preprocessForm(Form $form, $data, $group = 'content'): void
+    {
+        $form->loadFile('pedido_comum');
+        parent::preprocessForm($form, $data, $group);
     }
 
     /** @return array<string, mixed> */

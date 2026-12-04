@@ -25,12 +25,14 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RepositorioDeVisitas
 use Firjan\Component\Centro\Administrator\Dominio\Predio\Unidade;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\DetectorDeConflito;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\GradeDeHorarios;
+use Firjan\Component\Centro\Administrator\Infra\Listas\DetalhesDaAlimentacao;
 use Firjan\Component\Centro\Administrator\Infra\Noticias\EdicoesDaConecta;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Component\Router\RouterServiceInterface;
 use Joomla\CMS\Component\Router\RouterServiceTrait;
 use Joomla\CMS\Extension\MVCComponent;
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseInterface;
 use RuntimeException;
 
 \defined('_JEXEC') or die;
@@ -165,8 +167,16 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
             $this->repositorioDeVisitas,
             $this->limitadorDeEnvios(),
             $this->relogio,
-            new OpcoesDoPedido($this->gradeDeHorarios())
+            $this->opcoesDoPedido()
         );
+    }
+
+    /** Grade e alimentações que pedem dados contábeis, lidas a cada uso (RF-02, RN-28). */
+    public function opcoesDoPedido(): OpcoesDoPedido
+    {
+        $banco = Factory::getContainer()->get(DatabaseInterface::class);
+
+        return new OpcoesDoPedido($this->gradeDeHorarios(), (new DetalhesDaAlimentacao($banco))->quePedemContabeis());
     }
 
     /** RN-23: lido a cada uso, porque a administração muda o limite nas opções do site. */

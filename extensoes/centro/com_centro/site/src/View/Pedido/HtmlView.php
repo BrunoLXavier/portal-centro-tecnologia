@@ -9,6 +9,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Infra\Listas\DetalhesDaSala;
+use Firjan\Component\Centro\Site\Helper\TelaDoPedido;
 use Firjan\Component\Centro\Site\Helper\Unidades;
 use Firjan\Component\Centro\Site\Model\PedidoModel;
 use Joomla\CMS\Application\CMSApplication;
@@ -62,6 +63,26 @@ final class HtmlView extends BaseHtmlView
     /** Gerente pode escolher sala ocupada (chamado 22). */
     public bool $ehGerente = false;
 
+    /** @var list<Opcao> áreas de interesse ativas (RN-26) */
+    public array $areas = [];
+
+    /** @var list<Opcao> laboratórios ativos (RN-26) */
+    public array $laboratorios = [];
+
+    /** @var list<Opcao> opções de alimentação ativas (RN-28) */
+    public array $alimentacoes = [];
+
+    /** @var list<int> as alimentações que pedem dados contábeis (RN-28) */
+    public array $alimentacoesComContabeis = [];
+
+    /** RN-48: dias do prazo do pedido com contratação ou peças de comunicação. */
+    public int $prazoDias = 40;
+
+    /** RN-48: dias entre hoje e o início escolhido; nulo sem início. */
+    public ?int $diasAteInicio = null;
+
+    public TelaDoPedido $tela;
+
     public function display($tpl = null): void
     {
         $this->emailSetor = (string) ComponentHelper::getParams('com_centro')->get('email_setor', '');
@@ -96,6 +117,11 @@ final class HtmlView extends BaseHtmlView
         $this->organizacoes = $opcoes->ativas(Lista::OrganizacoesVisitantes);
         $this->unidades = Unidades::paraEscolha();
         $this->salas = $opcoes->ativas(Lista::Salas);
+        $this->areas = $opcoes->ativas(Lista::AreasInteresse);
+        $this->laboratorios = $opcoes->ativas(Lista::Laboratorios);
+        $this->alimentacoes = $opcoes->ativas(Lista::Alimentacao);
+        $this->alimentacoesComContabeis = CentroComponent::instancia()->opcoesDoPedido()->alimentacoesComContabeis;
+        $this->prepararPrazo();
         $this->detalhesDasSalas = (new DetalhesDaSala(Factory::getContainer()->get(DatabaseInterface::class)))->todas();
         $usuario = Factory::getApplication()->getIdentity();
         $this->ehGerente = $usuario !== null && !$usuario->guest
@@ -103,6 +129,20 @@ final class HtmlView extends BaseHtmlView
         foreach (array_keys($this->erros) as $campo) {
             $this->form->setFieldAttribute($campo, 'class', 'is-invalid');
         }
+        $this->tela = new TelaDoPedido($this->form, $this->erros);
+    }
+
+    /** RN-48: o prazo das opções e, quando o formulário volta com início, a distância até ele, no relógio de parede. */
+    private function prepararPrazo(): void
+    {
+        $this->prazoDias = max(1, (int) ComponentHelper::getParams('com_centro')->get('prazo_complexo_dias', 40));
+        $valor = substr((string) $this->form->getValue('inicio_em'), 0, 16);
+        $inicio = \DateTimeImmutable::createFromFormat('!Y-m-d H:i', $valor);
+        if ($inicio === false) {
+            return;
+        }
+        $hoje = new \DateTimeImmutable(CentroComponent::instancia()->relogio()->agora()->format('Y-m-d'));
+        $this->diasAteInicio = (int) $hoje->diff($inicio->setTime(0, 0))->format('%r%a');
     }
 
     /** O resumo vale uma vez: recarregar a confirmação leva de volta ao formulário. */
