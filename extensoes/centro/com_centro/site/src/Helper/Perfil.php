@@ -4,17 +4,41 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\Helper;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 
 \defined('_JEXEC') or die;
 
-/** O campo "Cargo" do perfil (tela 29), que os formulários do site trazem preenchido (RN-22, RN-37). */
+/**
+ * Os campos "Cargo" (tela 29) e "Unidade" (RN-95, achado 90) do perfil, que os formulários do site trazem
+ * preenchidos (RN-22, RN-37, RN-55).
+ */
 final class Perfil
 {
     /** O ID da opção da lista Cargos gravada no perfil, ou nulo. */
     public static function cargo(int $usuarioId): ?string
+    {
+        return self::valor($usuarioId, 'cargo');
+    }
+
+    /**
+     * A unidade do perfil nos nomes do bloco Solicitante: o ID, ou "Outra" com o texto. Vazio quando não há.
+     *
+     * @return array<string, string>
+     */
+    public static function unidade(int $usuarioId): array
+    {
+        $unidade = (string) self::valor($usuarioId, 'unidade');
+        if ($unidade === Solicitante::OUTRA) {
+            return ['unidade_id' => $unidade, 'unidade_nome' => (string) self::valor($usuarioId, 'unidade-outra')];
+        }
+
+        return (int) $unidade > 0 ? ['unidade_id' => $unidade] : [];
+    }
+
+    private static function valor(int $usuarioId, string $campo): ?string
     {
         $banco = Factory::getContainer()->get(DatabaseInterface::class);
         $consulta = $banco->getQuery(true)
@@ -22,8 +46,9 @@ final class Perfil
             ->from($banco->quoteName('#__fields_values', 'v'))
             ->join('INNER', $banco->quoteName('#__fields', 'f'), 'f.id = v.field_id')
             ->where("f.context = 'com_users.user'")
-            ->where("f.name = 'cargo'")
+            ->where('f.name = :campo')
             ->where('v.item_id = :usuario')
+            ->bind(':campo', $campo)
             ->bind(':usuario', $usuarioId, ParameterType::INTEGER);
         $valor = $banco->setQuery($consulta)->loadResult();
 

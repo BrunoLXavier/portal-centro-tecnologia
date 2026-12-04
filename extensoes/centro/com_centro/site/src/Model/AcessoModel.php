@@ -41,7 +41,7 @@ final class AcessoModel extends BaseDatabaseModel
     }
 
     /**
-     * RN-55, RN-22: quem entrou já vê nome, e-mail e cargo da conta, e pode corrigir.
+     * RN-55, RN-22, RN-95: quem entrou já vê nome, e-mail, cargo e unidade da conta, e pode corrigir.
      *
      * @return array<string, string|list<string>> as caixas de Hub+ e de áreas comuns voltam como lista
      */
@@ -66,7 +66,7 @@ final class AcessoModel extends BaseDatabaseModel
             'nome' => (string) $usuario->name,
             'email' => (string) $usuario->email,
             'cargo_id' => (string) Perfil::cargo((int) $usuario->id),
-        ];
+        ] + Perfil::unidade((int) $usuario->id);
     }
 
     /** @return array<string, mixed> */

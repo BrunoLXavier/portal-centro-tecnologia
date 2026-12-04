@@ -72,6 +72,16 @@ trait ConfigurarListas
             'type' => 'listacentro',
             'fieldparams' => ['lista' => 'Cargos'],
         ]);
+        // RN-95 (achado 90): a unidade da conta, que os formulários trazem marcada; "Outra" abre o texto.
+        $this->garantirCampo('com_users.user', 'unidade', 'Unidade', [
+            'type' => 'unidadedopredio',
+            'fieldparams' => ['outra' => 'true'],
+        ]);
+        $this->garantirCampo('com_users.user', 'unidade-outra', 'Qual unidade?', [
+            'type' => 'text',
+            'fieldparams' => ['maxlength' => 150],
+            'params' => ['showon' => 'unidade:outra'],
+        ]);
         $this->garantirCampo('com_content.article', 'motivo-nao-publicacao', 'Motivo de não publicação', [
             'type' => 'listacentro',
             'fieldparams' => ['lista' => 'MotivosNaoPublicacao'],
