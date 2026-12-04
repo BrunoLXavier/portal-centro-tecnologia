@@ -1,42 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Tela 4: só nome e e-mail são texto livre, além do texto de "Não está na lista" (RN-01, RN-04). -->
+<!-- Tela 4 e telas 1 e 2 do mockup dos formulários: os campos só da visita (RN-26); os comuns vêm de
+     pedido_comum.xml. Texto livre só onde a lista não prevê tudo (RN-01, RN-04). -->
 <form addfieldprefix="Firjan\Component\Centro\Administrator\Field">
     <fieldset name="visita">
-        <field name="data" type="calendar" label="COM_CENTRO_PEDIDO_DATA" required="true" format="%d/%m/%Y"
-            translateformat="false" showtime="false" weeknumbers="false" filter="raw"/>
-        <field name="inicio" type="horario" filter="string" label="COM_CENTRO_PEDIDO_INICIO" required="true"
-            validate="options"/>
-        <field name="fim" type="horario" filter="string" label="COM_CENTRO_PEDIDO_FIM" required="true"
-            validate="options"/>
-        <!-- Tipo e sala aparecem como escolha única na tela (chamados 20 e 22); aqui ficam para a validação. -->
+        <!-- Tipo aparece como escolha única na tela (chamado 20); aqui fica para a validação. -->
         <field name="tipo_id" type="listacentro" lista="TiposSolicitacao" filter="string" required="true"
             validate="options" label="COM_CENTRO_PEDIDO_TIPO"/>
         <!-- Várias organizações (RN-05, chamado 58): da lista, com "Incluir", e digitadas, uma por linha. -->
         <field name="organizacoes" type="listacentro" lista="OrganizacoesVisitantes" multiple="true" filter="array"
             validate="options" label="COM_CENTRO_PEDIDO_ORGANIZACOES"/>
         <field name="organizacoes_texto" type="textarea" filter="string" label="COM_CENTRO_PEDIDO_ORGANIZACOES_TEXTO"/>
+        <field name="procedencia" type="radio" filter="string" required="true" label="COM_CENTRO_PEDIDO_PROCEDENCIA">
+            <option value="nacional">COM_CENTRO_PEDIDO_NACIONAL</option>
+            <option value="internacional">COM_CENTRO_PEDIDO_INTERNACIONAL</option>
+        </field>
+        <field name="area_interesse_id" type="listacentro" lista="AreasInteresse" filter="string" required="true"
+            validate="options" label="COM_CENTRO_PEDIDO_AREA_INTERESSE"/>
         <field name="objetivo_id" type="listacentro" lista="ObjetivosVisita" naoestanalista="true"
             filter="string" required="true" validate="options" label="COM_CENTRO_PEDIDO_OBJETIVO"/>
         <field name="objetivo_texto" type="text" maxlength="150" filter="string"
             label="COM_CENTRO_PEDIDO_OBJETIVO_TEXTO"/>
-        <field name="sala_id" type="listacentro" lista="Salas" filter="string" validate="options"
-            label="COM_CENTRO_PEDIDO_SALA" description="COM_CENTRO_PEDIDO_SALA_DICA">
-            <option value="">COM_CENTRO_SEM_PREFERENCIA</option>
+        <field name="laboratorios" type="listacentro" lista="Laboratorios" multiple="true" filter="array"
+            validate="options" label="COM_CENTRO_PEDIDO_LABORATORIOS"/>
+        <field name="de_projeto" type="radio" filter="string" label="COM_CENTRO_PEDIDO_DE_PROJETO">
+            <option value="1">COM_CENTRO_PEDIDO_SIM</option>
+            <option value="0">COM_CENTRO_PEDIDO_NAO</option>
         </field>
-        <field name="unidade_id" type="unidadedopredio" filter="string" required="true" validate="options"
-            label="COM_CENTRO_PEDIDO_UNIDADE"/>
-    </fieldset>
-    <fieldset name="quem">
-        <field name="demandante" type="text" maxlength="150" filter="string" required="true"
-            autocomplete="name" label="COM_CENTRO_PEDIDO_NOME"/>
-        <field name="cargo_id" type="listacentro" lista="Cargos" filter="string" required="true"
-            validate="options" label="COM_CENTRO_PEDIDO_CARGO"/>
-        <field name="email" type="email" maxlength="150" filter="string" required="true" validate="email"
-            autocomplete="email" label="COM_CENTRO_PEDIDO_EMAIL"/>
-    </fieldset>
-    <fieldset name="controle">
-        <field name="enviar_mesmo_assim" type="hidden" filter="integer" default="0"/>
-        <!-- Armadilha para robôs (RN-23): a tela a esconde de pessoas e de leitores de tela. -->
-        <field name="site_web" type="text" filter="string" label="COM_CENTRO_PEDIDO_ARMADILHA"/>
+        <field name="projeto" type="text" maxlength="255" filter="string" label="COM_CENTRO_PEDIDO_PROJETO"/>
+        <field name="iniciativa" type="radio" filter="string" required="true" label="COM_CENTRO_PEDIDO_INICIATIVA">
+            <option value="interna">COM_CENTRO_PEDIDO_INTERNA</option>
+            <option value="cliente">COM_CENTRO_PEDIDO_CLIENTE</option>
+        </field>
     </fieldset>
 </form>

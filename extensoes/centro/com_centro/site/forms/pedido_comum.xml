@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Blocos que "Pedir visita" e "Pedir evento" dividem (mockup dos formulários, telas 1, 3 e 6). Os campos que só
+     aparecem com Sim não são "required" aqui: o caso de uso os exige só quando valem (RN-26, RN-28). -->
+<form addfieldprefix="Firjan\Component\Centro\Administrator\Field">
+    <fieldset name="quem">
+        <field name="demandante" type="text" maxlength="150" filter="string" required="true"
+            autocomplete="name" label="COM_CENTRO_PEDIDO_NOME"/>
+        <field name="cargo_id" type="listacentro" lista="Cargos" filter="string" required="true"
+            validate="options" label="COM_CENTRO_PEDIDO_CARGO"/>
+        <field name="telefone" type="tel" maxlength="30" filter="string" autocomplete="tel"
+            label="COM_CENTRO_PEDIDO_TELEFONE"/>
+        <field name="email" type="email" maxlength="150" filter="string" required="true" validate="email"
+            autocomplete="email" label="COM_CENTRO_PEDIDO_EMAIL"/>
+        <field name="unidade_id" type="unidadedopredio" filter="string" required="true" validate="options"
+            label="COM_CENTRO_PEDIDO_UNIDADE"/>
+    </fieldset>
+    <fieldset name="periodo">
+        <!-- RN-13: data e hora contínuas; o calendário envia dd/mm/aaaa hh:mm. -->
+        <field name="inicio_em" type="calendar" label="COM_CENTRO_PEDIDO_COMECA" required="true"
+            format="%d/%m/%Y %H:%M" translateformat="false" showtime="true" timeformat="24" weeknumbers="false"
+            filter="raw"/>
+        <field name="fim_em" type="calendar" label="COM_CENTRO_PEDIDO_TERMINA" required="true"
+            format="%d/%m/%Y %H:%M" translateformat="false" showtime="true" timeformat="24" weeknumbers="false"
+            filter="raw"/>
+    </fieldset>
+    <fieldset name="apoio">
+        <field name="sala_id" type="listacentro" lista="Salas" filter="string" validate="options"
+            label="COM_CENTRO_PEDIDO_SALA" description="COM_CENTRO_PEDIDO_SALA_DICA">
+            <option value="">COM_CENTRO_SEM_PREFERENCIA</option>
+        </field>
+        <field name="pessoas" type="number" min="1" filter="string" required="true"
+            label="COM_CENTRO_PEDIDO_PESSOAS"/>
+        <field name="estacionamento" type="radio" filter="string" label="COM_CENTRO_PEDIDO_ESTACIONAMENTO">
+            <option value="1">COM_CENTRO_PEDIDO_SIM</option>
+            <option value="0">COM_CENTRO_PEDIDO_NAO</option>
+        </field>
+        <field name="placas" type="textarea" filter="string" rows="3" label="COM_CENTRO_PEDIDO_PLACAS"/>
+        <field name="alimentacao_id" type="listacentro" lista="Alimentacao" filter="string" validate="options"
+            label="COM_CENTRO_PEDIDO_ALIMENTACAO">
+            <option value="">COM_CENTRO_PEDIDO_SEM_ALIMENTACAO</option>
+        </field>
+        <field name="dados_contabeis" type="textarea" filter="string" rows="2"
+            label="COM_CENTRO_PEDIDO_DADOS_CONTABEIS"/>
+    </fieldset>
+    <fieldset name="ciencia">
+        <field name="ciente" type="checkbox" value="1" filter="string" required="true"
+            label="COM_CENTRO_PEDIDO_CIENTE"/>
+    </fieldset>
+    <fieldset name="controle">
+        <field name="enviar_mesmo_assim" type="hidden" filter="integer" default="0"/>
+        <!-- Armadilha para robôs (RN-23): a tela a esconde de pessoas e de leitores de tela. -->
+        <field name="site_web" type="text" filter="string" label="COM_CENTRO_PEDIDO_ARMADILHA"/>
+    </fieldset>
+</form>

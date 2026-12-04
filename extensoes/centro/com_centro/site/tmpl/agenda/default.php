@@ -66,22 +66,8 @@ $marcaDosDias = static fn (VisitaPublica $visita, PedacoDoDia $pedaco): string =
     ),
     default => Text::sprintf('COM_CENTRO_AGENDA_ENESIMO_DIA', $pedaco->numero, $pedaco->totalDeDias),
 };
-$periodo = static function (VisitaPublica $visita) use ($diaDe, $hora): string {
-    [$inicio, $fim] = [$visita->intervalo->inicio, $visita->intervalo->fim];
-    if ($diaDe($inicio) === $diaDe($fim)) {
-        $dia = Formato::dia($diaDe($inicio));
-
-        return Text::sprintf('COM_CENTRO_AGENDA_DIA_HORARIO', $dia, $hora($inicio), $hora($fim));
-    }
-
-    return Text::sprintf(
-        'COM_CENTRO_AGENDA_PERIODO',
-        mb_strtolower(Formato::dia($diaDe($inicio))),
-        $hora($inicio),
-        mb_strtolower(Formato::dia($diaDe($fim))),
-        $hora($fim)
-    );
-};
+$periodo = static fn (VisitaPublica $visita): string
+    => Formato::periodo($visita->intervalo->inicio, $visita->intervalo->fim);
 ?>
 <div class="centro-agenda" id="agenda">
     <h1 class="visually-hidden"><?php echo Text::_('COM_CENTRO_AGENDA_TITULO'); ?></h1>

@@ -113,9 +113,8 @@ trait ComVisitasDeExemplo
         foreach (self::VISITAS as $visita) {
             [$dia, $inicio, $fim, $organizacao, $sala, $estado, $origem, $pessoa, $cargo, $motivo, $aberta] = $visita;
             $id = $repositorio->registrar(new DadosDaVisita([
-                'data' => $segunda->modify("+{$dia} days")->format('Y-m-d'),
-                'inicio' => $inicio,
-                'fim' => $fim,
+                'inicio_em' => $segunda->modify("+{$dia} days")->format('Y-m-d') . " {$inicio}",
+                'fim_em' => $segunda->modify("+{$dia} days")->format('Y-m-d') . " {$fim}",
                 'estado' => $estado,
                 'sala_id' => $sala === null ? null : $this->idDaOpcao(Lista::Salas, $sala),
                 'organizacoes' => [$this->idDaOpcao(Lista::OrganizacoesVisitantes, $organizacao)],

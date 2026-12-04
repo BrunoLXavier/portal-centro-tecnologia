@@ -27,6 +27,7 @@ final class Configurar extends AbstractCommand
     use ConfigurarBlocos;
     use ConfigurarConecta;
     use ConfigurarListas;
+    use ConfigurarListasDoForms;
     use ConfigurarMenus;
     use ConfigurarNoticias;
     use ConfigurarPermissoes;
@@ -76,6 +77,7 @@ final class Configurar extends AbstractCommand
         $this->definirIdiomaPadrao();
         $this->preencherOpcoesDoSite();
         $this->configurarListas();
+        $this->configurarListasDoForms();
         $this->criarMenus();
         $this->criarItemEntrar();
         $this->configurarNoticias();

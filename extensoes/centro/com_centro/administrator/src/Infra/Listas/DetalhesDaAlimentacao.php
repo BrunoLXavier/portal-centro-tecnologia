@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Infra\Listas;
 
+use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Joomla\Database\DatabaseInterface;
 
 \defined('_JEXEC') or die;
@@ -21,5 +22,18 @@ final class DetalhesDaAlimentacao
     {
         $linha = (object) ['id' => $opcao, 'pede_contabeis' => (int) $pedeContabeis];
         $this->banco->updateObject(self::OPCOES, $linha, 'id');
+    }
+
+    /** @return list<int> as opções de alimentação ativas que pedem dados contábeis */
+    public function quePedemContabeis(): array
+    {
+        $lista = Lista::Alimentacao->value;
+        $consulta = $this->banco->getQuery(true)
+            ->select('id')
+            ->from($this->banco->quoteName(self::OPCOES))
+            ->where('lista = :lista AND pede_contabeis = 1 AND ativa = 1')
+            ->bind(':lista', $lista);
+
+        return array_map('intval', $this->banco->setQuery($consulta)->loadColumn());
     }
 }

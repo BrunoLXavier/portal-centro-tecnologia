@@ -37,6 +37,9 @@
             <option value="7">Domingo</option>
         </field>
         <field name="semana_seguinte_hora" type="time" step="1800" default="12:00" label="Às"/>
+        <field name="prazo_complexo_dias" type="number" min="1" filter="integer" default="40"
+            label="Prazo, em dias, do pedido com contratação ou peças de comunicação"
+            description="Aparece em &quot;Pedir visita&quot; e &quot;Pedir evento&quot;; com o início mais perto que isso, a página mostra um aviso a mais, sem impedir o envio (RN-48)."/>
     </fieldset>
     <fieldset name="pautas" label="Pautas e Conecta News">
         <field name="prazo_pautas_dia" type="number" min="1" max="28" filter="integer" default="5"

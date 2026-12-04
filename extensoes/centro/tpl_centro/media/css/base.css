@@ -82,6 +82,11 @@ h2,.h4{font-size:1.375rem;margin:2.1rem 0 .75rem}
 /* Ficha da sala (RN-47): só na sala escolhida. */
 .sala__ficha{display:none;font-size:14px;color:var(--texto-secundario);line-height:1.35;margin-top:2px}
 .escolha__item:has(input:checked) .sala__ficha{display:block}
+/* Formulários do Forms (mockup 2026-12-04): Sim e Não lado a lado, prazo em faixa e bloco que se abre com Sim. */
+.escolha--lado{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
+.escolha--lado legend,.escolha--lado .invalid-feedback{grid-column:1 / -1}
+.centro-pedido__prazo{background:#fff4e6;border:1px solid #e3b27a;color:#6b3a06;padding:8px 10px;font-size:14px}
+.centro-pedido__revela{border-left:3px solid var(--laranja);padding-left:9px;margin:4px 0 16px}
 .mais-fotos{border:0;padding:0;margin:0 0 1rem}
 .mais-fotos legend{font-size:1rem;font-weight:400;margin-bottom:.25rem}
 .mais-fotos__linha{display:grid;gap:6px;padding:8px;margin-bottom:6px;border:1px solid #b9c5d4;background:#fff}

@@ -7,8 +7,9 @@ namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
 
 /**
- * Os campos do formulário "Pedir visita" (tela 4) como vêm do site. Organizações: as escolhidas na lista e as
- * digitadas, uma por linha (RN-05). Objetivo vale NAO_ESTA_NA_LISTA quando a pessoa digita o texto (RN-04).
+ * Os campos do formulário "Pedir visita" (tela 4 e telas 1 a 3 e 6 do mockup dos formulários) como vêm do site.
+ * Organizações: as escolhidas na lista e as digitadas, uma por linha (RN-05). Objetivo vale NAO_ESTA_NA_LISTA quando
+ * a pessoa digita o texto (RN-04). Os campos que só aparecem com Sim ficam vazios com Não.
  */
 final readonly class PedidoDeVisita
 {
@@ -17,9 +18,10 @@ final readonly class PedidoDeVisita
     /** Nome do campo escondido que só robôs preenchem (RN-23). */
     public const ARMADILHA = 'site_web';
 
-    public string $data;
-    public string $inicio;
-    public string $fim;
+    public const SIM = '1';
+
+    public string $inicioEm;
+    public string $fimEm;
     public ?int $salaId;
     public ?int $tipoId;
     /** @var list<int> */
@@ -28,38 +30,47 @@ final readonly class PedidoDeVisita
     public array $organizacoesTexto;
     public int $objetivoId;
     public string $objetivoTexto;
-    public ?int $unidadeId;
-    public string $demandante;
-    public ?int $cargoId;
-    public string $email;
+    public QuemPede $quem;
+    public string $procedencia;
+    public ?int $areaInteresseId;
+    /** @var list<int> */
+    public array $laboratorios;
+    public ?bool $deProjeto;
+    public string $projeto;
+    public string $iniciativa;
+    public ApoioDoPredio $apoio;
+    public bool $ciente;
     public bool $caiuNaArmadilha;
 
     /** @param array<string, mixed> $campos com os nomes dos campos do formulário */
     public function __construct(array $campos)
     {
-        $this->data = self::dataIso(self::texto($campos, 'data'));
-        $this->inicio = self::texto($campos, 'inicio');
-        $this->fim = self::texto($campos, 'fim');
-        $this->salaId = self::id($campos, 'sala_id');
-        $this->tipoId = self::id($campos, 'tipo_id');
+        $this->inicioEm = CamposDoFormulario::instante(CamposDoFormulario::texto($campos, 'inicio_em'));
+        $this->fimEm = CamposDoFormulario::instante(CamposDoFormulario::texto($campos, 'fim_em'));
+        $this->salaId = CamposDoFormulario::id($campos, 'sala_id');
+        $this->tipoId = CamposDoFormulario::id($campos, 'tipo_id');
         $this->organizacoes = DadosDaVisita::ids($campos['organizacoes'] ?? []);
         $this->organizacoesTexto = DadosDaVisita::linhas($campos['organizacoes_texto'] ?? '');
-        $this->objetivoId = self::inteiro($campos, 'objetivo_id');
-        $this->objetivoTexto = self::texto($campos, 'objetivo_texto');
-        $this->unidadeId = self::id($campos, 'unidade_id');
-        $this->demandante = self::texto($campos, 'demandante');
-        $this->cargoId = self::id($campos, 'cargo_id');
-        $this->email = self::texto($campos, 'email');
-        $this->caiuNaArmadilha = self::texto($campos, self::ARMADILHA) !== '';
+        $this->objetivoId = CamposDoFormulario::inteiro($campos, 'objetivo_id');
+        $this->objetivoTexto = CamposDoFormulario::texto($campos, 'objetivo_texto');
+        $this->quem = new QuemPede($campos);
+        $this->procedencia = CamposDoFormulario::texto($campos, 'procedencia');
+        $this->areaInteresseId = CamposDoFormulario::id($campos, 'area_interesse_id');
+        $this->laboratorios = DadosDaVisita::ids($campos['laboratorios'] ?? []);
+        $this->deProjeto = CamposDoFormulario::simOuNao($campos, 'de_projeto');
+        $this->projeto = $this->deProjeto === true ? CamposDoFormulario::texto($campos, 'projeto') : '';
+        $this->iniciativa = CamposDoFormulario::texto($campos, 'iniciativa');
+        $this->apoio = new ApoioDoPredio($campos);
+        $this->ciente = CamposDoFormulario::texto($campos, 'ciente') === self::SIM;
+        $this->caiuNaArmadilha = CamposDoFormulario::texto($campos, self::ARMADILHA) !== '';
     }
 
     /** RN-21: entra como solicitada, com o tipo escolhido (chamado 20) e a conta que pediu, se houver. */
-    public function paraDados(?int $tipoSolicitacao, ?Conta $conta): DadosDaVisita
+    public function paraDados(?int $tipoSolicitacao, ?Conta $conta, ?string $cienteEm): DadosDaVisita
     {
         return new DadosDaVisita([
-            'data' => $this->data,
-            'inicio' => $this->inicio,
-            'fim' => $this->fim,
+            'inicio_em' => $this->inicioEm,
+            'fim_em' => $this->fimEm,
             'estado' => EstadoVisita::Solicitada->value,
             'sala_id' => $this->salaId,
             'organizacoes' => $this->organizacoes,
@@ -67,43 +78,13 @@ final readonly class PedidoDeVisita
             'objetivo_id' => $this->objetivoId,
             'objetivo_texto' => $this->objetivoId === self::NAO_ESTA_NA_LISTA ? $this->objetivoTexto : null,
             'tipo_solicitacao_id' => $tipoSolicitacao,
-            'unidade_id' => $this->unidadeId,
-            'demandante' => $this->demandante,
-            'cargo_id' => $this->cargoId,
-            'email' => $this->email,
             'registrado_por' => $conta?->id,
-        ]);
-    }
-
-    /** @param array<string, mixed> $campos */
-    private static function inteiro(array $campos, string $nome): int
-    {
-        $valor = $campos[$nome] ?? null;
-
-        return is_numeric($valor) ? (int) $valor : 0;
-    }
-
-    /** @param array<string, mixed> $campos */
-    private static function id(array $campos, string $nome): ?int
-    {
-        $id = self::inteiro($campos, $nome);
-
-        return $id > 0 ? $id : null;
-    }
-
-    /** O calendário mostra e envia dd/mm/aaaa (chamado 57); por dentro, a data fica em aaaa-mm-dd. */
-    private static function dataIso(string $data): string
-    {
-        return preg_match('#^(\d{2})/(\d{2})/(\d{4})$#', $data, $partes) === 1
-            ? "{$partes[3]}-{$partes[2]}-{$partes[1]}"
-            : $data;
-    }
-
-    /** @param array<string, mixed> $campos */
-    private static function texto(array $campos, string $nome): string
-    {
-        $valor = $campos[$nome] ?? '';
-
-        return is_scalar($valor) ? trim((string) $valor) : '';
+            'procedencia' => $this->procedencia,
+            'area_interesse_id' => $this->areaInteresseId,
+            'laboratorios' => $this->laboratorios,
+            'projeto' => $this->projeto,
+            'iniciativa' => $this->iniciativa,
+            'ciente_em' => $cienteEm,
+        ] + $this->quem->paraColunas() + $this->apoio->paraColunas());
     }
 }

@@ -52,12 +52,14 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
 
     public function registrar(DadosDaVisita $dados, OrigemVisita $origem): int
     {
-        $linha = $this->paraLinha($dados);
+        $linha = LinhaDaVisita::de($dados);
         $organizacoes = new OrganizacoesDaVisita($this->banco);
+        $escolhas = new EscolhasDaVisita($this->banco);
         if ($dados->id !== null) {
             $linha->id = $dados->id;
             $this->banco->updateObject(self::TABELA, $linha, 'id', true);
             $organizacoes->gravar($dados->id, $dados->organizacoes, $dados->organizacoesTexto);
+            $escolhas->gravar($dados->id, $dados->detalhes->escolhas);
 
             return $dados->id;
         }
@@ -71,6 +73,7 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
         try {
             $this->banco->insertObject(self::TABELA, $linha, 'id');
             $organizacoes->gravar((int) $linha->id, $dados->organizacoes, $dados->organizacoesTexto);
+            $escolhas->gravar((int) $linha->id, $dados->detalhes->escolhas);
             $this->registrarSugestoes($dados, (int) $linha->id, $agora);
             $this->banco->transactionCommit();
         } catch (\Throwable $erro) {
@@ -214,25 +217,6 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
             new DateTimeImmutable((string) $linha->inicio_em),
             new DateTimeImmutable((string) $linha->fim_em)
         );
-    }
-
-    private function paraLinha(DadosDaVisita $dados): object
-    {
-        return (object) [
-            'inicio_em' => "{$dados->data} {$dados->inicio}:00",
-            'fim_em' => "{$dados->data} {$dados->fim}:00",
-            'estado' => $dados->estado->value,
-            'sala_id' => $dados->salaId,
-            'objetivo_id' => $dados->objetivoId,
-            'objetivo_texto' => $dados->objetivoTexto,
-            'tipo_solicitacao_id' => $dados->tipoSolicitacaoId,
-            'unidade_id' => $dados->unidadeId,
-            'motivo_id' => $dados->estado->exigeMotivo() ? $dados->motivoId : null,
-            'demandante' => $dados->demandante,
-            'cargo_id' => $dados->cargoId,
-            'email' => $dados->email,
-            'observacoes' => $dados->observacoes === '' ? null : $dados->observacoes,
-        ];
     }
 
     private function aprovadas(): QueryInterface
