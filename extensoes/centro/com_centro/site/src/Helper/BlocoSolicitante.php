@@ -21,11 +21,13 @@ final class BlocoSolicitante
      * @param array<string, string> $valores valor de cada campo, sem escapar
      * @param array<string, string> $erros mensagem por nome de campo
      * @param string $campoDoNome "demandante" na visita e no evento, "nome" nos demais
+     * @param string $quemVe a chave do aviso de quem vê os dados, que muda com a equipe que atende
      */
     public function __construct(
         private readonly array $valores,
         private readonly array $erros,
         private readonly string $campoDoNome = 'nome',
+        private readonly string $quemVe = 'COM_CENTRO_PEDIDO_DADOS_SO_ADMINISTRACAO',
     ) {
     }
 
@@ -47,7 +49,7 @@ final class BlocoSolicitante
             . $this->escolha('cargo_id', 'COM_CENTRO_PEDIDO_CARGO', $cargos)
             . $this->texto('email', 'COM_CENTRO_PEDIDO_EMAIL', true, 'type="email" maxlength="150"')
             . $this->texto('telefone', 'COM_CENTRO_PEDIDO_TELEFONE', false, 'type="tel" maxlength="30"')
-            . '<p class="small">' . Text::_('COM_CENTRO_PEDIDO_DADOS_SO_ADMINISTRACAO') . '</p>';
+            . '<p class="small">' . Text::_($this->quemVe) . '</p>';
     }
 
     private function texto(string $nome, string $chave, bool $obrigatorio, string $extra): string
