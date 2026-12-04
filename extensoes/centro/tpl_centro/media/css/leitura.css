@@ -18,6 +18,9 @@
 .barra__menu a:hover,.barra__sair:hover{background:var(--fundo-leitura)}
 .barra__menu form{margin:0}
 .barra__sair{color:var(--laranja-texto-escuro);border-bottom:0}
+/* RN-54: lembrete "Contar como foi" na Minha área, com o losango laranja no "Minha área". */
+.barra__menu a.barra__lembrete{color:var(--laranja-texto-escuro);box-shadow:inset 3px 0 0 var(--laranja)}
+.barra__aviso{display:inline-block;width:8px;height:8px;margin-left:4px;background:var(--laranja);transform:rotate(45deg)}
 .barra__pessoa{font-size:12px;color:var(--texto-secundario);padding:8px 12px 4px}
 .barra .barra__menu :focus-visible{outline-color:var(--azul)}
 .barra form{margin:0}
@@ -86,6 +89,7 @@
 .centro-agenda__detalhes dt{font-weight:400;color:var(--texto-secundario)}
 .centro-agenda__detalhes dd{margin:0}
 .centro-agenda__dias{display:inline-block;font-size:.75rem;padding:1px 6px;margin-top:3px;border:1px solid var(--azul);color:var(--azul)}
+.centro-lembrete{border-color:var(--laranja);box-shadow:inset 3px 0 0 var(--laranja)}
 
 /* Notícias (tarefa 9): foto 16:9 pelo centro no destaque e na página, miniatura de 72 px nas demais (6.2). */
 .leitura .card.noticia{padding:0;margin-bottom:8px}

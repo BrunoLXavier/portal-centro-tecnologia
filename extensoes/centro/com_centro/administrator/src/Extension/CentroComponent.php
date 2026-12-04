@@ -14,6 +14,8 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Predio\RepositorioDoPredio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\AnexosDoPedido;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ConsultarAgendaPublica;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ConsultarSalasOcupadas;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DispensarLembrete;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\LembretesDeContar;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\LimitadorDeEnvios;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\MarcarRealizadas;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\MudarEstadoDeVisitas;
@@ -22,6 +24,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\PedirEvento;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\PedirVisita;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RegistrarVisita;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RegistroDeEnvios;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RepositorioDeLembretes;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RepositorioDeVisitas;
 use Firjan\Component\Centro\Administrator\Dominio\Predio\Unidade;
@@ -30,6 +33,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Visitas\GradeDeHorarios;
 use Firjan\Component\Centro\Administrator\Infra\Listas\DetalhesDaAlimentacao;
 use Firjan\Component\Centro\Administrator\Infra\Noticias\EdicoesDaConecta;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\AnexosEmDisco;
+use Firjan\Component\Centro\Administrator\Infra\Visitas\RepositorioDeLembretesJoomla;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Component\Router\RouterServiceInterface;
 use Joomla\CMS\Component\Router\RouterServiceTrait;
@@ -209,6 +213,21 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
             max(1, (int) $opcoes->get('limite_envios', 10)),
             max(1, (int) $opcoes->get('limite_intervalo_min', 10))
         );
+    }
+
+    public function lembretesDeContar(): LembretesDeContar
+    {
+        return new LembretesDeContar($this->repositorioDeLembretes());
+    }
+
+    public function dispensarLembrete(): DispensarLembrete
+    {
+        return new DispensarLembrete($this->repositorioDeLembretes(), $this->relogio);
+    }
+
+    private function repositorioDeLembretes(): RepositorioDeLembretes
+    {
+        return new RepositorioDeLembretesJoomla(Factory::getContainer()->get(DatabaseInterface::class));
     }
 
     public function consultarSalasOcupadas(): ConsultarSalasOcupadas

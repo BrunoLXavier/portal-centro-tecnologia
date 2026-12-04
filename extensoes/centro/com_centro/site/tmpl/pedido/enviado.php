@@ -4,6 +4,7 @@
 
 declare(strict_types=1);
 
+use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
@@ -33,6 +34,10 @@ $texto = fn (string $chave): string => $this->escape((string) ($resumo[$chave] ?
         <?php endif; ?>
     </div>
     <p class="mt-3"><?php echo Text::_('COM_CENTRO_ENVIADO_AGENDA'); ?></p>
+    <?php // RN-54: o lembrete vale só para quem pediu com a conta. ?>
+    <?php if (!(Factory::getApplication()->getIdentity()?->guest ?? true)) : ?>
+        <p class="small"><?php echo Text::_('COM_CENTRO_ENVIADO_LEMBRETE'); ?></p>
+    <?php endif; ?>
     <div class="d-flex gap-2">
         <a class="btn btn-primary flex-fill" href="<?php echo Uri::root(); ?>">
             <?php echo Text::_('COM_CENTRO_VOLTAR_AO_INICIO'); ?></a>

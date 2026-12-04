@@ -10,6 +10,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Site\Helper\Lembretes;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
@@ -28,6 +29,11 @@ $logo = (string) ($displayData['logo'] ?? '');
 $nome = (string) ($displayData['nome'] ?? Text::_('TPL_CENTRO_SITE'));
 $imagem = $logo === '' ? '' : HTMLHelper::_('cleanImageURL', $logo)->url;
 $envios = Route::_('index.php?option=com_centro&view=meusenvios');
+// RN-54: "Como foi …?" dos pedidos realizados de quem entrou; leva ao Enviar notícia já ligado ao pedido.
+$lembretes = $entrou && !$senhaProvisoria && ComponentHelper::isEnabled('com_centro') ? Lembretes::daContaAtual() : [];
+if ($lembretes !== []) {
+    Factory::getApplication()->getLanguage()->load('com_centro', JPATH_SITE . '/components/com_centro');
+}
 $area = array_filter([
     'TPL_CENTRO_MINHAS_VISITAS' => $envios,
     'TPL_CENTRO_MINHAS_PAUTAS' => Route::_('index.php?option=com_centro&view=meusenvios&layout=noticias'),
@@ -82,9 +88,14 @@ $sair = static fn (string $classe): string => '<form action="' . Route::_('index
             <?php echo $sair('barra__link'); ?>
         <?php elseif ($entrou) : ?>
             <details class="barra__area">
-                <summary><?php echo Text::_('TPL_CENTRO_MINHA_AREA'); ?></summary>
+                <summary><?php echo Text::_('TPL_CENTRO_MINHA_AREA'); ?><?php echo $lembretes === []
+                    ? '' : ' <span class="barra__aviso" aria-hidden="true"></span>'; ?></summary>
                 <div class="barra__menu">
                     <div class="barra__pessoa"><?php echo htmlspecialchars((string) $usuario->name); ?></div>
+                    <?php foreach ($lembretes as $lembrete) : ?>
+                        <a class="barra__lembrete" href="<?php echo Lembretes::contar($lembrete); ?>">
+                            <?php echo htmlspecialchars(Lembretes::pergunta($lembrete)); ?></a>
+                    <?php endforeach; ?>
                     <?php foreach ($area as $texto => $endereco) : ?>
                         <a href="<?php echo $endereco; ?>"><?php echo Text::_($texto); ?></a>
                     <?php endforeach; ?>
