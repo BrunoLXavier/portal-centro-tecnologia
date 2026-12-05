@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Infra\Listas;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\ListasDoAcesso;
 use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\OpcoesDoAcesso;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Joomla\Database\DatabaseInterface;
@@ -15,7 +16,7 @@ use Joomla\Database\ParameterType;
  * As marcas das listas do acesso (RN-88), nas colunas da própria opção: "pede biossegurança" nas áreas restritas e
  * "já tem acesso" nas opções de Hub+ e de áreas comuns.
  */
-final class DetalhesDoAcesso
+final class DetalhesDoAcesso implements ListasDoAcesso
 {
     private const OPCOES = '#__centro_opcoes';
 

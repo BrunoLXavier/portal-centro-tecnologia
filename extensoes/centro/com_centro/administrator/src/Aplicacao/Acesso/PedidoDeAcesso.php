@@ -124,11 +124,16 @@ final readonly class PedidoDeAcesso
         return $jaTem !== [] && count($marcadas) > 1 ? 'Com "Já tenho acesso", não marque as outras opções.' : null;
     }
 
-    /** O calendário envia dd/mm/aaaa; por dentro, aaaa-mm-dd. */
+    /** O campo de data do navegador envia aaaa-mm-dd; aceita também dd/mm/aaaa, digitado à mão. */
     private static function data(string $texto): string
     {
-        $data = DateTimeImmutable::createFromFormat('!d/m/Y', $texto);
+        foreach (['!Y-m-d', '!d/m/Y'] as $formato) {
+            $data = DateTimeImmutable::createFromFormat($formato, $texto);
+            if ($data !== false && $data->format(substr($formato, 1)) === $texto) {
+                return $data->format('Y-m-d');
+            }
+        }
 
-        return $data !== false && $data->format('d/m/Y') === $texto ? $data->format('Y-m-d') : '';
+        return '';
     }
 }
