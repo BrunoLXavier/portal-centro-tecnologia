@@ -241,6 +241,12 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
         return new ComposicaoDoAdministrativo($banco, $this->limitadorDeEnvios(), $this->relogio, $opcoes);
     }
 
+    /** Configuração dos formulários pelo painel (ADR 0008, RN-114 a RN-120). */
+    public function formularios(): ComposicaoDosFormularios
+    {
+        return new ComposicaoDosFormularios(Factory::getContainer()->get(DatabaseInterface::class));
+    }
+
     /** RN-23: lido a cada uso, porque a administração muda o limite nas opções do site. */
     private function limitadorDeEnvios(): LimitadorDeEnvios
     {
