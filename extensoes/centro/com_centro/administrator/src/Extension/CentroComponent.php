@@ -6,6 +6,7 @@ namespace Firjan\Component\Centro\Administrator\Extension;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Listas\ManterOpcao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Listas\RepositorioDeOpcoes;
+use Firjan\Component\Centro\Administrator\Aplicacao\Listas\ParecidasDaSugestao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Listas\ResolverSugestao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\EnviarNoticia;
 use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\RepositorioDeNoticiasEnviadas;
@@ -87,6 +88,11 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
     public function resolverSugestao(): ResolverSugestao
     {
         return new ResolverSugestao($this->repositorioDeOpcoes);
+    }
+
+    public function parecidasDaSugestao(): ParecidasDaSugestao
+    {
+        return new ParecidasDaSugestao($this->repositorioDeOpcoes);
     }
 
     public function ligarVisitas(RepositorioDeVisitas $repositorio, Relogio $relogio): void

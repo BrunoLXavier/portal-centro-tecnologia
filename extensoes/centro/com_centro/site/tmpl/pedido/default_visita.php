@@ -47,37 +47,28 @@ $fixa = static function (string $nome, string $rotulo, array $valores) use ($tel
 
     return Escolha::campo($nome, $texto, $linhas, $tela->valor($nome), $desenho->vazio($nome, ''), $tela->erro($nome));
 };
+// Organizações (RN-05, chamado 101): seleção múltipla com busca por digitação, pelo fancy-select do Joomla
+// (Choices.js); cada escolhida vira uma etiqueta com ×. Sem JavaScript, fica a seleção múltipla comum.
 $organizacoes = function () use ($tela, $desenho): string {
     $escolhidas = array_map('intval', (array) $this->form->getValue('organizacoes', null, []));
+    Text::script('JGLOBAL_SELECT_NO_RESULTS_MATCH');
+    Text::script('JGLOBAL_SELECT_PRESS_TO_SELECT');
+    $this->getDocument()->getWebAssetManager()->usePreset('choicesjs')->useScript('webcomponent.field-fancy-select');
     ob_start(); ?>
-        <div class="control-group organizacoes" data-organizacoes
-            data-tirar="<?php echo Text::_('COM_CENTRO_PEDIDO_TIRAR'); ?>">
+        <div class="control-group organizacoes">
             <?php // O asterisco é da regra "da lista ou digitada" (RN-05), não de um campo só. ?>
             <label for="jform_organizacoes"><?php
                 echo $desenho->rotulo('organizacoes', 'COM_CENTRO_PEDIDO_ORGANIZACOES'); ?> *</label>
-            <div class="organizacoes__incluir">
-                <select class="form-select" id="jform_organizacoes" name="jform[organizacoes][]">
-                    <option value=""><?php echo Text::_('COM_CENTRO_PEDIDO_ESCOLHA_NA_LISTA'); ?></option>
+            <joomla-field-fancy-select
+                placeholder="<?php echo Text::_('COM_CENTRO_PEDIDO_ORGANIZACOES_BUSCA'); ?>">
+                <select class="form-select" id="jform_organizacoes" name="jform[organizacoes][]" multiple>
                     <?php foreach ($this->organizacoes as $organizacao) : ?>
-                        <option value="<?php echo (int) $organizacao->id; ?>">
+                        <?php $marcada = in_array((int) $organizacao->id, $escolhidas, true) ? ' selected' : ''; ?>
+                        <option value="<?php echo (int) $organizacao->id; ?>"<?php echo $marcada; ?>>
                             <?php echo $this->escape($organizacao->nome); ?></option>
                     <?php endforeach; ?>
                 </select>
-                <button type="button" class="btn btn-outline-primary" data-incluir hidden>
-                    <?php echo Text::_('COM_CENTRO_PEDIDO_INCLUIR'); ?></button>
-            </div>
-            <ul class="organizacoes__escolhidas" data-escolhidas>
-                <?php foreach ($this->organizacoes as $organizacao) : ?>
-                    <?php if (in_array((int) $organizacao->id, $escolhidas, true)) : ?>
-                        <li><?php echo $this->escape($organizacao->nome); ?>
-                            <input type="hidden" name="jform[organizacoes][]"
-                                value="<?php echo (int) $organizacao->id; ?>">
-                            <button type="button" data-tirar
-                                aria-label="<?php echo Text::_('COM_CENTRO_PEDIDO_TIRAR'); ?>">×</button>
-                        </li>
-                    <?php endif; ?>
-                <?php endforeach; ?>
-            </ul>
+            </joomla-field-fancy-select>
             <?php echo $tela->erro('organizacoes'); ?>
         </div>
     <?php return (string) ob_get_clean();
