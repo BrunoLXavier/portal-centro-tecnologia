@@ -23,7 +23,13 @@ final class PedirEvento
             BlocosDoPedido::visitantes(),
             BlocosDoPedido::apoio(),
             BlocosDoPedido::ciencia(),
-        ], 'index.php?option=com_centro&view=evento');
+        ], 'index.php?option=com_centro&view=evento', [
+            ...Textos::daPagina(
+                ['COM_CENTRO_EVENTO_TITULO', null],
+                ['COM_CENTRO_ENVIADO_TITULO', 'COM_CENTRO_EVENTO_ENVIADO_RESPOSTA', ['email']]
+            ),
+            ...Textos::faixasDoPrazo('COM_CENTRO_EVENTO_PRAZO'),
+        ]);
     }
 
     private static function oEvento(): BlocoDoCatalogo

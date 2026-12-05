@@ -10,8 +10,10 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\ConsultarConfigu
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\RegistroDeCatalogos;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\SalvarConfiguracao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\TetoDoServidorAtual;
+use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\TextosAjustados;
 use Firjan\Component\Centro\Administrator\Infra\Formularios\AjustesPeloJoomla;
 use Firjan\Component\Centro\Administrator\Infra\Formularios\TetoPeloPhp;
+use Firjan\Component\Centro\Administrator\Infra\Formularios\TextosPeloJoomla;
 use Joomla\Database\DatabaseInterface;
 
 \defined('_JEXEC') or die;
@@ -30,7 +32,7 @@ final class ComposicaoDosFormularios
 
     public function salvar(): SalvarConfiguracao
     {
-        return new SalvarConfiguracao($this->registro(), $this->ajustes(), $this->teto());
+        return new SalvarConfiguracao($this->registro(), $this->ajustes(), $this->teto(), $this->textos());
     }
 
     public function registro(): RegistroDeCatalogos
@@ -55,5 +57,10 @@ final class ComposicaoDosFormularios
     public function ajustes(): AjustesDosFormularios
     {
         return new AjustesPeloJoomla($this->banco);
+    }
+
+    public function textos(): TextosAjustados
+    {
+        return new TextosPeloJoomla($this->banco);
     }
 }

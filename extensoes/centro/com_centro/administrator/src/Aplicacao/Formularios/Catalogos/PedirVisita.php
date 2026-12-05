@@ -22,7 +22,13 @@ final class PedirVisita
             BlocosDoPedido::visitantes(),
             BlocosDoPedido::apoio(),
             BlocosDoPedido::ciencia(),
-        ], 'index.php?option=com_centro&view=pedido');
+        ], 'index.php?option=com_centro&view=pedido', [
+            ...Textos::daPagina(
+                ['COM_CENTRO_PEDIDO_TITULO', null],
+                ['COM_CENTRO_ENVIADO_TITULO', 'COM_CENTRO_ENVIADO_RESPOSTA', ['email']]
+            ),
+            ...Textos::faixasDoPrazo('COM_CENTRO_PEDIDO_PRAZO_VISITA'),
+        ]);
     }
 
     private static function aVisita(): BlocoDoCatalogo

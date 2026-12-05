@@ -14,11 +14,19 @@ use Joomla\CMS\Language\Text;
 /** @var \Firjan\Component\Centro\Site\View\Pedido\HtmlView $this */
 
 $perto = $this->diasAteInicio !== null && $this->diasAteInicio >= 0 && $this->diasAteInicio < $this->prazoDias;
+$textos = $this->desenho->textos();
+$modelo = $textos->modelo('faixa_prazo_perto');
+$dataTexto = $modelo === null ? '' : ' data-texto="' . $this->escape($modelo) . '"';
+$valores = ['dias_ate_inicio' => (string) $this->diasAteInicio, 'prazo_dias' => (string) $this->prazoDias];
 ?>
-<h2><?php echo Text::_('COM_CENTRO_PEDIDO_ANTES_DE_ENVIAR'); ?></h2>
-<p class="centro-pedido__prazo" data-prazo-perto="<?php echo $this->prazoDias; ?>" aria-live="polite"
-    <?php echo $perto ? '' : 'hidden'; ?>><?php echo $perto
-        ? Text::sprintf('COM_CENTRO_PEDIDO_PRAZO_PERTO', $this->diasAteInicio, $this->prazoDias) : ''; ?></p>
+<h2><?php echo $this->desenho->tituloDoBloco('ciencia', Text::_('COM_CENTRO_PEDIDO_ANTES_DE_ENVIAR')); ?></h2>
+<?php echo $this->desenho->introducaoDoBloco('ciencia'); ?><p class="centro-pedido__prazo" data-prazo-perto="<?php
+    echo $this->prazoDias; ?>"<?php echo $dataTexto; ?> aria-live="polite"
+    <?php echo $perto ? '' : 'hidden'; ?>><?php echo $perto ? $textos->linha(
+        'faixa_prazo_perto',
+        Text::sprintf('COM_CENTRO_PEDIDO_PRAZO_PERTO', $this->diasAteInicio, $this->prazoDias),
+        $valores
+    ) : ''; ?></p>
 <div class="form-check">
     <input class="form-check-input" type="checkbox" name="jform[ciente]" id="jform_ciente" value="1" required
         <?php echo $this->tela->valor('ciente') === '1' ? 'checked' : ''; ?>>

@@ -27,6 +27,7 @@ $iniciativas = [
 ];
 $aceitos = implode(',', array_keys(RegraDosDocumentos::TIPOS));
 $desenho = $this->desenho;
+$textos = $desenho->textos();
 // Os blocos da visita, incluídos pelo caminho: loadTemplate procuraria em tmpl/evento.
 $incluir = function (string $arquivo) use ($blocos): string {
     ob_start();
@@ -50,7 +51,8 @@ $oEvento = function () use ($tela, $desenho, $iniciativas, $aceitos): string {
         <?php return (string) ob_get_clean();
     };
 
-    return '<h2>' . Text::_('COM_CENTRO_EVENTO_O_EVENTO') . '</h2>' . $desenho->campos('o_evento', [
+    return $desenho->cabecalhoDoBloco('o_evento', Text::_('COM_CENTRO_EVENTO_O_EVENTO'))
+        . $desenho->campos('o_evento', [
         'evento_nome' => fn (): string => $tela->campo('evento_nome'),
         'evento_descricao' => fn (): string => $tela->campo('evento_descricao'),
         'evento_cronograma' => fn (): string => $tela->campo('evento_cronograma'),
@@ -73,8 +75,13 @@ $oEvento = function () use ($tela, $desenho, $iniciativas, $aceitos): string {
 };
 ?>
 <div class="centro-pedido">
-    <h1><?php echo Text::_('COM_CENTRO_EVENTO_TITULO'); ?></h1>
-    <p class="centro-pedido__prazo"><?php echo Text::sprintf('COM_CENTRO_EVENTO_PRAZO', $this->prazoDias); ?></p>
+    <h1><?php echo $textos->linha('titulo', Text::_('COM_CENTRO_EVENTO_TITULO')); ?></h1>
+    <?php echo $textos->introducao(); ?><p class="centro-pedido__prazo"><?php echo $textos->corpo(
+        'faixa_prazo',
+        Text::sprintf('COM_CENTRO_EVENTO_PRAZO', $this->prazoDias),
+        'centro-pedido__prazo',
+        ['prazo_dias' => (string) $this->prazoDias]
+    ); ?></p>
     <form action="<?php echo Route::_('index.php?option=com_centro&task=evento.enviar'); ?>" method="post"
         enctype="multipart/form-data" id="centro-pedido" class="form-validate" novalidate
         data-gerente="<?php echo $this->ehGerente ? '1' : '0'; ?>"
