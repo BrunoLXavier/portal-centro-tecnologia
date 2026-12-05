@@ -11,6 +11,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Formularios\BlocoDoCatalogo;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\CampoDoCatalogo;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\Catalogo;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\Limites;
+use Firjan\Component\Centro\Administrator\Dominio\Formularios\TextoDoCatalogo;
 
 /**
  * Pedido administrativo (RN-105 a RN-113): um bloco por tipo, com os campos que o Caminho dele lê, e o bloco "Entrega e
@@ -64,7 +65,17 @@ final class PedidoAdministrativo
             CaminhosDoAdministrativo::correios(),
             self::tipo(TipoAdministrativo::Malote, CaminhosDoAdministrativo::envio()),
             self::entrega(),
-        ], 'index.php?option=com_centro&view=administrativo', [
+        ], 'index.php?option=com_centro&view=administrativo', self::textos());
+    }
+
+    /**
+     * Os textos da página e os dois e-mails do pedido (PEN-008).
+     *
+     * @return list<TextoDoCatalogo>
+     */
+    private static function textos(): array
+    {
+        return [
             ...Textos::daPagina(
                 ['COM_CENTRO_SITE_ADM_TITULO', 'COM_CENTRO_SITE_ADM_PARA_QUE'],
                 ['COM_CENTRO_SITE_MANUTENCAO_ENVIADO_TITULO', 'COM_CENTRO_SITE_ADM_AVISADO']
@@ -79,7 +90,7 @@ final class PedidoAdministrativo
                 ['COM_CENTRO_SITE_AVISO_ADM_CORRIGIDO_ASSUNTO', ['numero', 'tipo']],
                 ['COM_CENTRO_SITE_AVISO_ADM_CORRIGIDO_TEXTO', ['numero', 'tipo', 'link', 'plataforma']]
             ),
-        ]);
+        ];
     }
 
     /** @param list<CampoDoCatalogo> $campos */
