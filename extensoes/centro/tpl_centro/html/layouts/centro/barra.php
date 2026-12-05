@@ -46,6 +46,7 @@ $area = array_filter([
 $itensDoMenu = ['inicio' => 'TPL_CENTRO_MENU_AGENDA', 'noticias' => 'TPL_CENTRO_MENU_NOTICIAS',
     'conecta-news' => 'TPL_CENTRO_MENU_CONECTA', 'pedir-visita' => 'TPL_CENTRO_MENU_PEDIR_VISITA',
     'pedir-evento' => 'TPL_CENTRO_MENU_PEDIR_EVENTO', 'pedir-manutencao' => 'TPL_CENTRO_MENU_PEDIR_MANUTENCAO',
+    'pedir-acesso' => 'TPL_CENTRO_MENU_PEDIR_ACESSO',
     'enviar-noticia' => 'TPL_CENTRO_MENU_ENVIAR_NOTICIA'];
 $menuDoSite = Factory::getApplication()->getMenu();
 $ativo = (int) $menuDoSite->getActive()?->id;
