@@ -9,7 +9,6 @@ use Joomla\Console\Command\AbstractCommand;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Registry\Registry;
 use RuntimeException;
-use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
@@ -22,6 +21,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  */
 final class Configurar extends AbstractCommand
 {
+    use ComConfiguracaoGlobal;
     use ComModelosDoJoomla;
     use ConfigurarAgenda;
     use ConfigurarBlocos;
@@ -73,7 +73,7 @@ final class Configurar extends AbstractCommand
         $this->criarGrupos();
         $this->criarCategorias(self::CATEGORIAS, 1, '');
         $this->criarFluxoDePautas();
-        $this->ajustarConfiguracaoGlobal($output);
+        $this->ajustarConfiguracaoGlobal();
         $this->definirIdiomaPadrao();
         $this->preencherOpcoesDoSite();
         $this->configurarListas();
@@ -191,39 +191,17 @@ final class Configurar extends AbstractCommand
     }
 
     /**
-     * O correio dos avisos vem do ambiente, fora do repositório (ADR 0006): sem servidor, o envio fica desligado.
-     *
-     * @return list<string>
-     */
-    private static function correio(): array
-    {
-        $servidor = trim((string) getenv('CENTRO_SMTP_HOST'));
-        if ($servidor === '') {
-            return ['mailonline=false'];
-        }
-
-        return [
-            'mailonline=true',
-            'mailer=smtp',
-            'smtphost=' . $servidor,
-            'smtpport=' . (int) (getenv('CENTRO_SMTP_PORTA') ?: 25),
-            'smtpauth=false',
-            'mailfrom=' . trim((string) getenv('CENTRO_EMAIL_REMETENTE')),
-            'fromname=Site do Centro de Tecnologia',
-        ];
-    }
-
-    /**
      * Fuso de São Paulo, e-mail só para os avisos (RN-52, ADR 0006), sem cadastro aberto (RN-50) e sem envio de
      * estatísticas (RN-82).
      */
-    private function ajustarConfiguracaoGlobal(OutputInterface $saida): void
+    private function ajustarConfiguracaoGlobal(): void
     {
         // frontediting=0: sem "Editar módulo" sobre os blocos para quem tem permissão no painel (chamado 13).
-        $opcoes = new ArrayInput(['options' => ['offset=America/Sao_Paulo', 'frontediting=0', ...self::correio()]]);
-        if ($this->aplicacao()->getCommand('config:set')->execute($opcoes, $saida) !== 0) {
-            throw new RuntimeException('Falha ao gravar a configuração global.');
-        }
+        $this->gravarConfiguracao([
+            'offset' => 'America/Sao_Paulo',
+            'frontediting' => 0,
+            ...CorreioDoAmbiente::opcoes(),
+        ]);
         $this->ajustarParametros('com_users', ['allowUserRegistration' => 0]);
         $this->ajustarParametros('com_content', ['workflow_enabled' => 1]);
         $estatisticas = $this->extensao(['type' => 'plugin', 'folder' => 'system', 'element' => 'stats']);
