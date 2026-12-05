@@ -37,4 +37,4 @@ $secao = function (string $titulo, array $textos): string {
         'COM_CENTRO_FORMULARIOS_SECAO_EMAIL',
         Text::_('COM_CENTRO_FORMULARIOS_EMAIL_' . strtoupper($email))
     ), $textos); ?>
-<?php endforeach; ?>
+<?php endforeach;
