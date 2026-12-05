@@ -42,8 +42,8 @@ final class BlocosDoPedido
     }
 
     /**
-     * RN-28: placas só com estacionamento. Os dados contábeis dependem da alimentação, uma lista editável: o caso de
-     * uso os fecha quando a escolhida não os pede.
+     * RN-28: placas só com estacionamento. Os três dados contábeis (RN-137) dependem da alimentação, uma lista
+     * editável: o caso de uso os fecha quando a escolhida não os pede.
      */
     public static function apoio(): BlocoDoCatalogo
     {
@@ -54,8 +54,10 @@ final class BlocosDoPedido
             Campos::textoLongo('placas', 'COM_CENTRO_PEDIDO_PLACAS', true)->comAjuda('COM_CENTRO_PEDIDO_PLACAS_DICA')
                 ->dependenteDe('estacionamento', ['1']),
             Campos::escolha('alimentacao_id', 'COM_CENTRO_PEDIDO_ALIMENTACAO'),
-            Campos::textoLongo('dados_contabeis', 'COM_CENTRO_PEDIDO_DADOS_CONTABEIS', true)
-                ->comAjuda('COM_CENTRO_PEDIDO_DADOS_CONTABEIS_DICA'),
+            Campos::escolha('centro_custo', 'COM_CENTRO_PEDIDO_CENTRO_CUSTO', true)
+                ->comAjuda('COM_CENTRO_PEDIDO_CENTRO_CUSTO_DICA'),
+            Campos::texto('item_contabil', 'COM_CENTRO_PEDIDO_ITEM_CONTABIL', 100, true),
+            Campos::texto('classe_valor', 'COM_CENTRO_PEDIDO_CLASSE_VALOR', 100, true),
         ]);
     }
 

@@ -60,9 +60,9 @@ final class ConfiguracaoEfetivaTest extends TestCase
     #[TestDox('RN-114: desligar "Dados contábeis" na visita não mexe no evento')]
     public function testCadaFormularioTemASua(): void
     {
-        $desligado = [self::ajuste('apoio', 'dados_contabeis', aparece: false)];
-        self::assertFalse(self::efetiva(PedirVisita::catalogo(), $desligado)->campo('dados_contabeis')?->aparece);
-        self::assertTrue(self::efetiva(PedirEvento::catalogo(), [])->campo('dados_contabeis')?->aparece);
+        $desligado = [self::ajuste('apoio', 'item_contabil', aparece: false)];
+        self::assertFalse(self::efetiva(PedirVisita::catalogo(), $desligado)->campo('item_contabil')?->aparece);
+        self::assertTrue(self::efetiva(PedirEvento::catalogo(), [])->campo('item_contabil')?->aparece);
     }
 
     #[TestDox('RN-115: travado não se desliga nem perde o obrigatório, também por requisição forjada')]
@@ -134,8 +134,8 @@ final class ConfiguracaoEfetivaTest extends TestCase
     #[TestDox('RN-119: campo desligado guarda a data em que foi desligado')]
     public function testDesligadoEm(): void
     {
-        $efetiva = self::efetiva(PedirVisita::catalogo(), [self::ajuste('apoio', 'dados_contabeis', aparece: false)]);
-        self::assertSame('2026-12-05', $efetiva->campo('dados_contabeis')?->desligadoEm?->format('Y-m-d'));
+        $efetiva = self::efetiva(PedirVisita::catalogo(), [self::ajuste('apoio', 'item_contabil', aparece: false)]);
+        self::assertSame('2026-12-05', $efetiva->campo('item_contabil')?->desligadoEm?->format('Y-m-d'));
         self::assertNull($efetiva->campo('pessoas')?->desligadoEm);
     }
 
@@ -143,10 +143,10 @@ final class ConfiguracaoEfetivaTest extends TestCase
     public function testServidor(): void
     {
         $efetiva = self::efetiva(PedirVisita::catalogo(), [
-            self::ajuste('apoio', 'dados_contabeis', aparece: false),
+            self::ajuste('apoio', 'item_contabil', aparece: false),
             self::ajuste('apoio', 'alimentacao_id', obrigatorio: true),
         ]);
-        self::assertArrayNotHasKey('dados_contabeis', $efetiva->descartarDesligados(['dados_contabeis' => 'forjado']));
+        self::assertArrayNotHasKey('item_contabil', $efetiva->descartarDesligados(['item_contabil' => 'forjado']));
         self::assertArrayHasKey('alimentacao_id', $efetiva->conferir(['alimentacao_id' => '']));
     }
 

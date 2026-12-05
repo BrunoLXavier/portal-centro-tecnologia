@@ -105,7 +105,7 @@ final class RepositorioDoPredioJoomla implements RepositorioDoPredio
             ->where('o.lista = :lista')
             ->where('o.ativa = 1')
             ->bind(':lista', $lista)
-            ->order(['o.ordem ASC', 'o.nome ASC']);
+            ->order(['o.ordem ASC', 'o.nome ASC', 'l.id ASC']);
 
         return new CentrosDeCusto(array_values(array_map(
             static fn (object $linha): LigacaoDeCentroDeCusto => new LigacaoDeCentroDeCusto(

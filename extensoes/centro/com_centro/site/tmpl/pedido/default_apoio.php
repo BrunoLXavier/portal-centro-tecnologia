@@ -31,6 +31,9 @@ $fichaDaSala = function (int $sala): string {
 };
 $rotuloDaSala = static fn (Opcao $sala): string
     => $sala->complemento === null ? $sala->nome : "{$sala->nome}, {$sala->complemento}";
+$pedemContabeis = $this->escape((string) json_encode($this->alimentacoesComContabeis));
+$contabeis = static fn (string $campo): string
+    => '<div class="centro-pedido__revela" data-contabeis="' . $pedemContabeis . '">' . $campo . '</div>';
 $alimentacoes = array_map(
     static fn (Opcao $opcao): array => ['valor' => (string) $opcao->id, 'texto' => $opcao->nome],
     $this->alimentacoes
@@ -89,8 +92,17 @@ $alimentacoes = array_map(
         $this->desenho->vazio('alimentacao_id', Text::_('COM_CENTRO_PEDIDO_SEM_ALIMENTACAO')),
         $tela->erro('alimentacao_id')
     ),
-    'dados_contabeis' => fn (): string => '<div class="centro-pedido__revela" data-contabeis="'
-        . $this->escape((string) json_encode($this->alimentacoesComContabeis)) . '">'
-        . $tela->campo('dados_contabeis') . '<p class="form-text mt-0">'
-        . $this->desenho->ajuda('dados_contabeis', 'COM_CENTRO_PEDIDO_DADOS_CONTABEIS_DICA') . '</p></div>',
+    // RN-137: os três dados contábeis abrem com a alimentação que os pede; o Centro de custo é texto sem lista.
+    'centro_custo' => fn (): string => $contabeis(($this->centrosDeCusto === [] ? $tela->campo('centro_custo')
+        : '<div data-centros-de-custo>' . Escolha::campo(
+            'centro_custo',
+            $this->desenho->texto('centro_custo', 'COM_CENTRO_PEDIDO_CENTRO_CUSTO'),
+            $this->centrosDeCusto,
+            $tela->valor('centro_custo'),
+            '',
+            $tela->erro('centro_custo')
+        ) . '</div>') . '<p class="form-text mt-0">'
+        . $this->desenho->ajuda('centro_custo', 'COM_CENTRO_PEDIDO_CENTRO_CUSTO_DICA') . '</p>'),
+    'item_contabil' => fn (): string => $contabeis($tela->campo('item_contabil')),
+    'classe_valor' => fn (): string => $contabeis($tela->campo('classe_valor')),
 ]); ?>
