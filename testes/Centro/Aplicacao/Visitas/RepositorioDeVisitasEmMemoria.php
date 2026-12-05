@@ -30,6 +30,9 @@ final class RepositorioDeVisitasEmMemoria implements RepositorioDeVisitas
     /** @var array<int, string> nome da organização por ID de visita, para publicas() */
     public array $organizacoes = [];
 
+    /** @var array<int, string> unidade solicitante por ID de visita, para publicas() */
+    public array $unidades = [];
+
     public function guardar(Visita $visita): void
     {
         $this->visitas[(int) $visita->id] = $visita;
@@ -67,7 +70,13 @@ final class RepositorioDeVisitasEmMemoria implements RepositorioDeVisitas
         foreach ($ids as $id) {
             $visita = $this->visitas[$id];
             $sala = $visita->salaId === null ? null : "Sala {$visita->salaId}";
-            $publicas[$id] = new VisitaPublica($visita->intervalo, $this->organizacoes[$id] ?? '', $sala, false);
+            $publicas[$id] = new VisitaPublica(
+                $visita->intervalo,
+                $this->organizacoes[$id] ?? '',
+                $sala,
+                false,
+                unidade: $this->unidades[$id] ?? ''
+            );
         }
 
         return $publicas;

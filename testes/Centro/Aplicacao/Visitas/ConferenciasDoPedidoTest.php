@@ -1,0 +1,98 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Testes\Centro\Aplicacao\Visitas;
+
+use DateTimeImmutable;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ApoioDoPredio;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ConferenciasDoPedido;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\OpcoesDoPedido;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\GradeDeHorarios;
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+final class ConferenciasDoPedidoTest extends TestCase
+{
+    private const ALIMENTACAO_COM_CONTABEIS = 6;
+
+    private ConferenciasDoPedido $conferencias;
+
+    protected function setUp(): void
+    {
+        $this->conferencias = new ConferenciasDoPedido(new OpcoesDoPedido(
+            new GradeDeHorarios('08:00', '18:00', [1, 2, 3, 4, 5]),
+            [self::ALIMENTACAO_COM_CONTABEIS]
+        ));
+    }
+
+    #[TestDox('RN-13: o pedido pode atravessar dias; só as duas pontas seguem o funcionamento')]
+    public function testAtravessaDias(): void
+    {
+        self::assertSame([], $this->periodo('2026-12-10 17:00', '2026-12-14 09:00'));
+        self::assertArrayHasKey('fim_em', $this->periodo('2026-12-10 17:00', '2026-12-12 09:00'));
+    }
+
+    #[TestDox('RN-13: início antes de hoje, fim antes do início e data ilegível são recusados')]
+    public function testPeriodoInvalido(): void
+    {
+        self::assertSame(['inicio_em'], array_keys($this->periodo('2026-12-04 09:00', '2026-12-04 10:00')));
+        self::assertSame(['fim_em'], array_keys($this->periodo('2026-12-10 10:00', '2026-12-10 09:00')));
+        self::assertSame(['inicio_em'], array_keys($this->periodo('amanhã', '2026-12-10 09:00')));
+        self::assertSame([], $this->periodo('2026-12-07 10:00', '2026-12-07 11:00'), 'hoje vale');
+    }
+
+    #[TestDox('RN-28: pessoas sempre; placas só com estacionamento; dados contábeis só com a alimentação que pede')]
+    public function testApoio(): void
+    {
+        self::assertSame(['pessoas'], array_keys($this->apoio(['pessoas' => '0'])));
+        self::assertSame(['pessoas'], array_keys($this->apoio(['pessoas' => 'dez'])));
+        self::assertSame(['placas'], array_keys($this->apoio(['estacionamento' => '1'])));
+        self::assertSame([], $this->apoio(['estacionamento' => '0']));
+        self::assertSame(['dados_contabeis'], array_keys($this->apoio(['alimentacao_id' => '6'])));
+        self::assertSame([], $this->apoio(['alimentacao_id' => '5']));
+    }
+
+    #[TestDox('RN-26, RN-27: "Qual projeto?" só com Sim; a iniciativa é interna ou cliente')]
+    public function testProjetoEIniciativa(): void
+    {
+        $erros = [];
+        $this->conferencias->projetoEIniciativa(true, '', 'outra', $erros);
+        self::assertSame(['projeto', 'iniciativa'], array_keys($erros));
+        $erros = [];
+        $this->conferencias->projetoEIniciativa(false, '', 'interna', $erros);
+        $this->conferencias->projetoEIniciativa(true, 'Projeto X', 'cliente', $erros);
+        self::assertSame([], $erros);
+    }
+
+    #[TestDox('RN-48: sem a ciência dos prazos o pedido não vai')]
+    public function testCiencia(): void
+    {
+        $erros = [];
+        $this->conferencias->ciencia(true, $erros);
+        self::assertSame([], $erros);
+        $this->conferencias->ciencia(false, $erros);
+        self::assertSame(['ciente'], array_keys($erros));
+    }
+
+    /** @return array<string, string> */
+    private function periodo(string $inicio, string $fim): array
+    {
+        $erros = [];
+        $this->conferencias->periodo($inicio, $fim, new DateTimeImmutable('2026-12-07 10:00'), $erros);
+
+        return $erros;
+    }
+
+    /**
+     * @param array<string, string> $campos
+     * @return array<string, string>
+     */
+    private function apoio(array $campos): array
+    {
+        $erros = [];
+        $this->conferencias->apoio(new ApoioDoPredio($campos + ['pessoas' => '10']), $erros);
+
+        return $erros;
+    }
+}
