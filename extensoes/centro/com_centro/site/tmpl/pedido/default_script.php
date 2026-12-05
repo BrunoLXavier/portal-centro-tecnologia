@@ -63,7 +63,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const hoje = new Date();
         hoje.setHours(0, 0, 0, 0);
         const dias = Math.round((new Date(partes[3], partes[2] - 1, partes[1]) - hoje) / 86400000);
-        aviso.textContent = Joomla.Text._('COM_CENTRO_PEDIDO_PRAZO_PERTO').replace('%1$d', dias).replace('%2$d', prazo);
+        // Texto mudado pela administração (RN-121) vem no data-texto, com os marcadores de RN-122.
+        aviso.textContent = aviso.dataset.texto
+            ? aviso.dataset.texto.replace(/\{dias_ate_inicio\}/g, dias).replace(/\{prazo_dias\}/g, prazo)
+            : Joomla.Text._('COM_CENTRO_PEDIDO_PRAZO_PERTO').replace('%1$d', dias).replace('%2$d', prazo);
         aviso.hidden = dias >= prazo || dias < 0;
     };
     inicio.addEventListener('change', conferir);

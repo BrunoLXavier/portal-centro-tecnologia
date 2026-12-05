@@ -60,8 +60,12 @@ document.addEventListener('DOMContentLoaded', () => {
 JS);
 ?>
 <div class="centro-pedido centro-manutencao">
-    <h1><?php echo Text::_('COM_CENTRO_SITE_MANUTENCAO_TITULO'); ?></h1>
-    <p class="centro-pedido__prazo"><?php echo Text::_('COM_CENTRO_SITE_MANUTENCAO_PARA_QUE'); ?></p>
+    <h1><?php echo $this->desenho->textos()->linha('titulo', Text::_('COM_CENTRO_SITE_MANUTENCAO_TITULO')); ?></h1>
+    <p class="centro-pedido__prazo"><?php echo $this->desenho->textos()->corpo(
+        'introducao',
+        Text::_('COM_CENTRO_SITE_MANUTENCAO_PARA_QUE'),
+        'centro-pedido__prazo'
+    ); ?></p>
     <form action="<?php echo Route::_('index.php?option=com_centro&task=manutencao.enviar'); ?>" method="post"
         id="centro-manutencao" class="form-validate" novalidate>
         <?php echo $desenho->blocos([
@@ -71,7 +75,10 @@ JS);
                 $recursos,
                 $desenho->comum('solicitante')
             ),
-            'o_pedido' => fn (): string => '<h2>' . Text::_('COM_CENTRO_SITE_MANUTENCAO_O_PEDIDO') . '</h2>'
+            'o_pedido' => fn (): string => $desenho->cabecalhoDoBloco(
+                'o_pedido',
+                Text::_('COM_CENTRO_SITE_MANUTENCAO_O_PEDIDO')
+            )
                 . $desenho->campos('o_pedido', [
                     'tipo' => fn (): string => Escolha::campo(
                         'tipo',
@@ -97,7 +104,10 @@ JS);
                         . $desenho->ajuda('equipamento', 'COM_CENTRO_SITE_MANUTENCAO_EQUIPAMENTO_DICA') . '</div>'
                         . $erro('equipamento') . '</div>',
                 ]),
-            'prioridade' => fn (): string => '<h2>' . Text::_('COM_CENTRO_SITE_MANUTENCAO_PRIORIDADE') . '</h2>'
+            'prioridade' => fn (): string => $desenho->cabecalhoDoBloco(
+                'prioridade',
+                Text::_('COM_CENTRO_SITE_MANUTENCAO_PRIORIDADE')
+            )
                 . $desenho->campos('prioridade', [
                     'prioridade' => fn (): string => Escolha::campo(
                         'prioridade',

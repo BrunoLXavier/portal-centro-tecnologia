@@ -17,7 +17,10 @@ use Joomla\CMS\Router\Route;
 
 $bloco = $this->bloco;
 $livre = $bloco->posicao === PosicaoDoBloco::Livre;
-$titulo = $this->escape(Text::_($bloco->titulo));
+$padraoDoTitulo = Text::_($bloco->titulo);
+$tituloMudado = (string) $this->configuracao->tituloDoBloco($bloco->chave);
+$introducao = (string) $this->configuracao->introducaoDoBloco($bloco->chave);
+$titulo = $this->escape($tituloMudado === '' ? $padraoDoTitulo : $tituloMudado);
 $grupos = [];
 foreach ($this->campos as $campo) {
     if ($grupos === [] || $this->deCima($campo)) {
@@ -28,8 +31,10 @@ foreach ($this->campos as $campo) {
 $vagas = $this->vagas(array_map(fn (array $grupo) => $this->indiceDoCampo($grupo[0]), $grupos));
 ?>
 <section class="card mb-4" <?php echo $livre ? 'data-item draggable="true"' : ''; ?>
-    aria-labelledby="bloco-<?php echo $bloco->chave; ?>">
-    <div class="card-header d-flex align-items-center gap-2">
+    aria-labelledby="bloco-<?php echo $bloco->chave; ?>"
+    data-padrao-titulo="<?php echo $this->escape($padraoDoTitulo); ?>">
+    <div class="card-header d-flex align-items-center gap-2 <?php
+        echo $tituloMudado . $introducao === '' ? '' : 'table-warning'; ?>">
         <?php if ($livre) : ?>
             <?php echo $this->loadTemplate('alca'); ?>
             <input type="hidden" name="blocos[<?php echo $bloco->chave; ?>][ordem]" data-ordem
@@ -42,6 +47,16 @@ $vagas = $this->vagas(array_map(fn (array $grupo) => $this->indiceDoCampo($grupo
         <?php endif; ?>
         <?php if (isset($this->erros[$bloco->chave])) : ?>
             <span class="text-danger small"><?php echo $this->escape($this->erros[$bloco->chave]); ?></span>
+        <?php endif; ?>
+        <?php if ($bloco->comum === null) : ?>
+            <input type="hidden" name="blocos[<?php echo $bloco->chave; ?>][rotulo]" data-bloco-rotulo
+                value="<?php echo $this->escape($tituloMudado); ?>">
+            <input type="hidden" name="blocos[<?php echo $bloco->chave; ?>][ajuda]" data-bloco-ajuda
+                value="<?php echo $this->escape($introducao); ?>">
+            <button type="button" class="btn btn-outline-secondary btn-sm ms-auto" data-editar-bloco>
+                <?php echo Text::_('COM_CENTRO_FORMULARIOS_EDITAR_BLOCO'); ?>
+                <span class="visually-hidden"><?php echo $titulo; ?></span>
+            </button>
         <?php endif; ?>
     </div>
     <?php if ($bloco->comum !== null) : ?>

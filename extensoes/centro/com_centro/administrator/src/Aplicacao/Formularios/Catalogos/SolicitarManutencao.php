@@ -35,6 +35,16 @@ final class SolicitarManutencao
                     ->comAjuda('COM_CENTRO_SITE_MANUTENCAO_JUSTIFICATIVA_DICA')
                     ->dependenteDe('prioridade', $pedemJustificativa),
             ]),
-        ], 'index.php?option=com_centro&view=manutencao');
+        ], 'index.php?option=com_centro&view=manutencao', [
+            ...Textos::daPagina(
+                ['COM_CENTRO_SITE_MANUTENCAO_TITULO', 'COM_CENTRO_SITE_MANUTENCAO_PARA_QUE'],
+                ['COM_CENTRO_SITE_MANUTENCAO_ENVIADO_TITULO', 'COM_CENTRO_SITE_MANUTENCAO_AVISADA']
+            ),
+            ...Textos::doEmail(
+                'pedido_novo',
+                ['COM_CENTRO_SITE_AVISO_MANUTENCAO_ASSUNTO', ['numero', 'prioridade', 'tipo']],
+                ['COM_CENTRO_SITE_AVISO_MANUTENCAO_TEXTO', ['tipo', 'prioridade', 'unidade', 'link']]
+            ),
+        ]);
     }
 }

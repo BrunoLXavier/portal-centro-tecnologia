@@ -9,6 +9,8 @@ use Firjan\Component\Centro\Administrator\Dominio\Formularios\BlocoDoCatalogo;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\CampoEfetivo;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\ConfiguracaoEfetiva;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\TetoDoServidor;
+use Firjan\Component\Centro\Administrator\Dominio\Formularios\TextoAjustado;
+use Firjan\Component\Centro\Administrator\Dominio\Formularios\TextoDoCatalogo;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
@@ -32,6 +34,12 @@ final class HtmlView extends BaseHtmlView
 
     /** @var array<string, string> as mensagens do último Salvar recusado, por "bloco" ou "bloco.campo" */
     public array $erros = [];
+
+    /** @var array<string, TextoAjustado> os textos que a administração mudou, pela chave (RN-121) */
+    public array $textosMudados = [];
+
+    /** @var list<TextoDoCatalogo> os textos que o leiaute default_textos desenha */
+    public array $textosDaSecao = [];
 
     /** O bloco e os campos que o leiaute default_bloco desenha. */
     public BlocoDoCatalogo $bloco;
@@ -62,6 +70,9 @@ final class HtmlView extends BaseHtmlView
         }
         $this->configuracao = $configuracao;
         $this->teto = $composicao->teto()->ler();
+        foreach ($composicao->textos()->doFormulario($chave) as $texto) {
+            $this->textosMudados[$texto->chave] = $texto;
+        }
         $erros = $aplicacao->getUserState(FormularioController::ERROS, []);
         $this->erros = is_array($erros) ? $erros : [];
         $aplicacao->setUserState(FormularioController::ERROS, null);

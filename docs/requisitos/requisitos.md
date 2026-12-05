@@ -29,6 +29,12 @@ Da especificação `docs/especificacoes/2026-12-04-configuracao-dos-formularios.
 | RN-119 | Envios antigos mostram o nome atual dos campos; campo desligado com valor continua na ficha do painel, marcado "campo desligado em <data>". | config. form. |
 | RN-120 | O servidor confere obrigatório e limites pela configuração salva na hora do envio. | config. form. |
 | RF-63 | Tela Centro › Formulários (lista, formulário, editar campo), só para a Administração, com quem mudou por último e quando. | config. form. |
+| RN-121 | A administração muda os textos do catálogo de cada formulário (título e introdução da página, faixas de prazo, título e texto da confirmação), o título e a introdução de cada bloco e o assunto e o texto de cada e-mail de aviso; "Voltar ao padrão" desfaz. Sem nenhum texto mudado, páginas e e-mails ficam como hoje. | textos (PEN-008) |
+| RN-122 | Os dados de cada texto entram por marcadores entre chaves, como `{prazo_dias}` e `{numero}`. Cada texto aceita só os marcadores do seu catálogo; marcador desconhecido impede salvar; tirar um marcador é permitido, com aviso. Não há marcador de CPF nem de dado cifrado. | textos (PEN-008) |
+| RN-123 | Texto simples: linha em branco separa parágrafos, quebra simples vira quebra de linha, endereço começado por `http://`, `https://` ou `www.` vira link; nenhum HTML digitado passa. | textos (PEN-008) |
+| RN-124 | O texto de cada e-mail de aviso precisa ter `{link}`, para quem recebe chegar à ficha; sem ele, não salva. Com o texto mudado, ele substitui a frase, a tabela e o botão do aviso. | textos (PEN-008) |
+| RN-125 | Texto mudado com número vale para qualquer quantidade: não há singular e plural nos textos que a administração escreve. | textos (PEN-008) |
+| RF-67 | Na tela Centro › Formulários: seção "Textos da página", uma seção por e-mail de aviso e "Editar bloco", com o editor de marcadores e a prévia. Só a Administração; a lista conta os textos mudados e mostra quem mudou por último. | textos (PEN-008) |
 
 ## Agenda de visitas (6.1)
 

@@ -180,7 +180,10 @@ final class CamposDoCaminho
             'observacoes' => fn (): string => $campos->area('observacoes', 'COM_CENTRO_ADM_OBSERVACOES', false),
         ];
 
-        return '<h3>' . Text::_($comEntrega ? 'COM_CENTRO_ADM_ENTREGA_E_CONTABIL' : 'COM_CENTRO_ADM_CONTABIL') . '</h3>'
+        $titulo = Text::_($comEntrega ? 'COM_CENTRO_ADM_ENTREGA_E_CONTABIL' : 'COM_CENTRO_ADM_CONTABIL');
+
+        return '<h3>' . ($this->desenho?->tituloDoBloco(PedidoAdministrativo::ENTREGA, $titulo) ?? $titulo) . '</h3>'
+            . $this->desenho?->introducaoDoBloco(PedidoAdministrativo::ENTREGA)
             . ($this->desenho === null ? $campos->ordem($trechos)
                 : $this->desenho->campos(PedidoAdministrativo::ENTREGA, $trechos));
     }
