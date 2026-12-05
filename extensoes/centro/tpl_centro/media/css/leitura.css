@@ -198,3 +198,8 @@
 .centro-codigo{border:1px dashed var(--azul)!important;margin-top:8px}
 .centro-codigo__valor{font-family:"Barlow Condensed",sans-serif;font-size:1.8rem;letter-spacing:2px;color:var(--azul);
   text-align:center;margin:4px 0}
+
+/* Página Contatos (RN-143): a busca numa linha e, abaixo, os filtros e o botão, que descem no celular. */
+.centro-contatos__filtros{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+.centro-contatos__filtros input[type=search]{flex:1 1 100%}
+.centro-contatos__filtros select{flex:1 1 150px;width:auto}

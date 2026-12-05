@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Dominio\Predio;
 
-/** RN-42: quem coordena uma unidade; uma unidade pode ter vários. */
+/** RN-42: quem coordena uma unidade; uma unidade pode ter vários. Em destaque, vem na frente em Contatos (RN-143). */
 final readonly class Coordenador
 {
     public function __construct(
@@ -15,6 +15,7 @@ final readonly class Coordenador
         public string $celular = '',
         public string $whatsapp = '',
         public int $id = 0,
+        public bool $destaque = false,
     ) {
     }
 
@@ -22,7 +23,16 @@ final readonly class Coordenador
     public function paraQuem(bool $entrou): self
     {
         return $entrou ? $this
-            : new self($this->unidadeId, $this->nome, $this->email, '', $this->celular, $this->whatsapp, $this->id);
+            : new self(
+                $this->unidadeId,
+                $this->nome,
+                $this->email,
+                '',
+                $this->celular,
+                $this->whatsapp,
+                $this->id,
+                $this->destaque
+            );
     }
 
     /** Endereço da conversa no WhatsApp: só dígitos, com o 55 do Brasil quando o número vem sem ele. */

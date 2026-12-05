@@ -1,6 +1,6 @@
 <?php
 
-/** Um gestor do bloco "Fale com as nossas equipes" (RN-43): incluído pelo predio.php, dentro ou fora da coordenação. */
+/** Um gestor dos cartões de Contatos (RN-43): incluído pelo contatos.php, dentro ou fora da coordenação. */
 
 declare(strict_types=1);
 
