@@ -40,6 +40,23 @@ final class PedidoAdministrativoTest extends TestCase
         self::assertArrayHasKey('tipo', $erros);
     }
 
+    #[TestDox('RN-134: o pedido guarda a referência e o nome da coordenação escolhida')]
+    public function testGuardaCoordenacao(): void
+    {
+        $pedido = $this->pedido(['tipo' => 'malote']);
+        self::assertSame(5, $pedido->coordenacaoId);
+        self::assertSame('Coordenacao Exemplo', $pedido->coordenacao);
+    }
+
+    #[TestDox('RN-134: unidade sem coordenação não exige o campo e não grava coordenação')]
+    public function testUnidadeSemCoordenacao(): void
+    {
+        $pedido = $this->pedido(['unidade_id' => '2', 'coordenacao' => '', 'tipo' => 'malote']);
+        self::assertArrayNotHasKey('coordenacao', $pedido->erros());
+        self::assertNull($pedido->coordenacaoId);
+        self::assertSame('', $pedido->coordenacao);
+    }
+
     #[TestDox('RN-106: tipo sem caminho registrado não é aceito')]
     public function testTipoSemCaminho(): void
     {

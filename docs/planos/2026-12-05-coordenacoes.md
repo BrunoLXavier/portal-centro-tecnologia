@@ -60,5 +60,6 @@ Dois ramos empilhados no `melhoria-12-revisao` (PR 123), um PR em rascunho cada,
 
 - [x] Especificação e plano aprovados (05/12/2026)
 - [x] Implementado e conferido pelos checks e na 8083 (05/12/2026)
-- [ ] Verificado pelo Bruno
-- [ ] Merge
+- [x] Verificado pelo Bruno (05/12/2026)
+- [x] Merge (PRs 112 a 124, 05/12/2026)
+- [x] Testes automatizados (PR seguinte ao 124)

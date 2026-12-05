@@ -111,6 +111,6 @@ Data: 2026-12-05 · Especificação: `docs/especificacoes/2026-12-05-melhoria-do
 - [x] Mockup aprovado (05/12/2026, com vários centros de custo por unidade e gestor)
 - [x] Especificação e plano aprovados (05/12/2026)
 - [x] Implementado e conferido pelos checks (PRs 112 a 122, 05/12/2026)
-- [ ] Verificado pelo Bruno no 8081
-- [ ] Merge
-- [ ] Testes automatizados
+- [x] Verificado pelo Bruno no 8081 (05/12/2026)
+- [x] Merge (PRs 112 a 124, 05/12/2026)
+- [x] Testes automatizados (PR seguinte ao 124)
