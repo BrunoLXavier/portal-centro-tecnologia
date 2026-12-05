@@ -19,13 +19,21 @@ use Joomla\CMS\Router\Route;
 foreach (
     [
         'PADRAO_TETO', 'CONTA_OK', 'CONTA_ACIMA', 'CONTA_OK_1', 'CONTA_ACIMA_1', 'LIMITE_CARACTERES', 'LIMITE_NUMERO',
-        'LIMITE_ARQUIVOS', 'LIMITE_ARQUIVO',
+        'LIMITE_ARQUIVOS', 'LIMITE_ARQUIVO', 'MARCADOR_DESCONHECIDO', 'SEM_LINK', 'TIRADO', 'BLOCO_DIALOGO',
+        'PADRAO_DO_TITULO',
     ] as $texto
 ) {
     Text::script('COM_CENTRO_FORMULARIOS_' . $texto);
 }
 $this->getDocument()->getWebAssetManager()->useScript('core')
-    ->registerAndUseScript('com_centro.formulario', 'com_centro/formulario.js', [], ['defer' => true], ['core']);
+    ->registerAndUseScript('com_centro.formulario', 'com_centro/formulario.js', [], ['defer' => true], ['core'])
+    ->registerAndUseScript(
+        'com_centro.formulario-textos',
+        'com_centro/formulario-textos.js',
+        [],
+        ['defer' => true],
+        ['core']
+    );
 $porPosicao = ['primeiro' => [], 'livre' => [], 'ultimo' => []];
 foreach ($this->configuracao->blocos() as [$bloco, $campos]) {
     $porPosicao[$bloco->posicao->value][] = [$bloco, $campos];
@@ -50,6 +58,7 @@ $desenhar = function (array $grupo) use (&$vagas): string {
             </ul>
         </div>
     <?php endif; ?>
+    <?php echo $this->loadTemplate('secoes'); ?>
     <?php echo implode('', array_map($desenhar, $porPosicao[PosicaoDoBloco::Primeiro->value])); ?>
     <div data-lista>
         <?php echo implode('', array_map($desenhar, $porPosicao[PosicaoDoBloco::Livre->value])); ?>
@@ -64,3 +73,4 @@ $desenhar = function (array $grupo) use (&$vagas): string {
     <?php echo HTMLHelper::_('form.token'); ?>
 </form>
 <?php echo $this->loadTemplate('dialogo'); ?>
+<?php echo $this->loadTemplate('dialogo_texto'); ?>

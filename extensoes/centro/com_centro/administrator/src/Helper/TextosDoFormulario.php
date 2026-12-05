@@ -10,6 +10,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Formularios\CampoDoCatalogo;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\CampoEfetivo;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\Limites;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\TetoDoServidor;
+use Firjan\Component\Centro\Administrator\Dominio\Formularios\TextoAjustado;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\TipoDeCampo;
 use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
@@ -108,7 +109,7 @@ final class TextosDoFormulario
     }
 
     /** "05/12/2026, por Ana Souza", no fuso de quem vê, ou "Nenhuma". */
-    public static function ultimaMudanca(?Ajuste $ajuste): string
+    public static function ultimaMudanca(Ajuste|TextoAjustado|null $ajuste): string
     {
         if ($ajuste === null) {
             return Text::_('COM_CENTRO_FORMULARIOS_NENHUMA');

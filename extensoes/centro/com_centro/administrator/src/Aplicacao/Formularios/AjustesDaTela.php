@@ -7,6 +7,7 @@ namespace Firjan\Component\Centro\Administrator\Aplicacao\Formularios;
 use DateTimeImmutable;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\Ajuste;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\Limites;
+use Firjan\Component\Centro\Administrator\Dominio\Formularios\TextoAjustado;
 
 /**
  * Lê o que a tela Centro › Formulários enviou (RF-63) como ajustes, sem confiar em nada: o que não tem a forma
@@ -20,7 +21,7 @@ final class AjustesDaTela
 
     /**
      * @param array<mixed> $campos campos[bloco][campo][rotulo|ajuda|aparece|obrigatorio|ordem|limites]
-     * @param array<mixed> $blocos blocos[bloco][ordem]
+     * @param array<mixed> $blocos blocos[bloco][ordem|rotulo|ajuda]
      * @return list<Ajuste>
      */
     public function ler(array $campos, array $blocos): array
@@ -32,22 +33,41 @@ final class AjustesDaTela
             }
         }
         foreach ($blocos as $bloco => $dados) {
-            $ordem = self::inteiro(is_array($dados) ? ($dados['ordem'] ?? null) : null);
+            $dados = is_array($dados) ? $dados : [];
             $ajustes[] = new Ajuste(
                 bloco: (string) $bloco,
                 campo: null,
-                rotulo: null,
-                ajuda: null,
+                rotulo: self::texto($dados['rotulo'] ?? null),
+                ajuda: self::texto($dados['ajuda'] ?? null),
                 aparece: null,
                 obrigatorio: null,
                 limites: null,
-                ordem: $ordem,
+                ordem: self::inteiro($dados['ordem'] ?? null),
                 alteradoEm: $this->agora,
                 alteradoPor: $this->quem
             );
         }
 
         return $ajustes;
+    }
+
+    /**
+     * Os textos que a tela manda preenchidos (RN-121); vazio é "Voltar ao padrão" e não vira ajuste.
+     *
+     * @param array<mixed> $textos textos[chave]
+     * @return list<TextoAjustado>
+     */
+    public function textos(array $textos): array
+    {
+        $ajustados = [];
+        foreach ($textos as $chave => $texto) {
+            $limpo = is_string($texto) ? trim(str_replace("\r\n", "\n", $texto)) : '';
+            if ($limpo !== '') {
+                $ajustados[] = new TextoAjustado((string) $chave, $limpo, $this->agora, $this->quem);
+            }
+        }
+
+        return $ajustados;
     }
 
     /** @param array<mixed> $dados */

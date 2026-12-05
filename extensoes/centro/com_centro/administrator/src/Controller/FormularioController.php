@@ -47,7 +47,8 @@ final class FormularioController extends BaseController
             (array) $this->input->post->get('campos', [], 'array'),
             (array) $this->input->post->get('blocos', [], 'array')
         );
-        $erros = (CentroComponent::instancia()->formularios()->salvar())($formulario, $ajustes);
+        $textos = $tela->textos((array) $this->input->post->get('textos', [], 'array'));
+        $erros = (CentroComponent::instancia()->formularios()->salvar())($formulario, $ajustes, $textos);
         $tela = 'index.php?option=com_centro&view=formulario&formulario=' . $formulario;
         if ($erros !== []) {
             if ($this->app instanceof CMSApplication) {
