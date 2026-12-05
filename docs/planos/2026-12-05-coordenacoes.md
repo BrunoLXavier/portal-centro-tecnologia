@@ -10,7 +10,7 @@ Dois ramos empilhados no `melhoria-12-revisao` (PR 123), um PR em rascunho cada,
 
 | Arquivo ou objeto | Mudança |
 | --- | --- |
-| `sql/updates/mysql/1.23.1.sql` e `install.mysql.sql` | Tabela `#__centro_coordenacoes` (`id`, `unidade_id` nulo, `nome`, `ordem`). Tabela `#__centro_coordenacoes_gestores` (`coordenacao_id`, `coordenador_id`). Nas ligações dos centros de custo, `coordenador_id` dá lugar a `coordenacao_id`. Sai a coluna `coordenacao` dos gestores, vazia no 8081. `#__centro_administrativos` ganha `coordenacao_id` nulo. Cópia das 10 plataformas com a unidade proposta pela parte do nome da unidade (`LIKE`), só com o cadastro vazio. |
+| `sql/updates/mysql/1.23.1.sql` e `install.mysql.sql` | Tabela `#__centro_coordenacoes` (`id`, `unidade_id` nulo, `nome`, `ordem`). Tabela `#__centro_coordenacoes_gestores` (`coordenacao_id`, `coordenador_id`). Nas ligações dos centros de custo, `coordenador_id` dá lugar a `coordenacao_id`. Sai a coluna `coordenacao` dos gestores, vazia no 8081. `#__centro_administrativos` ganha `coordenacao_id` nulo. As 11 coordenações da lista do Bruno (QV, CBT, SUS, CPQ, CIF, IM, SVP, SO, PMO, CIN, GPD), com a unidade achada por parte do nome (`LIKE`), só com o cadastro vazio. Instalação nova nasce com o cadastro vazio. |
 | `VERSAO` | 1.23.1. |
 | `Dominio/Predio/CentrosDeCusto`, `LigacaoDeCentroDeCusto` | A ligação é da unidade ou da coordenação (id). `de(?unidade, ?coordenacaoId)`: com coordenação, os dela; sem coordenação, os da unidade (RN-135). `porOpcao()` entrega as unidades e as coordenações (ids) de cada opção. |
 | `Aplicacao/Predio/RepositorioDoPredio` e `Infra/Predio/RepositorioDoPredioJoomla` | `coordenacoesPorUnidade()` devolve `[unidade => [id => nome]]`, só as que têm unidade, na ordem. O dono de centros de custo passa a ser `UNIDADE` ou `COORDENACAO`. `coordenacoes()` (com gestores) para a página inicial. |
@@ -39,19 +39,19 @@ Dois ramos empilhados no `melhoria-12-revisao` (PR 123), um PR em rascunho cada,
   - pedido administrativo com e sem coordenação, com o centro de custo da coordenação e o da unidade;
   - filtro do painel;
   - página inicial.
-- Instalação no 8081 com o ok do Bruno, de 1.23.0 para 1.23.1. Antes, backup do banco. Depois, conferir as 10 coordenações copiadas e as unidades propostas.
+- Instalação no 8081 com o ok do Bruno, de 1.23.0 para 1.23.1. Antes, backup do banco. Depois, conferir as 11 coordenações e as unidades.
 - Verificação humana: os critérios de aceite da especificação.
 - Testes automatizados só depois da verificação, junto com os da melhoria (RN-134, RN-135, RN-140).
 
 ## Riscos e volta atrás
 
-- A cópia das plataformas acerta a unidade pelo nome. Unidade renomeada ou criada depois fica sem unidade, em destaque, para corrigir no painel.
+- O ponto de partida acha a unidade pelo nome. Unidade renomeada ou criada depois fica sem unidade, em destaque, para corrigir no painel.
 - As colunas apagadas (`coordenacao` do gestor e `coordenador_id` das ligações) estão vazias no 8081. Para voltar à 1.23.0, use o backup feito antes de instalar.
 - Pedido administrativo gravado na 1.23.0 com coordenação: no 8081 não há nenhum, porque os gestores estavam sem coordenação.
 
 ## Andamento
 
-- [ ] Especificação e plano aprovados
+- [x] Especificação e plano aprovados (05/12/2026)
 - [ ] Implementado e conferido pelos checks
 - [ ] Verificado pelo Bruno
 - [ ] Merge

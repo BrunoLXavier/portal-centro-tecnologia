@@ -1,6 +1,6 @@
 # Tela de coordenações: especificação
 
-Data: 2026-12-05 · Pedido por: Bruno Xavier · Situação: rascunho
+Data: 2026-12-05 · Pedido por: Bruno Xavier · Situação: aprovada
 
 ## Objetivo
 
@@ -54,17 +54,18 @@ Coordenação sem unidade fica marcada na lista do painel e não aparece em nenh
 
 **RN-141 (novo):** no bloco "Fale com as nossas equipes" (RN-42), cada unidade mostra as suas coordenações, cada uma com os seus gestores. Os gestores sem coordenação ficam no fim do cartão, como hoje. Coordenação sem gestor aparece só pelo nome. Gestor de duas coordenações aparece nas duas. Origem: 6B, com o leiaute proposto no mockup.
 
-**Ponto de partida (3A):**
-- A atualização copia as 10 opções da lista Plataformas como coordenações, só quando o cadastro está vazio.
-- A unidade de cada uma é proposta por parte do nome da unidade:
-  - Química Verde: ISI Química Verde, CBT e CPQ;
-  - Fibras: CIF e ISI II;
-  - Sistemas Virtuais: ISI Sistema Virtual de Produção;
-  - Saúde Ocupacional: CIS;
-  - Alianças: CIN;
+**Ponto de partida (3A, com a lista do Bruno de 05/12):**
+- A atualização cria 11 coordenações, só quando o cadastro está vazio. A sigla é a do Bruno; o resto do nome vem da plataforma correspondente e pode ser mudado no painel.
+- A unidade de cada uma é achada por parte do nome da unidade:
+  - Química Verde e Biossintéticos: QV, CBT, SUS (Sustentabilidade) e CPQ;
+  - Fibras e Integridade de Materiais: CIF e IM;
+  - Sistemas Virtuais de Produção: SVP;
+  - Saúde Ocupacional: SO;
+  - Escritório de Projetos de P&D: PMO, que é nova e não tinha plataforma;
+  - Alianças Estratégicas: CIN;
   - Gerência de P&D: GPD.
-- COS (Sustentabilidade) fica sem unidade. Também fica sem unidade a coordenação cuja unidade não existir com esse nome.
-- O Bruno confere e corrige no painel.
+- Se a unidade não existir com esse nome, a coordenação fica sem unidade, em destaque no painel.
+- A lista Plataformas continua só para os pedidos antigos.
 
 ## Mockups
 
@@ -79,4 +80,4 @@ Coordenação sem unidade fica marcada na lista do painel e não aparece em nenh
 - [ ] `RN-137`: quando a coordenação escolhida tem centros de custo, então só eles aparecem. Sem nenhum, aparecem os da unidade.
 - [ ] `RF-68`: quando a administração abre a ficha do gestor, então não há Coordenação nem Centros de custo, e a lista mostra a coluna Coordenações.
 - [ ] `RN-141`: quando há coordenações com gestores, então a página inicial as mostra sob a unidade, com os gestores sem coordenação no fim.
-- [ ] Ponto de partida: quando a atualização roda no 8081, então as 10 plataformas viram coordenações, 9 com unidade proposta e COS sem unidade, e uma segunda execução não duplica nada.
+- [ ] Ponto de partida: quando a atualização roda no 8081, então as 11 coordenações nascem nas unidades da lista do Bruno, e uma segunda execução não duplica nada.
