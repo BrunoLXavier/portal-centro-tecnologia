@@ -44,7 +44,7 @@ final class TextosDoFormulario
                 $numero($limites->maximo)
             ),
             TipoDeCampo::Anexo => Text::sprintf(
-                'COM_CENTRO_FORMULARIOS_LIMITE_ARQUIVOS',
+                'COM_CENTRO_FORMULARIOS_LIMITE_ARQUIVO' . ($limites->arquivos === 1 ? '' : 'S'),
                 $numero($limites->arquivos),
                 $numero($limites->megabytes)
             ),
