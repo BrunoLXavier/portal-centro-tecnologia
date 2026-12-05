@@ -29,6 +29,9 @@ class HtmlView extends BaseHtmlView
 {
     protected const VIEW = 'pedido';
     protected const TITULO = 'COM_CENTRO_PEDIDO_TITULO';
+
+    /** A faixa do prazo de hoje (RN-48), que vai dentro do cartão da ciência (RN-128). */
+    public const PRAZO = 'COM_CENTRO_PEDIDO_PRAZO_VISITA';
     protected const ESTADO_ENVIADO = PedidoModel::ESTADO_ENVIADO;
 
     public Form $form;
