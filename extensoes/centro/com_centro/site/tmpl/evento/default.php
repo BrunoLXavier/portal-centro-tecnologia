@@ -27,6 +27,7 @@ $iniciativas = [
 ];
 $aceitos = implode(',', array_keys(RegraDosDocumentos::TIPOS));
 $desenho = $this->desenho;
+$textos = $desenho->textos();
 // Os blocos da visita, incluídos pelo caminho: loadTemplate procuraria em tmpl/evento.
 $incluir = function (string $arquivo) use ($blocos): string {
     ob_start();
