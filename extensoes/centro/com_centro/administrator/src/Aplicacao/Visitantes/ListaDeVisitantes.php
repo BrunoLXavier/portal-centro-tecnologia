@@ -12,7 +12,7 @@ final readonly class ListaDeVisitantes
 {
     public const MAXIMO = 200;
 
-    /** @param list<Visitante> $visitantes */
+    /** @param array<int, Visitante> $visitantes pela posição do cartão, para o erro cair no cartão certo */
     public function __construct(public array $visitantes, public bool $ciente)
     {
     }
@@ -22,9 +22,9 @@ final readonly class ListaDeVisitantes
     {
         $cartoes = is_array($dados['visitantes'] ?? null) ? $dados['visitantes'] : [];
         $visitantes = [];
-        foreach ($cartoes as $cartao) {
+        foreach (array_values($cartoes) as $posicao => $cartao) {
             if (is_array($cartao) && self::preenchido($cartao)) {
-                $visitantes[] = Visitante::doCartao($cartao);
+                $visitantes[$posicao] = Visitante::doCartao($cartao);
             }
         }
 

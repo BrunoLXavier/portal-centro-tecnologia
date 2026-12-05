@@ -183,3 +183,8 @@
 .centro-agenda-completa__celula.is-hoje{border-color:var(--azul);box-shadow:inset 0 0 0 1px var(--azul)}
 .centro-agenda-completa__pedido{display:block;margin-top:2px;padding:1px 3px;background:#e9edfb;color:#24358f;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Fase 4: o código de correção dos visitantes na confirmação (RN-100). */
+.centro-codigo{border:1px dashed var(--azul)!important;margin-top:8px}
+.centro-codigo__valor{font-family:"Barlow Condensed",sans-serif;font-size:1.8rem;letter-spacing:2px;color:var(--azul);
+  text-align:center;margin:4px 0}

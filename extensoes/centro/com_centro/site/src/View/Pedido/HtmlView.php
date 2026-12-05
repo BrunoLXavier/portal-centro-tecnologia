@@ -87,6 +87,14 @@ class HtmlView extends BaseHtmlView
 
     public TelaDoPedido $tela;
 
+    /** @var list<array<string, mixed>> os cartões de visitantes que voltam ao formulário (RN-98) */
+    public array $visitantes = [];
+
+    public bool $visitantesCiente = false;
+
+    /** RN-101: sem a chave da cifra, o campo de CPF do visitante não aparece. */
+    public bool $cpfDisponivel = false;
+
     public function display($tpl = null): void
     {
         $this->emailSetor = (string) ComponentHelper::getParams('com_centro')->get('email_setor', '');
@@ -134,6 +142,19 @@ class HtmlView extends BaseHtmlView
             $this->form->setFieldAttribute($campo, 'class', 'is-invalid');
         }
         $this->tela = new TelaDoPedido($this->form, $this->erros);
+        $this->prepararVisitantes(is_array($guardado['dados'] ?? null) ? $guardado['dados'] : []);
+    }
+
+    /**
+     * RN-98: os cartões que voltam depois de um envio que não passou.
+     *
+     * @param array<string, mixed> $dados
+     */
+    private function prepararVisitantes(array $dados): void
+    {
+        $this->visitantes = array_values(array_filter((array) ($dados['visitantes'] ?? []), 'is_array'));
+        $this->visitantesCiente = (string) ($dados['visitantes_ciente'] ?? '') === '1';
+        $this->cpfDisponivel = CentroComponent::instancia()->acesso()->guarda()->disponivel();
     }
 
     /** RN-48: o prazo das opções e, quando o formulário volta com início, os dias até ele (relógio de parede). */

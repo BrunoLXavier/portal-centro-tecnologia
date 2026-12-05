@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\Model;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\ListaDeVisitantes;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DadosDaVisita;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\PedidoDeVisita;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ResultadoDoPedido;
@@ -69,7 +70,8 @@ class PedidoModel extends FormModel
             }
         }
 
-        return $erros;
+        // RN-98: os visitantes vêm fora do formulário do Joomla e são conferidos aqui, antes de gravar o pedido.
+        return $erros + ListaDeVisitantes::doFormulario($dados)->erros();
     }
 
     /**

@@ -44,7 +44,8 @@ final class EventoController extends BaseController
             new EnvioDoPedido($this->chaveDoEnvio(), (int) ($dados['enviar_mesmo_assim'] ?? 0) === 1)
         );
         if ($resultado->foiEnviado()) {
-            $this->irParaAConfirmacao($modelo, $modelo->resumoDoEvento($pedido, $resultado));
+            $visitantes = $this->guardarVisitantes($resultado->id, $dados, $this->conta($modelo) !== null);
+            $this->irParaAConfirmacao($modelo, $modelo->resumoDoEvento($pedido, $resultado) + $visitantes);
 
             return;
         }
