@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Extension;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\ApagarDadosDosVisitantes;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\CadastrarAvulso;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\MandarResumoDaRecepcao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\ConsultarVisitantesDoDia;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\CorrigirVisitantes;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\GuardarVisitantes;
@@ -43,6 +45,16 @@ final class ComposicaoDosVisitantes
     public function cadastrarAvulso(): CadastrarAvulso
     {
         return new CadastrarAvulso($this->repositorio(), new CifraSodium());
+    }
+
+    public function apagarDadosVencidos(): ApagarDadosDosVisitantes
+    {
+        return new ApagarDadosDosVisitantes($this->repositorio(), $this->relogio);
+    }
+
+    public function resumoDaRecepcao(): MandarResumoDaRecepcao
+    {
+        return ComposicaoDosAvisos::recepcao($this->repositorio(), $this->relogio);
     }
 
     public function repositorio(): RepositorioDeVisitantes

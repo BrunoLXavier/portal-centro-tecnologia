@@ -11,6 +11,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisoPorEmail;
 use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
 use Firjan\Component\Centro\Administrator\Infra\Manutencao\RepositorioDeManutencaoJoomla;
 use Firjan\Component\Centro\Administrator\Infra\Predio\RepositorioDoPredioJoomla;
+use Joomla\CMS\Date\Date;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Log\Log;
@@ -176,6 +177,27 @@ final class AvisoPeloJoomla implements AvisoPorEmail
             ->bind(':id', $id, ParameterType::INTEGER);
 
         return (string) $this->banco->setQuery($consulta)->loadResult();
+    }
+
+    public function resumoDaRecepcao(DateTimeImmutable $dia, int $visitantes, int $pedidos, string $para): void
+    {
+        $data = new Date($dia->format('Y-m-d') . ' 12:00:00', 'UTC');
+        $porExtenso = mb_strtolower($data->format('l', false, true)) . ', ' . $data->format('j', false, false)
+            . ' de ' . mb_strtolower($data->format('F', false, true));
+        $quantos = Text::plural('COM_CENTRO_SITE_AVISO_RECEPCAO_VISITANTES', $visitantes);
+        $frase = $pedidos === 0 ? Text::plural('COM_CENTRO_SITE_AVISO_RECEPCAO_SO_AVULSOS', $visitantes)
+            : Text::sprintf('COM_CENTRO_SITE_AVISO_RECEPCAO_FRASE', $quantos, Text::plural(
+                'COM_CENTRO_SITE_AVISO_RECEPCAO_PEDIDOS',
+                $pedidos
+            ));
+        $this->enviar(new MensagemDoAviso(
+            $para,
+            Text::sprintf('COM_CENTRO_SITE_AVISO_RECEPCAO_ASSUNTO', $porExtenso, $visitantes),
+            $frase,
+            [],
+            'index.php?option=com_centro&view=visitantesdodia&dia=' . $dia->format('Y-m-d'),
+            'COM_CENTRO_SITE_AVISO_RECEPCAO_ABRIR'
+        ));
     }
 
     /** Falha no envio não impede o pedido: vai para o registro do Joomla (ADR 0006). */

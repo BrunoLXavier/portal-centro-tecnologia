@@ -86,7 +86,6 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | RF-15 | Grupo Manutenção, que no painel vê só Manutenção; a Administração vê também. | form. fase 2, ADR 0006 |
 | RF-16 | Opções do Centro, aba "Avisos por e-mail": e-mails da manutenção predial, da manutenção de laboratório e da administração. | form. fase 2 |
 
-
 ## Acesso ao Parque (formulários, fase 3)
 
 | ID | Regra | Seção |
@@ -104,6 +103,19 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | RF-56 | Grupo Segurança, que no painel vê só Acesso, decifra o CPF e abre os arquivos; a Administração vê lista e ficha com CPF mascarado, sem arquivos e sem mudar o estado. | form. fase 3, ADR 0007 |
 | RF-57 | Opções do Centro: "E-mail da segurança" na aba "Avisos por e-mail" e aba "Pedidos de acesso" com o prazo de RN-93. | form. fase 3 |
 
+## Visitantes (formulários, fase 4)
+
+| ID | Regra | Seção |
+| --- | --- | --- |
+| RN-98 | Visita e evento têm o mesmo bloco Visitantes, depois de "A visita" ou "O evento": nome e e-mail obrigatórios; empresa, cargo, telefone, CPF (dígitos verificadores) e "primeira vez na unidade?" opcionais. A lista pode ficar vazia; com visitantes, a ciência de que os dados servem para liberar a entrada é obrigatória. | form. fase 4 |
+| RN-99 | "Colar lista" aceita uma pessoa por linha, "nome; e-mail", e cria os cartões; linha sem e-mail válido fica marcada para corrigir. | form. fase 4 |
+| RN-100 | Até o fim do pedido, a lista se corrige: com login, em Minhas visitas ou Meus eventos; sem login, em "Corrigir visitantes", com o número do pedido e o código de 8 caracteres da confirmação. O site guarda só o resumo do código; cinco erros bloqueiam por uma hora. Nada mais do pedido muda por ali. | form. fase 4 |
+| RN-101 | O CPF do visitante segue o ADR 0007. Prazo, nas opções, para apagar CPF e telefone dos visitantes, contado do fim do pedido (ou do dia do avulso); vazio é nunca. Tarefa diária. | form. fase 4, ADR 0007 |
+| RN-102 | Painel Centro › Visitantes: os visitantes dos pedidos aprovados que ocupam o dia (hoje por padrão) e os avulsos, em ordem de horário, com horário, nome e e-mail, empresa, CPF, pedido, sala, ponto focal (quem pediu) e primeira vez; dia anterior, hoje, próximo dia, busca por nome ou empresa e "Imprimir", a folha do dia sem o menu do painel. | form. fase 4 |
+| RN-103 | A recepção cadastra no painel quem chega sem pedido: nome, dia e horário e ponto focal (texto) obrigatórios; empresa, e-mail, CPF e primeira vez opcionais. | form. fase 4 |
+| RN-104 | Todo dia, na hora cheia das opções (padrão 7h), o site manda ao e-mail da recepção quantos visitantes o dia tem, em quantos pedidos, e o link da lista, sem nomes. Dia sem visitantes não tem e-mail. | form. fase 4, ADR 0006 |
+| RF-58 | Grupo Recepção, que no painel vê só Visitantes. Recepção e Administração veem a lista inteira, CPF inclusive, e cadastram avulsos. | form. fase 4, ADR 0007 |
+| RF-59 | Opções do Centro: "E-mail da recepção" e "Hora do resumo diário" na aba "Avisos por e-mail"; aba "Visitantes" com o prazo de RN-101. | form. fase 4 |
 
 ## Achados 88 a 92 (04/12/2026)
 
@@ -130,7 +142,7 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | --- | --- | --- |
 | RN-50 | Cadastro aberto desligado; contas criadas pela administração, nos grupos Contribuidor ou Administração. | 6.8 |
 | RN-51 | Sem recuperação de senha por e-mail: a administração define senha provisória e exige a troca no próximo acesso. | 6.8 |
-| RN-52 | O site só envia os avisos de pedido novo de RN-61, RN-62 e RN-92 (ADR 0006). Não envia e-mail a quem pede, a visitantes nem para recuperar senha. | 3, 9, ADR 0006, form. fase 2 |
+| RN-52 | O site só envia os avisos de pedido novo de RN-61, RN-62 e RN-92 e o resumo diário à recepção de RN-104 (ADR 0006). Não envia e-mail a quem pede, a visitantes nem para recuperar senha. | 3, 9, ADR 0006, form. fase 2 |
 | RF-50 | Minhas visitas e Minhas notícias, cada uma na sua página (achado 82): visitas pedidas e notícias enviadas logado, com estado e motivo. O endereço antigo "Meus envios" leva a Minhas visitas. | 6.8, 7.8 (8) |
 | RF-51 | Entrar, Esqueci minha senha, Trocar senha provisória e Página não encontrada. | 7.8 (6, 18, 19, 20) |
 | RF-52 | Minha conta no estilo do site: nome, usuário, e-mail e cargo, com "Editar"; sem as configurações técnicas do Joomla (chamado 26). | 7.8 (30) |

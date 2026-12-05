@@ -38,4 +38,10 @@ interface RepositorioDeVisitantes
     public function doDia(DateTimeImmutable $dia, string $busca): array;
 
     public function gravarAvulso(VisitanteAvulso $visitante, CpfGuardado $cpf, DateTimeImmutable $quando): void;
+
+    /**
+     * RN-101: CPF e telefone dos visitantes cujo pedido (ou dia do avulso) terminou antes do limite, que é relógio
+     * de parede do prédio.
+     */
+    public function apagarDadosVencidos(DateTimeImmutable $limite, DateTimeImmutable $quando): int;
 }

@@ -8,6 +8,9 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarAdministracao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarManutencao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarSeguranca;
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\EnderecosDosAvisos;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\MandarResumoDaRecepcao;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\RepositorioDeVisitantes;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RepositorioDeVisitas;
 use Firjan\Component\Centro\Administrator\Infra\Avisos\AvisoPeloJoomla;
 use Firjan\Component\Centro\Site\Helper\Formato;
@@ -36,6 +39,12 @@ final class ComposicaoDosAvisos
         return new AvisarSeguranca(self::email(), self::enderecos());
     }
 
+    /** RN-104: o resumo diário dos visitantes, pelo mesmo correio dos avisos. */
+    public static function recepcao(RepositorioDeVisitantes $visitantes, Relogio $relogio): MandarResumoDaRecepcao
+    {
+        return new MandarResumoDaRecepcao($visitantes, self::email(), self::enderecos(), $relogio);
+    }
+
     private static function email(): AvisoPeloJoomla
     {
         $container = Factory::getContainer();
@@ -55,7 +64,8 @@ final class ComposicaoDosAvisos
             (string) $opcoes->get('email_manutencao_predial', ''),
             (string) $opcoes->get('email_manutencao_laboratorio', ''),
             (string) $opcoes->get('email_administracao', ''),
-            (string) $opcoes->get('email_seguranca', '')
+            (string) $opcoes->get('email_seguranca', ''),
+            (string) $opcoes->get('email_recepcao', '')
         );
     }
 }

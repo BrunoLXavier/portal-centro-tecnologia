@@ -12,6 +12,8 @@ trait ConfigurarAgenda
     private const ROTINA_REALIZADAS = 'centro.realizadas';
     private const MINUTOS_ENTRE_EXECUCOES = 15;
     private const ROTINA_DADOS_DE_ACESSO = 'centro.acessos.apagar';
+    private const ROTINA_RESUMO_DA_RECEPCAO = 'centro.visitantes.resumo';
+    private const ROTINA_DADOS_DE_VISITANTES = 'centro.visitantes.apagar';
 
     /** O item inicial que a instalação cria passa a abrir a agenda; não sobra um "Home" solto no menu. */
     private function definirAgendaComoInicial(): void
@@ -67,5 +69,34 @@ trait ConfigurarAgenda
             ],
             'params' => [],
         ]);
+        $this->criarTarefasDosVisitantes();
+    }
+
+    /** RN-104: de hora em hora, e só a da hora das opções manda; RN-101: uma vez por dia, como RN-93. */
+    private function criarTarefasDosVisitantes(): void
+    {
+        $tarefas = [
+            [self::ROTINA_RESUMO_DA_RECEPCAO, 'Mandar o resumo diário à recepção', 'interval-hours', ''],
+            [
+                self::ROTINA_DADOS_DE_VISITANTES,
+                'Apagar CPF e telefone vencidos dos visitantes',
+                'interval-days',
+                '03:00',
+            ],
+        ];
+        foreach ($tarefas as [$rotina, $titulo, $regra, $hora]) {
+            $this->garantir($this->modelo('com_scheduler', 'Task'), ['type' => $rotina], [
+                'title' => $titulo,
+                'type' => $rotina,
+                'state' => 1,
+                'execution_rules' => [
+                    'rule-type' => $regra,
+                    $regra => 1,
+                    'exec-day' => '',
+                    'exec-time' => $hora,
+                ],
+                'params' => [],
+            ]);
+        }
     }
 }
