@@ -126,7 +126,7 @@ Feita no 8081 depois da instalação, com o ok do Bruno e cópia do banco antes 
 ## Andamento
 
 - [x] Especificação aprovada (05/12/2026)
-- [ ] Plano aprovado
+- [x] Plano aprovado (05/12/2026)
 - [ ] Implementado e conferido pelos checks
 - [ ] Verificado pelo Bruno
 - [ ] Merge
