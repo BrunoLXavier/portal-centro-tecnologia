@@ -25,7 +25,7 @@ $parte = $params->get('mostrar', 'hoje') === 'semana' ? 'semana' : 'hoje';
     <?php require ModuleHelper::getLayoutPath('mod_centro_agenda', 'default_' . $parte); ?>
     <?php // RN-94 (achado 89): o botão no fim da agenda leva à agenda completa. ?>
     <?php if ((bool) $params->get('agenda_completa', 0)) : ?>
-        <a class="btn btn-outline-primary w-100 mt-1 centro-agenda__completa"
+        <a class="btn btn-outline-primary mt-1"
             href="<?php echo Route::_('index.php?option=com_centro&view=agendacompleta'); ?>">
             <?php echo Text::_('COM_CENTRO_AGENDA_VER_COMPLETA'); ?></a>
     <?php endif; ?>
