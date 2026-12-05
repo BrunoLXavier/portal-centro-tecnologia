@@ -1,0 +1,80 @@
+# Produção na rede interna (ADR 0009): numa VM de um servidor do Centro, só HTTPS pelo proxy (RF-65).
+# Suba com: docker compose -f compose.producao.yaml --env-file .env.producao up -d
+# Os volumes têm os nomes do protótipo, para a cópia do 8081 e a restauração serem diretas (docs/producao.md).
+name: centro-tecnologia
+
+services:
+  banco:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${BANCO_NOME:?preencha BANCO_NOME no .env.producao}
+      MARIADB_USER: ${BANCO_USUARIO:?preencha BANCO_USUARIO no .env.producao}
+      MARIADB_PASSWORD: ${BANCO_SENHA:?preencha BANCO_SENHA no .env.producao}
+      MARIADB_ROOT_PASSWORD: ${BANCO_SENHA_ROOT:?preencha BANCO_SENHA_ROOT no .env.producao}
+      TZ: America/Sao_Paulo
+    volumes:
+      - banco_dados:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # Sem porta publicada: só o proxy chega ao site.
+  joomla:
+    image: joomla:6.2.2-php8.4-apache
+    restart: unless-stopped
+    depends_on:
+      banco:
+        condition: service_healthy
+    environment:
+      JOOMLA_DB_TYPE: mysqli
+      JOOMLA_DB_HOST: banco
+      JOOMLA_DB_NAME: ${BANCO_NOME}
+      JOOMLA_DB_USER: ${BANCO_USUARIO}
+      JOOMLA_DB_PASSWORD: ${BANCO_SENHA}
+      # Endereço da VM (IP ou nome), sem http: o centro:configurar --producao grava live_site e force_ssl (RF-65).
+      CENTRO_ENDERECO: ${CENTRO_ENDERECO:?preencha CENTRO_ENDERECO no .env.producao}
+      # Microsoft 365: smtp.office365.com, porta 587, tls, com usuário e senha (RF-64).
+      CENTRO_SMTP_HOST: ${CENTRO_SMTP_HOST-}
+      CENTRO_SMTP_PORTA: ${CENTRO_SMTP_PORTA-587}
+      CENTRO_SMTP_USUARIO: ${CENTRO_SMTP_USUARIO-}
+      CENTRO_SMTP_SENHA: ${CENTRO_SMTP_SENHA-}
+      CENTRO_SMTP_SEGURANCA: ${CENTRO_SMTP_SEGURANCA-tls}
+      CENTRO_EMAIL_REMETENTE: ${CENTRO_EMAIL_REMETENTE-}
+      # A mesma chave do protótipo: sem ela, CPF e dados bancários copiados ficam ilegíveis (ADR 0007).
+      CENTRO_CHAVE_CIFRA: ${CENTRO_CHAVE_CIFRA:?preencha CENTRO_CHAVE_CIFRA no .env.producao}
+      TZ: America/Sao_Paulo
+    volumes:
+      - joomla_html:/var/www/html
+      - achados_capturas:/var/www/achados-capturas
+      - centro_documentos:/var/www/centro-documentos
+      - ./_build:/pacotes:ro
+      - ./ferramentas/php-envios.ini:/usr/local/etc/php/conf.d/centro-envios.ini:ro
+
+  # HTTPS com a autoridade local do Caddy (tls internal) e HTTP levado a HTTPS (RF-65, ADR 0009).
+  proxy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    depends_on:
+      - joomla
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      CENTRO_ENDERECO: ${CENTRO_ENDERECO}
+    volumes:
+      - ./ferramentas/producao/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_dados:/data
+      - caddy_config:/config
+
+volumes:
+  banco_dados:
+  joomla_html:
+  achados_capturas:
+  centro_documentos:
+  # Guarda a autoridade local e o certificado; a raiz pública está em /data/caddy/pki/authorities/local/root.crt.
+  caddy_dados:
+  caddy_config:
