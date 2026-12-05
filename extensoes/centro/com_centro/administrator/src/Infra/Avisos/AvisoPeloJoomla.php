@@ -6,7 +6,9 @@ namespace Firjan\Component\Centro\Administrator\Infra\Avisos;
 
 use Closure;
 use DateTimeImmutable;
+use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\PedidoDeAcesso;
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisoPorEmail;
+use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
 use Firjan\Component\Centro\Administrator\Infra\Manutencao\RepositorioDeManutencaoJoomla;
 use Firjan\Component\Centro\Administrator\Infra\Predio\RepositorioDoPredioJoomla;
 use Joomla\CMS\HTML\HTMLHelper;
@@ -23,7 +25,8 @@ use Throwable;
 
 /**
  * Os avisos pelo correio do Joomla (ADR 0006), no padrão das telas 11 e 12 do mockup da fase 2. Os avisos saem
- * só de pedidos feitos no site, então os textos ficam no idioma do site. Sem nome nem descrição de quem pediu.
+ * só de pedidos feitos no site, então os textos ficam no idioma do site. Sem nome nem descrição de quem pediu, menos
+ * no aviso de acesso à segurança, que leva tudo, CPF inclusive (RN-92, resposta 11C).
  */
 final class AvisoPeloJoomla implements AvisoPorEmail
 {
@@ -100,6 +103,79 @@ final class AvisoPeloJoomla implements AvisoPorEmail
             ],
             'index.php?option=com_centro&task=visita.edit&id=' . $visitaId
         ));
+    }
+
+    public function pedidoDeAcesso(int $numero, PedidoDeAcesso $pedido, string $para): void
+    {
+        $nomes = $this->nomesDasOpcoes([
+            ...$pedido->hub,
+            ...$pedido->comuns,
+            (int) $pedido->contratacaoId,
+            (int) $pedido->areaRestritaId,
+        ]);
+        $juntar = static fn (array $ids): string => implode(', ', array_map(
+            static fn (int $id): string => $nomes[$id] ?? '',
+            $ids
+        ));
+        $area = $nomes[(int) $pedido->areaRestritaId] ?? '';
+        $dataDoTreinamento = $pedido->treinamento === '' ? ''
+            : (new DateTimeImmutable($pedido->treinamento))->format('d/m/Y');
+        $treinamento = $dataDoTreinamento === ''
+            ? ''
+            : ' (' . Text::sprintf('COM_CENTRO_SITE_AVISO_ACESSO_TREINADO', $dataDoTreinamento) . ')';
+        $solicitante = $pedido->solicitante;
+        $this->enviar(new MensagemDoAviso(
+            $para,
+            Text::sprintf('COM_CENTRO_SITE_AVISO_ACESSO_ASSUNTO', $numero, $pedido->recebeNome, $area),
+            Text::_('COM_CENTRO_SITE_AVISO_ACESSO_CHEGOU'),
+            [
+                'COM_CENTRO_SITE_AVISO_ACESSO_QUEM_RECEBE' => "{$pedido->recebeNome} · {$pedido->recebeTelefone}",
+                'COM_CENTRO_SITE_ACESSO_CPF' => $pedido->cpf?->formatado()
+                    ?? Text::_('COM_CENTRO_SITE_AVISO_ACESSO_SEM_CPF'),
+                'COM_CENTRO_SITE_ACESSO_CRACHA' => $pedido->cracha,
+                'COM_CENTRO_SITE_ACESSO_CONTRATACAO' => $nomes[(int) $pedido->contratacaoId] ?? '',
+                'COM_CENTRO_SITE_ACESSO_HUB' => $juntar($pedido->hub),
+                'COM_CENTRO_SITE_ACESSO_COMUNS' => $juntar($pedido->comuns),
+                'COM_CENTRO_SITE_AVISO_ACESSO_AREA' => $area . $treinamento,
+                'COM_CENTRO_SITE_SOLICITANTE' => $solicitante->nome . ', ' . $this->unidade($solicitante),
+                'COM_CENTRO_SITE_AVISO_ENVIADO' => (string) HTMLHelper::_('date', 'now', 'd/m/Y, H:i'),
+            ],
+            'index.php?option=com_centro&view=acesso&id=' . $numero
+        ));
+    }
+
+    /**
+     * @param list<int> $ids
+     * @return array<int, string> nome de cada opção pelo ID
+     */
+    private function nomesDasOpcoes(array $ids): array
+    {
+        $consulta = $this->banco->getQuery(true)
+            ->select(['id', 'nome'])
+            ->from($this->banco->quoteName('#__centro_opcoes'))
+            ->whereIn($this->banco->quoteName('id'), $ids === [] ? [0] : $ids);
+        $nomes = [];
+        foreach ($this->banco->setQuery($consulta)->loadObjectList() as $linha) {
+            $nomes[(int) $linha->id] = (string) $linha->nome;
+        }
+
+        return $nomes;
+    }
+
+    /** O nome da unidade da lista, ou o texto de "Outra" (RN-56). */
+    private function unidade(Solicitante $solicitante): string
+    {
+        $id = $solicitante->unidadeId;
+        if ($id === null) {
+            return (string) $solicitante->unidadeNome;
+        }
+        $consulta = $this->banco->getQuery(true)
+            ->select('nome')
+            ->from($this->banco->quoteName(RepositorioDoPredioJoomla::UNIDADES))
+            ->where('id = :id')
+            ->bind(':id', $id, ParameterType::INTEGER);
+
+        return (string) $this->banco->setQuery($consulta)->loadResult();
     }
 
     /** Falha no envio não impede o pedido: vai para o registro do Joomla (ADR 0006). */
