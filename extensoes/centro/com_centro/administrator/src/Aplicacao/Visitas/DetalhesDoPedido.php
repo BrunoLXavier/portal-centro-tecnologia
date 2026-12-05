@@ -23,7 +23,13 @@ final readonly class DetalhesDoPedido
     public ?int $pessoas;
     public ?string $placas;
     public ?int $alimentacaoId;
+    /** Texto livre dos pedidos de antes da 1.23.0 (RN-137): fica só para mostrar. */
     public ?string $dadosContabeis;
+    public ?int $centroCustoId;
+    /** Com a lista Centros de custo vazia, o que a pessoa digitou (RN-137). */
+    public ?string $centroCustoTexto;
+    public ?string $itemContabil;
+    public ?string $classeValor;
     public ?string $eventoNome;
     public ?string $eventoDescricao;
     public ?string $eventoCronograma;
@@ -43,6 +49,10 @@ final readonly class DetalhesDoPedido
         $this->placas = self::textoOuNulo($campos, 'placas');
         $this->alimentacaoId = CamposDoFormulario::id($campos, 'alimentacao_id');
         $this->dadosContabeis = self::textoOuNulo($campos, 'dados_contabeis');
+        $this->centroCustoId = CamposDoFormulario::id($campos, 'centro_custo_id');
+        $this->centroCustoTexto = self::textoOuNulo($campos, 'centro_custo_texto');
+        $this->itemContabil = self::textoOuNulo($campos, 'item_contabil');
+        $this->classeValor = self::textoOuNulo($campos, 'classe_valor');
         $this->eventoNome = self::textoOuNulo($campos, 'evento_nome');
         $this->eventoDescricao = self::textoOuNulo($campos, 'evento_descricao');
         $this->eventoCronograma = self::textoOuNulo($campos, 'evento_cronograma');

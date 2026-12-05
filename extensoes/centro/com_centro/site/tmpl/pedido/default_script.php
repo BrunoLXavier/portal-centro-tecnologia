@@ -28,21 +28,69 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// RN-28: a alimentação marcada "pede dados contábeis" na lista abre o campo, com ou sem sala.
+// RN-28 e RN-137: a alimentação marcada "pede dados contábeis" na lista abre os três campos, com ou sem sala.
 document.addEventListener('DOMContentLoaded', () => {
-    const bloco = document.querySelector('[data-contabeis]');
-    if (!bloco) {
+    const blocos = [...document.querySelectorAll('[data-contabeis]')];
+    if (blocos.length === 0) {
         return;
     }
-    const pedem = JSON.parse(bloco.dataset.contabeis || '[]').map(String);
+    const pedem = JSON.parse(blocos[0].dataset.contabeis || '[]').map(String);
     const campos = [...document.querySelectorAll('[name="jform[alimentacao_id]"]')];
     const mostrar = () => {
         const escolhida = campos.find((campo) => campo.tagName === 'SELECT' || campo.checked)?.value ?? '';
         const aberto = pedem.includes(escolhida);
-        bloco.hidden = !aberto;
-        bloco.querySelectorAll('textarea').forEach((campo) => { campo.disabled = !aberto; });
+        blocos.forEach((bloco) => {
+            bloco.hidden = !aberto;
+            // O validador do Joomla confere também o campo desligado: fechado, deixa de ser obrigatório.
+            bloco.querySelectorAll('input, textarea, select').forEach((campo) => {
+                campo.disabled = !aberto;
+                campo.required = aberto;
+                campo.classList.toggle('required', aberto);
+            });
+        });
+        filtrarCentros();
+    };
+    // RN-135, RN-137: só os centros ligados à unidade de quem pede; um só já vem marcado; nenhum, a lista inteira.
+    const centros = document.querySelector('[data-centros-de-custo]');
+    const unidadeAtual = () => document.querySelector('input[name="jform[unidade_id]"]:checked')?.value
+        ?? document.querySelector('select[name="jform[unidade_id]"]')?.value ?? '';
+    const filtrarCentros = () => {
+        if (!centros || centros.closest('[data-contabeis]').hidden) {
+            return;
+        }
+        const unidade = unidadeAtual();
+        const itens = [...centros.querySelectorAll('[data-unidades]')];
+        const entrada = (item) => (item.matches('option') ? item : item.querySelector('input'));
+        const ligados = itens.filter((item) => unidade !== '' && unidade !== 'outra'
+            && item.dataset.unidades.split(' ').includes(unidade));
+        const mostrados = ligados.length > 0 ? ligados : itens;
+        itens.forEach((item) => {
+            const mostra = mostrados.includes(item);
+            item.hidden = !mostra;
+            entrada(item).disabled = !mostra;
+            if (!mostra) {
+                entrada(item).checked = false;
+                entrada(item).selected = false;
+            }
+        });
+        // O que o script marcou sozinho sai quando deixa de ser o único ligado; o que a pessoa escolheu fica.
+        const marcadoAntes = centros.dataset.marcadoPeloScript;
+        const escolhido = itens.map(entrada).find((campo) => campo.checked || campo.selected);
+        if (marcadoAntes && escolhido && escolhido.value === marcadoAntes) {
+            escolhido.checked = false;
+            escolhido.selected = false;
+        }
+        delete centros.dataset.marcadoPeloScript;
+        if (ligados.length === 1 && !itens.map(entrada).some((campo) => campo.checked || campo.selected)) {
+            entrada(ligados[0]).checked = true;
+            entrada(ligados[0]).selected = true;
+            centros.dataset.marcadoPeloScript = entrada(ligados[0]).value;
+        }
     };
     campos.forEach((campo) => campo.addEventListener('change', mostrar));
+    document.querySelectorAll('[name="jform[unidade_id]"]').forEach((campo) => {
+        campo.addEventListener('change', filtrarCentros);
+    });
     mostrar();
 });
 

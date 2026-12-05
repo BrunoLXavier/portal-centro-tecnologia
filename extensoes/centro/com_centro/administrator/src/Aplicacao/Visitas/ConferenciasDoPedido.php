@@ -21,6 +21,8 @@ final class ConferenciasDoPedido
     private const PESSOAS_MAXIMO = 65535;
     private const PROJETO_MAXIMO = 255;
     private const INICIATIVAS = ['interna', 'cliente'];
+    private const CONTABIL_MAXIMO = 100;
+    private const CONTABEIS = ['centro_custo', 'item_contabil', 'classe_valor'];
 
     public function __construct(private readonly OpcoesDoPedido $opcoes)
     {
@@ -63,11 +65,12 @@ final class ConferenciasDoPedido
 
     /**
      * RN-28: pessoas previstas sempre; placas só com estacionamento, cada linha começando por uma (RN-136); dados
-     * contábeis só com a alimentação que pede.
+     * contábeis só com a alimentação que pede (RN-137).
      *
+     * @param ?int $unidadeId a unidade de quem pede, para os centros de custo ligados a ela (RN-135)
      * @param array<string, string> $erros
      */
-    public function apoio(ApoioDoPredio $apoio, array &$erros): void
+    public function apoio(ApoioDoPredio $apoio, ?int $unidadeId, array &$erros): void
     {
         $pessoas = filter_var($apoio->pessoas, FILTER_VALIDATE_INT);
         if ($pessoas === false || $pessoas < 1 || $pessoas > self::PESSOAS_MAXIMO) {
@@ -78,8 +81,39 @@ final class ConferenciasDoPedido
         } elseif ($apoio->estacionamento === true && Placa::linhas($apoio->placas) === null) {
             $erros['placas'] = Placa::MENSAGEM;
         }
-        if ($this->opcoes->pedeContabeis($apoio->alimentacaoId) && $apoio->dadosContabeis === '') {
-            $erros['dados_contabeis'] = 'Informe os dados contábeis para esta alimentação.';
+        if ($this->opcoes->pedeContabeis($apoio->alimentacaoId)) {
+            $this->contabeis($apoio, $unidadeId, $erros);
+        }
+    }
+
+    /** RN-137: o Centro de custo vem da lista quando ela tem opções; senão, é digitado. */
+    public function centroPelaLista(): bool
+    {
+        return $this->opcoes->centroPelaLista();
+    }
+
+    /**
+     * RN-137: Centro de custo entre os ligados à unidade (ou digitado, com a lista vazia), Item contábil e Classe de
+     * valor, os três obrigatórios.
+     *
+     * @param array<string, string> $erros
+     */
+    private function contabeis(ApoioDoPredio $apoio, ?int $unidadeId, array &$erros): void
+    {
+        if (!$this->opcoes->centroPelaLista()) {
+            $this->textoContabil('centro_custo', $apoio->centroCusto, 'Informe o centro de custo', $erros);
+        } elseif (!in_array((int) $apoio->centroCusto, $this->opcoes->centrosPara($unidadeId), true)) {
+            $erros['centro_custo'] = 'Escolha o centro de custo.';
+        }
+        $this->textoContabil('item_contabil', $apoio->itemContabil, 'Informe o item contábil', $erros);
+        $this->textoContabil('classe_valor', $apoio->classeValor, 'Informe a classe de valor', $erros);
+    }
+
+    /** @param array<string, string> $erros */
+    private function textoContabil(string $campo, string $valor, string $pedido, array &$erros): void
+    {
+        if ($valor === '' || mb_strlen($valor) > self::CONTABIL_MAXIMO) {
+            $erros[$campo] = $pedido . ', com até 100 caracteres.';
         }
     }
 
@@ -100,7 +134,7 @@ final class ConferenciasDoPedido
 
     /**
      * RN-120: as mensagens de hoje juntas com a configuração do formulário e do Solicitante. Os dados contábeis se
-     * fecham quando a alimentação escolhida não os pede (RN-28).
+     * fecham quando a alimentação escolhida não os pede (RN-28, RN-137).
      *
      * @param array<string, mixed> $campos como vêm do site
      * @param array<string, string> $erros
@@ -109,7 +143,7 @@ final class ConferenciasDoPedido
     public function ajustar(string $formulario, array $campos, array &$erros, array $arquivos = []): void
     {
         $fechados = $this->opcoes->pedeContabeis(CamposDoFormulario::id($campos, 'alimentacao_id'))
-            ? [] : ['dados_contabeis'];
+            ? [] : self::CONTABEIS;
         $erros = $this->ajuste($formulario)->erros($erros, $campos, $arquivos, $fechados);
     }
 

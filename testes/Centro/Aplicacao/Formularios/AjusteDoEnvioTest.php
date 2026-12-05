@@ -22,7 +22,7 @@ final class AjusteDoEnvioTest extends TestCase
     public function testSemAjuste(): void
     {
         $envio = self::envio([], []);
-        $campos = ['dados_contabeis' => 'x', 'telefone' => '21 0000-0000'];
+        $campos = ['item_contabil' => 'x', 'telefone' => '21 0000-0000'];
         self::assertSame($campos, $envio->semDesligados($campos));
         self::assertSame(['area_interesse_id' => self::HOJE], $envio->erros(['area_interesse_id' => self::HOJE], []));
     }
@@ -31,12 +31,12 @@ final class AjusteDoEnvioTest extends TestCase
     public function testForjado(): void
     {
         $envio = self::envio(
-            [self::ajuste('apoio', 'dados_contabeis', aparece: false)],
+            [self::ajuste('apoio', 'item_contabil', aparece: false)],
             [self::ajuste(Solicitante::CHAVE, 'telefone', aparece: false)],
         );
-        $campos = $envio->semDesligados(['dados_contabeis' => 'forjado', 'telefone' => 'forjado', 'pessoas' => '5']);
+        $campos = $envio->semDesligados(['item_contabil' => 'forjado', 'telefone' => 'forjado', 'pessoas' => '5']);
         self::assertSame(['pessoas' => '5'], $campos);
-        self::assertFalse($envio->aparece('dados_contabeis'));
+        self::assertFalse($envio->aparece('item_contabil'));
     }
 
     #[TestDox('RN-120: obrigatório tirado perde a mensagem de hoje; obrigatório novo ganha a da configuração')]

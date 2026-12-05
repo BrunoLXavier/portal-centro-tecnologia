@@ -71,8 +71,12 @@ final readonly class PedidoDeVisita
     }
 
     /** RN-21: entra como solicitada, com o tipo escolhido (chamado 20) e a conta que pediu, se houver. */
-    public function paraDados(?int $tipoSolicitacao, ?Conta $conta, ?string $cienteEm): DadosDaVisita
-    {
+    public function paraDados(
+        ?int $tipoSolicitacao,
+        ?Conta $conta,
+        ?string $cienteEm,
+        bool $centroPelaLista
+    ): DadosDaVisita {
         return new DadosDaVisita([
             'inicio_em' => $this->inicioEm,
             'fim_em' => $this->fimEm,
@@ -90,6 +94,6 @@ final readonly class PedidoDeVisita
             'projeto' => $this->projeto,
             'iniciativa' => $this->iniciativa,
             'ciente_em' => $cienteEm,
-        ] + $this->quem->paraColunas() + $this->apoio->paraColunas());
+        ] + $this->quem->paraColunas() + $this->apoio->paraColunas($centroPelaLista));
     }
 }
