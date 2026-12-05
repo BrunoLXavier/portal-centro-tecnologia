@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Dominio\Acesso\EstadoAcesso;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
+use Firjan\Component\Centro\Administrator\Helper\NomesDaFicha;
 use Firjan\Component\Centro\Administrator\Model\NoticiaenviadaModel;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
@@ -32,33 +33,41 @@ $arquivos = array_map(
     $this->arquivos
 );
 $quantos = $this->quantosArquivos;
+// RN-119: o nome atual de cada campo; o desligado que o pedido preencheu vem com a marca.
 $linhas = [
-    'COM_CENTRO_MANUTENCAO_ENVIADO' => $this->escape(NoticiaenviadaModel::quando((string) $item->criado_em)),
-    'COM_CENTRO_SOLICITANTE' => $this->escape($solicitante) . '<br>' . $this->escape($contato) . " ({$conta})",
-    'COM_CENTRO_ACESSO_QUEM_RECEBE' => $this->escape((string) $item->recebe_nome) . ' · '
-        . $this->escape((string) $item->recebe_telefone),
-    'COM_CENTRO_ACESSO_CPF' => $this->escape($this->cpf),
-    'COM_CENTRO_ACESSO_CRACHA' => $this->escape((string) $item->cracha),
-    'COM_CENTRO_ACESSO_CONTRATACAO' => $this->escape((string) $item->contratacao),
-    'COM_CENTRO_ACESSO_HUB' => $juntar(Lista::AcessosHub->value),
-    'COM_CENTRO_ACESSO_COMUNS' => $juntar(Lista::AcessosComuns->value),
-    'COM_CENTRO_ACESSO_AREA' => $this->escape((string) $item->area),
-    'COM_CENTRO_ACESSO_TREINAMENTO' => $item->treinamento_em === null ? ''
-        : HTMLHelper::_('date', $item->treinamento_em, 'd/m/Y', null),
-    'COM_CENTRO_ACESSO_DE_ACORDO' => $this->podeDecifrar ? implode(' · ', $arquivos)
-        : ($quantos === 0 ? '' : Text::_('COM_CENTRO_ACESSO_ARQUIVOS_SO_SEGURANCA')),
+    'enviado' => [
+        'COM_CENTRO_MANUTENCAO_ENVIADO',
+        $this->escape(NoticiaenviadaModel::quando((string) $item->criado_em)),
+    ],
+    'solicitante' => [
+        'COM_CENTRO_SOLICITANTE',
+        $this->escape($solicitante) . '<br>' . $this->escape($contato) . " ({$conta})",
+    ],
+    'recebe_nome' => ['COM_CENTRO_ACESSO_QUEM_RECEBE', $this->escape((string) $item->recebe_nome) . ' · '
+        . $this->escape((string) $item->recebe_telefone)],
+    'cpf' => ['COM_CENTRO_ACESSO_CPF', $this->escape($this->cpf)],
+    'cracha' => ['COM_CENTRO_ACESSO_CRACHA', $this->escape((string) $item->cracha)],
+    'contratacao_id' => ['COM_CENTRO_ACESSO_CONTRATACAO', $this->escape((string) $item->contratacao)],
+    'hub' => ['COM_CENTRO_ACESSO_HUB', $juntar(Lista::AcessosHub->value)],
+    'comuns' => ['COM_CENTRO_ACESSO_COMUNS', $juntar(Lista::AcessosComuns->value)],
+    'area_restrita_id' => ['COM_CENTRO_ACESSO_AREA', $this->escape((string) $item->area)],
+    'treinamento' => ['COM_CENTRO_ACESSO_TREINAMENTO', $item->treinamento_em === null ? ''
+        : HTMLHelper::_('date', $item->treinamento_em, 'd/m/Y', null)],
+    'de_acordo' => ['COM_CENTRO_ACESSO_DE_ACORDO', $this->podeDecifrar ? implode(' · ', $arquivos)
+        : ($quantos === 0 ? '' : Text::_('COM_CENTRO_ACESSO_ARQUIVOS_SO_SEGURANCA'))],
 ];
 if (!$this->podeMudar) {
-    $linhas['COM_CENTRO_MANUTENCAO_ESTADO'] = $estado((string) $item->estado)
-        . ($item->motivo === null ? '' : ': ' . $this->escape((string) $item->motivo));
+    $linhas['estado'] = ['COM_CENTRO_MANUTENCAO_ESTADO', $estado((string) $item->estado)
+        . ($item->motivo === null ? '' : ': ' . $this->escape((string) $item->motivo))];
 }
+$linhas = NomesDaFicha::de('acesso')->linhas($linhas);
 $acao = Route::_('index.php?option=com_centro&id=' . (int) $item->id);
 ?>
 <div class="card mb-3">
     <div class="card-body">
         <dl class="row mb-0">
-            <?php foreach ($linhas as $rotulo => $valor) : ?>
-                <dt class="col-sm-3"><?php echo Text::_($rotulo); ?></dt>
+            <?php foreach ($linhas as [$rotulo, $valor]) : ?>
+                <dt class="col-sm-3"><?php echo $rotulo; ?></dt>
                 <dd class="col-sm-9"><?php echo $valor === '' ? '—' : $valor; ?></dd>
             <?php endforeach; ?>
         </dl>

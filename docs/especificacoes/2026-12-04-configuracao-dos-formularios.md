@@ -1,6 +1,6 @@
 # Configuração dos formulários pelo painel: especificação
 
-Data: 2026-12-04 · Pedido por: Bruno Xavier · Situação: aprovada (Bruno, 04/12/2026)
+Data: 2026-12-04 · Pedido por: Bruno Xavier · Situação: aprovada (Bruno, 04/12/2026); implementada nos PRs 83 a 91, à espera da verificação do Bruno
 
 ## Objetivo
 
