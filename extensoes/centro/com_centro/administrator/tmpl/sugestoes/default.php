@@ -1,6 +1,6 @@
 <?php
 
-/** Tela 21: sugestões de "Não está na lista" (RN-04). */
+/** Tela 21: sugestões de "Não está na lista" (RN-04), com as opções parecidas para associar num clique (4B). */
 
 declare(strict_types=1);
 
@@ -26,6 +26,7 @@ $iso = 'Y-m-d H:i:s';
             <tr>
                 <th scope="col"><?php echo Text::_('COM_CENTRO_LISTA'); ?></th>
                 <th scope="col"><?php echo Text::_('COM_CENTRO_TEXTO_DIGITADO'); ?></th>
+                <th scope="col"><?php echo Text::_('COM_CENTRO_PARECIDAS'); ?></th>
                 <th scope="col"><?php echo Text::_('COM_CENTRO_USADO_EM'); ?></th>
                 <th scope="col"><?php echo Text::_('COM_CENTRO_RECEBIDO'); ?></th>
                 <th scope="col"><?php echo Text::_('COM_CENTRO_DECISAO'); ?></th>
@@ -36,6 +37,23 @@ $iso = 'Y-m-d H:i:s';
                 <tr>
                     <td><?php echo Text::_('COM_CENTRO_LISTA_' . strtoupper($sugestao->lista->value)); ?></td>
                     <th scope="row"><?php echo $this->escape($sugestao->texto); ?></th>
+                    <td>
+                        <?php foreach ($this->parecidas[$sugestao->id] ?? [] as $parecida) : ?>
+                            <form action="<?php echo $acao; ?>" method="post"
+                                class="d-flex gap-2 align-items-center mb-1">
+                                <b><?php echo $this->escape($parecida->nome); ?></b>
+                                <input type="hidden" name="sugestao_id" value="<?php echo $sugestao->id; ?>">
+                                <input type="hidden" name="opcao_id" value="<?php echo (int) $parecida->id; ?>">
+                                <?php echo HTMLHelper::_('form.token'); ?>
+                                <button type="submit" name="task" value="sugestoes.associar"
+                                    class="btn btn-sm btn-secondary">
+                                    <?php echo Text::_('COM_CENTRO_ASSOCIAR'); ?></button>
+                            </form>
+                        <?php endforeach; ?>
+                        <?php if (($this->parecidas[$sugestao->id] ?? []) === []) : ?>
+                            <span class="text-muted"><?php echo Text::_('COM_CENTRO_NENHUMA_PARECIDA'); ?></span>
+                        <?php endif; ?>
+                    </td>
                     <td><?php echo Text::_('COM_CENTRO_UMA_VISITA'); ?></td>
                     <td><?php echo HTMLHelper::_('date', $sugestao->recebidaEm->format($iso), $formato); ?></td>
                     <td>

@@ -123,40 +123,6 @@ document.addEventListener('DOMContentLoaded', () => {
     conferir();
 });
 
-// Várias organizações (RN-05, chamado 58): com JavaScript, a lista vira "escolher e incluir", com × para tirar;
-// sem ele, a seleção envia uma organização e o texto as demais.
-document.addEventListener('DOMContentLoaded', () => {
-    const bloco = document.querySelector('[data-organizacoes]');
-    if (!bloco) {
-        return;
-    }
-    const lista = bloco.querySelector('select');
-    const incluir = bloco.querySelector('[data-incluir]');
-    const escolhidas = bloco.querySelector('[data-escolhidas]');
-    const tirar = (botao) => botao.addEventListener('click', () => botao.closest('li').remove());
-    lista.removeAttribute('name');
-    incluir.hidden = false;
-    escolhidas.querySelectorAll('[data-tirar]').forEach(tirar);
-    incluir.addEventListener('click', () => {
-        const opcao = lista.selectedOptions[0];
-        const ja = [...escolhidas.querySelectorAll('input')].some((campo) => campo.value === opcao?.value);
-        if (!opcao || opcao.value === '' || ja) {
-            return;
-        }
-        const item = document.createElement('li');
-        item.textContent = opcao.textContent.trim() + ' ';
-        const campo = Object.assign(document.createElement('input'), { type: 'hidden', value: opcao.value });
-        campo.name = 'jform[organizacoes][]';
-        const botao = Object.assign(document.createElement('button'), { type: 'button', textContent: '×' });
-        botao.setAttribute('aria-label', bloco.dataset.tirar || 'Tirar');
-        botao.dataset.tirar = '';
-        item.append(campo, botao);
-        escolhidas.append(item);
-        tirar(botao);
-        lista.value = '';
-    });
-});
-
 // Objetivo em linhas (chamado 64): o texto só aparece com "Não está na lista" (RN-04).
 document.addEventListener('DOMContentLoaded', () => {
     const texto = document.getElementById('jform_objetivo_texto')?.closest('.control-group');

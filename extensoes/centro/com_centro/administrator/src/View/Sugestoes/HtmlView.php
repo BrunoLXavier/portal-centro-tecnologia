@@ -22,10 +22,15 @@ final class HtmlView extends BaseHtmlView
     /** @var array<string, list<Opcao>> opções ativas de cada lista que tem sugestão, para "Associar a…" */
     public array $opcoes = [];
 
+    /** @var array<int, list<Opcao>> as opções de nome parecido, por id da sugestão (RN-04, 4B) */
+    public array $parecidas = [];
+
     public function display($tpl = null): void
     {
-        $repositorio = CentroComponent::instancia()->repositorioDeOpcoes();
+        $centro = CentroComponent::instancia();
+        $repositorio = $centro->repositorioDeOpcoes();
         $this->sugestoes = $repositorio->sugestoesPendentes();
+        $this->parecidas = $centro->parecidasDaSugestao()->executar($this->sugestoes);
         foreach ($this->sugestoes as $sugestao) {
             $this->opcoes[$sugestao->lista->value] ??= $repositorio->ativas($sugestao->lista);
         }
