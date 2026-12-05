@@ -56,7 +56,7 @@ Cada linha diz o que fazer e o que deve acontecer. Marque ✓, ✗ (vira achado)
 | A5 | Centro › Formulários: mudar o nome e a ajuda de um campo e desligar um campo opcional | O site mostra o nome novo e esconde o campo; a ficha antiga marca o campo desligado |
 | A6 | Notícias enviadas: transformar a de C10 em notícia; tentar publicar com foto sem texto alternativo | Publicação recusada até o texto alternativo |
 | A7 | Publicar uma edição da Conecta News com duas notícias | A edição e as notícias aparecem na lista da Conecta News |
-| A8 | Quem está no prédio ("Fale com as nossas equipes"): mudar um coordenador | O bloco da página inicial muda |
+| A8 | Cadastros › Gestores: marcar um gestor "Em destaque" e mudar o cargo dele | O bloco Contatos da página inicial e a página Contatos mostram o gestor na frente; a conta com o e-mail dele mostra o cargo só para leitura |
 | A9 | Achados: responder o de C12 e mudar para Em análise | O autor vê a resposta e o aviso no botão |
 
 ### Segurança, Recepção, Financeiro e Manutenção (no painel, cada um com a sua conta)
