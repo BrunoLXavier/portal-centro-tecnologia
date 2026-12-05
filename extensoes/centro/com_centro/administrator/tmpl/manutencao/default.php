@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Dominio\Manutencao\EstadoManutencao;
+use Firjan\Component\Centro\Administrator\Helper\NomesDaFicha;
 use Firjan\Component\Centro\Administrator\Model\NoticiaenviadaModel;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
@@ -22,22 +23,35 @@ $texto = static fn (string $prefixo, string $valor): string => Text::_($prefixo 
 $solicitante = implode(', ', array_filter([(string) $item->nome, (string) $item->unidade, (string) $item->cargo]));
 $contato = implode(' · ', array_filter([(string) $item->email, (string) $item->telefone]));
 $conta = Text::_((int) $item->conta_id > 0 ? 'COM_CENTRO_NOTICIA_COM_CONTA' : 'COM_CENTRO_NOTICIA_SEM_CONTA');
-$linhas = [
-    'COM_CENTRO_MANUTENCAO_ENVIADO' => $this->escape(NoticiaenviadaModel::quando((string) $item->criado_em)),
-    'COM_CENTRO_SOLICITANTE' => $this->escape($solicitante) . '<br>' . $this->escape($contato) . " ({$conta})",
-    'COM_CENTRO_MANUTENCAO_TIPO' => $texto('COM_CENTRO_MANUTENCAO_TIPO_', (string) $item->tipo),
-    'COM_CENTRO_MANUTENCAO_PRIORIDADE' => $texto('COM_CENTRO_MANUTENCAO_PRIORIDADE_', (string) $item->prioridade),
-    'COM_CENTRO_MANUTENCAO_JUSTIFICATIVA' => nl2br($this->escape((string) $item->justificativa)),
-    'COM_CENTRO_MANUTENCAO_DESCRICAO' => nl2br($this->escape((string) $item->descricao)),
-    'COM_CENTRO_MANUTENCAO_EQUIPAMENTO' => $this->escape((string) $item->equipamento),
-];
+// RN-119: o nome atual de cada campo; o desligado que o pedido preencheu vem com a marca.
+$linhas = NomesDaFicha::de('manutencao')->linhas([
+    'enviado' => [
+        'COM_CENTRO_MANUTENCAO_ENVIADO',
+        $this->escape(NoticiaenviadaModel::quando((string) $item->criado_em)),
+    ],
+    'solicitante' => [
+        'COM_CENTRO_SOLICITANTE',
+        $this->escape($solicitante) . '<br>' . $this->escape($contato) . " ({$conta})",
+    ],
+    'tipo' => ['COM_CENTRO_MANUTENCAO_TIPO', $texto('COM_CENTRO_MANUTENCAO_TIPO_', (string) $item->tipo)],
+    'prioridade' => [
+        'COM_CENTRO_MANUTENCAO_PRIORIDADE',
+        $texto('COM_CENTRO_MANUTENCAO_PRIORIDADE_', (string) $item->prioridade),
+    ],
+    'justificativa' => [
+        'COM_CENTRO_MANUTENCAO_JUSTIFICATIVA',
+        nl2br($this->escape((string) $item->justificativa)),
+    ],
+    'descricao' => ['COM_CENTRO_MANUTENCAO_DESCRICAO', nl2br($this->escape((string) $item->descricao))],
+    'equipamento' => ['COM_CENTRO_MANUTENCAO_EQUIPAMENTO', $this->escape((string) $item->equipamento)],
+]);
 $acao = Route::_('index.php?option=com_centro&id=' . (int) $item->id);
 ?>
 <div class="card mb-3">
     <div class="card-body">
         <dl class="row mb-0">
             <?php foreach ($linhas as $rotulo => $valor) : ?>
-                <dt class="col-sm-3"><?php echo Text::_($rotulo); ?></dt>
+                <dt class="col-sm-3"><?php echo $rotulo; ?></dt>
                 <dd class="col-sm-9"><?php echo $valor === '' ? '—' : $valor; ?></dd>
             <?php endforeach; ?>
         </dl>

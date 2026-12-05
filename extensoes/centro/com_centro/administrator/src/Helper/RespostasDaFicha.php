@@ -57,10 +57,14 @@ final class RespostasDaFicha
     }
 
     /**
+     * RN-119: com os nomes, o rótulo é o nome atual do campo no bloco do tipo ou, se ele não tem o campo, no de
+     * "Entrega e dados contábeis", com a marca do campo desligado.
+     *
      * @param string $json a coluna respostas: {"valores": {...}, "cifrados": [...]}
-     * @return list<array{string, string}> rótulo e valor
+     * @param list<NomesDaFicha> $nomes os blocos onde procurar o campo, em ordem
+     * @return list<array{string, string}> rótulo em HTML e valor em texto
      */
-    public function linhas(string $json): array
+    public function linhas(string $json, array $nomes = []): array
     {
         $respostas = json_decode($json, true);
         $valores = is_array($respostas['valores'] ?? null) ? $respostas['valores'] : [];
@@ -68,15 +72,27 @@ final class RespostasDaFicha
         $linhas = [];
         foreach ($valores as $campo => $valor) {
             $texto = in_array($campo, $cifrados, true) ? $this->decifrado((string) $valor) : (string) $valor;
-            $rotulo = Text::_('COM_CENTRO_ADM_' . strtoupper((string) $campo));
-            $linhas[] = [$rotulo, $this->legivel((string) $campo, $texto)];
+            $linhas[] = [self::rotulo((string) $campo, $nomes), $this->legivel((string) $campo, $texto)];
         }
         // RN-111: o que o prazo de exclusão apagou continua na ficha, só com o aviso.
         foreach ((array) ($respostas['apagados'] ?? []) as $campo) {
-            $linhas[] = [Text::_('COM_CENTRO_ADM_' . strtoupper((string) $campo)), Text::_('COM_CENTRO_ADM_APAGADO')];
+            $linhas[] = [self::rotulo((string) $campo, $nomes), Text::_('COM_CENTRO_ADM_APAGADO')];
         }
 
         return $linhas;
+    }
+
+    /** @param list<NomesDaFicha> $nomes */
+    private static function rotulo(string $campo, array $nomes): string
+    {
+        $chave = 'COM_CENTRO_ADM_' . strtoupper($campo);
+        foreach ($nomes as $bloco) {
+            if ($bloco->tem($campo)) {
+                return $bloco->rotulo($campo, $chave);
+            }
+        }
+
+        return htmlspecialchars(Text::_($chave), ENT_COMPAT, 'UTF-8');
     }
 
     private function legivel(string $campo, string $valor): string

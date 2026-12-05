@@ -6,6 +6,7 @@ namespace Firjan\Component\Centro\Administrator\View\Visita;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DocumentoGuardado;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
+use Firjan\Component\Centro\Administrator\Helper\NomesDaFicha;
 use Firjan\Component\Centro\Administrator\Model\VisitaModel;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
@@ -46,6 +47,9 @@ final class HtmlView extends BaseHtmlView
             throw new \RuntimeException('Visita não encontrada.', 404);
         }
         $this->form = $modelo->getForm();
+        // RN-119: o nome atual dos campos; o desligado que a visita não preencheu some, o preenchido vem marcado.
+        NomesDaFicha::de(($item->natureza ?? 'visita') === 'evento' ? 'evento' : 'visita')
+            ->noFormulario($this->form, ['nome' => 'demandante', 'tipo_id' => 'tipo_solicitacao_id']);
         $this->item = $item;
         $this->conflitos = $modelo->conflitos($this->form->getData()->toArray());
         $this->pedeConfirmacao = $this->lerEApagarConfirmacao() && $this->conflitos !== [];

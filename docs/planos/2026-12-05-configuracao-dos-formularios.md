@@ -158,6 +158,6 @@ Verificação: ficha de uma visita antiga com "Dados contábeis" desligado mostr
 
 - [x] Especificação aprovada (Bruno, 04/12/2026)
 - [x] Plano aprovado (Bruno, 05/12/2026)
-- [ ] Implementado e conferido pelos checks
+- [x] Implementado e conferido pelos checks (PRs 83 a 91, pacote 1.21.0)
 - [ ] Verificado pelo Bruno
 - [ ] Merge

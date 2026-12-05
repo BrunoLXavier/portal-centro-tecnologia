@@ -5,6 +5,7 @@
 declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Infra\Noticias\RepositorioDeNoticiasEnviadasJoomla as Enviadas;
+use Firjan\Component\Centro\Administrator\Helper\NomesDaFicha;
 use Firjan\Component\Centro\Administrator\Model\NoticiaenviadaModel;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
@@ -21,50 +22,68 @@ $acao = Route::_('index.php?option=com_centro&id=' . (int) $item->id);
 $editarArtigo = 'index.php?option=com_content&task=article.edit&id=';
 $conta = Text::_((int) $item->conta_id > 0 ? 'COM_CENTRO_NOTICIA_COM_CONTA' : 'COM_CENTRO_NOTICIA_SEM_CONTA');
 $autorizacao = ['sem-pessoas' => 'COM_CENTRO_NOTICIA_SEM_PESSOAS', 'autorizada' => 'COM_CENTRO_NOTICIA_AUTORIZADA'];
+// RN-119: o nome atual de cada campo; o desligado que o envio preencheu vem com a marca.
 $linhas = [
-    'COM_CENTRO_SOLICITANTE' => $this->escape(implode(', ', array_filter([
+    'solicitante' => ['COM_CENTRO_SOLICITANTE', $this->escape(implode(', ', array_filter([
         $item->nome,
         (string) $item->unidade,
         (string) $item->cargo,
         $item->email,
         (string) $item->telefone,
-    ])) . ' (' . $conta . ')'),
-    'COM_CENTRO_ENVIADA_SOBRE' => Text::_('COM_CENTRO_ENVIADA_SOBRE_' . strtoupper((string) $item->sobre)),
-    'COM_CENTRO_NOTICIA_TITULO_COLUNA' => $this->escape($item->titulo),
-    'COM_CENTRO_NOTICIA_TEXTO' => nl2br($this->escape($item->texto)),
-    'COM_CENTRO_NOTICIA_CATEGORIA_SUGERIDA' => $this->escape((string) $item->categoria),
-    'COM_CENTRO_NOTICIA_EDICAO_COLUNA' => $this->escape((string) ($item->edicao ?? '')),
-    'COM_CENTRO_NOTICIA_SECAO_COLUNA' => $this->escape((string) ($item->secao ?? '')),
-    'COM_CENTRO_NOTICIA_BOTAO_COLUNA' => $this->escape(
+    ])) . ' (' . $conta . ')')],
+    'sobre' => ['COM_CENTRO_ENVIADA_SOBRE', Text::_('COM_CENTRO_ENVIADA_SOBRE_' . strtoupper((string) $item->sobre))],
+    'titulo' => ['COM_CENTRO_NOTICIA_TITULO_COLUNA', $this->escape($item->titulo)],
+    'texto' => ['COM_CENTRO_NOTICIA_TEXTO', nl2br($this->escape($item->texto))],
+    'categoria_id' => ['COM_CENTRO_NOTICIA_CATEGORIA_SUGERIDA', $this->escape((string) $item->categoria)],
+    'edicao' => ['COM_CENTRO_NOTICIA_EDICAO_COLUNA', $this->escape((string) ($item->edicao ?? ''))],
+    'secao' => ['COM_CENTRO_NOTICIA_SECAO_COLUNA', $this->escape((string) ($item->secao ?? ''))],
+    'botao_texto' => ['COM_CENTRO_NOTICIA_BOTAO_COLUNA', $this->escape(
         implode(', ', array_filter([(string) $item->botao_texto, (string) $item->botao_endereco]))
-    ),
+    )],
 ];
 // RN-53: a atividade fora do prédio, com o rótulo do nome pelo tipo.
 $atividade = $this->atividade;
 if ($atividade !== null) {
     $evento = $atividade->tipo === 'evento';
     $linhas += [
-        'COM_CENTRO_ENVIADA_ATIVIDADE_TIPO'
-            => Text::_($evento ? 'COM_CENTRO_ENVIADA_ATIVIDADE_EVENTO' : 'COM_CENTRO_ENVIADA_ATIVIDADE_VISITA'),
-        'COM_CENTRO_ENVIADA_ATIVIDADE_DATA' => HTMLHelper::_('date', $atividade->data . ' 12:00', 'd/m/Y', 'UTC'),
-        $evento ? 'COM_CENTRO_ENVIADA_ATIVIDADE_EVENTO_NOME' : 'COM_CENTRO_ENVIADA_ATIVIDADE_INSTITUICAO'
-            => $this->escape($atividade->nome),
-        'COM_CENTRO_ENVIADA_ATIVIDADE_FORMATO' => $this->escape((string) $atividade->formato),
-        'COM_CENTRO_ENVIADA_ATIVIDADE_PARTICIPACAO' => $this->escape((string) $atividade->participacao),
-        'COM_CENTRO_ENVIADA_ATIVIDADE_CONTATOS' => (string) (int) $atividade->contatos,
-        'COM_CENTRO_ENVIADA_ATIVIDADE_EMPRESAS' => nl2br($this->escape((string) $atividade->empresas)),
+        'atividade_tipo' => ['COM_CENTRO_ENVIADA_ATIVIDADE_TIPO', Text::_(
+            $evento ? 'COM_CENTRO_ENVIADA_ATIVIDADE_EVENTO' : 'COM_CENTRO_ENVIADA_ATIVIDADE_VISITA'
+        )],
+        'atividade_data' => [
+            'COM_CENTRO_ENVIADA_ATIVIDADE_DATA',
+            HTMLHelper::_('date', $atividade->data . ' 12:00', 'd/m/Y', 'UTC'),
+        ],
+        'atividade_nome' => [
+            $evento ? 'COM_CENTRO_ENVIADA_ATIVIDADE_EVENTO_NOME' : 'COM_CENTRO_ENVIADA_ATIVIDADE_INSTITUICAO',
+            $this->escape($atividade->nome),
+        ],
+        'atividade_formato_id' => [
+            'COM_CENTRO_ENVIADA_ATIVIDADE_FORMATO',
+            $this->escape((string) $atividade->formato),
+        ],
+        'atividade_participacao_id' => [
+            'COM_CENTRO_ENVIADA_ATIVIDADE_PARTICIPACAO',
+            $this->escape((string) $atividade->participacao),
+        ],
+        'atividade_contatos' => ['COM_CENTRO_ENVIADA_ATIVIDADE_CONTATOS', (string) (int) $atividade->contatos],
+        'atividade_empresas' => [
+            'COM_CENTRO_ENVIADA_ATIVIDADE_EMPRESAS',
+            nl2br($this->escape((string) $atividade->empresas)),
+        ],
     ];
 }
+$nomes = NomesDaFicha::de('noticia');
+$linhas = $nomes->linhas($linhas);
 $maisFotos = NoticiaenviadaModel::maisFotos($item);
 ?>
 <div class="card mb-3">
     <div class="card-body">
         <dl class="row mb-0">
             <?php foreach ($linhas as $rotulo => $valor) : ?>
-                <dt class="col-sm-3"><?php echo Text::_($rotulo); ?></dt>
+                <dt class="col-sm-3"><?php echo $rotulo; ?></dt>
                 <dd class="col-sm-9"><?php echo $valor === '' ? '—' : $valor; ?></dd>
             <?php endforeach; ?>
-            <dt class="col-sm-3"><?php echo Text::_('COM_CENTRO_NOTICIA_FOTO_COLUNA'); ?></dt>
+            <dt class="col-sm-3"><?php echo $nomes->rotulo('fotos', 'COM_CENTRO_NOTICIA_FOTO_COLUNA'); ?></dt>
             <dd class="col-sm-9">
                 <?php if ($item->foto === '') : ?>
                     —
