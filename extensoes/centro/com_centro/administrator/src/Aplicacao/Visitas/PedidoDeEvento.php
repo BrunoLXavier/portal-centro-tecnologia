@@ -54,7 +54,7 @@ final readonly class PedidoDeEvento
     }
 
     /** RN-21, RN-25: entra como solicitado, com a natureza de evento e a conta que pediu, se houver. */
-    public function paraDados(?Conta $conta, string $cienteEm, bool $centroPelaLista): DadosDaVisita
+    public function paraDados(?Conta $conta, string $cienteEm, ?bool $centroPelaLista): DadosDaVisita
     {
         return new DadosDaVisita([
             'natureza' => NaturezaPedido::Evento->value,

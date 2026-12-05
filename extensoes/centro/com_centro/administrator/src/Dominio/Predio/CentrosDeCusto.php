@@ -37,9 +37,10 @@ final readonly class CentrosDeCusto
     }
 
     /**
-     * Para o navegador aplicar a mesma regra: as unidades e as coordenações de cada opção ligada.
+     * Para o navegador aplicar a mesma regra: as unidades e as coordenações (com a unidade do gestor, porque o nome
+     * pode se repetir em outra unidade) de cada opção ligada.
      *
-     * @return array<int, array{unidades: list<int>, coordenacoes: list<string>}>
+     * @return array<int, array{unidades: list<int>, coordenacoes: list<array{int, string}>}>
      */
     public function porOpcao(): array
     {
@@ -48,7 +49,9 @@ final readonly class CentrosDeCusto
             $da = $porOpcao[$ligacao->opcaoId] ?? ['unidades' => [], 'coordenacoes' => []];
             $da['unidades'] = array_values(array_unique([...$da['unidades'], $ligacao->unidadeId]));
             if ($ligacao->doGestor && $ligacao->coordenacao !== '') {
-                $da['coordenacoes'] = array_values(array_unique([...$da['coordenacoes'], $ligacao->coordenacao]));
+                $par = [$ligacao->unidadeId, $ligacao->coordenacao];
+                $da['coordenacoes'] = in_array($par, $da['coordenacoes'], true)
+                    ? $da['coordenacoes'] : [...$da['coordenacoes'], $par];
             }
             $porOpcao[$ligacao->opcaoId] = $da;
         }

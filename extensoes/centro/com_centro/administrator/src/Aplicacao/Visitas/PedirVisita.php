@@ -54,7 +54,7 @@ final class PedirVisita
         if ($parado !== null) {
             return $parado;
         }
-        $pelaLista = $this->conferencias->centroPelaLista();
+        $pelaLista = $this->conferencias->contabeisPelaLista($pedido->apoio->alimentacaoId);
         $dados = $pedido->paraDados($pedido->tipoId, $conta, $this->passos->cienteEm($agora), $pelaLista);
         $id = $this->repositorio->registrar($dados, OrigemVisita::Site);
         $this->passos->registrarEnvio($conta, $chaveDoEnvio, $agora);

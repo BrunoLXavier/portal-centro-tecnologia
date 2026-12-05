@@ -150,7 +150,7 @@ final class HtmlView extends BaseHtmlView
     /**
      * RN-137: as unidades e as coordenações ligadas ao centro de custo, para o script mostrar só os de quem pede.
      *
-     * @param ?array{unidades: list<int>, coordenacoes: list<string>} $ligacoes
+     * @param ?array{unidades: list<int>, coordenacoes: list<array{int, string}>} $ligacoes
      */
     private static function ligacoes(?array $ligacoes): string
     {

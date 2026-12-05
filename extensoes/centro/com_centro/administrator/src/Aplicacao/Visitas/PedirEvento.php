@@ -61,7 +61,7 @@ final class PedirEvento
         if ($parado !== null) {
             return $parado;
         }
-        $pelaLista = $this->conferencias->centroPelaLista();
+        $pelaLista = $this->conferencias->contabeisPelaLista($pedido->apoio->alimentacaoId);
         $dados = $pedido->paraDados($conta, $this->passos->cienteEm($agora), $pelaLista);
         $id = $this->repositorio->registrar($dados, OrigemVisita::Site);
         foreach ($enviados as $documento) {
