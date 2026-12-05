@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: fase 4 dos formulários do Microsoft Forms no site (visitantes nos pedidos de visita e de evento)</title>
+<!-- Mockup de referência, como os de 2026-12-03. No site, as fontes ficam no próprio tema. Conteúdo fictício. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500&family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500&display=swap">
+<style>
+body{margin:0;background:#e9edf2;font-family:Barlow,Arial,sans-serif;color:#0d1a2b}
+.nota{max-width:760px;margin:20px auto 6px;font-size:14px;color:#3b4a5e;line-height:1.5;padding:0 10px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px 12px;max-width:1360px;margin:0 auto;padding:18px 6px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cap{font-size:14px;color:#1c2430;max-width:300px;text-align:center;line-height:1.4}
+.ph{width:300px;min-height:620px;border:7px solid #03080f;border-radius:24px;overflow:hidden;background:#eef2f7;position:relative;padding-bottom:14px}
+.hd{background:#0a1430;color:#fff;padding:9px 12px;display:flex;align-items:center;gap:10px}
+.logo{height:24px;width:80px;border:1px dashed #8da0bd;color:#cfd9e6;font-size:9px;display:flex;align-items:center;justify-content:center;text-align:center;flex:none}
+.hd .nome{flex:1}
+.hd a{font-size:13px;color:#fff;border:1px solid #3d5bd9;padding:3px 8px}
+.bd{padding:14px 14px 0 40px}
+.bd h1{font-family:'Chakra Petch';font-weight:500;font-size:21px;margin:0 0 8px}
+.bd h3{font-family:'Chakra Petch';font-weight:500;font-size:16px;margin:14px 0 6px}
+.c{background:#fff;border:1px solid #d3dbe6;padding:9px 11px;margin-bottom:7px;font-size:14px}
+.mt{font-size:12px;color:#55657a}
+.lb{font-size:13px;font-weight:500;margin:10px 0 4px}
+.in{border:1px solid #b9c5d4;background:#fff;padding:8px 10px;font-size:14px;min-height:18px}
+.in.area{min-height:52px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.radio{display:flex;gap:8px;align-items:flex-start;border:1px solid #b9c5d4;background:#fff;padding:8px 10px;margin-bottom:6px;font-size:14px}
+.radio.on{border-color:#2b3fa6;box-shadow:inset 3px 0 0 #2b3fa6}
+.radio i{flex:none;width:14px;height:14px;border:2px solid #55657a;border-radius:50%;margin-top:2px}
+.radio.on i{border-color:#2b3fa6;background:radial-gradient(#2b3fa6 40%,#fff 45%)}
+.radio.ck i{border-radius:2px}
+.radio.ck.on i{background:#2b3fa6;box-shadow:inset 0 0 0 2px #fff}
+.radio small{display:block;font-size:12px;color:#55657a;line-height:1.35}
+.revela{border-left:3px solid #f28c28;padding-left:9px;margin:4px 0 8px}
+.aviso{font-size:12px;color:#55657a;margin-top:4px;line-height:1.4}
+.prazo{background:#fff4e6;border:1px solid #e3b27a;color:#6b3a06;padding:8px 10px;font-size:13px;line-height:1.4;margin-bottom:8px}
+.bt{display:inline-block;background:#2b3fa6;color:#fff;padding:9px 14px;font-size:14px;margin-top:10px}
+.bt.sec{background:#fff;color:#2b3fa6;border:1px solid #2b3fa6}
+.arq{border:1px dashed #8da0bd;background:#fff;padding:10px;font-size:13px;color:#3b4a5e}
+.dia{display:flex;gap:10px;align-items:baseline;border-top:1px solid #d3dbe6;padding:7px 0}
+.dia b{font-family:'Barlow Condensed';font-weight:500;font-size:15px;width:58px;flex:none}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border:1px solid #2b3fa6;color:#2b3fa6;margin-left:4px}
+.lk{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #d3dbe6;padding:10px 11px;margin-bottom:7px;font-size:14px}
+.lk small{display:block;color:#55657a;font-size:12px}
+.lk em{font-style:normal;color:#2b3fa6;font-size:13px;white-space:nowrap}
+/* painel */
+.tela{width:min(1080px,96vw);margin:10px auto 34px;border:1px solid #c9d1dc;background:#fff;font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:14px;color:#1c2430}
+.top{background:#132f53;color:#fff;padding:10px 18px}
+.lay{display:flex;min-height:380px}
+.side{width:200px;background:#1c3d66;color:#dbe4ef;padding:14px 0;font-size:13px}
+.side div{padding:8px 18px}.side .on{background:#2a5185;color:#fff;font-weight:600}
+.main{flex:1;padding:18px 22px;background:#f4f6f9;overflow:auto}
+.main h1{font-size:20px;margin:0 0 12px;font-weight:600}
+.tb{display:flex;gap:6px;margin-bottom:12px}
+.b{border:1px solid #b7c2d0;background:#fff;padding:7px 12px;border-radius:4px;font-size:13px}
+.b.pri{background:#2a5185;color:#fff;border-color:#2a5185}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d6dde6;font-size:13px}
+th{background:#eef2f7;text-align:left;padding:9px 10px;font-weight:600;border-bottom:1px solid #d6dde6}
+td{padding:9px 10px;border-bottom:1px solid #e5eaf0;vertical-align:top}
+.st{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;background:#e9edfb;color:#24358f}
+.st.ok{background:#e3f1e6;color:#2f6b3b}
+.capd{width:min(1080px,96vw);margin:0 auto;font-weight:600;font-size:15px}
+.ag{display:flex;gap:10px}.ag b{font-family:'Barlow Condensed';font-weight:500;color:#55657a;flex:none;width:40px;line-height:1.2}
+.seta{font-size:10px;color:#55657a;margin-right:5px}
+.det{border-top:1px solid #e3e8ef;margin-top:8px;padding-top:6px;display:grid;grid-template-columns:78px 1fr;gap:3px 8px;font-size:13px}
+.det span:nth-child(odd){color:#55657a}
+.dias{display:inline-block;font-size:11px;padding:1px 6px;border:1px solid #2b3fa6;color:#2b3fa6;margin-top:3px}
+
+.st.and{background:#fff4e6;color:#6b3a06}
+.st.na{background:#f6e3e3;color:#7a2323}
+.pri-u{color:#9b1c1c;font-weight:600}
+.novo td{background:#f3f6ff}
+.novo td:first-child{box-shadow:inset 3px 0 0 #2b3fa6}
+.campo{display:grid;grid-template-columns:170px 1fr;gap:6px 14px;background:#fff;border:1px solid #d6dde6;padding:14px;margin-bottom:12px}
+.campo span:nth-child(odd){color:#5b6b80}
+.mail{width:min(620px,96vw);margin:10px auto 34px;background:#fff;border:1px solid #c9d1dc;font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:14px;color:#1c2430}
+.mail .cab{background:#eef2f7;padding:10px 16px;font-size:13px;line-height:1.6;border-bottom:1px solid #d6dde6}
+.mail .corpo{padding:16px 20px;line-height:1.5}
+.mail .corpo p{margin:0 0 10px}
+.mail .grade{display:grid;grid-template-columns:140px 1fr;gap:4px 10px;margin:8px 0 14px}
+.mail .grade span:nth-child(odd){color:#5b6b80}
+.mail a.bt{color:#fff;text-decoration:none}
+.minha{font-size:13px;margin:0 0 10px}
+.minha a{color:#2b3fa6;margin-right:10px}
+.vis{background:#fff;border:1px solid #d3dbe6;padding:8px 10px;margin-bottom:7px}
+.vis .lb{margin-top:6px}
+.codigo{font-family:'Barlow Condensed';font-size:26px;letter-spacing:2px;background:#fff;border:1px dashed #2b3fa6;padding:6px 10px;text-align:center;color:#2b3fa6}
+</style>
+</head>
+<body>
+<p class="nota">Fase 4 dos formulários do Microsoft Forms no site: visitantes nos pedidos de visita e de evento. Respostas de 04/12/2026: 1A 2D 3A 4A 5A 6B 7B 8B. As marcadas "minha decisão" você confere aqui. Conteúdo fictício.</p>
+<div class="gal">
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h3>Visitantes</h3>
+<div class="aviso" style="margin-top:0">A recepção libera a entrada com estes dados. Pode deixar para depois: você completa até o dia.</div>
+<div class="vis"><b>Visitante 1</b>
+<div class="lb">Nome *</div><div class="in">Visitante Fictício</div>
+<div class="lb">E-mail *</div><div class="in">visitante@exemplo.invalid</div>
+<div class="duas"><div><div class="lb">Empresa</div><div class="in">Empresa fictícia</div></div><div><div class="lb">Cargo</div><div class="in">Engenheira</div></div></div>
+<div class="duas"><div><div class="lb">Telefone</div><div class="in"></div></div><div><div class="lb">CPF</div><div class="in"></div></div></div>
+<div class="lb">Primeira vez na unidade?</div><div class="duas"><div class="radio on"><i></i><div>Sim</div></div><div class="radio"><i></i><div>Não</div></div></div>
+<div class="aviso">Remover</div></div>
+<span class="bt sec">Adicionar visitante</span> <span class="bt sec">Colar lista</span>
+<div class="radio ck on" style="margin-top:8px"><i></i><div>Os visitantes sabem que estes dados servem para liberar a entrada. *<small>Só quando há visitantes na lista.</small></div></div>
+</div>
+</div><div class="cap">1. Respostas 1A e 3A: o mesmo bloco na visita e no evento, depois de "A visita" ou "O evento". Só nome e e-mail obrigatórios; data e ponto focal vêm do pedido. Minha decisão: a lista pode ficar vazia no envio (2D) e a ciência só é exigida quando há visitantes.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h3>Colar lista</h3>
+<div class="aviso" style="margin-top:0">Uma pessoa por linha: nome; e-mail. Dá para copiar de uma planilha.</div>
+<div class="in area" style="min-height:120px;font-size:13px;line-height:1.5">Pessoa Fictícia A; a@exemplo.invalid<br>Pessoa Fictícia B; b@exemplo.invalid<br>Pessoa Fictícia C; c@exemplo.invalid</div>
+<span class="bt">Adicionar 3 visitantes</span> <span class="bt sec">Cancelar</span>
+<div class="aviso">Linha sem e-mail válido fica marcada para corrigir; as outras entram como cartões, com os campos opcionais vazios.</div>
+</div>
+</div><div class="cap">2. Resposta 4A: "Colar lista" vira cartões. Serve para eventos grandes; os opcionais ficam para depois.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Entrar</a></div>
+<div class="bd"><h1>Pedido enviado</h1>
+<div class="c"><b>Pedido de visita nº 152</b><div class="mt">Qui 10/12, 9h · Sala do Conselho</div></div>
+<p style="font-size:14px;line-height:1.45">Para incluir ou corrigir visitantes até o dia da visita, guarde este código:</p>
+<div class="codigo">K7QM-2XPA</div>
+<p class="aviso">Use em "Corrigir visitantes", no fim do Pedir visita, com o número 152. Quem entrou corrige também em Minhas visitas, sem código.</p>
+</div>
+</div><div class="cap">3. Resposta 2D: o pedido feito sem login ganha um código de 8 caracteres. Minha decisão: o código vale até o fim do pedido e o site guarda só um resumo dele, como uma senha.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Entrar</a></div>
+<div class="bd"><h1>Corrigir visitantes</h1>
+<div class="lb">Número do pedido *</div><div class="in">152</div>
+<div class="lb">Código *</div><div class="in">K7QM-2XPA</div>
+<span class="bt">Abrir a lista</span>
+<div class="aviso">Depois: o bloco Visitantes do pedido, com Adicionar, Colar lista e Salvar. Nada mais do pedido muda aqui.</div>
+<div class="aviso">Código errado: "Número ou código não conferem." Cinco tentativas erradas bloqueiam por uma hora.</div>
+</div>
+</div><div class="cap">4. Resposta 2D: sem login, número e código abrem só a lista de visitantes. Minha decisão: limite de tentativas, como o limite de envios (RN-23).</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h1>Minhas visitas</h1>
+<div class="c"><b>Empresa fictícia</b><div class="mt">Qui 10/12, 9h · Sala do Conselho · aprovada</div><div class="mt">3 visitantes · <a style="color:#2b3fa6">Corrigir visitantes</a></div></div>
+<div class="c"><b>Laboratório parceiro</b><div class="mt">Seg 30/11 · realizada</div><div class="mt">2 visitantes</div></div>
+</div>
+</div><div class="cap">5. Resposta 2A da fase 4 com login: Minhas visitas e Meus eventos mostram quantos visitantes há e "Corrigir visitantes" até o dia do pedido.</div></div>
+
+<div class="cell"><div class="ph">
+<div class="hd"><div class="logo">logo Firjan SENAI SESI</div><span class="nome"></span><a>Minha área</a></div>
+<div class="bd"><h1>Participe</h1>
+<div class="lk"><div>Pedir visita<small>Visitas de clientes e parceiros</small></div><em>Abrir</em></div>
+<div class="lk"><div>Pedir evento<small>Eventos no prédio</small></div><em>Abrir</em></div>
+<div class="lk"><div>Corrigir visitantes<small>Com o número e o código do pedido</small></div><em>Abrir</em></div>
+</div>
+</div><div class="cap">6. Minha decisão: "Corrigir visitantes" fica no Participe e no fim do Pedir visita e do Pedir evento, mas não na linha do menu, que já está cheia.</div></div>
+
+</div>
+
+<p class="capd">7. Painel, Centro › Visitantes, visto pelo grupo Recepção (respostas 5A, 6B e 8B)</p>
+<div class="tela">
+<div class="top"><b>Painel do Centro de Tecnologia</b></div>
+<div class="lay"><div class="side"><div class="on">Visitantes</div></div>
+<div class="main"><h1>Visitantes de quinta, 10 de dezembro</h1>
+<div class="tb"><span class="b">‹ Dia anterior</span><span class="b">Hoje</span><span class="b">Próximo dia ›</span><span class="b">Buscar nome ou empresa</span><span class="b pri">Imprimir</span><span class="b">Adicionar visitante avulso</span></div>
+<table><tr><th>Horário</th><th>Visitante</th><th>Empresa</th><th>CPF</th><th>Pedido</th><th>Sala</th><th>Ponto focal</th><th>1ª vez</th></tr>
+<tr><td>9h</td><td>Visitante Fictício<br><small>visitante@exemplo.invalid</small></td><td>Empresa fictícia</td><td>123.456.789-09</td><td>Visita nº 152</td><td>Sala do Conselho</td><td>Pessoa Fictícia</td><td>Sim</td></tr>
+<tr><td>9h</td><td>Pessoa Fictícia A<br><small>a@exemplo.invalid</small></td><td>—</td><td>—</td><td>Evento nº 160</td><td>Auditório</td><td>Outra Pessoa</td><td>—</td></tr>
+<tr><td>14h</td><td>Visitante Avulso<br><small>sem e-mail</small></td><td>Fornecedor fictício</td><td>—</td><td>avulso</td><td>—</td><td>Recepção</td><td>Não</td></tr>
+</table>
+<p style="font-size:12px;color:#5b6b80">Só pedidos aprovados. A Administração vê a mesma tela (6B). Imprimir gera a folha do dia, sem o menu do painel. Minha decisão: a lista mostra o dia inteiro, em ordem de horário.</p>
+</div></div></div>
+
+<p class="capd">8. Painel, visitante avulso (resposta 8B)</p>
+<div class="tela">
+<div class="top"><b>Painel do Centro de Tecnologia</b></div>
+<div class="lay"><div class="side"><div class="on">Visitantes</div></div>
+<div class="main"><h1>Visitante avulso</h1>
+<div class="campo"><span>Nome *</span><span>Visitante Avulso</span><span>Dia e horário *</span><span>10/12/2026, 14h</span><span>Ponto focal *</span><span>Recepção</span><span>Empresa</span><span>Fornecedor fictício</span><span>E-mail</span><span></span><span>CPF</span><span></span><span>Primeira vez</span><span>Não</span></div>
+<div class="tb"><span class="b pri">Salvar</span><span class="b">Cancelar</span></div>
+<p style="font-size:12px;color:#5b6b80">Minha decisão: no avulso o e-mail é opcional, porque quem cadastra é a recepção, no balcão; o ponto focal é texto.</p>
+</div></div></div>
+
+<p class="capd">9. Painel, Centro › Opções (respostas 6B e 7B)</p>
+<div class="tela">
+<div class="top"><b>Painel do Centro de Tecnologia</b></div>
+<div class="lay"><div class="side"><div class="on">Opções</div></div>
+<div class="main"><h1>Opções</h1>
+<div class="lb">Avisos por e-mail › E-mail da recepção</div><div class="in" style="max-width:420px">recepcao@exemplo.invalid</div>
+<div class="lb">Avisos por e-mail › Hora do resumo diário</div><div class="in" style="max-width:420px">07:00</div>
+<div class="lb">Visitantes › Apagar CPF e telefone depois de (dias)</div><div class="in" style="max-width:420px;color:#8796aa">vazio: nunca apaga</div>
+<p style="font-size:12px;color:#5b6b80;margin-top:12px">Minha decisão: o prazo de exclusão segue o do acesso (ADR 0007) e conta a partir do fim do pedido; o resumo não sai em dia sem visitantes.</p>
+</div></div></div>
+
+<p class="capd">10. E-mail diário à recepção (resposta 7B)</p>
+<div class="mail">
+<div class="cab">De: Site do Centro de Tecnologia<br>Para: recepcao@exemplo.invalid<br>Assunto: <b>Visitantes de hoje, quinta, 10 de dezembro: 12</b></div>
+<div class="corpo">
+<p>Hoje há 12 visitantes previstos em 3 pedidos.</p>
+<a class="bt">Abrir a lista do dia no painel</a>
+<p style="font-size:12px;color:#5b6b80;margin-top:14px">Sem nomes nem dados dos visitantes, que ficam no painel. Aviso automático; responder não chega a ninguém.</p>
+</div></div>
+
+</body>
+</html>
