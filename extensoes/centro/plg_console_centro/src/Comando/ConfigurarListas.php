@@ -82,6 +82,8 @@ trait ConfigurarListas
             'fieldparams' => ['maxlength' => 150],
             'params' => ['showon' => 'unidade:outra'],
         ]);
+        // RN-131: opcional; vem preenchido no Solicitante dos formulários.
+        $this->garantirCampo('com_users.user', 'telefone', 'Telefone', ['type' => 'telefone']);
         $this->garantirCampo('com_content.article', 'motivo-nao-publicacao', 'Motivo de não publicação', [
             'type' => 'listacentro',
             'fieldparams' => ['lista' => 'MotivosNaoPublicacao'],

@@ -86,6 +86,12 @@ h2,.h4{font-size:1.375rem;margin:2.1rem 0 .75rem}
 .escolha--lado{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
 .escolha--lado legend,.escolha--lado .invalid-feedback{grid-column:1 / -1}
 .centro-pedido__prazo{background:#fff4e6;border:1px solid #e3b27a;color:#6b3a06;padding:8px 10px;font-size:14px}
+/* RN-130: o Solicitante de quem entrou, numa linha, com Corrigir. */
+.solicitante-resumo{margin:0 0 16px}
+.solicitante-resumo__linha{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#fff;
+  border:1px solid var(--borda);padding:10px 12px}
+.solicitante-resumo__linha span{display:block;font-size:14px;color:var(--texto-secundario)}
+.solicitante-resumo__linha .btn-link{flex:none;padding:0}
 /* RN-128 (achado 95): a ciência é um cartão destacado, com a faixa do prazo dentro e a caixa "Li os prazos". */
 .escolha--ciencia{border:1px solid #e3b27a;background:#fff4e6;padding:12px 14px}
 .escolha--ciencia .centro-pedido__prazo{border:0;padding:0;margin:0 0 8px}

@@ -12,8 +12,8 @@ use Joomla\Database\ParameterType;
 \defined('_JEXEC') or die;
 
 /**
- * Os campos "Cargo" (tela 29) e "Unidade" (RN-95, achado 90) do perfil, que os formulários do site trazem
- * preenchidos (RN-22, RN-37, RN-55).
+ * Os campos "Cargo" (tela 29), "Unidade" (RN-95, achado 90) e "Telefone" (RN-131) do perfil, que os formulários
+ * do site trazem preenchidos (RN-22, RN-37, RN-55).
  */
 final class Perfil
 {
@@ -36,6 +36,18 @@ final class Perfil
         }
 
         return (int) $unidade > 0 ? ['unidade_id' => $unidade] : [];
+    }
+
+    /**
+     * RN-131: o telefone do perfil no nome do bloco Solicitante; vazio quando não há.
+     *
+     * @return array<string, string>
+     */
+    public static function telefone(int $usuarioId): array
+    {
+        $telefone = trim((string) self::valor($usuarioId, 'telefone'));
+
+        return $telefone === '' ? [] : ['telefone' => $telefone];
     }
 
     private static function valor(int $usuarioId, string $campo): ?string

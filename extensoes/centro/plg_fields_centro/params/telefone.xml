@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+    <fields name="fieldparams">
+        <!-- RN-131: sem parâmetros; o formato é o de RN-136. -->
+        <fieldset name="fieldparams"/>
+    </fields>
+</form>
