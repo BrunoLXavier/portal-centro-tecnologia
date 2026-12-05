@@ -80,12 +80,12 @@ include __DIR__ . '/default_script.php';
         </fieldset>
 
         <?php foreach ($this->tipos as $tipo) : ?>
-            <?php $ativo = $tipoAtual === $tipo->value; ?>
+            <?php
+            $ativo = $tipoAtual === $tipo->value;
+            $nomeDoTipo = Text::_('COM_CENTRO_ADM_TIPO_' . strtoupper($tipo->value));
+            ?>
             <fieldset data-caminho="<?php echo $tipo->value; ?>"<?php echo $ativo ? '' : ' hidden disabled'; ?>>
-                <legend class="h2"><?php echo $this->desenho->tituloDoBloco(
-                    $tipo->value,
-                    Text::_('COM_CENTRO_ADM_TIPO_' . strtoupper($tipo->value))
-                ); ?></legend>
+                <legend class="h2"><?php echo $this->desenho->tituloDoBloco($tipo->value, $nomeDoTipo); ?></legend>
                 <?php echo $this->desenho->introducaoDoBloco($tipo->value) . $this->loadTemplate($tipo->value); ?>
             </fieldset>
         <?php endforeach; ?>
