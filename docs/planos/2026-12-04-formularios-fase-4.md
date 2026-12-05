@@ -45,5 +45,5 @@ Data: 2026-12-04 · Especificação: `docs/especificacoes/2026-12-04-formularios
 
 - [x] Especificação e plano aprovados
 - [x] Implementado e conferido pelos checks
-- [ ] Verificado pelo Bruno
-- [ ] Merge
+- [x] Verificado pelo Bruno
+- [x] Merge
