@@ -23,10 +23,17 @@ use Joomla\Database\ParameterType;
  */
 final class Perfil
 {
-    /** O ID da opção da lista Cargos que vale para a conta (RN-145), ou nulo. */
+    /**
+     * O ID da opção da lista Cargos que vale para a conta (RN-145), ou nulo: sem ficha de gestor, o do perfil, se não
+     * for Coordenador nem Gerente; com ficha, a opção ativa com o nome do cargo dela.
+     */
     public static function cargo(int $usuarioId): ?string
     {
-        $cargo = self::cargoNaConta($usuarioId)->cargo;
+        $daConta = self::cargoNaConta($usuarioId);
+        $cargo = $daConta->cargo;
+        if (!$daConta->ehGestor) {
+            return $cargo === null ? null : (string) (int) self::valor($usuarioId, 'cargo');
+        }
         foreach ($cargo === null ? [] : self::opcoes()->ativas(Lista::Cargos) as $opcao) {
             if (mb_strtolower($opcao->nome) === mb_strtolower($cargo)) {
                 return (string) $opcao->id;

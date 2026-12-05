@@ -6,6 +6,7 @@ namespace Firjan\Component\Centro\Administrator\Aplicacao\Administrativo;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\Catalogos\PedidoAdministrativo as Catalogo;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\ConsultarConfiguracao;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\DocumentosDoAnexo;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Leitura;
 
 /**
@@ -35,6 +36,12 @@ final class DocumentosQueFaltam
         $comArquivo = [];
         foreach ($this->guarda->arquivos->doPedido($pedido->numero) as $anexo) {
             $comArquivo[$anexo->campo] = true;
+        }
+        // Os pedidos de antes da 1.24.0 guardam os documentos de um grupo juntos, na chave do campo antigo.
+        foreach (DocumentosDoAnexo::GRUPOS as $grupo => $documentos) {
+            if (isset($comArquivo[$grupo])) {
+                $comArquivo += array_fill_keys($documentos, true);
+            }
         }
         $faltam = [];
         foreach ($leitura->respostas()->anexos as $campo) {

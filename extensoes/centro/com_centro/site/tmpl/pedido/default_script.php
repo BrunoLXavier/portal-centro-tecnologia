@@ -44,7 +44,8 @@ document.addEventListener('DOMContentLoaded', () => {
         blocos.forEach((bloco) => {
             bloco.hidden = !aberto;
             // O validador do Joomla confere também o campo desligado: fechado, deixa de ser obrigatório.
-            bloco.querySelectorAll('input, textarea, select').forEach((campo) => {
+            // Só os campos do formulário: a caixa de busca que o Choices.js cria (RN-148) não tem nome e não é exigida.
+            bloco.querySelectorAll('input[name], textarea[name], select[name]').forEach((campo) => {
                 campo.disabled = !aberto;
                 campo.required = aberto;
                 campo.classList.toggle('required', aberto);

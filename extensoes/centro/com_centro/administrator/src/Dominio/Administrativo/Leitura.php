@@ -132,13 +132,13 @@ final class Leitura
         return $valor === '' ? null : $valor === '1';
     }
 
-    /** Uma opção de lista editável; com $comOutro, "outro" pede o texto em "{nome}_outro". */
     /** Se a lista tem opções ativas para escolher (RN-148: sem nenhuma, o dado contábil é digitado). */
     public function temOpcoes(Lista $lista): bool
     {
         return ($this->opcoes[$lista->value] ?? []) !== [];
     }
 
+    /** Uma opção de lista editável; com $comOutro, "outro" pede o texto em "{nome}_outro". */
     public function opcao(string $nome, Lista $lista, bool $comOutro = false): string
     {
         if (!$this->aparece($nome)) {
