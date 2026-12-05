@@ -27,21 +27,21 @@ $erro = fn (string $nome): string => isset($this->erros[$nome])
     ? '<div class="invalid-feedback d-block" id="erro-' . $nome . '">' . $this->escape($this->erros[$nome]) . '</div>'
     : '';
 $classe = fn (string $nome, string $base): string => $base . (isset($this->erros[$nome]) ? ' is-invalid' : '');
+$desenho = $this->desenho;
 // Rótulo como o do formulário do Joomla no pedido de visita, colado ao campo.
-$rotulo = static fn (string $id, string $chave, bool $obrigatorio = false): string => '<label for="'
-    . $id . '">' . Text::_($chave) . ($obrigatorio ? ' *' : '') . '</label>';
-$texto = function (string $nome, string $chave, string $extra = '') use ($valor, $erro, $classe, $rotulo): string {
-    return '<div class="control-group">' . $rotulo('jform_' . $nome, $chave, true)
-        . '<input class="' . $classe($nome, 'form-control') . '" type="text" id="jform_' . $nome . '" name="jform['
-        . $nome . ']" value="' . $valor($nome) . '" required ' . $extra . '>' . $erro($nome) . '</div>';
-};
+$rotulo = fn (string $nome, string $chave, bool $obrigatorio = false): string => '<label for="jform_' . $nome . '">'
+    . $desenho->rotulo($nome, $chave) . ($desenho->obrigatorio($nome, $obrigatorio) ? ' *' : '') . '</label>';
+$texto = fn (string $nome, string $chave, string $extra = ''): string => '<div class="control-group">'
+    . $rotulo($nome, $chave, true) . '<input class="' . $classe($nome, 'form-control') . '" type="text" id="jform_'
+    . $nome . '" name="jform[' . $nome . ']" value="' . $valor($nome) . '" '
+    . $desenho->atributos($nome, 'required ' . $extra) . '>' . $erro($nome) . '</div>';
 // Lista em linhas ou em seleção, conforme o tamanho (RN-06, chamado 60).
 $lista = fn (string $nome, string $rotulo, array $opcoes, string $vazio = ''): string => Escolha::campo(
     $nome,
-    Text::_($rotulo),
+    $desenho->texto($nome, $rotulo),
     $opcoes,
     (string) ($this->dados[$nome] ?? ''),
-    $vazio === '' ? '' : Text::_($vazio),
+    $desenho->vazio($nome, $vazio === '' ? '' : Text::_($vazio)),
     $erro($nome)
 );
 $campos = ['nome', 'unidade_id', 'unidade_nome', 'cargo_id', 'email', 'telefone'];
@@ -50,8 +50,18 @@ $solicitante = new BlocoSolicitante(
     $this->erros
 );
 $opcional = fn (string $nome, string $chave, string $extra): string => '<div class="control-group">'
-    . $rotulo('jform_' . $nome, $chave) . '<input class="' . $classe($nome, 'form-control') . '" type="text" id="jform_'
-    . $nome . '" name="jform[' . $nome . ']" value="' . $valor($nome) . '" ' . $extra . '>' . $erro($nome) . '</div>';
+    . $rotulo($nome, $chave) . '<input class="' . $classe($nome, 'form-control') . '" type="text" id="jform_'
+    . $nome . '" name="jform[' . $nome . ']" value="' . $valor($nome) . '" ' . $desenho->atributos($nome, $extra) . '>'
+    . $erro($nome) . '</div>';
+// O título do botão vai antes do primeiro dos dois campos dele.
+$botao = function (): string {
+    static $feito = false;
+    $html = $feito ? '' : '<h3 class="h6 mt-3">' . Text::_('COM_CENTRO_NOTICIA_BOTAO') . '</h3>'
+        . '<p class="form-text mt-0">' . Text::_('COM_CENTRO_NOTICIA_BOTAO_DICA') . '</p>';
+    $feito = true;
+
+    return $html;
+};
 ?>
 <div class="centro-pedido centro-noticia">
     <h1><?php echo Text::_('COM_CENTRO_NOTICIA_TITULO'); ?></h1>
@@ -60,25 +70,43 @@ $opcional = fn (string $nome, string $chave, string $extra): string => '<div cla
     <p class="centro-pedido__prazo"><strong><?php echo $this->escape($this->prazo); ?></strong></p>
     <form action="<?php echo Route::_('index.php?option=com_centro&task=noticia.enviar'); ?>" method="post"
         id="centro-noticia" class="form-validate" enctype="multipart/form-data" novalidate>
-        <?php echo $solicitante->html($this->unidades, $this->cargos, $recursos); ?>
-        <h2><?php echo Text::_('COM_CENTRO_NOTICIA_A_NOTICIA'); ?></h2>
-        <?php echo $this->loadTemplate('sobre'); ?>
-        <?php echo $texto('titulo', 'COM_CENTRO_NOTICIA_CAMPO_TITULO', 'maxlength="200"'); ?>
-        <div class="control-group">
-            <?php echo $rotulo('jform_texto', 'COM_CENTRO_NOTICIA_CAMPO_TEXTO', true); ?>
-            <textarea class="<?php echo $classe('texto', 'form-control'); ?>" id="jform_texto" name="jform[texto]"
-                rows="8" required aria-describedby="texto-dica"><?php echo $valor('texto'); ?></textarea>
-            <div class="form-text" id="texto-dica"><?php echo Text::_('COM_CENTRO_NOTICIA_TEXTO_DICA'); ?></div>
-            <?php echo $erro('texto'); ?>
-        </div>
-        <?php $semCategoria = 'COM_CENTRO_NOTICIA_SEM_CATEGORIA'; ?>
-        <?php echo $lista('categoria_id', 'COM_CENTRO_NOTICIA_CATEGORIA', $this->categorias, $semCategoria); ?>
-        <?php echo $this->loadTemplate('fotos'); ?>
-        <h3 class="h6 mt-3"><?php echo Text::_('COM_CENTRO_NOTICIA_BOTAO'); ?></h3>
-        <p class="form-text mt-0"><?php echo Text::_('COM_CENTRO_NOTICIA_BOTAO_DICA'); ?></p>
-        <?php echo $opcional('botao_texto', 'COM_CENTRO_NOTICIA_BOTAO_TEXTO', 'maxlength="60"'); ?>
-        <?php $endereco = 'maxlength="255" inputmode="url"'; ?>
-        <?php echo $opcional('botao_endereco', 'COM_CENTRO_NOTICIA_BOTAO_ENDERECO', $endereco); ?>
+        <?php echo $desenho->blocos([
+            'solicitante' => fn (): string => $solicitante->html(
+                $this->unidades,
+                $this->cargos,
+                $recursos,
+                $desenho->comum('solicitante')
+            ),
+            'a_noticia' => fn (): string => '<h2>' . Text::_('COM_CENTRO_NOTICIA_A_NOTICIA') . '</h2>'
+                . $desenho->campos('a_noticia', [
+                    'sobre' => fn (): string => $this->loadTemplate('sobre'),
+                    'titulo' => fn (): string
+                        => $texto('titulo', 'COM_CENTRO_NOTICIA_CAMPO_TITULO', 'maxlength="200"'),
+                    'texto' => fn (): string => '<div class="control-group">'
+                        . $rotulo('texto', 'COM_CENTRO_NOTICIA_CAMPO_TEXTO', true)
+                        . '<textarea class="' . $classe('texto', 'form-control') . '" id="jform_texto" '
+                        . 'name="jform[texto]" '
+                        . $desenho->atributos('texto', 'rows="8" required aria-describedby="texto-dica"') . '>'
+                        . $valor('texto') . '</textarea><div class="form-text" id="texto-dica">'
+                        . $desenho->ajuda('texto', 'COM_CENTRO_NOTICIA_TEXTO_DICA') . '</div>'
+                        . $erro('texto') . '</div>',
+                    'categoria_id' => fn (): string => $lista(
+                        'categoria_id',
+                        'COM_CENTRO_NOTICIA_CATEGORIA',
+                        $this->categorias,
+                        'COM_CENTRO_NOTICIA_SEM_CATEGORIA'
+                    ),
+                    'fotos' => fn (): string => $this->loadTemplate('fotos'),
+                    'botao_texto' => fn (): string => $botao()
+                        . $opcional('botao_texto', 'COM_CENTRO_NOTICIA_BOTAO_TEXTO', 'maxlength="60"'),
+                    'botao_endereco' => fn (): string => $botao()
+                        . $opcional(
+                            'botao_endereco',
+                            'COM_CENTRO_NOTICIA_BOTAO_ENDERECO',
+                            'maxlength="255" inputmode="url"'
+                        ),
+                ]),
+        ]); ?>
 
         <?php // Armadilha para robôs (RN-23, RN-38): fora da tela, fora do Tab e fora do leitor de tela. ?>
         <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">

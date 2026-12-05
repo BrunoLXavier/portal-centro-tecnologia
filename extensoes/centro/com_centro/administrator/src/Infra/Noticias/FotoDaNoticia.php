@@ -32,10 +32,15 @@ final class FotoDaNoticia implements FotoDoEnvio
         return ($this->arquivo['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
     }
 
+    public function bytes(): int
+    {
+        return (int) ($this->arquivo['size'] ?? 0);
+    }
+
     public function erro(): ?string
     {
         $erro = $this->arquivo['error'] ?? UPLOAD_ERR_NO_FILE;
-        $grande = (int) ($this->arquivo['size'] ?? 0) > self::TAMANHO_MAXIMO;
+        $grande = $this->bytes() > self::TAMANHO_MAXIMO;
         if ($grande || in_array($erro, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
             return self::GRANDE;
         }

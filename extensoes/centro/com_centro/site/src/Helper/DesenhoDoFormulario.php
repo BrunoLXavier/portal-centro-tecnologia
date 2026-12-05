@@ -7,6 +7,7 @@ namespace Firjan\Component\Centro\Site\Helper;
 use Closure;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\CampoEfetivo;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\ConfiguracaoEfetiva;
+use Firjan\Component\Centro\Administrator\Dominio\Formularios\Limites;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\TipoDeCampo;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Joomla\CMS\Language\Text;
@@ -118,6 +119,18 @@ final class DesenhoDoFormulario
         return $deHoje === '' ? Text::_('COM_CENTRO_SITE_NAO_INFORMAR') : $deHoje;
     }
 
+    /** Se a administração deu outro nome ao campo: então nenhum script troca o nome na tela. */
+    public function renomeado(string $campo): bool
+    {
+        return $this->campo($campo)?->rotuloDigitado !== null;
+    }
+
+    /** Os limites efetivos do campo (RN-118), para o leiaute que os mostra ou conta. */
+    public function limites(string $campo): ?Limites
+    {
+        return $this->campo($campo)?->limites;
+    }
+
     public function ajuda(string $campo, string $chave): string
     {
         $digitada = $this->campo($campo)?->ajudaDigitada;
@@ -139,7 +152,7 @@ final class DesenhoDoFormulario
         $tirar = '(maxlength|min|max)="[^"]*"' . ($obrigatorio === null ? '' : '|required');
         $outros = trim((string) preg_replace('/\s*\b(' . $tirar . ')/', '', $deHoje));
 
-        return trim($outros . self::limites($efetivo) . ($obrigatorio === true ? ' required' : ''));
+        return trim($outros . self::atributosDosLimites($efetivo) . ($obrigatorio === true ? ' required' : ''));
     }
 
     private function obrigatorioMudado(?CampoEfetivo $efetivo): ?bool
@@ -149,7 +162,7 @@ final class DesenhoDoFormulario
             : $efetivo->obrigatorio;
     }
 
-    private static function limites(CampoEfetivo $campo): string
+    private static function atributosDosLimites(CampoEfetivo $campo): string
     {
         $limites = $campo->limites;
 

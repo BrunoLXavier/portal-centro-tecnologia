@@ -40,7 +40,7 @@ final readonly class NoticiaEnviada
     public ?AtividadeExterna $atividade;
 
     /** @param array<string, mixed> $campos com os nomes dos campos do formulário */
-    public function __construct(array $campos)
+    public function __construct(public array $campos)
     {
         $this->titulo = self::texto($campos, 'titulo');
         $this->texto = self::texto($campos, 'texto');

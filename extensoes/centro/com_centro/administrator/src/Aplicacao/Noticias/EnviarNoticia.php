@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Noticias;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\AjusteDoEnvio;
+use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\Catalogos\EnviarNoticia as Catalogo;
+use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\ConsultarConfiguracao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Conta;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\LimitadorDeEnvios;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
@@ -11,7 +14,8 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
 /**
  * Tela 7: qualquer pessoa envia notícia (RN-30). O envio vira notícia enviada, que a administração transforma ou
  * descarta. O bloco Solicitante (RN-37, RN-55, RN-56); sem login, valem a armadilha e o
- * limite (RN-23, RN-38). Seção, "Mais fotos" e botão são opcionais (RN-44, chamado 68).
+ * limite (RN-23, RN-38). Seção, "Mais fotos" e botão são opcionais (RN-44, chamado 68). Segue a configuração do
+ * formulário (RN-114, RN-120): o campo desligado não grava, nem forjado, e as fotos seguem os limites dela.
  */
 final class EnviarNoticia
 {
@@ -20,11 +24,13 @@ final class EnviarNoticia
     private const AUTORIZACOES = ['sem-pessoas', 'autorizada'];
     private const TAMANHO_DO_BOTAO = 60;
     private const TAMANHO_DO_ENDERECO = 255;
+    private const MEGABYTE = 1024 * 1024;
 
     public function __construct(
         private readonly RepositorioDeNoticiasEnviadas $repositorio,
         private readonly LimitadorDeEnvios $limitador,
         private readonly Relogio $relogio,
+        private readonly ?ConsultarConfiguracao $configuracao = null,
     ) {
     }
 
@@ -42,9 +48,14 @@ final class EnviarNoticia
         if ($conta === null && !$this->limitador->permite($chave, $agora)) {
             return ResultadoDoEnvio::bloqueado();
         }
-        $erros = $this->conferirTexto($noticia) + $this->conferirFotos($noticia, $fotos)
+        $ajuste = AjusteDoEnvio::de($this->configuracao, Catalogo::CHAVE);
+        $noticia = new NoticiaEnviada($ajuste->semDesligados($noticia->campos));
+        $fotos = $ajuste->aparece('fotos') ? $fotos : new FotosDoEnvio();
+        $erros = $this->conferirTexto($noticia) + $this->conferirFotos($noticia, $fotos, $ajuste)
             + $this->conferirBotao($noticia) + $this->conferirQuem($noticia)
             + (new ConferenciaDoSobre($this->repositorio))->erros($noticia, $conta);
+        $tamanhos = array_values(array_map(static fn (FotoDoEnvio $foto): int => $foto->bytes(), $fotos->enviadas()));
+        $erros = $ajuste->erros($erros, $noticia->campos, ['fotos' => $tamanhos]);
         if ($erros !== []) {
             return ResultadoDoEnvio::invalido($erros);
         }
@@ -77,23 +88,23 @@ final class EnviarNoticia
 
     /**
      * RN-31, RN-44, achado 86: até 10 fotos, cada uma com a descrição e a própria autorização; RN-38: só JPEG,
-     * PNG ou WebP, até 5 MB. O primeiro problema encontrado vai para o campo das fotos.
+     * PNG ou WebP, até 5 MB; a configuração pode baixar os dois (RN-118). O primeiro problema vai para as fotos.
      *
      * @return array<string, string>
      */
-    private function conferirFotos(NoticiaEnviada $noticia, FotosDoEnvio $fotos): array
+    private function conferirFotos(NoticiaEnviada $noticia, FotosDoEnvio $fotos, AjusteDoEnvio $ajuste): array
     {
         $enviadas = $fotos->enviadas();
-        if (count($enviadas) > FotosDoEnvio::LIMITE) {
-            return ['fotos' => 'Envie até 10 fotos.'];
+        $limites = $ajuste->limites('fotos');
+        $maximo = $limites->arquivos ?? FotosDoEnvio::LIMITE;
+        if (count($enviadas) > $maximo) {
+            return ['fotos' => "Envie até {$maximo} fotos."];
         }
+        $megabytes = $limites?->megabytes;
         foreach ($enviadas as $posicao => $foto) {
             $numero = $posicao + 1;
-            $erro = self::mensagemDaFoto($foto, 'A foto ' . $numero)
-                ?? (self::descricaoValida($noticia->fotosDescricoes[$posicao] ?? '') ? null
-                    : 'Descreva a foto ' . $numero . ', com até 150 caracteres.')
-                ?? (in_array($noticia->fotosAutorizacoes[$posicao] ?? '', self::AUTORIZACOES, true) ? null
-                    : 'Diga se a foto ' . $numero . ' mostra pessoas e se elas autorizaram.');
+            $erro = self::mensagemDaFoto($foto, 'A foto ' . $numero, $megabytes)
+                ?? self::erroDaLinha($noticia, $posicao);
             if ($erro !== null) {
                 return ['fotos' => $erro];
             }
@@ -102,8 +113,24 @@ final class EnviarNoticia
         return [];
     }
 
-    private static function mensagemDaFoto(FotoDoEnvio $foto, string $nome): ?string
+    /** A descrição e a autorização da foto na mesma posição. */
+    private static function erroDaLinha(NoticiaEnviada $noticia, int $posicao): ?string
     {
+        $numero = $posicao + 1;
+        if (!self::descricaoValida($noticia->fotosDescricoes[$posicao] ?? '')) {
+            return 'Descreva a foto ' . $numero . ', com até 150 caracteres.';
+        }
+
+        return in_array($noticia->fotosAutorizacoes[$posicao] ?? '', self::AUTORIZACOES, true) ? null
+            : 'Diga se a foto ' . $numero . ' mostra pessoas e se elas autorizaram.';
+    }
+
+    private static function mensagemDaFoto(FotoDoEnvio $foto, string $nome, ?int $megabytes): ?string
+    {
+        if ($megabytes !== null && $foto->bytes() > $megabytes * self::MEGABYTE) {
+            return "{$nome} passa de {$megabytes} MB. Envie uma menor.";
+        }
+
         return match ($foto->erro()) {
             null => null,
             FotoDoEnvio::GRANDE => $nome . ' passa de 5 MB. Envie uma menor.',
