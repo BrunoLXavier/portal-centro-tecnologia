@@ -23,7 +23,7 @@ use Joomla\CMS\Uri\Uri;
 /** @var \Firjan\Component\Centro\Site\View\Noticia\HtmlView $this */
 
 $recursos = $this->getDocument()->getWebAssetManager()->useScript('form.validate');
-FormularioDoSite::usar($recursos);
+FormularioDoSite::usar($this->getDocument());
 $valor = fn (string $nome): string => $this->escape((string) ($this->dados[$nome] ?? ''));
 $erro = fn (string $nome): string => isset($this->erros[$nome])
     ? '<div class="invalid-feedback d-block" id="erro-' . $nome . '">' . $this->escape($this->erros[$nome]) . '</div>'

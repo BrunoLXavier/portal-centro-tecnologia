@@ -95,7 +95,7 @@ $firjan = $campos->escolha('tipo_documento', 'COM_CENTRO_ADM_TIPO_DOCUMENTO', [
     . $campos->revela(
         'forma_pagamento',
         'boleto',
-        $campos->texto('vencimento', 'COM_CENTRO_ADM_VENCIMENTO', true, 'type="date"')
+        $campos->texto('vencimento', 'COM_CENTRO_ADM_VENCIMENTO', true, 'type="date" data-aviso-data="vencimento"')
     )
     . $campos->opcao('rubrica', 'COM_CENTRO_ADM_RUBRICA', Lista::Rubricas, true)
     . $despesa
