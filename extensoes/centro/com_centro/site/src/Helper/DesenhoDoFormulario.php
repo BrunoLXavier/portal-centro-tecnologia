@@ -22,8 +22,11 @@ use RuntimeException;
  */
 final class DesenhoDoFormulario
 {
-    public function __construct(private readonly ConfiguracaoEfetiva $configuracao)
-    {
+    /** @param ?string $bloco com bloco, os campos são os dele: no pedido administrativo, as chaves se repetem */
+    public function __construct(
+        private readonly ConfiguracaoEfetiva $configuracao,
+        private readonly ?string $bloco = null,
+    ) {
     }
 
     /** O desenho do formulário do catálogo pela chave, com os ajustes salvos. */
@@ -35,6 +38,12 @@ final class DesenhoDoFormulario
         }
 
         return new self($configuracao);
+    }
+
+    /** O desenho só dos campos de um bloco (um tipo do pedido administrativo, "Entrega e dados contábeis"). */
+    public function bloco(string $chave): self
+    {
+        return new self($this->configuracao, $chave);
     }
 
     public function comum(string $chave): ?self
@@ -131,6 +140,17 @@ final class DesenhoDoFormulario
         return $this->campo($campo)?->limites;
     }
 
+    /**
+     * Os limites só quando a administração mexeu no campo: sem ajuste, vale o que o leiaute já mostrava, mesmo que o
+     * teto do servidor seja menor (foco 1).
+     */
+    public function limitesAjustados(string $campo): ?Limites
+    {
+        $efetivo = $this->campo($campo);
+
+        return $efetivo !== null && $efetivo->mudado ? $efetivo->limites : null;
+    }
+
     public function ajuda(string $campo, string $chave): string
     {
         $digitada = $this->campo($campo)?->ajudaDigitada;
@@ -177,6 +197,8 @@ final class DesenhoDoFormulario
 
     private function campo(string $chave): ?CampoEfetivo
     {
-        return $this->configuracao->campo($chave);
+        return $this->bloco === null
+            ? $this->configuracao->campo($chave)
+            : $this->configuracao->campoDoBloco($this->bloco, $chave);
     }
 }
