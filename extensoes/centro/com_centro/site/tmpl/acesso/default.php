@@ -78,8 +78,12 @@ document.addEventListener('DOMContentLoaded', () => {
 JS);
 ?>
 <div class="centro-pedido centro-acesso">
-    <h1><?php echo Text::_('COM_CENTRO_SITE_ACESSO_TITULO'); ?></h1>
-    <p class="centro-pedido__prazo"><?php echo Text::_('COM_CENTRO_SITE_ACESSO_PARA_QUE'); ?></p>
+    <h1><?php echo $desenho->textos()->linha('titulo', Text::_('COM_CENTRO_SITE_ACESSO_TITULO')); ?></h1>
+    <p class="centro-pedido__prazo"><?php echo $desenho->textos()->corpo(
+        'introducao',
+        Text::_('COM_CENTRO_SITE_ACESSO_PARA_QUE'),
+        'centro-pedido__prazo'
+    ); ?></p>
     <form action="<?php echo Route::_('index.php?option=com_centro&task=acesso.enviar'); ?>" method="post"
         id="centro-acesso" class="form-validate" enctype="multipart/form-data" novalidate>
         <?php echo $desenho->blocos([
@@ -89,7 +93,10 @@ JS);
                 $recursos,
                 $desenho->comum('solicitante')
             ),
-            'quem_recebe' => fn (): string => '<h2>' . Text::_('COM_CENTRO_SITE_ACESSO_QUEM_RECEBE') . '</h2>'
+            'quem_recebe' => fn (): string => $desenho->cabecalhoDoBloco(
+                'quem_recebe',
+                Text::_('COM_CENTRO_SITE_ACESSO_QUEM_RECEBE')
+            )
                 . $desenho->campos('quem_recebe', [
                     'para_mim' => fn (): string => '<div class="form-check mb-2"><input class="form-check-input" '
                         . 'type="checkbox" name="jform[para_mim]" id="jform_para_mim" value="1" '

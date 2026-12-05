@@ -4,6 +4,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Site\Helper\TextoConfigurado;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -13,12 +14,19 @@ use Joomla\CMS\Uri\Uri;
 
 /** @var \Firjan\Component\Centro\Site\View\Pedido\HtmlView $this */
 
+$textos = TextoConfigurado::de('visita');
+
 $resumo = $this->resumo;
 $texto = fn (string $chave): string => $this->escape((string) ($resumo[$chave] ?? ''));
 ?>
 <div class="centro-pedido-enviado">
-    <h1><?php echo Text::_('COM_CENTRO_ENVIADO_TITULO'); ?></h1>
-    <p><?php echo Text::sprintf('COM_CENTRO_ENVIADO_RESPOSTA', $texto('email')); ?></p>
+    <h1><?php echo $textos->linha('confirmacao_titulo', Text::_('COM_CENTRO_ENVIADO_TITULO')); ?></h1>
+    <p><?php echo $textos->corpo(
+        'confirmacao_texto',
+        Text::sprintf('COM_CENTRO_ENVIADO_RESPOSTA', $texto('email')),
+        '',
+        ['email' => (string) ($resumo['email'] ?? '')]
+    ); ?></p>
     <h2><?php echo Text::_('COM_CENTRO_ENVIADO_RESUMO'); ?></h2>
     <div class="card card-body">
         <div class="small"><?php echo $texto('quando'); ?></div>
