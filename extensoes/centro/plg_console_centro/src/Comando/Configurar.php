@@ -216,7 +216,11 @@ final class Configurar extends AbstractCommand
     private function ajustarConfiguracaoGlobal(OutputInterface $saida): void
     {
         // frontediting=0: sem "Editar módulo" sobre os blocos para quem tem permissão no painel (chamado 13).
-        $opcoes = new ArrayInput(['options' => ['offset=America/Sao_Paulo', 'frontediting=0', ...CorreioDoAmbiente::opcoes()]]);
+        $opcoes = new ArrayInput(['options' => [
+            'offset=America/Sao_Paulo',
+            'frontediting=0',
+            ...CorreioDoAmbiente::opcoes(),
+        ]]);
         if ($this->aplicacao()->getCommand('config:set')->execute($opcoes, $saida) !== 0) {
             throw new RuntimeException('Falha ao gravar a configuração global.');
         }
