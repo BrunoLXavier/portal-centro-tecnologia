@@ -1,6 +1,6 @@
 # Registro de decisão de arquitetura (ADR) 0010: a página inicial é montada pelos módulos de uma posição só
 
-Data: 2026-12-05 · Situação: Proposto · Decidido por: Bruno Xavier
+Data: 2026-12-05 · Situação: Aceito · Decidido por: Bruno Xavier
 
 ## Contexto
 

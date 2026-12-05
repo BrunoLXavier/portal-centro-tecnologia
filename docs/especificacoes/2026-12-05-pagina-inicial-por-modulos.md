@@ -1,12 +1,12 @@
 # Página inicial montada por módulos (chamados 109 e 110): especificação
 
-Data: 2026-12-05 · Pedido por: Bruno Xavier · Situação: rascunho
+Data: 2026-12-05 · Pedido por: Bruno Xavier · Situação: aprovada
 
 ## Objetivo
 
 Hoje a página inicial tem ordem fixa: a agenda vem do componente, fora dos módulos, e Notícias, Unidade, Contatos e Pedidos ficam cada um numa posição própria do tema. Por isso a administração não acha a agenda no Gerenciador de módulos (chamado 109) nem consegue reordenar os blocos (chamado 110). Com esta mudança, a página inicial passa a ser montada pelos módulos de uma posição só, na ordem do painel, e o menu do site acompanha essa ordem.
 
-Decisões do Bruno de 05/12/2026: questionário 1A (uma posição só, com todos os blocos como módulos) e 2A (o menu acompanha a ordem e some o item do bloco despublicado). O mockup foi aprovado no mesmo dia ("de acordo"). Registro de decisão de arquitetura: ADR 0010.
+Especificação e plano aprovados pelo Bruno em 05/12/2026. Decisões do Bruno de 05/12/2026: questionário 1A (uma posição só, com todos os blocos como módulos) e 2A (o menu acompanha a ordem e some o item do bloco despublicado). O mockup foi aprovado no mesmo dia ("de acordo"). Registro de decisão de arquitetura: ADR 0010.
 
 ## Escopo
 

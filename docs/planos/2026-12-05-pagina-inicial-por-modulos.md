@@ -55,7 +55,7 @@ Pacote `pkg_centro` 1.25.0. Quatro tarefas, cada uma no seu ramo e PR, empilhado
 
 ## Andamento
 
-- [ ] Especificação e plano aprovados
+- [x] Especificação e plano aprovados (Bruno, 05/12/2026)
 - [ ] Implementado e conferido pelos checks
 - [ ] Verificado pelo Bruno
 - [ ] Merge
