@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos;
 
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminho;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\DocumentosDoAnexo;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Leitura;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\TipoAdministrativo;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
@@ -43,13 +44,16 @@ final class Pagamentos implements Caminho
         } elseif ($cnpj === 'firjan_senai') {
             self::lerFirjan($leitura);
         }
+        if ($cnpj !== '') {
+            DocumentosDoAnexo::lerOutros($leitura);
+        }
     }
 
     private static function lerCetiqt(Leitura $leitura): void
     {
         $tipo = $leitura->escolha('tipo_pagamento', array_keys(self::TIPOS_CETIQT));
         if ($tipo !== '') {
-            $leitura->anexo('anexos_' . $tipo, self::TIPOS_CETIQT[$tipo]);
+            DocumentosDoAnexo::ler($leitura, 'anexos_' . $tipo, self::TIPOS_CETIQT[$tipo]);
         }
         $leitura->texto('cr_projeto', true, 100);
         $leitura->texto('observacoes', false, 2000);
@@ -81,13 +85,13 @@ final class Pagamentos implements Caminho
     {
         if (isset(self::NUMERO_DA_DESPESA[$despesa])) {
             $leitura->texto(self::NUMERO_DA_DESPESA[$despesa], true, 100);
-            $leitura->anexo('nf_danfe');
+            DocumentosDoAnexo::ler($leitura, 'nf_danfe');
         } elseif ($despesa === 'ci_boletos') {
             $leitura->simOuNao('contabeis_no_documento');
             $leitura->anexo('ci_documentos');
         } elseif ($despesa === 'rpci') {
             $leitura->texto('numero_pedido_rpci', true, 100);
-            $leitura->anexo('rpci');
+            DocumentosDoAnexo::ler($leitura, 'rpci');
         }
     }
 }

@@ -54,6 +54,12 @@ $acao = Route::_('index.php?option=com_centro&task=administrativo.corrigir');
                     <summary><?php echo Text::_('COM_CENTRO_MEUS_ADM_ENVIAR_FALTA'); ?></summary>
                     <form action="<?php echo $acao; ?>" method="post" enctype="multipart/form-data" class="mt-2">
                         <input type="hidden" name="numero" value="<?php echo $pedido->numero; ?>">
+                        <?php // RN-147: os documentos obrigatórios que o pedido ainda não tem. ?>
+                        <?php if (($this->faltam[$pedido->numero] ?? []) !== []) : ?>
+                            <p class="small mb-2"><?php echo Text::_('COM_CENTRO_MEUS_ADM_DOCUMENTOS_FALTAM'); ?></p>
+                            <ul class="small"><li><?php
+                                echo implode('</li><li>', $this->faltam[$pedido->numero]); ?></li></ul>
+                        <?php endif; ?>
                         <label class="form-label" for="<?php echo $id; ?>-arquivos">
                             <?php echo Text::_('COM_CENTRO_MEUS_ADM_ARQUIVOS'); ?></label>
                         <input class="form-control" type="file" multiple id="<?php echo $id; ?>-arquivos"

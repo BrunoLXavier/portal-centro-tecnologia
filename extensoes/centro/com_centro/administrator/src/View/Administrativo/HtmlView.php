@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\View\Administrativo;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\AnexoGuardado;
+use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\EnviarOQueFalta;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\Catalogos\PedidoAdministrativo;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Helper\NomesDaFicha;
@@ -33,6 +34,9 @@ final class HtmlView extends BaseHtmlView
 
     public NomesDaFicha $nomes;
 
+    /** @var array<string, string> RN-147: o nome do documento, em HTML, por campo de anexo */
+    public array $documentos = [];
+
     public function display($tpl = null): void
     {
         $modelo = $this->getModel();
@@ -56,6 +60,14 @@ final class HtmlView extends BaseHtmlView
             [$this->nomes->bloco((string) $item->tipo), $this->nomes->bloco(PedidoAdministrativo::ENTREGA)]
         );
         $this->anexos = $guarda->arquivos->doPedido($numero);
+        // RN-147: cada arquivo com o nome do documento; os enviados na correção, com o nome do campo da correção.
+        $doTipo = $this->nomes->bloco((string) $item->tipo);
+        foreach ($this->anexos as $anexo) {
+            $this->documentos[$anexo->campo] ??= $anexo->campo === EnviarOQueFalta::CAMPO
+                ? Text::_('COM_CENTRO_ADMINISTRATIVO_ARQUIVOS_DA_CORRECAO')
+                : ($doTipo->nomePelaChave($anexo->campo, PedidoAdministrativo::ANEXOS_ANTIGOS[$anexo->campo] ?? '')
+                    ?: htmlspecialchars($anexo->campo));
+        }
         ToolbarHelper::title(Text::sprintf(
             'COM_CENTRO_ADMINISTRATIVO_NUMERO',
             $numero,

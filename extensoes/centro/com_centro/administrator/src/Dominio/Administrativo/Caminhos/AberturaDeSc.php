@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos;
 
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminho;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\DocumentosDoAnexo;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Leitura;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\TipoAdministrativo;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
@@ -21,7 +22,8 @@ final class AberturaDeSc implements Caminho
     {
         $leitura->texto('codigo_produto', true, 2000);
         $leitura->opcao('rubrica', Lista::Rubricas, true);
-        $leitura->anexo('obrigatorios');
+        DocumentosDoAnexo::ler($leitura, 'obrigatorios');
+        DocumentosDoAnexo::lerOutros($leitura);
         EntregaEContabil::ler($leitura);
     }
 }

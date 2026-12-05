@@ -7,6 +7,7 @@ namespace Firjan\Component\Centro\Site\Helper;
 use Closure;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\Catalogos\PedidoAdministrativo;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\CampoDeAnexo;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\DocumentosDoAnexo;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\RegraDosAnexos;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Joomla\CMS\Language\Text;
@@ -140,6 +141,39 @@ final class CamposDoCaminho
     }
 
     /** O anexo com o número de arquivos, o tamanho e o obrigatório da configuração (RN-118). */
+    /**
+     * RN-147: um campo de arquivo para cada documento do grupo, pela chave, para a ordem da configuração.
+     *
+     * @return array<string, Closure(): string>
+     */
+    public function documentos(string $grupo, int $maximo, bool $obrigatorio = true): array
+    {
+        $trechos = [];
+        foreach (DocumentosDoAnexo::GRUPOS[$grupo] as $documento) {
+            $trechos[$documento] = fn (): string => $this->anexo(
+                new CampoDeAnexo($documento, $maximo, $obrigatorio),
+                'COM_CENTRO_ADM_DOC_' . strtoupper($documento)
+            );
+        }
+
+        return $trechos;
+    }
+
+    /** RN-147: os documentos do grupo um depois do outro, dentro de um trecho que se revela. */
+    public function documentosJuntos(string $grupo, int $maximo, bool $obrigatorio = true): string
+    {
+        return implode('', array_map(
+            static fn (Closure $trecho): string => $trecho(),
+            $this->documentos($grupo, $maximo, $obrigatorio)
+        ));
+    }
+
+    /** RN-147: "Outros anexos", opcional, no fim do caminho. */
+    public function outros(): string
+    {
+        return $this->anexo(new CampoDeAnexo(DocumentosDoAnexo::OUTROS, 10, false), 'COM_CENTRO_ADM_OUTROS_ANEXOS');
+    }
+
     public function anexo(CampoDeAnexo $campo, string $rotulo, string $dica = ''): string
     {
         if (!$this->aparece($campo->nome)) {

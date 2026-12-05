@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Formularios\Catalogos;
 
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\EntregaEContabil;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\CampoDeAnexo;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\DocumentosDoAnexo;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\RegraDosAnexos;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\TipoAdministrativo;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\BlocoDoCatalogo;
@@ -24,6 +26,22 @@ final class PedidoAdministrativo
     public const ENTREGA = EntregaEContabil::BLOCO;
     public const TRAVA = 'COM_CENTRO_FORMULARIOS_TRAVA_ADMINISTRATIVO';
 
+    /**
+     * RN-147: os nomes dos anexos que os pedidos de antes de um campo por documento guardaram, para a ficha.
+     *
+     * @var array<string, string>
+     */
+    public const ANEXOS_ANTIGOS = [
+        'obrigatorios' => 'COM_CENTRO_ADM_ANEXOS_SC',
+        'anexos_notas_fiscais' => 'COM_CENTRO_ADM_ANEXOS_NF',
+        'anexos_reembolsos' => 'COM_CENTRO_ADM_ANEXOS_REEMBOLSOS',
+        'anexos_taxas' => 'COM_CENTRO_ADM_ANEXOS_TAXAS',
+        'nf_danfe' => 'COM_CENTRO_ADM_ANEXOS_NF_DANFE',
+        'rpci' => 'COM_CENTRO_ADM_ANEXOS_RPCI',
+        'locacao_documentos' => 'COM_CENTRO_ADM_ANEXOS_LOCACAO',
+        'de_acordo' => 'COM_CENTRO_ADM_DE_ACORDO',
+    ];
+
     public static function catalogo(): Catalogo
     {
         return new Catalogo(self::CHAVE, 'COM_CENTRO_SITE_ADM_TITULO', [
@@ -32,12 +50,7 @@ final class PedidoAdministrativo
                 Campos::escolha('coordenacao', 'COM_CENTRO_SITE_ADM_COORDENACAO', true)->comTrava(self::TRAVA),
                 Campos::escolha('tipo', 'COM_CENTRO_SITE_ADM_TIPO', true)->comTrava(self::TRAVA),
             ]),
-            self::tipo(TipoAdministrativo::AberturaSc, [
-                Campos::area('codigo_produto', self::rotulo('codigo_produto'), 2000)
-                    ->comAjuda('COM_CENTRO_ADM_CODIGO_PRODUTO_DICA'),
-                Campos::escolha('rubrica', self::rotulo('rubrica'), true),
-                self::anexo('obrigatorios', 'ANEXOS_SC', 10, true),
-            ]),
+            self::aberturaDeSc(),
             self::tipo(TipoAdministrativo::CadastroProduto, [
                 self::desvio(Campos::escolha('tipo_cadastro', self::rotulo('tipo_cadastro'), true)),
                 Campos::area('unidade_medida', self::rotulo('unidade_medida'), 500)
@@ -119,13 +132,46 @@ final class PedidoAdministrativo
         return Campos::anexo($chave, 'COM_CENTRO_ADM_' . $rotulo, $padrao, $obrigatorio);
     }
 
+    /**
+     * RN-147: um campo para cada documento do grupo, com o rótulo COM_CENTRO_ADM_DOC_<DOCUMENTO>.
+     *
+     * @param ?array{string, list<string>} $abreCom o campo de cima e os valores que abrem os documentos
+     * @return list<CampoDoCatalogo>
+     */
+    public static function documentos(string $grupo, int $arquivos, bool $obrigatorio, ?array $abreCom = null): array
+    {
+        return array_map(static function (string $documento) use ($arquivos, $obrigatorio, $abreCom): CampoDoCatalogo {
+            $campo = self::anexo($documento, 'DOC_' . strtoupper($documento), $arquivos, $obrigatorio);
+
+            return $abreCom === null ? $campo : $campo->dependenteDe(...$abreCom);
+        }, DocumentosDoAnexo::GRUPOS[$grupo]);
+    }
+
+    /** RN-147: "Outros anexos", opcional, no fim do caminho. */
+    public static function outros(): CampoDoCatalogo
+    {
+        return self::anexo(DocumentosDoAnexo::OUTROS, 'OUTROS_ANEXOS', CampoDeAnexo::MAXIMO_PADRAO, false);
+    }
+
+    private static function aberturaDeSc(): BlocoDoCatalogo
+    {
+        return self::tipo(TipoAdministrativo::AberturaSc, [
+            Campos::area('codigo_produto', self::rotulo('codigo_produto'), 2000)
+                ->comAjuda('COM_CENTRO_ADM_CODIGO_PRODUTO_DICA'),
+            Campos::escolha('rubrica', self::rotulo('rubrica'), true),
+            ...self::documentos('obrigatorios', 10, true),
+            self::outros(),
+        ]);
+    }
+
     /** @return list<CampoDoCatalogo> o trecho que armazém e compra direta dividem */
     private static function item(): array
     {
         return [
             Campos::area('codigo_produto', self::rotulo('codigo_produto'), 2000)
                 ->comAjuda('COM_CENTRO_ADM_CODIGO_PRODUTO_DICA'),
-            self::anexo('de_acordo', 'DE_ACORDO', 4, true)->comAjuda('COM_CENTRO_ADM_DE_ACORDO_DICA'),
+            ...self::documentos('de_acordo', 4, true),
+            self::outros(),
         ];
     }
 

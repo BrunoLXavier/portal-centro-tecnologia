@@ -22,6 +22,13 @@ interface RepositorioDeAdministrativos
     /** @return list<AdministrativoResumido> os pedidos feitos por esta conta, do mais novo ao mais antigo */
     public function daConta(int $contaId): array;
 
+    /**
+     * RN-147: as respostas guardadas do pedido (os cifrados vêm cifrados), para saber que documentos ele pede.
+     *
+     * @return array<string, mixed>
+     */
+    public function respostasDe(int $numero): array;
+
     /** O pedido, só quando é desta conta (RN-110). */
     public function daContaPorNumero(int $numero, int $contaId): ?AdministrativoResumido;
 

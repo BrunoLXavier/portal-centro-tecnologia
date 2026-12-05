@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos;
 
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminho;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\DocumentosDoAnexo;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Leitura;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\TipoAdministrativo;
 
@@ -31,7 +32,7 @@ final class Viagens implements Caminho
         if ($leitura->simOuNao('locacao') === true) {
             $leitura->texto('cnh', true, 30, true);
             $leitura->texto('retirada_entrega', true, 2000);
-            $leitura->anexo('locacao_documentos', 4);
+            DocumentosDoAnexo::ler($leitura, 'locacao_documentos', 4);
         }
         $leitura->texto('hotel', true, 2000);
         $leitura->texto('motivo', true, 2000);
@@ -39,6 +40,7 @@ final class Viagens implements Caminho
             $leitura->anexo('autorizacao_dn', 1);
         }
         $leitura->anexo('anuencia_lider', 1);
+        DocumentosDoAnexo::lerOutros($leitura);
         EntregaEContabil::lerContabil($leitura);
     }
 

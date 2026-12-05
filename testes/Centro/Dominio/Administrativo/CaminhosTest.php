@@ -11,6 +11,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\Correi
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\Pagamentos;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\Viagens;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\CampoDeAnexo;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\DocumentosDoAnexo;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Leitura;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Respostas;
 use PHPUnit\Framework\Attributes\TestDox;
@@ -18,11 +19,11 @@ use PHPUnit\Framework\TestCase;
 
 final class CaminhosTest extends TestCase
 {
-    #[TestDox('RN-107: Abertura de SC abre os anexos obrigatórios e o bloco de entrega')]
+    #[TestDox('RN-107 e RN-147: Abertura de SC abre um anexo obrigatório por documento e o bloco de entrega')]
     public function testAberturaDeSc(): void
     {
         $respostas = $this->ler(new AberturaDeSc(), []);
-        self::assertSame(['obrigatorios'], $this->anexos($respostas, true));
+        self::assertSame(DocumentosDoAnexo::GRUPOS['obrigatorios'], $this->anexos($respostas, true));
         self::assertArrayHasKey('local_entrega', $respostas->erros);
     }
 
