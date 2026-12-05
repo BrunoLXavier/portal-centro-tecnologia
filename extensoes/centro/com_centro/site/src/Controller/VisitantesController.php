@@ -55,6 +55,10 @@ final class VisitantesController extends BaseController
         $lista = ListaDeVisitantes::doFormulario($dados);
         $erros = $lista->erros();
         if ($erros !== []) {
+            // ADR 0007: o CPF não volta pela sessão; vazio, a correção mantém o já gravado.
+            foreach (array_keys($dados['visitantes']) as $cartao) {
+                unset($dados['visitantes'][$cartao]['cpf']);
+            }
             $voltar = ['dados' => $dados, 'erros' => $erros];
             $this->aplicacao()->setUserState(VisitantesModel::ESTADO_FORMULARIO, $voltar);
             $this->setRedirect($this->endereco($numero), Text::_('COM_CENTRO_PEDIDO_REVISE'), 'error');
