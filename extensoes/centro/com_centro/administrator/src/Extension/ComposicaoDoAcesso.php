@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\Extension;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\GuardaDoAcesso;
+use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\MudarEstadoDoAcesso;
 use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\PedirAcesso;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\LimitadorDeEnvios;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
@@ -29,6 +30,11 @@ final class ComposicaoDoAcesso
     public function pedir(): PedirAcesso
     {
         return new PedirAcesso($this->guarda(), $this->limitador, $this->relogio, ComposicaoDosAvisos::seguranca());
+    }
+
+    public function mudarEstado(): MudarEstadoDoAcesso
+    {
+        return new MudarEstadoDoAcesso(new RepositorioDeAcessosJoomla($this->banco), $this->relogio);
     }
 
     public function guarda(): GuardaDoAcesso
