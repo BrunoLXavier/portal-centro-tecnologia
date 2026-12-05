@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\View\Meusenvios;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\AcessoResumido;
 use Firjan\Component\Centro\Administrator\Aplicacao\Manutencao\Solicitacao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Lembrete;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
@@ -28,6 +29,9 @@ final class HtmlView extends BaseHtmlView
     /** @var list<Solicitacao> Minhas solicitações (RN-63) */
     public array $solicitacoes = [];
 
+    /** @var list<AcessoResumido> os pedidos de acesso em Minhas solicitações (RN-63, fase 3) */
+    public array $acessos = [];
+
     /** @var list<Lembrete> "Contar como foi" (RN-54) */
     public array $lembretes = [];
 
@@ -45,6 +49,7 @@ final class HtmlView extends BaseHtmlView
         if ($this->getLayout() === 'solicitacoes') {
             $this->solicitacoes = CentroComponent::instancia()->manutencao()->minhasSolicitacoes()
                 ->executar((int) $usuario->id);
+            $this->acessos = CentroComponent::instancia()->acesso()->meusAcessos()->executar((int) $usuario->id);
             $this->getDocument()->setTitle(Text::_('COM_CENTRO_MINHAS_SOLICITACOES_TITULO'));
             parent::display($tpl);
 
