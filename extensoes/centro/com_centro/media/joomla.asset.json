@@ -9,8 +9,24 @@
       "name": "com_centro.formulario-site",
       "type": "script",
       "uri": "com_centro/formulario-site.js",
-      "dependencies": ["core"],
-      "attributes": {"defer": true}
+      "dependencies": [
+        "core"
+      ],
+      "attributes": {
+        "defer": true
+      }
+    },
+    {
+      "name": "com_centro.formulario-resumo",
+      "type": "script",
+      "uri": "com_centro/formulario-resumo.js",
+      "dependencies": [
+        "core",
+        "com_centro.formulario-site"
+      ],
+      "attributes": {
+        "defer": true
+      }
     }
   ]
 }
