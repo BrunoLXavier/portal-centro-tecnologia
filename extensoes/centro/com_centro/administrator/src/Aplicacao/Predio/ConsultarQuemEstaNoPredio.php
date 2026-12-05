@@ -27,11 +27,15 @@ final class ConsultarQuemEstaNoPredio
         $coordenacoes = [];
         $comCoordenacao = [];
         foreach ($this->repositorio->coordenacoes() as $coordenacao) {
+            // Coordenação sem unidade não aparece: os gestores dela seguem no fim do cartão da unidade deles.
+            if ($coordenacao->unidadeId === null) {
+                continue;
+            }
             $dela = array_values(array_filter(array_map(
                 static fn (int $id): ?Coordenador => $gestores[$id] ?? null,
                 $coordenacao->gestores
             )));
-            $coordenacoes[(int) $coordenacao->unidadeId][] = ['nome' => $coordenacao->nome, 'gestores' => $dela];
+            $coordenacoes[$coordenacao->unidadeId][] = ['nome' => $coordenacao->nome, 'gestores' => $dela];
             array_push($comCoordenacao, ...$coordenacao->gestores);
         }
 
