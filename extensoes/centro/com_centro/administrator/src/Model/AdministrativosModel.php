@@ -7,6 +7,7 @@ namespace Firjan\Component\Centro\Administrator\Model;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\EstadoAdministrativo;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\TipoAdministrativo;
 use Firjan\Component\Centro\Administrator\Infra\Administrativo\RepositorioDeAdministrativosJoomla;
+use Firjan\Component\Centro\Administrator\Infra\Predio\RepositorioDoPredioJoomla;
 use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\Database\ParameterType;
@@ -23,8 +24,11 @@ final class AdministrativosModel extends ListModel
     public const ABERTOS = 'abertos';
     public const TODOS = 'todos';
 
-    /** RN-134: a coordenação do envio; nos pedidos de antes, o nome da plataforma. */
-    public const COORDENACAO = "COALESCE(NULLIF(a.coordenacao, ''), p.nome)";
+    /**
+     * RN-134: o nome atual da coordenação do cadastro, para os pedidos dela ficarem juntos depois de uma mudança de
+     * nome; sem ela, o nome gravado no envio; nos pedidos de antes, o nome da plataforma.
+     */
+    public const COORDENACAO = "COALESCE(k.nome, NULLIF(a.coordenacao, ''), p.nome)";
 
     /** @return list<string> as coordenações (e plataformas antigas) que aparecem nos pedidos, para o filtro */
     public function coordenacoes(): array
@@ -34,6 +38,7 @@ final class AdministrativosModel extends ListModel
             ->select('DISTINCT ' . self::COORDENACAO)
             ->from($banco->quoteName(RepositorioDeAdministrativosJoomla::TABELA, 'a'))
             ->join('LEFT', $banco->quoteName('#__centro_opcoes', 'p'), 'p.id = a.plataforma_id')
+            ->join('LEFT', $banco->quoteName(RepositorioDoPredioJoomla::COORDENACOES, 'k'), 'k.id = a.coordenacao_id')
             ->where(self::COORDENACAO . ' IS NOT NULL')
             ->order('1 ASC');
 
@@ -65,6 +70,7 @@ final class AdministrativosModel extends ListModel
             ->select(self::COORDENACAO . ' AS coordenacao')
             ->from($banco->quoteName(RepositorioDeAdministrativosJoomla::TABELA, 'a'))
             ->join('LEFT', $banco->quoteName('#__centro_opcoes', 'p'), 'p.id = a.plataforma_id')
+            ->join('LEFT', $banco->quoteName(RepositorioDoPredioJoomla::COORDENACOES, 'k'), 'k.id = a.coordenacao_id')
             ->order(['a.criado_em DESC', 'a.id DESC']);
         if ($filtros['estado'] === self::ABERTOS) {
             $abertos = array_filter(

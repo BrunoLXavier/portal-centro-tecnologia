@@ -23,6 +23,7 @@ final readonly class PedidoGuardado
     private function __construct(
         public Solicitante $solicitante,
         public string $coordenacao,
+        public ?int $coordenacaoId,
         public TipoAdministrativo $tipo,
         public array $respostas,
         public array $cifrados,
@@ -45,6 +46,13 @@ final readonly class PedidoGuardado
 
         $sensiveis = $pedido->respostas->sensiveis;
 
-        return new self($pedido->solicitante, $pedido->coordenacao, $pedido->tipo, $valores, $sensiveis);
+        return new self(
+            $pedido->solicitante,
+            $pedido->coordenacao,
+            $pedido->coordenacaoId,
+            $pedido->tipo,
+            $valores,
+            $sensiveis
+        );
     }
 }

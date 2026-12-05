@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Coordenação (RN-140, RF-70): nome, unidade, gestores da mesma unidade e centros de custo. -->
+<form addfieldprefix="Firjan\Component\Centro\Administrator\Field">
+    <fieldset name="coordenacao">
+        <field name="id" type="hidden" filter="integer"/>
+        <field name="nome" type="text" label="COM_CENTRO_COORDENACAO_NOME" required="true" maxlength="150"
+            description="COM_CENTRO_COORDENACAO_NOME_DESC" filter="string"/>
+        <field name="unidade_id" type="sql" label="COM_CENTRO_COORDENADOR_UNIDADE"
+            description="COM_CENTRO_COORDENACAO_UNIDADE_DESC"
+            query="SELECT id, nome FROM #__centro_unidades ORDER BY ordem, id" key_field="id" value_field="nome"
+            filter="integer" validate="options">
+            <option value="">COM_CENTRO_SELECIONE</option>
+        </field>
+        <field name="gestores" type="sql" multiple="true" layout="joomla.form.field.list-fancy-select"
+            label="COM_CENTRO_COORDENACAO_GESTORES" description="COM_CENTRO_COORDENACAO_GESTORES_DESC"
+            query="SELECT c.id, CONCAT(c.nome, ' (', COALESCE(u.nome, '-'), ')') AS texto FROM #__centro_coordenadores AS c LEFT JOIN #__centro_unidades AS u ON u.id = c.unidade_id ORDER BY u.ordem, c.ordem, c.nome"
+            key_field="id" value_field="texto" filter="array"/>
+        <field name="centros_custo" type="listacentro" lista="CentrosCusto" multiple="true"
+            layout="joomla.form.field.list-fancy-select"
+            label="COM_CENTRO_CENTROS_CUSTO" description="COM_CENTRO_CENTROS_CUSTO_COORDENACAO_DESC" filter="array"/>
+        <field name="ordem" type="number" label="COM_CENTRO_COORDENACAO_ORDEM" filter="integer" min="0"/>
+    </fieldset>
+</form>

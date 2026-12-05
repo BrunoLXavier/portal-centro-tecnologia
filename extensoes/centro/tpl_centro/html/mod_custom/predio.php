@@ -1,9 +1,9 @@
 <?php
 
 /**
- * Bloco "Quem está no prédio" (6.5, RN-42, RN-43, chamados 33 e 56): cada unidade publicada com os
- * coordenadores. Nome, e-mail, celular e WhatsApp para todos; o ramal só para quem entrou. As unidades e os
- * coordenadores vêm do painel do centro.
+ * Bloco "Fale com as nossas equipes" (6.5, RN-42, RN-43, RN-141, chamados 33 e 56): cada unidade publicada com as
+ * coordenações, cada uma com os seus gestores, e no fim os gestores sem coordenação. Nome, e-mail, celular e WhatsApp
+ * para todos; o ramal só para quem entrou. Unidades, coordenações e gestores vêm do painel do centro.
  */
 
 declare(strict_types=1);
@@ -30,25 +30,17 @@ $unidades = CentroComponent::instancia()->consultarQuemEstaNoPredio()->executar(
                 <?php if ($unidade->competencias !== '') : ?>
                     <div class="small"><?php echo htmlspecialchars($unidade->competencias); ?></div>
                 <?php endif; ?>
-                <?php foreach ($naTela->coordenadores as $coordenador) : ?>
-                    <div class="predio__coordenador">
-                        <?php echo htmlspecialchars($coordenador->nome); ?><br>
-                        <a href="mailto:<?php echo htmlspecialchars($coordenador->email); ?>">
-                            <?php echo htmlspecialchars($coordenador->email); ?></a>
-                        <?php if ($coordenador->celular !== '') : ?>
-                            <?php $celular = Text::sprintf('TPL_CENTRO_PREDIO_CELULAR', $coordenador->celular); ?>
-                            <div class="small"><?php echo htmlspecialchars($celular); ?></div>
-                        <?php endif; ?>
-                        <?php if ($coordenador->linkDoWhatsapp() !== '') : ?>
-                            <?php $whatsapp = htmlspecialchars($coordenador->linkDoWhatsapp()); ?>
-                            <a class="predio__whatsapp" href="<?php echo $whatsapp; ?>" target="_blank" rel="noopener">
-                                <?php echo Text::_('TPL_CENTRO_PREDIO_WHATSAPP'); ?></a>
-                        <?php endif; ?>
-                        <?php if ($coordenador->ramal !== '') : ?>
-                            <?php $ramal = Text::sprintf('TPL_CENTRO_PREDIO_RAMAL', $coordenador->ramal); ?>
-                            <div class="small"><?php echo htmlspecialchars($ramal); ?></div>
-                        <?php endif; ?>
+                <?php foreach ($naTela->coordenacoes as $coordenacao) : ?>
+                    <div class="predio__coordenacao">
+                        <div class="predio__coordenacao-nome">
+                            <?php echo htmlspecialchars($coordenacao['nome']); ?></div>
+                        <?php foreach ($coordenacao['gestores'] as $coordenador) : ?>
+                            <?php require __DIR__ . '/predio_gestor.php'; ?>
+                        <?php endforeach; ?>
                     </div>
+                <?php endforeach; ?>
+                <?php foreach ($naTela->coordenadores as $coordenador) : ?>
+                    <?php require __DIR__ . '/predio_gestor.php'; ?>
                 <?php endforeach; ?>
             </div>
         <?php endforeach; ?>

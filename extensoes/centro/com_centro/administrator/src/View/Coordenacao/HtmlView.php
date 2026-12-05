@@ -1,0 +1,40 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Firjan\Component\Centro\Administrator\View\Coordenacao;
+
+use Joomla\CMS\Factory;
+use Joomla\CMS\Form\Form;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use Joomla\CMS\Toolbar\ToolbarHelper;
+
+\defined('_JEXEC') or die;
+
+/** Criar ou editar uma coordenação (RN-140, RF-70). */
+final class HtmlView extends BaseHtmlView
+{
+    public Form $form;
+    public object $item;
+
+    public function display($tpl = null): void
+    {
+        $form = $this->get('Form');
+        $item = $this->get('Item');
+        if (!$form instanceof Form || !is_object($item)) {
+            throw new \RuntimeException('Registro não encontrado.', 404);
+        }
+        $this->form = $form;
+        $this->item = $item;
+        Factory::getApplication()->getInput()->set('hidemainmenu', true);
+        $titulo = empty($item->id) ? 'COM_CENTRO_NOVA_COORDENACAO' : 'COM_CENTRO_EDITAR_COORDENACAO';
+        ToolbarHelper::title(Text::_($titulo));
+        ToolbarHelper::apply('coordenacao.apply');
+        ToolbarHelper::save('coordenacao.save');
+        ToolbarHelper::save2new('coordenacao.save2new');
+        ToolbarHelper::cancel('coordenacao.cancel', empty($item->id) ? 'JTOOLBAR_CANCEL' : 'JTOOLBAR_CLOSE');
+
+        parent::display($tpl);
+    }
+}

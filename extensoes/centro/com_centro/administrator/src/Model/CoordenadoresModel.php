@@ -10,7 +10,7 @@ use Joomla\Database\QueryInterface;
 
 \defined('_JEXEC') or die;
 
-/** Tela 27: os coordenadores, agrupados pela ordem das unidades, com a coordenação e os centros de custo (RF-68). */
+/** Tela 27: os gestores, agrupados pela ordem das unidades, com as coordenações de cada um, só para ler (RF-68). */
 final class CoordenadoresModel extends ListModel
 {
     protected function getListQuery(): QueryInterface
@@ -19,22 +19,22 @@ final class CoordenadoresModel extends ListModel
 
         return $banco->getQuery(true)
             ->select(['c.id', 'c.nome', 'c.email', 'c.ramal', 'c.ordem', 'c.unidade_id', 'u.nome AS unidade'])
-            ->select(['c.coordenacao', '(' . $this->centrosDeCusto() . ') AS centros_custo'])
+            ->select('(' . $this->coordenacoes() . ') AS coordenacoes')
             ->from($banco->quoteName(RepositorioDoPredioJoomla::COORDENADORES, 'c'))
             ->join('LEFT', $banco->quoteName(RepositorioDoPredioJoomla::UNIDADES, 'u'), 'u.id = c.unidade_id')
             ->order(['u.ordem ASC', 'c.unidade_id ASC', 'c.ordem ASC', 'c.nome ASC']);
     }
 
-    /** RF-68: os nomes dos centros de custo do gestor, na ordem da lista, numa coluna. */
-    private function centrosDeCusto(): string
+    /** RF-68: os nomes das coordenações do gestor, na ordem da tela de coordenações, numa coluna. */
+    private function coordenacoes(): string
     {
         $banco = $this->getDatabase();
 
         return (string) $banco->getQuery(true)
-            ->select("GROUP_CONCAT(o.nome ORDER BY o.ordem, o.nome SEPARATOR ', ')")
-            ->from($banco->quoteName(RepositorioDoPredioJoomla::LIGACOES, 'l'))
-            ->join('INNER', $banco->quoteName('#__centro_opcoes', 'o'), 'o.id = l.opcao_id')
-            ->where('l.coordenador_id = c.id');
+            ->select("GROUP_CONCAT(k.nome ORDER BY k.ordem, k.nome SEPARATOR ', ')")
+            ->from($banco->quoteName(RepositorioDoPredioJoomla::GESTORES_DAS_COORDENACOES, 'g'))
+            ->join('INNER', $banco->quoteName(RepositorioDoPredioJoomla::COORDENACOES, 'k'), 'k.id = g.coordenacao_id')
+            ->where('g.coordenador_id = c.id');
     }
 
     /** Todos numa página só: a lista é curta. */

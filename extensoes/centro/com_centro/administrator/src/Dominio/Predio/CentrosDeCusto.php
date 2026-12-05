@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\Dominio\Predio;
 
 /**
- * RN-135: os centros de custo de uma unidade são os ligados a ela e aos gestores dela; os de uma coordenação, os
- * dos gestores dela. Lista vazia quer dizer "nenhum ligado": quem pergunta mostra a lista inteira (RN-137).
+ * RN-135: os centros de custo de uma unidade são os ligados a ela; os de uma coordenação, os ligados à coordenação.
+ * Lista vazia quer dizer "nenhum ligado": quem pergunta cai para a unidade ou mostra a lista inteira (RN-137).
  */
 final readonly class CentrosDeCusto
 {
@@ -17,17 +17,16 @@ final readonly class CentrosDeCusto
 
     /**
      * @param ?int $unidadeId null quando a pessoa escolheu "Outra" unidade
-     * @param string $coordenacao '' sem coordenação escolhida
+     * @param ?int $coordenacaoId null sem coordenação escolhida
      * @return list<int> os ids das opções, sem repetir, na ordem das ligações recebidas
      */
-    public function de(?int $unidadeId, string $coordenacao = ''): array
+    public function de(?int $unidadeId, ?int $coordenacaoId = null): array
     {
         $ids = [];
         foreach ($this->ligacoes as $ligacao) {
-            $daUnidade = $unidadeId === null || $ligacao->unidadeId === $unidadeId;
-            $vale = $coordenacao !== ''
-                ? $ligacao->doGestor && $ligacao->coordenacao === $coordenacao && $daUnidade
-                : $unidadeId !== null && $daUnidade;
+            $vale = $coordenacaoId !== null
+                ? $ligacao->coordenacaoId === $coordenacaoId
+                : $unidadeId !== null && $ligacao->coordenacaoId === null && $ligacao->unidadeId === $unidadeId;
             if ($vale && !in_array($ligacao->opcaoId, $ids, true)) {
                 $ids[] = $ligacao->opcaoId;
             }
@@ -37,21 +36,19 @@ final readonly class CentrosDeCusto
     }
 
     /**
-     * Para o navegador aplicar a mesma regra: as unidades e as coordenações (com a unidade do gestor, porque o nome
-     * pode se repetir em outra unidade) de cada opção ligada.
+     * Para o navegador aplicar a mesma regra: as unidades e as coordenações ligadas a cada opção.
      *
-     * @return array<int, array{unidades: list<int>, coordenacoes: list<array{int, string}>}>
+     * @return array<int, array{unidades: list<int>, coordenacoes: list<int>}>
      */
     public function porOpcao(): array
     {
         $porOpcao = [];
         foreach ($this->ligacoes as $ligacao) {
             $da = $porOpcao[$ligacao->opcaoId] ?? ['unidades' => [], 'coordenacoes' => []];
-            $da['unidades'] = array_values(array_unique([...$da['unidades'], $ligacao->unidadeId]));
-            if ($ligacao->doGestor && $ligacao->coordenacao !== '') {
-                $par = [$ligacao->unidadeId, $ligacao->coordenacao];
-                $da['coordenacoes'] = in_array($par, $da['coordenacoes'], true)
-                    ? $da['coordenacoes'] : [...$da['coordenacoes'], $par];
+            if ($ligacao->coordenacaoId !== null) {
+                $da['coordenacoes'] = array_values(array_unique([...$da['coordenacoes'], $ligacao->coordenacaoId]));
+            } elseif ($ligacao->unidadeId !== null) {
+                $da['unidades'] = array_values(array_unique([...$da['unidades'], $ligacao->unidadeId]));
             }
             $porOpcao[$ligacao->opcaoId] = $da;
         }

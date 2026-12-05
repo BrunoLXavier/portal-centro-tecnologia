@@ -7,6 +7,7 @@ namespace Firjan\Component\Centro\Administrator\Infra\Predio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Predio\RepositorioDoPredio;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Predio\CentrosDeCusto;
+use Firjan\Component\Centro\Administrator\Dominio\Predio\Coordenacao;
 use Firjan\Component\Centro\Administrator\Dominio\Predio\Coordenador;
 use Firjan\Component\Centro\Administrator\Dominio\Predio\LigacaoDeCentroDeCusto;
 use Firjan\Component\Centro\Administrator\Dominio\Predio\TipoDeUnidade;
@@ -17,15 +18,18 @@ use Joomla\Database\ParameterType;
 \defined('_JEXEC') or die;
 
 /**
- * Unidades e coordenadores nas tabelas #__centro_unidades e #__centro_coordenadores; os centros de custo de cada um em
+ * Unidades, gestores e coordenações nas tabelas #__centro_unidades, #__centro_coordenadores e #__centro_coordenacoes
+ * (com os gestores em #__centro_coordenacoes_gestores); os centros de custo das unidades e das coordenações em
  * #__centro_centros_custo_ligacoes, com a opção da lista Centros de custo.
  */
 final class RepositorioDoPredioJoomla implements RepositorioDoPredio
 {
     public const UNIDADES = '#__centro_unidades';
     public const COORDENADORES = '#__centro_coordenadores';
+    public const COORDENACOES = '#__centro_coordenacoes';
+    public const GESTORES_DAS_COORDENACOES = '#__centro_coordenacoes_gestores';
     public const LIGACOES = '#__centro_centros_custo_ligacoes';
-    private const COLUNA_DO_DONO = [self::UNIDADE => 'unidade_id', self::GESTOR => 'coordenador_id'];
+    private const COLUNA_DO_DONO = [self::UNIDADE => 'unidade_id', self::COORDENACAO => 'coordenacao_id'];
 
     public function __construct(private readonly DatabaseInterface $banco)
     {
@@ -55,7 +59,7 @@ final class RepositorioDoPredioJoomla implements RepositorioDoPredio
     public function coordenadores(): array
     {
         $consulta = $this->banco->getQuery(true)
-            ->select(['unidade_id', 'nome', 'email', 'ramal', 'celular', 'whatsapp'])
+            ->select(['id', 'unidade_id', 'nome', 'email', 'ramal', 'celular', 'whatsapp'])
             ->from($this->banco->quoteName(self::COORDENADORES))
             ->order(['ordem ASC', 'nome ASC']);
 
@@ -66,26 +70,44 @@ final class RepositorioDoPredioJoomla implements RepositorioDoPredio
                 (string) $linha->email,
                 (string) $linha->ramal,
                 (string) $linha->celular,
-                (string) $linha->whatsapp
+                (string) $linha->whatsapp,
+                (int) $linha->id
             ),
             $this->banco->setQuery($consulta)->loadObjectList()
         ));
     }
 
-    /** @return array<int, list<string>> */
+    /** @return list<Coordenacao> */
+    public function coordenacoes(): array
+    {
+        $banco = $this->banco;
+        $consulta = $banco->getQuery(true)
+            ->select(['c.id', 'c.unidade_id', 'c.nome'])
+            ->select('GROUP_CONCAT(g.coordenador_id ORDER BY d.ordem, d.nome) AS gestores')
+            ->from($banco->quoteName(self::COORDENACOES, 'c'))
+            ->join('LEFT', $banco->quoteName(self::GESTORES_DAS_COORDENACOES, 'g'), 'g.coordenacao_id = c.id')
+            ->join('LEFT', $banco->quoteName(self::COORDENADORES, 'd'), 'd.id = g.coordenador_id')
+            ->group(['c.id', 'c.unidade_id', 'c.nome', 'c.ordem'])
+            ->order(['c.ordem ASC', 'c.nome ASC']);
+
+        return array_values(array_map(
+            static fn (object $linha): Coordenacao => new Coordenacao(
+                (int) $linha->id,
+                $linha->unidade_id === null ? null : (int) $linha->unidade_id,
+                (string) $linha->nome,
+                $linha->gestores === null ? [] : array_map('intval', explode(',', (string) $linha->gestores))
+            ),
+            $banco->setQuery($consulta)->loadObjectList()
+        ));
+    }
+
+    /** @return array<int, array<int, string>> */
     public function coordenacoesPorUnidade(): array
     {
-        $consulta = $this->banco->getQuery(true)
-            ->select(['unidade_id', 'coordenacao'])
-            ->from($this->banco->quoteName(self::COORDENADORES))
-            ->where("coordenacao <> ''")
-            ->order(['ordem ASC', 'nome ASC']);
         $porUnidade = [];
-        foreach ($this->banco->setQuery($consulta)->loadObjectList() as $linha) {
-            $unidade = (int) $linha->unidade_id;
-            $porUnidade[$unidade] ??= [];
-            if (!in_array((string) $linha->coordenacao, $porUnidade[$unidade], true)) {
-                $porUnidade[$unidade][] = (string) $linha->coordenacao;
+        foreach ($this->coordenacoes() as $coordenacao) {
+            if ($coordenacao->unidadeId !== null) {
+                $porUnidade[$coordenacao->unidadeId][$coordenacao->id] = $coordenacao->nome;
             }
         }
 
@@ -97,11 +119,10 @@ final class RepositorioDoPredioJoomla implements RepositorioDoPredio
         $banco = $this->banco;
         $lista = Lista::CentrosCusto->value;
         $consulta = $banco->getQuery(true)
-            ->select(['l.opcao_id', 'COALESCE(l.unidade_id, c.unidade_id) AS unidade_id', 'l.coordenador_id'])
-            ->select('COALESCE(c.coordenacao, ' . $banco->quote('') . ') AS coordenacao')
+            ->select(['l.opcao_id', 'COALESCE(l.unidade_id, c.unidade_id) AS unidade_id', 'l.coordenacao_id'])
             ->from($banco->quoteName(self::LIGACOES, 'l'))
             ->join('INNER', $banco->quoteName('#__centro_opcoes', 'o'), 'o.id = l.opcao_id')
-            ->join('LEFT', $banco->quoteName(self::COORDENADORES, 'c'), 'c.id = l.coordenador_id')
+            ->join('LEFT', $banco->quoteName(self::COORDENACOES, 'c'), 'c.id = l.coordenacao_id')
             ->where('o.lista = :lista')
             ->where('o.ativa = 1')
             ->bind(':lista', $lista)
@@ -110,9 +131,8 @@ final class RepositorioDoPredioJoomla implements RepositorioDoPredio
         return new CentrosDeCusto(array_values(array_map(
             static fn (object $linha): LigacaoDeCentroDeCusto => new LigacaoDeCentroDeCusto(
                 (int) $linha->opcao_id,
-                (int) $linha->unidade_id,
-                $linha->coordenador_id !== null,
-                (string) $linha->coordenacao
+                $linha->unidade_id === null ? null : (int) $linha->unidade_id,
+                $linha->coordenacao_id === null ? null : (int) $linha->coordenacao_id
             ),
             $banco->setQuery($consulta)->loadObjectList()
         )));

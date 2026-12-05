@@ -27,6 +27,9 @@ $editar = 'index.php?option=com_centro&task=unidade.edit&id=';
             href="<?php echo Route::_('index.php?option=com_centro&view=unidades'); ?>">
             <?php echo Text::_('COM_CENTRO_UNIDADES'); ?></a></li>
         <li class="nav-item"><a class="nav-link"
+            href="<?php echo Route::_('index.php?option=com_centro&view=coordenacoes'); ?>">
+            <?php echo Text::_('COM_CENTRO_COORDENACOES'); ?></a></li>
+        <li class="nav-item"><a class="nav-link"
             href="<?php echo Route::_('index.php?option=com_centro&view=coordenadores'); ?>">
             <?php echo Text::_('COM_CENTRO_COORDENADORES'); ?></a></li>
     </ul>

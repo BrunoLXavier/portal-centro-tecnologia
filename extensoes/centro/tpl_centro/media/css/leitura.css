@@ -56,6 +56,9 @@
 
 .predio__whatsapp{display:inline-block;margin-top:3px;font-size:13px;border:1px solid var(--azul);padding:1px 8px;text-decoration:none}
 .predio__coordenador{border-top:1px solid var(--borda);margin-top:8px;padding-top:6px;font-size:15px;line-height:1.45}
+.predio__coordenacao{border-left:3px solid var(--azul);padding-left:10px;margin-top:10px}
+.predio__coordenacao-nome{font-family:"Chakra Petch",sans-serif;font-weight:500;color:var(--azul);font-size:15px}
+.predio__coordenacao-nome+.predio__coordenador{border-top:0;margin-top:2px;padding-top:0}
 .centro-conta__dados{margin-bottom:12px}
 .centro-conta__dados dt{font-weight:400;font-size:13px;color:var(--texto-secundario)}
 .centro-conta__dados dd{font-size:16px;margin:0 0 10px}
