@@ -1,0 +1,10 @@
+# Cron da VM (RF-66 e cópias, ADR 0009; guia em docs/producao.md). Instale como root, com o repositório em /opt/centro:
+#   crontab /opt/centro/ferramentas/producao/crontab
+# (substitui o crontab do root; se ele já tiver linhas, acrescente estas com crontab -e).
+
+# A cada minuto, as tarefas vencidas do Joomla; o flock impede que uma rodada comece antes de a anterior terminar.
+# O registro fica em administrator/logs/joomla_scheduler.php, dentro do site.
+* * * * * flock -n /run/centro-agendador.lock docker exec -u www-data centro-tecnologia-joomla-1 php /var/www/html/cli/joomla.php scheduler:run --all > /dev/null 2>&1
+
+# Todo dia às 2h30, a cópia de segurança para fora da VM. Troque /mnt/copias-centro pelo destino que a TI indicar.
+30 2 * * * /opt/centro/ferramentas/producao/copia.sh /mnt/copias-centro >> /var/log/centro-copia.log 2>&1

@@ -43,6 +43,10 @@ services:
       # Avisos por e-mail (ADR 0006): o centro:configurar liga o envio só com o servidor definido.
       CENTRO_SMTP_HOST: ${CENTRO_SMTP_HOST-mailpit}
       CENTRO_SMTP_PORTA: ${CENTRO_SMTP_PORTA-1025}
+      # RF-64: com usuário, o SMTP autentica (Microsoft 365: porta 587 e tls). Vazios no protótipo.
+      CENTRO_SMTP_USUARIO: ${CENTRO_SMTP_USUARIO-}
+      CENTRO_SMTP_SENHA: ${CENTRO_SMTP_SENHA-}
+      CENTRO_SMTP_SEGURANCA: ${CENTRO_SMTP_SEGURANCA-}
       CENTRO_EMAIL_REMETENTE: ${CENTRO_EMAIL_REMETENTE-site@exemplo.invalid}
       CENTRO_CHAVE_CIFRA: ${CENTRO_CHAVE_CIFRA-}
       TZ: America/Sao_Paulo
