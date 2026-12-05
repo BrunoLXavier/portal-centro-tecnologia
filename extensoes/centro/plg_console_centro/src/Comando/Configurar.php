@@ -10,6 +10,7 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\Registry\Registry;
 use RuntimeException;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
@@ -31,6 +32,7 @@ final class Configurar extends AbstractCommand
     use ConfigurarMenus;
     use ConfigurarNoticias;
     use ConfigurarPermissoes;
+    use ConfigurarProducao;
     use ConfigurarTema;
 
     /** @var string */
@@ -65,6 +67,7 @@ final class Configurar extends AbstractCommand
         $this->setDescription(
             'Cria ou atualiza grupos, categorias, fluxo de pautas, listas, campos, menus, tema e configuração do site.'
         );
+        $this->addOption('producao', null, InputOption::VALUE_NONE, 'Só HTTPS e tarefas pelo cron da VM (ADR 0009).');
     }
 
     protected function doExecute(InputInterface $input, OutputInterface $output): int
@@ -73,7 +76,7 @@ final class Configurar extends AbstractCommand
         $this->criarGrupos();
         $this->criarCategorias(self::CATEGORIAS, 1, '');
         $this->criarFluxoDePautas();
-        $this->ajustarConfiguracaoGlobal();
+        $this->ajustarConfiguracaoGlobal((bool) $input->getOption('producao'));
         $this->definirIdiomaPadrao();
         $this->preencherOpcoesDoSite();
         $this->configurarListas();
@@ -192,16 +195,20 @@ final class Configurar extends AbstractCommand
 
     /**
      * Fuso de São Paulo, e-mail só para os avisos (RN-52, ADR 0006), sem cadastro aberto (RN-50) e sem envio de
-     * estatísticas (RN-82).
+     * estatísticas (RN-82). Com --producao, também só HTTPS e agendador pelo cron (RF-65, RF-66).
      */
-    private function ajustarConfiguracaoGlobal(): void
+    private function ajustarConfiguracaoGlobal(bool $producao): void
     {
         // frontediting=0: sem "Editar módulo" sobre os blocos para quem tem permissão no painel (chamado 13).
         $this->gravarConfiguracao([
             'offset' => 'America/Sao_Paulo',
             'frontediting' => 0,
             ...CorreioDoAmbiente::opcoes(),
+            ...($producao ? $this->opcoesDaProducao() : []),
         ]);
+        if ($producao) {
+            $this->desligarAgendadorPreguicoso();
+        }
         $this->ajustarParametros('com_users', ['allowUserRegistration' => 0]);
         $this->ajustarParametros('com_content', ['workflow_enabled' => 1]);
         $estatisticas = $this->extensao(['type' => 'plugin', 'folder' => 'system', 'element' => 'stats']);
