@@ -209,8 +209,8 @@ final class CamposDoCaminho
         $megabytes = $limites->megabytes ?? intdiv($campo->bytes, RegraDosAnexos::MEGABYTE);
 
         return $megabytes * RegraDosAnexos::MEGABYTE === RegraDosAnexos::MAXIMO_DE_BYTES
-            ? Text::sprintf('COM_CENTRO_ADM_ANEXO_DICA', $arquivos)
-            : Text::sprintf('COM_CENTRO_ADM_ANEXO_DICA_TAMANHO', $arquivos, $megabytes);
+            ? Text::plural('COM_CENTRO_ADM_ANEXO_DICA', $arquivos)
+            : Text::plural('COM_CENTRO_ADM_ANEXO_DICA_TAMANHO', $arquivos, $megabytes);
     }
 
     /** @param string $dica chave de idioma da linha de ajuda; vazia, sem ajuda */

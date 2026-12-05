@@ -88,7 +88,7 @@
       const porEnvio = Number(dialogo.dataset.porEnvio);
       acima = soma > porEnvio;
       conta.textContent = texto(
-        acima ? 'CONTA_ACIMA' : 'CONTA_OK',
+        (acima ? 'CONTA_ACIMA' : 'CONTA_OK') + (Number(arquivos.value) === 1 ? '_1' : ''),
         numero(arquivos.value),
         numero(megabytes.value),
         numero(soma),
@@ -145,7 +145,11 @@
       texto: () => texto('LIMITE_CARACTERES', numero(valores.caracteres)),
       texto_longo: () => texto('LIMITE_CARACTERES', numero(valores.caracteres)),
       numero: () => texto('LIMITE_NUMERO', numero(valores.minimo), numero(valores.maximo)),
-      anexo: () => texto('LIMITE_ARQUIVOS', numero(valores.arquivos), numero(valores.megabytes)),
+      anexo: () => texto(
+        Number(valores.arquivos) === 1 ? 'LIMITE_ARQUIVO' : 'LIMITE_ARQUIVOS',
+        numero(valores.arquivos),
+        numero(valores.megabytes),
+      ),
     };
     return resumos[dados.tipo] ? resumos[dados.tipo]() : '';
   };

@@ -58,7 +58,7 @@ $acao = Route::_('index.php?option=com_centro&task=administrativo.corrigir');
                             <?php echo Text::_('COM_CENTRO_MEUS_ADM_ARQUIVOS'); ?></label>
                         <input class="form-control" type="file" multiple id="<?php echo $id; ?>-arquivos"
                             name="<?php echo EnviarOQueFalta::CAMPO; ?>[]">
-                        <div class="form-text"><?php echo Text::sprintf('COM_CENTRO_ADM_ANEXO_DICA', 10); ?></div>
+                        <div class="form-text"><?php echo Text::plural('COM_CENTRO_ADM_ANEXO_DICA', 10); ?></div>
                         <label class="form-label mt-2" for="<?php echo $id; ?>-comentario">
                             <?php echo Text::_('COM_CENTRO_MEUS_ADM_COMENTARIO'); ?></label>
                         <textarea class="form-control" id="<?php echo $id; ?>-comentario" name="comentario"

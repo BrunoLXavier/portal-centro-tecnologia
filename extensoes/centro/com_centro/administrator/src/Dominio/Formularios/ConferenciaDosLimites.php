@@ -63,7 +63,10 @@ final class ConferenciaDosLimites
             return null;
         }
 
-        return "{$arquivos} arquivos de até {$megabytes} MB somam {$soma} MB, acima dos {$porEnvio} MB que o servidor "
+        $quantos = $arquivos === 1 ? '1 arquivo de até' : "{$arquivos} arquivos de até";
+        $somam = $arquivos === 1 ? 'soma' : 'somam';
+
+        return "{$quantos} {$megabytes} MB {$somam} {$soma} MB, acima dos {$porEnvio} MB que o servidor "
             . 'aceita por envio. Diminua um dos dois.';
     }
 }

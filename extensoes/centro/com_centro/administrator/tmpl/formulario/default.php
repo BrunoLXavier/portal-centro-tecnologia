@@ -18,7 +18,8 @@ use Joomla\CMS\Router\Route;
 
 foreach (
     [
-        'PADRAO_TETO', 'CONTA_OK', 'CONTA_ACIMA', 'LIMITE_CARACTERES', 'LIMITE_NUMERO', 'LIMITE_ARQUIVOS',
+        'PADRAO_TETO', 'CONTA_OK', 'CONTA_ACIMA', 'CONTA_OK_1', 'CONTA_ACIMA_1', 'LIMITE_CARACTERES', 'LIMITE_NUMERO',
+        'LIMITE_ARQUIVOS', 'LIMITE_ARQUIVO',
     ] as $texto
 ) {
     Text::script('COM_CENTRO_FORMULARIOS_' . $texto);
