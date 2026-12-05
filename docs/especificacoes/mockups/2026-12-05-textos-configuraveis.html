@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: textos e e-mails configuráveis (PEN-008)</title>
+<!-- Mockup de referência no estilo do de 2026-12-04 (configuração dos formulários). Conteúdo fictício. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500&family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500&display=swap">
+<style>
+body{margin:0;background:#e9edf2;font-family:Barlow,Arial,sans-serif;color:#0d1a2b}
+.nota{max-width:760px;margin:20px auto 6px;font-size:14px;color:#3b4a5e;line-height:1.5;padding:0 10px}
+.nota h1{font-family:'Chakra Petch';font-weight:500;font-size:24px;color:#0d1a2b;margin:0 0 6px}
+.capd{width:min(1080px,96vw);margin:26px auto 0;font-weight:600;font-size:15px}
+.capd small{display:block;font-weight:400;color:#3b4a5e;font-size:13px;margin-top:2px;max-width:760px;line-height:1.45}
+/* painel */
+.tela{width:min(1080px,96vw);margin:10px auto 10px;border:1px solid #c9d1dc;background:#fff;font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:14px;color:#1c2430}
+.top{background:#132f53;color:#fff;padding:10px 18px}
+.lay{display:flex;min-height:300px}
+.side{width:200px;flex:none;background:#1c3d66;color:#dbe4ef;padding:14px 0;font-size:13px}
+.side div{padding:8px 18px}.side .on{background:#2a5185;color:#fff;font-weight:600}
+.main{flex:1;padding:18px 22px;background:#f4f6f9;overflow:auto;min-width:0}
+.main h1{font-size:20px;margin:0 0 12px;font-weight:600}
+.main h2{font-size:15px;margin:18px 0 8px;font-weight:600;display:flex;align-items:center;gap:8px}
+.tb{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.b{border:1px solid #b7c2d0;background:#fff;padding:7px 12px;border-radius:4px;font-size:13px}
+.b.pri{background:#2a5185;color:#fff;border-color:#2a5185}
+.b.mini{padding:3px 8px;font-size:12px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d6dde6;font-size:13px}
+th{background:#eef2f7;text-align:left;padding:9px 10px;font-weight:600;border-bottom:1px solid #d6dde6}
+td{padding:8px 10px;border-bottom:1px solid #e5eaf0;vertical-align:middle}
+td small,.sub{display:block;color:#5b6b80;font-size:12px}
+a{color:#24358f}
+.alca{color:#8a97a8;cursor:grab;font-size:15px;width:18px;letter-spacing:-3px}
+.mudou td:nth-child(2){box-shadow:inset 3px 0 0 #f28c28}
+.padrao{color:#8a5a14;font-size:12px}
+.sw{display:inline-block;width:32px;height:18px;border-radius:9px;background:#b7c2d0;position:relative;vertical-align:middle}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.sw.on{background:#2a5185}.sw.on::after{left:16px}
+.sw.trava{background:#9fb0c6;opacity:.75}
+.cad{display:inline-block;font-size:11px;padding:1px 6px;border:1px solid #6b7a90;color:#3b4a5e;border-radius:3px;margin-left:6px;white-space:nowrap}
+.dep{font-size:12px;color:#5b6b80;padding-left:16px}
+.blococ{background:#fff;border:1px solid #d6dde6;padding:10px 12px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#5b6b80;margin:10px 0 0}
+.leg span::before{content:"";display:inline-block;width:3px;height:12px;background:#f28c28;margin-right:6px;vertical-align:-2px}
+.leg span.l2::before{display:none}
+.oculto td{color:#8a97a8}
+/* modal */
+.fundo{background:rgba(19,47,83,.35);padding:30px 20px;display:flex;justify-content:center}
+.modal{background:#fff;width:min(560px,100%);border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.modal .mh{padding:14px 18px;border-bottom:1px solid #e1e6ed;font-weight:600;font-size:16px}
+.modal .mh small{display:block;font-weight:400;color:#5b6b80;font-size:12px}
+.modal .mb{padding:14px 18px;display:grid;grid-template-columns:150px 1fr;gap:12px 14px;align-items:center}
+.modal label{color:#3b4a5e;font-size:13px}
+.inp{border:1px solid #b9c5d4;padding:7px 9px;border-radius:3px;font-size:13px;background:#fff}
+.inp.area{min-height:46px}
+.inp.num{width:70px;display:inline-block}
+.teto{font-size:12px;color:#5b6b80;margin-left:8px}
+.conta{grid-column:1/-1;background:#eef7ef;border:1px solid #bcd9c0;color:#2f6b3b;font-size:12px;padding:7px 10px}
+.modal .mf{padding:12px 18px;border-top:1px solid #e1e6ed;display:flex;gap:6px;justify-content:space-between}
+/* celular */
+.par{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin:10px auto}
+.cell{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cap{font-size:14px;color:#1c2430;max-width:300px;text-align:center;line-height:1.4}
+.ph{width:300px;min-height:540px;border:7px solid #03080f;border-radius:24px;overflow:hidden;background:#eef2f7;padding-bottom:14px}
+.hd{background:#0a1430;color:#fff;padding:9px 12px;font-size:14px}
+.bd{padding:14px}
+.bd h1{font-family:'Chakra Petch';font-weight:500;font-size:20px;margin:0 0 6px}
+.bd h3{font-family:'Chakra Petch';font-weight:500;font-size:16px;margin:12px 0 6px}
+.lb{font-size:13px;font-weight:500;margin:10px 0 4px}
+.lb.novo{color:#9a4f00}
+.in{border:1px solid #b9c5d4;background:#fff;padding:8px 10px;font-size:14px;min-height:18px}
+.aj{font-size:12px;color:#55657a;margin-top:3px;line-height:1.35}
+.campo{display:grid;grid-template-columns:170px 1fr;gap:6px 14px;background:#fff;border:1px solid #d6dde6;padding:14px;font-size:13px}
+.campo span:nth-child(odd){color:#5b6b80}
+.desl{background:#f6f7f9;border-left:3px solid #9fb0c6;padding:2px 8px}
+@media (max-width:700px){.side{display:none}.modal .mb{grid-template-columns:1fr}}
+.txt{max-width:420px;white-space:normal;line-height:1.4}
+.mk{display:inline-block;background:#e8eef8;border:1px solid #b9c8e0;color:#1c3d66;border-radius:3px;padding:0 5px;font-size:12px;margin:2px 3px 2px 0;cursor:pointer}
+.mk.ruim{background:#fbe9e7;border-color:#e4a79c;color:#9b2d1c}
+.erro{grid-column:1/-1;background:#fbe9e7;border:1px solid #e4a79c;color:#9b2d1c;font-size:12px;padding:7px 10px}
+.prev{grid-column:1/-1;border:1px dashed #b9c5d4;background:#fafbfc;padding:10px 12px;font-size:13px;line-height:1.45}
+.prev b{font-weight:600}
+.faixa{background:#fff6e5;border-left:4px solid #f28c28;padding:9px 11px;font-size:13px;line-height:1.4;margin:8px 0}
+.intro{font-size:14px;line-height:1.5;color:#2b3a4f}
+.intro a{color:#24358f}
+.mail{background:#fff;border:1px solid #d6dde6;font-size:13px}
+.mail .cab{border-bottom:1px solid #e5eaf0;padding:8px 12px;color:#5b6b80}
+.mail .cab b{color:#1c2430;font-weight:600}
+.mail .corpo{padding:10px 12px;line-height:1.5}
+</style>
+</head>
+<body>
+
+<div class="nota">
+<h1>Textos e e-mails configuráveis</h1>
+PEN-008, com as respostas de 05/12/2026: todos os textos dos formulários, inclusive as faixas de aviso e de prazo (1D); na mesma tela Centro › Formulários (2A); marcadores como {numero} nos textos com dados (3B); texto simples, em que a quebra de linha vira parágrafo e um endereço vira link (4A). Só a Administração muda, como na configuração dos campos. O que está escrito como "minha proposta" é decisão minha, para você corrigir.
+</div>
+
+<!-- Tela 1 -->
+<div class="capd" id="t1">1. Pedir visita: os textos da página
+<small>Uma seção nova no alto da tela do formulário, antes dos blocos. Cada linha é um texto que a pessoa lê na página ou na confirmação. A faixa laranja marca o que mudou do padrão, como nos campos. Os números de cada texto (dias, datas) entram por marcadores.</small></div>
+<div class="tela">
+<div class="top">Centro de Tecnologia · Painel</div>
+<div class="lay">
+<div class="side"><div>Agenda de visitas</div><div>Manutenção</div><div>Notícias enviadas</div><div>Listas de opções</div><div class="on">Formulários</div><div>Quem está no prédio</div></div>
+<div class="main">
+<h1>Formulários: Pedir visita</h1>
+<div class="tb"><span class="b pri">Salvar</span><span class="b">Salvar e fechar</span><span class="b">Fechar</span><span class="b">Ver no site</span></div>
+
+<h2>Textos da página</h2>
+<table>
+<tr><th>Texto</th><th>Como está</th><th></th></tr>
+<tr><td>Título da página</td><td class="txt">Pedir visita</td><td><span class="b mini">Editar</span></td></tr>
+<tr class="mudou"><td>Introdução</td><td class="txt">Visitas ao Centro de Tecnologia são combinadas com a administração. Antes de pedir, veja as salas em centro.firjan.local/salas.<small class="padrao">Padrão: vazio (a página não tinha introdução).</small></td><td><span class="b mini">Editar</span></td></tr>
+<tr><td>Faixa do prazo</td><td class="txt">Visitas são combinadas com a administração. Se precisar de contratação ou de peças de comunicação, o prazo é de <span class="mk">{prazo_dias}</span> dias.</td><td><span class="b mini">Editar</span></td></tr>
+<tr><td>Faixa do prazo perto</td><td class="txt">Começa em <span class="mk">{dias_ate_inicio}</span> dias. Se o pedido precisar de contratação ou de peças de comunicação, o prazo é de <span class="mk">{prazo_dias}</span> dias.</td><td><span class="b mini">Editar</span></td></tr>
+<tr><td>Título da confirmação</td><td class="txt">Pedido enviado</td><td><span class="b mini">Editar</span></td></tr>
+<tr><td>Texto da confirmação</td><td class="txt">A administração vai conferir sala e horário e responder para <span class="mk">{email}</span>.</td><td><span class="b mini">Editar</span></td></tr>
+</table>
+
+<h2><span class="alca">⋮⋮</span> A visita <span class="b mini">Editar bloco</span></h2>
+<table>
+<tr><th style="width:18px"></th><th>Campo</th><th>Aparece</th><th>Obrigatório</th><th>Limite</th><th></th></tr>
+<tr><td class="alca">⋮⋮</td><td>Tipo <span class="cad">Travado: agenda pública</span></td><td><span class="sw on trava"></span></td><td><span class="sw on trava"></span></td><td>Lista "Tipos de visita"</td><td><span class="b mini">Editar</span></td></tr>
+<tr><td class="alca">⋮⋮</td><td>Organizações</td><td><span class="sw on"></span></td><td><span class="sw"></span></td><td>Lista "Organizações"</td><td><span class="b mini">Editar</span></td></tr>
+</table>
+<div class="leg"><span>Mudou do padrão</span><span class="l2">Os campos seguem como na configuração de 04/12; o que muda nesta tela é a seção de textos e o botão "Editar bloco".</span></div>
+</div></div></div>
+
+<!-- Tela 2 -->
+<div class="capd" id="t2">2. Editar bloco: título e introdução
+<small>O diálogo abre pelo "Editar bloco" ao lado do título. O nome interno do bloco não muda; só o que a pessoa lê. Introdução vazia: o bloco fica sem texto, como hoje.</small></div>
+<div class="fundo"><div class="modal">
+<div class="mh">Bloco "A visita"<small>Pedir visita</small></div>
+<div class="mb">
+<label>Título</label><input class="inp" value="Sobre a visita">
+<label>Introdução</label><div class="inp area">Conte quem vem e o que quer ver. Se for um grupo grande, avise no objetivo.</div>
+<span></span><span class="teto">Padrão do título: "A visita". Introdução padrão: vazia.</span>
+</div>
+<div class="mf"><span class="b">Voltar ao padrão</span><span><span class="b">Cancelar</span> <span class="b pri">Aplicar</span></span></div>
+</div></div>
+
+<!-- Tela 3 -->
+<div class="capd" id="t3">3. Editar texto com marcadores
+<small>Os marcadores que o texto aceita aparecem como botões: um clique põe o marcador onde está o cursor. A prévia mostra o texto com valores de exemplo. Marcador que não existe deixa "Aplicar" desligado e é apontado em vermelho; tirar um marcador é permitido, com aviso (minha proposta). Os marcadores são só os dados que o texto já mostra hoje; não há marcador para CPF nem para dado cifrado.</small></div>
+<div class="fundo"><div class="modal">
+<div class="mh">Faixa do prazo perto<small>Pedir visita · aparece quando o início fica antes do prazo (RN-48)</small></div>
+<div class="mb">
+<label>Texto</label><div class="inp area">Faltam <span class="mk">{dias_ate_inicio}</span> dias. Contratação e peças de comunicação pedem <span class="mk ruim">{prazo_dia}</span> dias de antecedência.</div>
+<label>Marcadores</label><div><span class="mk">{dias_ate_inicio}</span><span class="mk">{prazo_dias}</span></div>
+<div class="erro">"{prazo_dia}" não existe neste texto. Use {dias_ate_inicio} ou {prazo_dias}.</div>
+<div class="prev"><b>Prévia, com valores de exemplo:</b><div class="faixa">Faltam 12 dias. Contratação e peças de comunicação pedem {prazo_dia} dias de antecedência.</div></div>
+</div>
+<div class="mf"><span class="b">Voltar ao padrão</span><span><span class="b">Cancelar</span> <span class="b pri" style="opacity:.45">Aplicar</span></span></div>
+</div></div>
+
+<!-- Tela 4 -->
+<div class="capd" id="t4">4. Solicitar manutenção: e-mails de aviso
+<small>Formulários que mandam e-mail ganham a seção "E-mails de aviso", abaixo dos textos da página: um par assunto e texto por e-mail. A administração escreve o texto e põe os dados com marcadores; o {link} para a ficha do painel é obrigatório no texto (minha proposta), para quem recebe sempre chegar ao pedido. Os marcadores são os dados que o e-mail já leva hoje, nada além (ADR 0006: sem nome e sem descrição).</small></div>
+<div class="tela">
+<div class="top">Centro de Tecnologia · Painel</div>
+<div class="lay">
+<div class="side"><div>Agenda de visitas</div><div>Manutenção</div><div>Notícias enviadas</div><div>Listas de opções</div><div class="on">Formulários</div><div>Quem está no prédio</div></div>
+<div class="main">
+<h1>Formulários: Solicitar manutenção</h1>
+<div class="tb"><span class="b pri">Salvar</span><span class="b">Salvar e fechar</span><span class="b">Fechar</span></div>
+<h2>E-mails de aviso</h2>
+<table>
+<tr><th>E-mail</th><th>Para</th><th>Como está</th><th></th></tr>
+<tr class="mudou"><td>Pedido novo</td><td>Endereço do tipo (opções do Centro)</td><td class="txt"><b>Manutenção nº <span class="mk">{numero}</span> · <span class="mk">{prioridade}</span></b><br>Chegou um pedido de <span class="mk">{tipo}</span> da <span class="mk">{unidade}</span>. Abra a ficha: <span class="mk">{link}</span><small class="padrao">Padrão do assunto: "Pedido de manutenção nº {numero}: {tipo}, {prioridade}".</small></td><td><span class="b mini">Editar</span></td></tr>
+</table>
+<h2>Como chega</h2>
+<div class="mail">
+<div class="cab"><b>Assunto:</b> Manutenção nº 128 · Urgente</div>
+<div class="corpo">Chegou um pedido de manutenção predial da Gerência de Pesquisa. Abra a ficha: <a>http://10.0.0.20/administrator/index.php?option=com_centro&amp;view=manutencao&amp;id=128</a></div>
+</div>
+</div></div></div>
+
+<!-- Tela 5 -->
+<div class="capd" id="t5">5. No site: a página com os textos mudados
+<small>A introdução nova aparece abaixo do título, cada linha em branco vira parágrafo e o endereço vira link. A faixa usa o texto novo com o número calculado. Sem nenhum texto mudado, a página fica exatamente como hoje (minha proposta, como na configuração dos campos).</small></div>
+<div class="par">
+<div class="cell"><div class="ph"><div class="hd">Centro de Tecnologia</div><div class="bd">
+<h1>Pedir visita</h1>
+<p class="intro">Visitas ao Centro de Tecnologia são combinadas com a administração. Antes de pedir, veja as salas em <a>centro.firjan.local/salas</a>.</p>
+<h3>Solicitante</h3>
+<div class="lb">Nome</div><div class="in">Ana Souza</div>
+<h3>Sobre a visita</h3>
+<p class="aj">Conte quem vem e o que quer ver. Se for um grupo grande, avise no objetivo.</p>
+<div class="lb">Tipo</div><div class="in">Institucional</div>
+<div class="faixa">Faltam 12 dias. Contratação e peças de comunicação pedem 40 dias de antecedência.</div>
+</div></div><div class="cap">Pedir visita no celular, com introdução, título do bloco e faixa mudados.</div></div>
+</div>
+
+<div class="nota" style="margin-bottom:40px">
+<b>Fica de fora:</b> textos do painel (só o site e os e-mails mudam); textos dos outros componentes do Joomla (menu, entrar, perfil), que já mudam pelo painel do Joomla; criar ou apagar textos (a lista vem do código, como o catálogo dos campos).
+</div>
+</body>
+</html>
