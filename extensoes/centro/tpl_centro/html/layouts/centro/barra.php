@@ -4,12 +4,13 @@
  * Barra superior escura (especificação, 7.8; achados 9 e 10, mockup 2026-12-04-barra-e-logos): logo das opções do
  * tema, "Relatar achado" e "Minha área" (Minhas visitas, Minhas pautas, Meus achados, Minha conta, Sair) para quem
  * entrou; só "Entrar" para quem não entrou, porque o logo já leva ao início (chamado 37). Com senha provisória,
- * só "Sair" (tela 19). Menu do site (RN-45, achado 72; RN-126): Agenda, Notícias, Unidade, Contatos e Pedidos, que
- * descem até os blocos da página inicial; no computador, numa linha abaixo da barra; no celular, no botão "Menu".
+ * só "Sair" (tela 19). Menu do site (RN-45, achado 72; RN-126): um item por bloco da página inicial, na ordem dos
+ * módulos (ADR 0010), que desce até o bloco; no computador, numa linha abaixo da barra; no celular, no botão "Menu".
  */
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Site\Helper\BlocosDaInicial;
 use Firjan\Component\Centro\Site\Helper\Lembretes;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
@@ -47,20 +48,18 @@ $area = array_filter([
         ? Route::_('index.php?option=com_achados&view=meusachados') : '',
     'TPL_CENTRO_MINHA_CONTA' => Route::_('index.php?option=com_users&view=profile'),
 ]);
-// Os itens do menu principal (RN-126, chamado 113): cada um desce até o seu bloco da página inicial (RN-142); as
-// páginas Notícias, Contatos e Pedidos continuam pelos botões dos blocos.
-$blocosDoMenu = ['#agenda' => 'TPL_CENTRO_MENU_AGENDA', '#noticias' => 'TPL_CENTRO_MENU_NOTICIAS',
-    '#unidade' => 'TPL_CENTRO_MENU_UNIDADE', '#contatos' => 'TPL_CENTRO_MENU_CONTATOS',
-    '#pedidos' => 'TPL_CENTRO_MENU_PEDIDOS'];
+// Os itens do menu principal (RN-126, ADR 0010): um por bloco da página inicial, na ordem dos módulos da posição
+// "inicio"; o bloco despublicado sai do menu. Cada item desce até o seu bloco (RN-142).
 $menuDoSite = Factory::getApplication()->getMenu();
 $inicio = $menuDoSite->getItems(['menutype', 'alias'], ['mainmenu', 'inicio'], true);
 $menu = [];
-if (is_object($inicio)) {
-    // Na página inicial, o servidor não vê a âncora: Agenda, o primeiro bloco, fica marcada.
+if (is_object($inicio) && ComponentHelper::isEnabled('com_centro')) {
+    // Na página inicial, o servidor não vê a âncora: o primeiro bloco fica marcado.
     $naInicial = (int) $inicio->id === (int) $menuDoSite->getActive()?->id;
-    foreach ($blocosDoMenu as $ancora => $chave) {
-        $menu[] = ['texto' => Text::_($chave), 'link' => Route::_('index.php?Itemid=' . (int) $inicio->id) . $ancora,
-            'atual' => $naInicial && $ancora === '#agenda'];
+    foreach (BlocosDaInicial::doMenu() as $posicao => $bloco) {
+        $menu[] = ['texto' => $bloco['titulo'],
+            'link' => Route::_('index.php?Itemid=' . (int) $inicio->id) . '#' . $bloco['ancora'],
+            'atual' => $naInicial && $posicao === 0];
     }
 }
 $links = static fn (string $classe): string => implode('', array_map(
