@@ -2,7 +2,8 @@
 
 /**
  * "Pedir acesso" (telas 1, 2 e 7 do mockup da fase 3): o bloco Solicitante (RN-55), "Quem vai receber o acesso"
- * (RN-86) e, em default_acessos.php, "Acessos" e "Biossegurança" (RN-87 a RN-89). Sem a chave da cifra, só o aviso.
+ * (RN-86) e, em default_acessos.php e default_biosseguranca.php, "Acessos" e "Biossegurança" (RN-87 a RN-89), na
+ * ordem da configuração (RN-114). Sem a chave da cifra, só o aviso.
  */
 
 declare(strict_types=1);
@@ -33,12 +34,28 @@ $erro = fn (string $nome): string => isset($this->erros[$nome])
     ? '<div class="invalid-feedback d-block" id="erro-' . $nome . '">' . $this->escape($this->erros[$nome]) . '</div>'
     : '';
 $classe = fn (string $nome): string => 'form-control' . (isset($this->erros[$nome]) ? ' is-invalid' : '');
-$campo = fn (string $nome, string $chave, string $extra, string $dica = ''): string => '<div class="control-group">'
-    . '<label for="jform_' . $nome . '">' . Text::_($chave) . (str_contains($extra, 'required') ? ' *' : '')
-    . '</label><input class="' . $classe($nome) . '" id="jform_' . $nome . '" name="jform[' . $nome . ']" value="'
-    . $valor($nome) . '" ' . $extra . ($dica === '' ? '' : ' aria-describedby="' . $nome . '-dica"') . '>'
-    . ($dica === '' ? '' : '<div class="form-text" id="' . $nome . '-dica">' . Text::_($dica) . '</div>')
-    . $erro($nome) . '</div>';
+$desenho = $this->desenho;
+$campo = function (
+    string $nome,
+    string $chave,
+    string $extra,
+    string $dica = ''
+) use (
+    $desenho,
+    $classe,
+    $valor,
+    $erro
+): string {
+    $extra = $desenho->atributos($nome, $extra);
+
+    return '<div class="control-group"><label for="jform_' . $nome . '">' . $desenho->rotulo($nome, $chave)
+        . (str_contains($extra, 'required') ? ' *' : '') . '</label><input class="' . $classe($nome) . '" id="jform_'
+        . $nome . '" name="jform[' . $nome . ']" value="' . $valor($nome) . '" ' . $extra
+        . ($dica === '' ? '' : ' aria-describedby="' . $nome . '-dica"') . '>'
+        . ($dica === '' ? ''
+            : '<div class="form-text" id="' . $nome . '-dica">' . $desenho->ajuda($nome, $dica) . '</div>')
+        . $erro($nome) . '</div>';
+};
 $solicitante = new BlocoSolicitante(
     array_filter($this->dados, 'is_string'),
     $this->erros,
@@ -65,37 +82,54 @@ JS);
     <p class="centro-pedido__prazo"><?php echo Text::_('COM_CENTRO_SITE_ACESSO_PARA_QUE'); ?></p>
     <form action="<?php echo Route::_('index.php?option=com_centro&task=acesso.enviar'); ?>" method="post"
         id="centro-acesso" class="form-validate" enctype="multipart/form-data" novalidate>
-        <?php echo $solicitante->html($this->unidades, $this->cargos, $recursos); ?>
-
-        <h2><?php echo Text::_('COM_CENTRO_SITE_ACESSO_QUEM_RECEBE'); ?></h2>
-        <div class="form-check mb-2">
-            <input class="form-check-input" type="checkbox" name="jform[para_mim]" id="jform_para_mim" value="1"
-                aria-describedby="para_mim-dica"<?php echo $paraMim ? ' checked' : ''; ?>>
-            <label class="form-check-label" for="jform_para_mim">
-                <?php echo Text::_('COM_CENTRO_SITE_ACESSO_PARA_MIM'); ?></label>
-            <div class="form-text" id="para_mim-dica"><?php echo Text::_('COM_CENTRO_SITE_ACESSO_PARA_MIM_DICA'); ?>
-                <?php echo Text::_('COM_CENTRO_SITE_ACESSO_TELEFONE_OBRIGATORIO'); ?></div>
-        </div>
-        <div class="centro-pedido__revela" data-quem-recebe<?php echo $paraMim ? ' hidden' : ''; ?>>
-            <?php echo $campo('recebe_nome', 'COM_CENTRO_SITE_ACESSO_RECEBE_NOME', 'maxlength="150" required')
-                . $campo(
-                    'recebe_telefone',
-                    'COM_CENTRO_SITE_ACESSO_RECEBE_TELEFONE',
-                    'type="tel" maxlength="30" required'
-                ); ?>
-        </div>
-        <?php echo $campo(
-            'cpf',
-            'COM_CENTRO_SITE_ACESSO_CPF',
-            'inputmode="numeric" maxlength="14" autocomplete="off"',
-            'COM_CENTRO_SITE_ACESSO_CPF_DICA'
-        ) . $campo(
-            'cracha',
-            'COM_CENTRO_SITE_ACESSO_CRACHA',
-            'maxlength="30" required',
-            'COM_CENTRO_SITE_ACESSO_CRACHA_DICA'
-        ); ?>
-        <?php echo $this->loadTemplate('acessos'); ?>
+        <?php echo $desenho->blocos([
+            'solicitante' => fn (): string => $solicitante->html(
+                $this->unidades,
+                $this->cargos,
+                $recursos,
+                $desenho->comum('solicitante')
+            ),
+            'quem_recebe' => fn (): string => '<h2>' . Text::_('COM_CENTRO_SITE_ACESSO_QUEM_RECEBE') . '</h2>'
+                . $desenho->campos('quem_recebe', [
+                    'para_mim' => fn (): string => '<div class="form-check mb-2"><input class="form-check-input" '
+                        . 'type="checkbox" name="jform[para_mim]" id="jform_para_mim" value="1" '
+                        . 'aria-describedby="para_mim-dica"' . ($paraMim ? ' checked' : '') . '>'
+                        . '<label class="form-check-label" for="jform_para_mim">'
+                        . $desenho->rotulo('para_mim', 'COM_CENTRO_SITE_ACESSO_PARA_MIM') . '</label>'
+                        . '<div class="form-text" id="para_mim-dica">'
+                        . $desenho->ajuda('para_mim', 'COM_CENTRO_SITE_ACESSO_PARA_MIM_DICA') . ' '
+                        . Text::_('COM_CENTRO_SITE_ACESSO_TELEFONE_OBRIGATORIO') . '</div></div>',
+                    // Os dois abrem e fecham juntos (RN-86): vão no lugar do nome, na ordem entre eles.
+                    'recebe_nome' => fn (): string => '<div class="centro-pedido__revela" data-quem-recebe'
+                        . ($paraMim ? ' hidden' : '') . '>' . $desenho->campos('quem_recebe', [
+                            'recebe_nome' => fn (): string => $campo(
+                                'recebe_nome',
+                                'COM_CENTRO_SITE_ACESSO_RECEBE_NOME',
+                                'maxlength="150" required'
+                            ),
+                            'recebe_telefone' => fn (): string => $campo(
+                                'recebe_telefone',
+                                'COM_CENTRO_SITE_ACESSO_RECEBE_TELEFONE',
+                                'type="tel" maxlength="30" required'
+                            ),
+                        ]) . '</div>',
+                    'recebe_telefone' => fn (): string => '',
+                    'cpf' => fn (): string => $campo(
+                        'cpf',
+                        'COM_CENTRO_SITE_ACESSO_CPF',
+                        'inputmode="numeric" maxlength="14" autocomplete="off"',
+                        'COM_CENTRO_SITE_ACESSO_CPF_DICA'
+                    ),
+                    'cracha' => fn (): string => $campo(
+                        'cracha',
+                        'COM_CENTRO_SITE_ACESSO_CRACHA',
+                        'maxlength="30" required',
+                        'COM_CENTRO_SITE_ACESSO_CRACHA_DICA'
+                    ),
+                ]),
+            'acessos' => fn (): string => $this->loadTemplate('acessos'),
+            'biosseguranca' => fn (): string => $this->loadTemplate('biosseguranca'),
+        ]); ?>
 
         <?php // Armadilha para robôs (RN-23): fora da tela, fora do Tab e fora do leitor de tela. ?>
         <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">

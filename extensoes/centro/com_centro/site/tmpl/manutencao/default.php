@@ -41,6 +41,7 @@ $pedemJustificativa = array_values(array_map(
     static fn (Prioridade $prioridade): string => $prioridade->value,
     array_filter(Prioridade::cases(), static fn (Prioridade $prioridade): bool => $prioridade->pedeJustificativa())
 ));
+$desenho = $this->desenho;
 $solicitante = new BlocoSolicitante($this->dados, $this->erros, 'nome', 'COM_CENTRO_SITE_MANUTENCAO_QUEM_VE');
 $recursos->addInlineScript(<<<'JS'
 // RN-58: "Por que é urgente?" só em Alta e Urgente; fechado, o campo não vai no envio.
@@ -63,51 +64,63 @@ JS);
     <p class="centro-pedido__prazo"><?php echo Text::_('COM_CENTRO_SITE_MANUTENCAO_PARA_QUE'); ?></p>
     <form action="<?php echo Route::_('index.php?option=com_centro&task=manutencao.enviar'); ?>" method="post"
         id="centro-manutencao" class="form-validate" novalidate>
-        <?php echo $solicitante->html($this->unidades, $this->cargos, $recursos); ?>
-
-        <h2><?php echo Text::_('COM_CENTRO_SITE_MANUTENCAO_O_PEDIDO'); ?></h2>
-        <?php echo Escolha::campo(
-            'tipo',
-            Text::_('COM_CENTRO_SITE_MANUTENCAO_TIPO'),
-            $tipos,
-            $this->dados['tipo'] ?? '',
-            '',
-            $erro('tipo')
-        ); ?>
-        <div class="control-group">
-            <label for="jform_descricao"><?php echo Text::_('COM_CENTRO_SITE_MANUTENCAO_DESCRICAO'); ?> *</label>
-            <textarea class="<?php echo $classe('descricao'); ?>" id="jform_descricao" name="jform[descricao]"
-                rows="4" maxlength="5000" required><?php echo $valor('descricao'); ?></textarea>
-            <?php echo $erro('descricao'); ?>
-        </div>
-        <div class="control-group">
-            <label for="jform_equipamento"><?php echo Text::_('COM_CENTRO_SITE_MANUTENCAO_EQUIPAMENTO'); ?></label>
-            <input type="text" class="<?php echo $classe('equipamento'); ?>" id="jform_equipamento"
-                name="jform[equipamento]" maxlength="255" value="<?php echo $valor('equipamento'); ?>"
-                aria-describedby="equipamento-dica">
-            <div class="form-text" id="equipamento-dica">
-                <?php echo Text::_('COM_CENTRO_SITE_MANUTENCAO_EQUIPAMENTO_DICA'); ?></div>
-            <?php echo $erro('equipamento'); ?>
-        </div>
-
-        <h2><?php echo Text::_('COM_CENTRO_SITE_MANUTENCAO_PRIORIDADE'); ?></h2>
-        <?php echo Escolha::campo(
-            'prioridade',
-            Text::_('COM_CENTRO_SITE_MANUTENCAO_NIVEL'),
-            $prioridades,
-            $this->dados['prioridade'] ?? '',
-            '',
-            $erro('prioridade')
-        ); ?>
-        <div class="centro-pedido__revela"
-            data-justificativa="<?php echo $this->escape((string) json_encode($pedemJustificativa)); ?>">
-            <label for="jform_justificativa">
-                <?php echo Text::_('COM_CENTRO_SITE_MANUTENCAO_JUSTIFICATIVA'); ?></label>
-            <textarea class="<?php echo $classe('justificativa'); ?>" id="jform_justificativa"
-                name="jform[justificativa]" rows="3" maxlength="5000"><?php echo $valor('justificativa'); ?></textarea>
-            <div class="form-text"><?php echo Text::_('COM_CENTRO_SITE_MANUTENCAO_JUSTIFICATIVA_DICA'); ?></div>
-            <?php echo $erro('justificativa'); ?>
-        </div>
+        <?php echo $desenho->blocos([
+            'solicitante' => fn (): string => $solicitante->html(
+                $this->unidades,
+                $this->cargos,
+                $recursos,
+                $desenho->comum('solicitante')
+            ),
+            'o_pedido' => fn (): string => '<h2>' . Text::_('COM_CENTRO_SITE_MANUTENCAO_O_PEDIDO') . '</h2>'
+                . $desenho->campos('o_pedido', [
+                    'tipo' => fn (): string => Escolha::campo(
+                        'tipo',
+                        $desenho->texto('tipo', 'COM_CENTRO_SITE_MANUTENCAO_TIPO'),
+                        $tipos,
+                        $this->dados['tipo'] ?? '',
+                        $desenho->vazio('tipo', ''),
+                        $erro('tipo')
+                    ),
+                    'descricao' => fn (): string => '<div class="control-group"><label for="jform_descricao">'
+                        . $desenho->rotulo('descricao', 'COM_CENTRO_SITE_MANUTENCAO_DESCRICAO')
+                        . ($desenho->obrigatorio('descricao', true) ? ' *' : '') . '</label>'
+                        . '<textarea class="' . $classe('descricao') . '" id="jform_descricao" name="jform[descricao]" '
+                        . $desenho->atributos('descricao', 'rows="4" maxlength="5000" required') . '>'
+                        . $valor('descricao') . '</textarea>' . $erro('descricao') . '</div>',
+                    'equipamento' => fn (): string => '<div class="control-group"><label for="jform_equipamento">'
+                        . $desenho->rotulo('equipamento', 'COM_CENTRO_SITE_MANUTENCAO_EQUIPAMENTO')
+                        . ($desenho->obrigatorio('equipamento', false) ? ' *' : '') . '</label>'
+                        . '<input type="text" class="' . $classe('equipamento') . '" id="jform_equipamento" '
+                        . 'name="jform[equipamento]" ' . $desenho->atributos('equipamento', 'maxlength="255"')
+                        . ' value="' . $valor('equipamento') . '" aria-describedby="equipamento-dica">'
+                        . '<div class="form-text" id="equipamento-dica">'
+                        . $desenho->ajuda('equipamento', 'COM_CENTRO_SITE_MANUTENCAO_EQUIPAMENTO_DICA') . '</div>'
+                        . $erro('equipamento') . '</div>',
+                ]),
+            'prioridade' => fn (): string => '<h2>' . Text::_('COM_CENTRO_SITE_MANUTENCAO_PRIORIDADE') . '</h2>'
+                . $desenho->campos('prioridade', [
+                    'prioridade' => fn (): string => Escolha::campo(
+                        'prioridade',
+                        $desenho->texto('prioridade', 'COM_CENTRO_SITE_MANUTENCAO_NIVEL'),
+                        $prioridades,
+                        $this->dados['prioridade'] ?? '',
+                        $desenho->vazio('prioridade', ''),
+                        $erro('prioridade')
+                    ),
+                    'justificativa' => fn (): string => '<div class="centro-pedido__revela" data-justificativa="'
+                        . $this->escape((string) json_encode($pedemJustificativa)) . '">'
+                        . '<label for="jform_justificativa">'
+                        . $desenho->rotulo('justificativa', 'COM_CENTRO_SITE_MANUTENCAO_JUSTIFICATIVA')
+                        . ($desenho->obrigatorio('justificativa', false) ? ' *' : '') . '</label>'
+                        . '<textarea class="' . $classe('justificativa') . '" id="jform_justificativa" '
+                        . 'name="jform[justificativa]" '
+                        . $desenho->atributos('justificativa', 'rows="3" maxlength="5000"')
+                        . '>' . $valor('justificativa') . '</textarea>'
+                        . '<div class="form-text">'
+                        . $desenho->ajuda('justificativa', 'COM_CENTRO_SITE_MANUTENCAO_JUSTIFICATIVA_DICA') . '</div>'
+                        . $erro('justificativa') . '</div>',
+                ]),
+        ]); ?>
 
         <?php // Armadilha para robôs (RN-23): fora da tela, fora do Tab e fora do leitor de tela. ?>
         <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">

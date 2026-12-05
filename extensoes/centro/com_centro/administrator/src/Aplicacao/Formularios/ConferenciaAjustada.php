@@ -11,7 +11,8 @@ use Firjan\Component\Centro\Administrator\Dominio\Formularios\TetoDoServidor;
  * Junta as conferências de hoje com a configuração (RN-120). Campo sem ajuste fica como hoje. Campo desligado não se
  * confere. No campo ajustado, a configuração compara o valor com o padrão do catálogo: o que o padrão recusa e o
  * ajuste aceita (obrigatório tirado, limite aumentado) perde a mensagem de hoje; o que o ajuste recusa e o padrão
- * aceitava ganha a da configuração; nos outros casos fica a de hoje, que também cobre o formato (e-mail, opção).
+ * aceitava ganha a da configuração; nos outros casos fica a de hoje, que também cobre o formato (e-mail, opção) e
+ * as regras próprias do formulário.
  */
 final class ConferenciaAjustada
 {
@@ -71,7 +72,9 @@ final class ConferenciaAjustada
             return $padraoRecusa ? null : $deHoje;
         }
 
-        return $padraoRecusa ? ($deHoje ?? $ajustada) : $ajustada;
+        // O padrão também recusa: a recusa não vem do ajuste, e vale a conferência de hoje, que sabe as regras
+        // próprias do formulário (a justificativa exigida só em Urgente).
+        return $padraoRecusa ? $deHoje : $ajustada;
     }
 
     /** O padrão do catálogo sem o servidor: o teto do PHP já vale no envio, antes de chegar aqui. */

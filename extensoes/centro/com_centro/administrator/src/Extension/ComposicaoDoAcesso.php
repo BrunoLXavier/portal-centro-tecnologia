@@ -31,7 +31,13 @@ final class ComposicaoDoAcesso
 
     public function pedir(): PedirAcesso
     {
-        return new PedirAcesso($this->guarda(), $this->limitador, $this->relogio, ComposicaoDosAvisos::seguranca());
+        return new PedirAcesso(
+            $this->guarda(),
+            $this->limitador,
+            $this->relogio,
+            ComposicaoDosAvisos::seguranca(),
+            (new ComposicaoDosFormularios($this->banco))->consultar()
+        );
     }
 
     public function mudarEstado(): MudarEstadoDoAcesso

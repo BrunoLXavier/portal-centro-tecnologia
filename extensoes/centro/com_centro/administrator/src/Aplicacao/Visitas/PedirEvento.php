@@ -43,7 +43,7 @@ final class PedirEvento
         if ($barrado !== null) {
             return $barrado;
         }
-        $enviados = array_values(array_filter(
+        $enviados = !$this->conferencias->aparece('evento', 'documentos') ? [] : array_values(array_filter(
             $documentos,
             static fn (DocumentoDoEnvio $documento): bool => $documento->enviada()
         ));

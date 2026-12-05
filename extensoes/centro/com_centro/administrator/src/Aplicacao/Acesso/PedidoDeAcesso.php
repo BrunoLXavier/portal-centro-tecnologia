@@ -43,7 +43,7 @@ final readonly class PedidoDeAcesso
     public bool $caiuNaArmadilha;
 
     /** @param array<string, mixed> $campos com os nomes dos campos do formulário */
-    public function __construct(array $campos)
+    public function __construct(public array $campos)
     {
         $this->solicitante = new Solicitante($campos);
         $this->paraMim = CamposDoFormulario::texto($campos, 'para_mim') === '1';

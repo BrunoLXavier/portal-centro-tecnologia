@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Site\View\Acesso;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\OpcoesDoAcesso;
+use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\Catalogos\PedirAcesso as Catalogo;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
+use Firjan\Component\Centro\Site\Helper\DesenhoDoFormulario;
 use Firjan\Component\Centro\Site\Helper\Unidades;
 use Firjan\Component\Centro\Site\Model\AcessoModel;
 use Joomla\CMS\Component\ComponentHelper;
@@ -45,6 +47,9 @@ final class HtmlView extends BaseHtmlView
 
     public string $emailSetor = '';
 
+    /** A ordem, os nomes e os atributos dos campos, pela configuração do formulário (RN-114). */
+    public DesenhoDoFormulario $desenho;
+
     public function display($tpl = null): void
     {
         $modelo = $this->getModel();
@@ -78,6 +83,7 @@ final class HtmlView extends BaseHtmlView
             $opcoes->ativas(Lista::Cargos)
         );
         $this->unidades = Unidades::paraEscolha();
+        $this->desenho = DesenhoDoFormulario::de(Catalogo::CHAVE);
         foreach ([Lista::TiposContratacao, Lista::AcessosHub, Lista::AcessosComuns, Lista::AreasRestritas] as $lista) {
             $this->listas[$lista->value] = $opcoes->ativas($lista);
         }

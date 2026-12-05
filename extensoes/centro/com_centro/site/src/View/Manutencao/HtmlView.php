@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\View\Manutencao;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\Catalogos\SolicitarManutencao;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
+use Firjan\Component\Centro\Site\Helper\DesenhoDoFormulario;
 use Firjan\Component\Centro\Site\Helper\Unidades;
 use Firjan\Component\Centro\Site\Model\ManutencaoModel;
 use Joomla\CMS\Component\ComponentHelper;
@@ -36,6 +38,9 @@ final class HtmlView extends BaseHtmlView
 
     public string $emailSetor = '';
 
+    /** A ordem, os nomes e os atributos dos campos, pela configuração do formulário (RN-114). */
+    public DesenhoDoFormulario $desenho;
+
     public function display($tpl = null): void
     {
         $modelo = $this->getModel();
@@ -58,6 +63,7 @@ final class HtmlView extends BaseHtmlView
                 CentroComponent::instancia()->repositorioDeOpcoes()->ativas(Lista::Cargos)
             );
             $this->unidades = Unidades::paraEscolha();
+            $this->desenho = DesenhoDoFormulario::de(SolicitarManutencao::CHAVE);
         }
         $this->getDocument()->setTitle(Text::_('COM_CENTRO_SITE_MANUTENCAO_TITULO'));
         parent::display($tpl);
