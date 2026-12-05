@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\Helper;
 
+use Firjan\Component\Centro\Administrator\Dominio\PaginaInicial\BlocosDaPagina;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Filter\OutputFilter;
 use Joomla\Database\DatabaseInterface;
@@ -21,24 +22,13 @@ final class BlocosDaInicial
 {
     public const POSICAO = 'inicio';
 
-    /** Classe de cada bloco pelo leiaute do módulo: o CSS do tema vem de antes do ADR 0010. */
-    private const CLASSES = [
-        'centro:destaques' => 'bloco-noticias',
-        'centro:numeros' => 'bloco-numeros',
-        'centro:predio' => 'bloco-predio',
-        'centro:participe' => 'bloco-participe',
-    ];
-
     /** @var array<int, array{titulo: string, nota: string, ancora: string, classe: string, novidade: bool}>|null */
     private static ?array $blocos = null;
 
     /** @return list<array{titulo: string, ancora: string}> */
     public static function doMenu(): array
     {
-        return array_values(array_map(
-            static fn (array $bloco): array => ['titulo' => $bloco['titulo'], 'ancora' => $bloco['ancora']],
-            self::blocos()
-        ));
+        return BlocosDaPagina::menu(self::blocos());
     }
 
     /** @return array{titulo: string, nota: string, ancora: string, classe: string, novidade: bool}|null */
@@ -47,68 +37,53 @@ final class BlocosDaInicial
         return self::blocos()[$id] ?? null;
     }
 
-    /**
-     * O título sem acentos, em minúsculas, com hífens; repetido, ganha -2, -3 (RN-150).
-     *
-     * @param list<string> $usadas
-     */
-    public static function ancora(string $titulo, array $usadas): string
-    {
-        $base = OutputFilter::stringURLSafe($titulo) ?: 'bloco';
-        $ancora = $base;
-        for ($n = 2; \in_array($ancora, $usadas, true); $n++) {
-            $ancora = $base . '-' . $n;
-        }
-
-        return $ancora;
-    }
-
     /** @return array<int, array{titulo: string, nota: string, ancora: string, classe: string, novidade: bool}> */
     private static function blocos(): array
     {
         if (self::$blocos !== null) {
             return self::$blocos;
         }
-        $banco = Factory::getContainer()->get(DatabaseInterface::class);
-        $posicao = self::POSICAO;
-        $niveis = Factory::getApplication()->getIdentity()?->getAuthorisedViewLevels() ?? [1];
-        $consulta = $banco->getQuery(true)
-            ->select($banco->quoteName(['id', 'title', 'note', 'module', 'params']))
-            ->from($banco->quoteName('#__modules'))
-            ->where('client_id = 0')
-            ->where('published = 1')
-            ->where('showtitle = 1')
-            ->where($banco->quoteName('position') . ' = :posicao')
-            ->bind(':posicao', $posicao, ParameterType::STRING)
-            ->whereIn('access', array_map('intval', $niveis))
-            ->order('ordering ASC, id ASC');
+        $modulos = [];
+        $tipos = [];
+        foreach (self::modulosDaPosicao() as $linha) {
+            $modulos[] = [
+                'id' => (int) $linha->id,
+                'titulo' => (string) $linha->title,
+                'mostraTitulo' => (int) $linha->showtitle === 1,
+                'nota' => (string) $linha->note,
+                'leiaute' => (string) (new Registry((string) $linha->params))->get('layout', ''),
+            ];
+            $tipos[(int) $linha->id] = (string) $linha->module;
+        }
+        $paraEndereco = static fn (string $titulo): string => OutputFilter::stringURLSafe($titulo);
         self::$blocos = [];
-        foreach ($banco->setQuery($consulta)->loadObjectList() as $modulo) {
-            self::$blocos[(int) $modulo->id] = self::bloco($modulo, array_column(self::$blocos, 'ancora'));
+        foreach (BlocosDaPagina::montar($modulos, $paraEndereco) as $id => $bloco) {
+            self::$blocos[$id] = $bloco + ['novidade' => match (true) {
+                $tipos[$id] === 'mod_centro_agenda' => Novidades::naAgenda(),
+                $bloco['classe'] === 'bloco-noticias' => Novidades::nasNoticias(),
+                default => false,
+            }];
         }
 
         return self::$blocos;
     }
 
-    /**
-     * @param list<string> $usadas
-     * @return array{titulo: string, nota: string, ancora: string, classe: string, novidade: bool}
-     */
-    private static function bloco(object $modulo, array $usadas): array
+    /** @return list<\stdClass> os módulos publicados da posição que a pessoa pode ver, na ordem do painel */
+    private static function modulosDaPosicao(): array
     {
-        $leiaute = (string) (new Registry((string) $modulo->params))->get('layout', '');
-        $classe = self::CLASSES[$leiaute] ?? '';
+        $banco = Factory::getContainer()->get(DatabaseInterface::class);
+        $posicao = self::POSICAO;
+        $niveis = Factory::getApplication()->getIdentity()?->getAuthorisedViewLevels() ?? [1];
+        $consulta = $banco->getQuery(true)
+            ->select($banco->quoteName(['id', 'title', 'showtitle', 'note', 'module', 'params']))
+            ->from($banco->quoteName('#__modules'))
+            ->where('client_id = 0')
+            ->where('published = 1')
+            ->where($banco->quoteName('position') . ' = :posicao')
+            ->bind(':posicao', $posicao, ParameterType::STRING)
+            ->whereIn('access', array_map('intval', $niveis))
+            ->order('ordering ASC, id ASC');
 
-        return [
-            'titulo' => (string) $modulo->title,
-            'nota' => (string) $modulo->note,
-            'ancora' => self::ancora((string) $modulo->title, $usadas),
-            'classe' => $classe,
-            'novidade' => match (true) {
-                $modulo->module === 'mod_centro_agenda' => Novidades::naAgenda(),
-                $classe === 'bloco-noticias' => Novidades::nasNoticias(),
-                default => false,
-            },
-        ];
+        return $banco->setQuery($consulta)->loadObjectList();
     }
 }
