@@ -23,6 +23,7 @@
         <folder>tmpl</folder>
     </files>
     <media destination="com_centro" folder="media">
+        <filename>joomla.asset.json</filename>
         <folder>js</folder>
     </media>
     <administration>

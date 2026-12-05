@@ -78,7 +78,7 @@ $oEvento = function () use ($tela, $desenho, $iniciativas, $aceitos): string {
     <h1><?php echo $textos->linha('titulo', Text::_('COM_CENTRO_EVENTO_TITULO')); ?></h1>
     <?php echo $textos->introducao(); ?>
     <form action="<?php echo Route::_('index.php?option=com_centro&task=evento.enviar'); ?>" method="post"
-        enctype="multipart/form-data" id="centro-pedido" class="form-validate" novalidate
+        enctype="multipart/form-data" id="centro-pedido" class="form-validate" novalidate data-indice
         data-gerente="<?php echo $this->ehGerente ? '1' : '0'; ?>"
         data-ocupacao="<?php echo Uri::base(); ?>index.php?option=com_centro&amp;task=pedido.ocupacao">
         <?php echo $this->desenho->blocos([

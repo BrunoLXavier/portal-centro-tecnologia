@@ -11,6 +11,7 @@ declare(strict_types=1);
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\PedidoAdministrativo;
 use Firjan\Component\Centro\Site\Helper\BlocoSolicitante;
 use Firjan\Component\Centro\Site\Helper\Escolha;
+use Firjan\Component\Centro\Site\Helper\FormularioDoSite;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -21,6 +22,7 @@ use Joomla\CMS\Uri\Uri;
 /** @var \Firjan\Component\Centro\Site\View\Administrativo\HtmlView $this */
 
 $recursos = $this->getDocument()->getWebAssetManager()->useScript('form.validate');
+FormularioDoSite::usar($recursos);
 $erro = fn (string $nome): string => isset($this->erros[$nome])
     ? '<div class="invalid-feedback d-block">' . $this->escape($this->erros[$nome]) . '</div>' : '';
 $solicitante = new BlocoSolicitante($this->dados, $this->erros, 'nome', 'COM_CENTRO_SITE_ADM_QUEM_VE');
@@ -58,7 +60,7 @@ include __DIR__ . '/default_script.php';
         'centro-pedido__prazo'
     ); ?></p>
     <form action="<?php echo Route::_('index.php?option=com_centro&task=administrativo.enviar'); ?>" method="post"
-        id="centro-administrativo" class="form-validate" enctype="multipart/form-data" novalidate>
+        id="centro-administrativo" class="form-validate" enctype="multipart/form-data" novalidate data-indice>
         <?php echo $solicitante->html(
             $this->unidades,
             $this->cargos,
