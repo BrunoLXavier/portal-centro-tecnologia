@@ -35,6 +35,8 @@ trait ConfigurarMenus
             'index.php?option=com_centro&view=administrativo',
             self::ACESSO_PUBLICO,
         ],
+        // RN-126 (achado 96): a página com um cartão por formulário, no lugar deles na linha do menu.
+        ['Pedidos', 'pedidos', 'index.php?option=com_centro&view=pedidos', self::ACESSO_PUBLICO],
         // RN-94 (achado 89): sai do botão no fim da agenda, não da linha do menu.
         ['Agenda completa', 'agenda-completa', 'index.php?option=com_centro&view=agendacompleta', self::ACESSO_PUBLICO],
         // RN-100: aberto a todos, pelo Participe e pelo fim dos pedidos; não entra na linha do menu.

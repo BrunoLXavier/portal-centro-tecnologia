@@ -37,7 +37,11 @@ final class SolicitarManutencao
             ]),
         ], 'index.php?option=com_centro&view=manutencao', [
             ...Textos::daPagina(
-                ['COM_CENTRO_SITE_MANUTENCAO_TITULO', 'COM_CENTRO_SITE_MANUTENCAO_PARA_QUE'],
+                [
+                    'COM_CENTRO_SITE_MANUTENCAO_TITULO',
+                    'COM_CENTRO_SITE_MANUTENCAO_PARA_QUE',
+                    'COM_CENTRO_CARTAO_MANUTENCAO',
+                ],
                 ['COM_CENTRO_SITE_MANUTENCAO_ENVIADO_TITULO', 'COM_CENTRO_SITE_MANUTENCAO_AVISADA']
             ),
             ...Textos::doEmail(
