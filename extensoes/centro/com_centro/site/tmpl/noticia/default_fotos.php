@@ -15,8 +15,11 @@ use Joomla\CMS\Language\Text;
 
 /** @var \Firjan\Component\Centro\Site\View\Noticia\HtmlView $this */
 
+$desenho = $this->desenho;
+// Até 10 fotos, ou o número que a configuração deu (RN-118).
+$limite = $desenho->limites('fotos')->arquivos ?? FotosDoEnvio::LIMITE;
 $guardadas = static fn (mixed $lista): array => is_array($lista) ? array_values($lista) : [];
-$descricoes = array_slice($guardadas($this->dados['fotos_descricao'] ?? null), 0, FotosDoEnvio::LIMITE);
+$descricoes = array_slice($guardadas($this->dados['fotos_descricao'] ?? null), 0, $limite);
 $autorizacoes = $guardadas($this->dados['fotos_autorizacao'] ?? null);
 $opcoes = ['' => 'COM_CENTRO_NOTICIA_MOSTRA_PESSOAS', 'sem-pessoas' => 'COM_CENTRO_FOTO_SEM_PESSOAS',
     'autorizada' => 'COM_CENTRO_FOTO_AUTORIZADA'];
@@ -41,9 +44,10 @@ $linha = function (int $numero, string $descricao, string $autorizacao) use ($op
 };
 $erro = $this->erros['fotos'] ?? '';
 ?>
-<fieldset class="mais-fotos" id="jform_mais_fotos" data-limite="<?php echo FotosDoEnvio::LIMITE; ?>">
-    <legend><?php echo Text::_('COM_CENTRO_NOTICIA_FOTOS'); ?></legend>
-    <div class="form-text mt-0 mb-2"><?php echo Text::_('COM_CENTRO_NOTICIA_FOTOS_DICA'); ?></div>
+<fieldset class="mais-fotos" id="jform_mais_fotos" data-limite="<?php echo (int) $limite; ?>">
+    <legend><?php echo $desenho->rotulo('fotos', 'COM_CENTRO_NOTICIA_FOTOS')
+        . ($desenho->obrigatorio('fotos', false) ? ' *' : ''); ?></legend>
+    <div class="form-text mt-0 mb-2"><?php echo $desenho->ajuda('fotos', 'COM_CENTRO_NOTICIA_FOTOS_DICA'); ?></div>
     <div data-mais-fotos-linhas>
         <?php foreach ($descricoes as $posicao => $descricao) : ?>
             <?php echo $linha(

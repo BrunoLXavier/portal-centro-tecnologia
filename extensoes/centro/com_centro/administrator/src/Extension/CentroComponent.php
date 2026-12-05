@@ -132,7 +132,9 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
     /** Tela 7: qualquer pessoa envia notícia (RN-30); o limite é o mesmo do pedido de visita (RN-38). */
     public function enviarNoticia(): EnviarNoticia
     {
-        return new EnviarNoticia($this->noticiasEnviadas, $this->limitadorDeEnvios(), $this->relogio);
+        $configuracao = $this->formularios()->consultar();
+
+        return new EnviarNoticia($this->noticiasEnviadas, $this->limitadorDeEnvios(), $this->relogio, $configuracao);
     }
 
     public function ligarPredio(RepositorioDoPredio $predio): void

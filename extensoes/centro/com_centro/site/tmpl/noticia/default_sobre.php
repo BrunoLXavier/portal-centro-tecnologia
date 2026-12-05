@@ -20,12 +20,20 @@ $valor = fn (string $nome): string => (string) ($this->dados[$nome] ?? '');
 $erro = fn (string $nome): string => isset($this->erros[$nome])
     ? '<div class="invalid-feedback d-block" id="erro-' . $nome . '">' . $this->escape($this->erros[$nome]) . '</div>'
     : '';
-$lista = fn (string $nome, string $rotulo, array $opcoes): string
-    => Escolha::campo($nome, Text::_($rotulo), $opcoes, $valor($nome), '', $erro($nome));
+$desenho = $this->desenho;
+$lista = fn (string $nome, string $rotulo, array $opcoes): string => Escolha::campo(
+    $nome,
+    $desenho->texto($nome, $rotulo),
+    $opcoes,
+    $valor($nome),
+    $desenho->vazio($nome, ''),
+    $erro($nome)
+);
 $campo = fn (string $nome, string $rotulo, string $tipo, string $extra, bool $obrigatorio = true): string
-    => '<div class="control-group"><label for="jform_' . $nome . '">' . Text::_($rotulo) . ($obrigatorio ? ' *' : '')
-    . '</label><input class="form-control" type="' . $tipo . '" id="jform_' . $nome . '" name="jform[' . $nome
-    . ']" value="' . $this->escape($valor($nome)) . '" ' . $extra . '>' . $erro($nome) . '</div>';
+    => '<div class="control-group"><label for="jform_' . $nome . '">' . $desenho->rotulo($nome, $rotulo)
+    . ($desenho->obrigatorio($nome, $obrigatorio) ? ' *' : '') . '</label><input class="form-control" type="' . $tipo
+    . '" id="jform_' . $nome . '" name="jform[' . $nome . ']" value="' . $this->escape($valor($nome)) . '" '
+    . $desenho->atributos($nome, $extra) . '>' . $erro($nome) . '</div>';
 $sobre = array_filter([
     NoticiaEnviada::SOBRE_PEDIDO => $this->entrou
         ? ['COM_CENTRO_NOTICIA_SOBRE_PEDIDO', 'COM_CENTRO_NOTICIA_SOBRE_PEDIDO_DICA'] : null,
@@ -38,10 +46,24 @@ foreach ($sobre as $chave => [$texto, $dica]) {
     $definicao = $dica === null ? null : Text::_($dica);
     $opcoesDoSobre[] = ['valor' => $chave, 'texto' => Text::_($texto), 'definicao' => $definicao];
 }
-$nomes = [
+// O nome que a administração deu fica: o script só troca o nome de hoje.
+$nomes = $desenho->renomeado('atividade_nome') ? [] : [
     'visita' => Text::_('COM_CENTRO_NOTICIA_ATIVIDADE_INSTITUICAO'),
     'evento' => Text::_('COM_CENTRO_NOTICIA_ATIVIDADE_EVENTO_NOME'),
 ];
+// Formato e participação abrem juntos, só no evento: vão no lugar do primeiro dos dois que aparece.
+$doEvento = fn (): string => '<div data-sobre-evento>' . $desenho->campos('a_noticia', [
+    'atividade_formato_id' => fn (): string
+        => $lista('atividade_formato_id', 'COM_CENTRO_NOTICIA_ATIVIDADE_FORMATO', $this->formatos),
+    'atividade_participacao_id' => fn (): string
+        => $lista('atividade_participacao_id', 'COM_CENTRO_NOTICIA_ATIVIDADE_PARTICIPACAO', $this->participacoes),
+]) . '</div>';
+$empresas = fn (): string => '<div class="control-group"><label for="jform_atividade_empresas">'
+    . $desenho->rotulo('atividade_empresas', 'COM_CENTRO_NOTICIA_ATIVIDADE_EMPRESAS')
+    . ($desenho->obrigatorio('atividade_empresas', false) ? ' *' : '') . '</label>'
+    . '<textarea class="form-control" id="jform_atividade_empresas" name="jform[atividade_empresas]" '
+    . $desenho->atributos('atividade_empresas', 'rows="2"') . '>' . $this->escape($valor('atividade_empresas'))
+    . '</textarea></div>';
 $tipos = [
     ['valor' => AtividadeExterna::VISITA, 'texto' => Text::_('COM_CENTRO_NOTICIA_ATIVIDADE_VISITA')],
     ['valor' => AtividadeExterna::EVENTO, 'texto' => Text::_('COM_CENTRO_NOTICIA_ATIVIDADE_EVENTO')],
@@ -52,24 +74,25 @@ $tipos = [
     <div class="centro-pedido__revela" data-sobre="<?php echo NoticiaEnviada::SOBRE_PEDIDO; ?>">
         <?php echo $this->pedidos === []
             ? '<p class="small">' . Text::_('COM_CENTRO_NOTICIA_SEM_PEDIDOS') . '</p>' . $erro('visita_id')
-            : $lista('visita_id', 'COM_CENTRO_NOTICIA_QUAL_PEDIDO', $this->pedidos); ?>
+            : $desenho->campos('a_noticia', [
+                'visita_id' => fn (): string => $lista('visita_id', 'COM_CENTRO_NOTICIA_QUAL_PEDIDO', $this->pedidos),
+            ]); ?>
     </div>
 <?php endif; ?>
 <div class="centro-pedido__revela" data-sobre="<?php echo NoticiaEnviada::SOBRE_ATIVIDADE; ?>"
     data-nomes="<?php echo $this->escape((string) json_encode($nomes)); ?>">
-    <?php echo $lista('atividade_tipo', 'COM_CENTRO_NOTICIA_ATIVIDADE_TIPO', $tipos)
-        . $campo('atividade_data', 'COM_CENTRO_NOTICIA_ATIVIDADE_DATA', 'date', '')
-        . $campo('atividade_nome', 'COM_CENTRO_NOTICIA_ATIVIDADE_NOME', 'text', 'maxlength="255"'); ?>
-    <div data-sobre-evento>
-        <?php echo $lista('atividade_formato_id', 'COM_CENTRO_NOTICIA_ATIVIDADE_FORMATO', $this->formatos)
-            . $lista('atividade_participacao_id', 'COM_CENTRO_NOTICIA_ATIVIDADE_PARTICIPACAO', $this->participacoes); ?>
-    </div>
-    <?php echo $campo('atividade_contatos', 'COM_CENTRO_NOTICIA_ATIVIDADE_CONTATOS', 'number', 'min="0"'); ?>
-    <div class="control-group">
-        <label for="jform_atividade_empresas"><?php echo Text::_('COM_CENTRO_NOTICIA_ATIVIDADE_EMPRESAS'); ?></label>
-        <textarea class="form-control" id="jform_atividade_empresas" name="jform[atividade_empresas]" rows="2"><?php
-            echo $this->escape($valor('atividade_empresas')); ?></textarea>
-    </div>
+    <?php echo $desenho->campos('a_noticia', [
+        'atividade_tipo' => fn (): string => $lista('atividade_tipo', 'COM_CENTRO_NOTICIA_ATIVIDADE_TIPO', $tipos),
+        'atividade_data' => fn (): string
+            => $campo('atividade_data', 'COM_CENTRO_NOTICIA_ATIVIDADE_DATA', 'date', ''),
+        'atividade_nome' => fn (): string
+            => $campo('atividade_nome', 'COM_CENTRO_NOTICIA_ATIVIDADE_NOME', 'text', 'maxlength="255"'),
+        'atividade_formato_id' => $doEvento,
+        'atividade_participacao_id' => fn (): string => $desenho->aparece('atividade_formato_id') ? '' : $doEvento(),
+        'atividade_contatos' => fn (): string
+            => $campo('atividade_contatos', 'COM_CENTRO_NOTICIA_ATIVIDADE_CONTATOS', 'number', 'min="0"'),
+        'atividade_empresas' => $empresas,
+    ]); ?>
 </div>
 <?php
 // O nome muda com o tipo: instituição visitada ou nome do evento; formato e participação só no evento.

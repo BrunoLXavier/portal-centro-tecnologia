@@ -13,6 +13,9 @@ interface FotoDoEnvio
 
     public function enviada(): bool;
 
+    /** O tamanho do arquivo, para o limite da configuração do formulário (RN-118). */
+    public function bytes(): int;
+
     /** Um dos códigos acima, ou nulo quando a foto pode ser gravada. */
     public function erro(): ?string;
 
