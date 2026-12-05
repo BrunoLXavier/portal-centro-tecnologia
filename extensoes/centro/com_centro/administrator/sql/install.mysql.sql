@@ -119,12 +119,24 @@ CREATE TABLE IF NOT EXISTS `#__centro_coordenadores` (
   `unidade_id` INT UNSIGNED NOT NULL,
   `nome` VARCHAR(150) NOT NULL,
   `email` VARCHAR(150) NOT NULL,
+  `coordenacao` VARCHAR(150) NOT NULL DEFAULT '',
   `ramal` VARCHAR(20) NOT NULL DEFAULT '',
   `celular` VARCHAR(20) NOT NULL DEFAULT '',
   `whatsapp` VARCHAR(20) NOT NULL DEFAULT '',
   `ordem` INT NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`),
   KEY `idx_unidade` (`unidade_id`, `ordem`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
+
+-- Centros de custo ligados a unidades e gestores (RN-135, RF-68): unidade ou gestor, nunca os dois.
+CREATE TABLE IF NOT EXISTS `#__centro_centros_custo_ligacoes` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `opcao_id` INT UNSIGNED NOT NULL,
+  `unidade_id` INT UNSIGNED NULL DEFAULT NULL,
+  `coordenador_id` INT UNSIGNED NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_unidade` (`unidade_id`),
+  KEY `idx_coordenador` (`coordenador_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
 
 -- Notícias enviadas pelo site (RN-30, RN-37 a RN-39): ficam aqui até a administração transformar ou descartar.
