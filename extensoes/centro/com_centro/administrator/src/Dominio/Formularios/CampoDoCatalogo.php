@@ -31,6 +31,12 @@ final readonly class CampoDoCatalogo
         return $this->trava !== null;
     }
 
+    /** RN-146: a chave da ajuda padrão; sem uma própria, a do rótulo com _AJUDA, quando o idioma a tiver. */
+    public function chaveDaAjuda(): string
+    {
+        return $this->ajuda ?? $this->rotulo . '_AJUDA';
+    }
+
     public function comAjuda(string $ajuda): self
     {
         return $this->com(['ajuda' => $ajuda]);

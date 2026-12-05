@@ -37,25 +37,34 @@ trait ConfigurarListasDoForms
             ['Novos Materiais e Fibras', '2º andar'], ['Processos Químicos', '3º andar'],
             ['Biotecnologia', '4º andar'],
         ],
-        'Alimentacao' => [['Coffee break', null], ['Café e água', null], ['Café, água e biscoito', null]],
+        // RN-146 (chamado 103): as opções nascem com uma descrição sucinta onde ela diz algo além do nome.
+        'Alimentacao' => [
+            ['Coffee break', 'Pede os dados contábeis.'], ['Café e água', 'Só as bebidas.'],
+            ['Café, água e biscoito', 'As bebidas e um lanche simples.'],
+        ],
         'PublicosEvento' => [
-            ['Colaboradores Firjan', null], ['Clientes', null], ['Agentes públicos', null],
-            ['Parceiros externos', null], ['Colaboradores internos', null], ['Outro', null],
+            ['Colaboradores Firjan', 'De outras unidades da Firjan.'], ['Clientes', 'Empresas atendidas pela unidade.'],
+            ['Agentes públicos', 'Governo e órgãos públicos.'], ['Parceiros externos', 'Instituições parceiras.'],
+            ['Colaboradores internos', 'Quem trabalha no prédio.'], ['Outro', 'Conte na descrição do evento.'],
         ],
         'NecessidadesEvento' => [
-            ['Transmissão', null], ['Peça de divulgação', null], ['Tradução simultânea', null],
-            ['Cobertura jornalística', null], ['Papelaria', null], ['Microfone', null], ['Outra', null],
+            ['Transmissão', 'Ao vivo pela internet.'], ['Peça de divulgação', 'Convite, cartaz ou post.'],
+            ['Tradução simultânea', null], ['Cobertura jornalística', 'Fotos e texto para notícia.'],
+            ['Papelaria', null], ['Microfone', 'Para falas ao público.'],
+            ['Outra', 'Conte na descrição do evento.'],
         ],
         'FormatosEventoExterno' => [
             ['Feiras e exibições', null], ['Rodadas de negócios', null], ['Seminário técnico', null],
             ['Outro', null],
         ],
         'Participacoes' => [
-            ['Expositor', null], ['Organizador', null], ['Palestrante', null], ['Visitante', null], ['Outra', null],
+            ['Expositor', 'Com estande ou mesa.'], ['Organizador', 'A unidade fez o evento.'],
+            ['Palestrante', 'Alguém da unidade falou.'], ['Visitante', 'A unidade assistiu.'], ['Outra', null],
         ],
         // Formulários, fase 3 (RN-88): as listas do acesso, com as opções do Forms.
         'TiposContratacao' => [
-            ['CLT', null], ['Bolsista', null], ['Estagiário', null], ['Bombeiro', null], ['Terceirizado', null],
+            ['CLT', 'Empregado da Firjan.'], ['Bolsista', 'Com bolsa de pesquisa.'], ['Estagiário', null],
+            ['Bombeiro', null], ['Terceirizado', 'Empregado de empresa contratada.'],
         ],
         'AcessosHub' => [
             ['Portão Conecta Hub+', null],
@@ -66,8 +75,9 @@ trait ConfigurarListasDoForms
             ['Portão de entrada principal', null], ['Cancela do estacionamento', null], [self::JA_TENHO_ACESSO, null],
         ],
         'AreasRestritas' => [
-            ['Biotecnologia', null], ['Depósito de reagentes', null], ['Os dois', null],
-            ['Acesso de bombeiro', null], [self::NENHUMA_AREA, null],
+            ['Biotecnologia', null], ['Depósito de reagentes', null],
+            ['Os dois', 'Biotecnologia e Depósito de reagentes.'], ['Acesso de bombeiro', null],
+            [self::NENHUMA_AREA, 'Só as áreas comuns.'],
         ],
         // Formulários, fase 5 (RN-108): as listas do administrativo. Centros de custo nascem vazios: o Forms não
         // mostra os nomes e o financeiro os cadastra.
@@ -79,8 +89,9 @@ trait ConfigurarListasDoForms
             ['GPD - Gestão', null], ['COS - Coord. Operações de Sustentabilidade', null],
         ],
         'Rubricas' => [
-            ['Consumíveis', null], ['Serviços tecnológicos/terceiros', null],
-            ['Equipamento/material permanente (investimento)', null], ['Atividades de PD&I', null],
+            ['Consumíveis', 'Material que se gasta no uso.'], ['Serviços tecnológicos/terceiros', 'Feitos por fora.'],
+            ['Equipamento/material permanente (investimento)', 'Bem durável, que entra no patrimônio.'],
+            ['Atividades de PD&I', 'Pesquisa, desenvolvimento e inovação.'],
         ],
         'LocaisEntrega' => [
             ['Rua Morais e Silva, 53, Maracanã', null],

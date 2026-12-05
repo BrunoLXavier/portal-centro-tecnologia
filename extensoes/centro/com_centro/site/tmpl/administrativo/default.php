@@ -57,6 +57,8 @@ $tipos = Escolha::emCartoes(
     '',
     $erro('tipo')
 );
+$ajudaDoTipo = $desenho->ajuda('tipo', '');
+$tipos .= $ajudaDoTipo === '' ? '' : '<div class="form-text">' . $ajudaDoTipo . '</div>';
 include __DIR__ . '/default_script.php';
 ?>
 <div class="centro-pedido centro-administrativo">

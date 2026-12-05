@@ -183,7 +183,25 @@
     }
   };
 
-  const comecar = () => document.querySelectorAll('form[data-indice]').forEach(iniciar);
+  // RN-146: a descrição da opção escolhida aparece abaixo da seleção (Escolha::selecao).
+  const descrever = (caixa) => {
+    const campo = document.getElementById(caixa.dataset.descricaoDe);
+    const descricoes = JSON.parse(caixa.dataset.descricoes || '{}');
+    const mostrar = () => {
+      const texto = campo ? descricoes[campo.value] || '' : '';
+      caixa.textContent = texto;
+      caixa.hidden = texto === '';
+    };
+    if (campo) {
+      campo.addEventListener('change', mostrar);
+      mostrar();
+    }
+  };
+
+  const comecar = () => {
+    document.querySelectorAll('form[data-indice]').forEach(iniciar);
+    document.querySelectorAll('[data-descricao-de]').forEach(descrever);
+  };
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', comecar);
   } else {

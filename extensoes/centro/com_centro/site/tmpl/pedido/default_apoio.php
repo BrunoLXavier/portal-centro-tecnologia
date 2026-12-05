@@ -35,7 +35,8 @@ $pedemContabeis = $this->escape((string) json_encode($this->alimentacoesComConta
 $contabeis = static fn (string $campo): string
     => '<div class="centro-pedido__revela" data-contabeis="' . $pedemContabeis . '">' . $campo . '</div>';
 $alimentacoes = array_map(
-    static fn (Opcao $opcao): array => ['valor' => (string) $opcao->id, 'texto' => $opcao->nome],
+    static fn (Opcao $opcao): array
+        => ['valor' => (string) $opcao->id, 'texto' => $opcao->nome, 'definicao' => $opcao->complemento],
     $this->alimentacoes
 );
 ?>
