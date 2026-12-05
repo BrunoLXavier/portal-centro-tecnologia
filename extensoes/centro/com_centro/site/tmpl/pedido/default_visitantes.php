@@ -21,11 +21,15 @@ $erro = fn (string $nome): string => isset($this->erros[$nome])
     : '';
 $texto = static fn (array $cartao, string $campo): string
     => htmlspecialchars(is_scalar($cartao[$campo] ?? null) ? (string) $cartao[$campo] : '', ENT_QUOTES, 'UTF-8');
-$cartao = function (string $indice, array $valores) use ($erro, $texto): string {
-    $campo = function (string $nome, string $rotulo, string $extra) use ($indice, $valores, $erro, $texto): string {
+// A configuração do bloco comum (RN-116); "Corrigir visitantes" desenha o bloco sem ela, como hoje.
+$desenho = ($this->desenho ?? null)?->comum('visitantes');
+$cartao = function (string $indice, array $valores) use ($erro, $texto, $desenho): string {
+    $campo = function (string $nome, string $rotulo, string $extra) use ($indice, $valores, $erro, $texto, $desenho) {
         $id = "jform_visitantes_{$indice}_{$nome}";
+        $extra = $desenho?->atributos($nome, $extra) ?? $extra;
 
-        return '<div class="control-group"><label for="' . $id . '">' . Text::_($rotulo)
+        return '<div class="control-group"><label for="' . $id . '">'
+            . ($desenho?->rotulo($nome, $rotulo) ?? Text::_($rotulo))
             . (str_contains($extra, 'required') ? ' *' : '') . '</label><input class="form-control" id="' . $id
             . '" name="jform[visitantes][' . $indice . '][' . $nome . ']" value="' . $texto($valores, $nome) . '" '
             . $extra . '>' . $erro("visitantes.{$indice}.{$nome}") . '</div>';
@@ -37,20 +41,32 @@ $cartao = function (string $indice, array $valores) use ($erro, $texto): string 
             . '][primeira_vez]" value="' . $valor . '"' . ($primeira === (string) $valor ? ' checked' : '')
             . '><span class="escolha__texto">' . Text::_($rotulo) . '</span></label>';
     }
+    $trechos = [
+        'nome' => fn (): string => $campo('nome', 'COM_CENTRO_VISITANTE_NOME', 'maxlength="150" required'),
+        'email' => fn (): string => $campo(
+            'email',
+            'COM_CENTRO_VISITANTE_EMAIL',
+            'type="email" maxlength="150" required'
+        ),
+        'empresa' => fn (): string => $campo('empresa', 'COM_CENTRO_VISITANTE_EMPRESA', 'maxlength="150"'),
+        'cargo' => fn (): string => $campo('cargo', 'COM_CENTRO_VISITANTE_CARGO', 'maxlength="150"'),
+        'telefone' => fn (): string => $campo('telefone', 'COM_CENTRO_VISITANTE_TELEFONE', 'type="tel" maxlength="30"'),
+        'cpf' => fn (): string => ($this->cpfDisponivel
+            ? $campo('cpf', 'COM_CENTRO_VISITANTE_CPF', 'inputmode="numeric" maxlength="14"') : '')
+            . ($texto($valores, 'cpf_gravado') === '' ? '' : '<div class="form-text">'
+            . Text::sprintf('COM_CENTRO_VISITANTE_CPF_GRAVADO', $texto($valores, 'cpf_gravado')) . '</div>'),
+        'primeira_vez' => fn (): string => '<fieldset class="escolha escolha--lado"><legend>'
+            . ($desenho?->rotulo('primeira_vez', 'COM_CENTRO_VISITANTE_PRIMEIRA_VEZ')
+                ?? Text::_('COM_CENTRO_VISITANTE_PRIMEIRA_VEZ'))
+            . '</legend>' . $simNao . '</fieldset>',
+    ];
+    $campos = $desenho?->campos('visitantes', $trechos)
+        ?? implode('', array_map(static fn (Closure $trecho): string => $trecho(), $trechos));
 
     return '<fieldset class="card card-body mb-2 centro-visitante" data-visitante><legend class="h6">'
         . Text::_('COM_CENTRO_VISITANTE') . '</legend>'
         . '<input type="hidden" name="jform[visitantes][' . $indice . '][id]" value="' . $texto($valores, 'id') . '">'
-        . $campo('nome', 'COM_CENTRO_VISITANTE_NOME', 'maxlength="150" required')
-        . $campo('email', 'COM_CENTRO_VISITANTE_EMAIL', 'type="email" maxlength="150" required')
-        . $campo('empresa', 'COM_CENTRO_VISITANTE_EMPRESA', 'maxlength="150"')
-        . $campo('cargo', 'COM_CENTRO_VISITANTE_CARGO', 'maxlength="150"')
-        . $campo('telefone', 'COM_CENTRO_VISITANTE_TELEFONE', 'type="tel" maxlength="30"')
-        . ($this->cpfDisponivel ? $campo('cpf', 'COM_CENTRO_VISITANTE_CPF', 'inputmode="numeric" maxlength="14"') : '')
-        . ($texto($valores, 'cpf_gravado') === '' ? '' : '<div class="form-text">'
-            . Text::sprintf('COM_CENTRO_VISITANTE_CPF_GRAVADO', $texto($valores, 'cpf_gravado')) . '</div>')
-        . '<fieldset class="escolha escolha--lado"><legend>' . Text::_('COM_CENTRO_VISITANTE_PRIMEIRA_VEZ')
-        . '</legend>' . $simNao . '</fieldset>'
+        . $campos
         . '<button type="button" class="btn btn-link p-0 align-self-start" data-remover-visitante>'
         . Text::_('COM_CENTRO_VISITANTE_REMOVER') . '</button></fieldset>';
 };

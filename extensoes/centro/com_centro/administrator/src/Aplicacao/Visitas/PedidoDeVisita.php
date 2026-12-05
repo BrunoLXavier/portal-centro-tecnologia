@@ -43,9 +43,13 @@ final readonly class PedidoDeVisita
     public bool $ciente;
     public bool $caiuNaArmadilha;
 
+    /** @var array<string, mixed> os campos como vieram, para a conferência pela configuração (RN-120) */
+    public array $campos;
+
     /** @param array<string, mixed> $campos com os nomes dos campos do formulário */
     public function __construct(array $campos)
     {
+        $this->campos = $campos;
         $this->inicioEm = CamposDoFormulario::instante(CamposDoFormulario::texto($campos, 'inicio_em'));
         $this->fimEm = CamposDoFormulario::instante(CamposDoFormulario::texto($campos, 'fim_em'));
         $this->salaId = CamposDoFormulario::id($campos, 'sala_id');

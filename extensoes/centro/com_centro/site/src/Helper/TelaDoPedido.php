@@ -15,9 +15,15 @@ use Joomla\CMS\Language\Text;
  */
 final class TelaDoPedido
 {
-    /** @param array<string, string> $erros mensagem por nome de campo */
-    public function __construct(private readonly Form $form, private readonly array $erros)
-    {
+    /**
+     * @param array<string, string> $erros mensagem por nome de campo
+     * @param ?DesenhoDoFormulario $desenho nome, ajuda e obrigatório pela configuração (ADR 0008)
+     */
+    public function __construct(
+        private readonly Form $form,
+        private readonly array $erros,
+        private readonly ?DesenhoDoFormulario $desenho = null,
+    ) {
     }
 
     public function erro(string $nome): string
@@ -43,8 +49,9 @@ final class TelaDoPedido
     /** Sim e Não em linhas; o bloco que se abre com Sim usa data-revela="<nome>" (script do leiaute). */
     public function simNao(string $nome, string $rotulo, bool $obrigatorio): string
     {
-        $html = '<fieldset class="escolha escolha--lado" id="jform_' . $nome . '"><legend>' . Text::_($rotulo)
-            . ($obrigatorio ? ' *' : '') . '</legend>';
+        $obrigatorio = $this->desenho?->obrigatorio($nome, $obrigatorio) ?? $obrigatorio;
+        $html = '<fieldset class="escolha escolha--lado" id="jform_' . $nome . '"><legend>'
+            . $this->rotulo($nome, $rotulo) . ($obrigatorio ? ' *' : '') . '</legend>';
         foreach (['1' => 'COM_CENTRO_PEDIDO_SIM', '0' => 'COM_CENTRO_PEDIDO_NAO'] as $chave => $texto) {
             $valor = (string) $chave;
             $html .= '<label class="escolha__item"><input type="radio" name="jform[' . $nome . ']" value="' . $valor
@@ -55,6 +62,11 @@ final class TelaDoPedido
         return $html . $this->erro($nome) . '</fieldset>';
     }
 
+    private function rotulo(string $nome, string $chave): string
+    {
+        return $this->desenho?->rotulo($nome, $chave) ?? Text::_($chave);
+    }
+
     /**
      * Caixas de marcar para uma lista de várias escolhas.
      *
@@ -63,14 +75,16 @@ final class TelaDoPedido
     public function varias(string $nome, string $rotulo, array $opcoes, string $dica = ''): string
     {
         $marcadas = array_map('intval', (array) $this->form->getValue($nome, null, []));
-        $html = '<fieldset class="escolha" id="jform_' . $nome . '"><legend>' . Text::_($rotulo) . '</legend>';
+        $html = '<fieldset class="escolha" id="jform_' . $nome . '"><legend>'
+            . $this->rotulo($nome, $rotulo) . '</legend>';
         foreach ($opcoes as $opcao) {
             $texto = $opcao->complemento === null ? $opcao->nome : "{$opcao->complemento}: {$opcao->nome}";
             $html .= '<label class="escolha__item"><input type="checkbox" name="jform[' . $nome . '][]" value="'
                 . (int) $opcao->id . '"' . (in_array((int) $opcao->id, $marcadas, true) ? ' checked' : '')
                 . '><span class="escolha__texto">' . htmlspecialchars($texto) . '</span></label>';
         }
-        $dica = $dica === '' ? '' : '<div class="form-text">' . Text::_($dica) . '</div>';
+        $dica = $dica === '' ? '' : '<div class="form-text">'
+            . ($this->desenho?->ajuda($nome, $dica) ?? Text::_($dica)) . '</div>';
 
         return $html . $dica . $this->erro($nome) . '</fieldset>';
     }

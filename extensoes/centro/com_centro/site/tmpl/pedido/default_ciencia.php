@@ -22,7 +22,8 @@ $perto = $this->diasAteInicio !== null && $this->diasAteInicio >= 0 && $this->di
 <div class="form-check">
     <input class="form-check-input" type="checkbox" name="jform[ciente]" id="jform_ciente" value="1" required
         <?php echo $this->tela->valor('ciente') === '1' ? 'checked' : ''; ?>>
-    <label class="form-check-label" for="jform_ciente"><?php echo Text::_('COM_CENTRO_PEDIDO_CIENTE'); ?> *</label>
+    <label class="form-check-label" for="jform_ciente"><?php
+        echo $this->desenho->rotulo('ciente', 'COM_CENTRO_PEDIDO_CIENTE'); ?> *</label>
     <?php echo $this->tela->erro('ciente'); ?>
 </div>
 
