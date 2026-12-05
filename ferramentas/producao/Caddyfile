@@ -1,0 +1,22 @@
+# Proxy da produção (ADR 0009, RF-65). O endereço vem de CENTRO_ENDERECO (IP ou nome da VM).
+{
+	# Navegador que abre pelo IP não manda SNI: o certificado padrão é o do endereço.
+	default_sni {$CENTRO_ENDERECO}
+}
+
+https://{$CENTRO_ENDERECO} {
+	# Autoridade local do Caddy: sem internet e sem certificado à mão; a raiz pode ir às máquinas pela TI.
+	tls internal
+	encode gzip
+	# 110 MB por envio no PHP (RN-109), com folga para o resto do formulário.
+	request_body {
+		max_size 115MB
+	}
+	# O Joomla lê X-Forwarded-Proto com behind_loadbalancer = 1 (centro:configurar --producao).
+	reverse_proxy joomla:80
+}
+
+# HTTP leva a HTTPS.
+http://{$CENTRO_ENDERECO} {
+	redir https://{host}{uri} permanent
+}
