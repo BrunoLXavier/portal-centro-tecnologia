@@ -157,7 +157,7 @@ Verificação: ficha de uma visita antiga com "Dados contábeis" desligado mostr
 ## Andamento
 
 - [x] Especificação aprovada (Bruno, 04/12/2026)
-- [ ] Plano aprovado
+- [x] Plano aprovado (Bruno, 05/12/2026)
 - [ ] Implementado e conferido pelos checks
 - [ ] Verificado pelo Bruno
 - [ ] Merge
