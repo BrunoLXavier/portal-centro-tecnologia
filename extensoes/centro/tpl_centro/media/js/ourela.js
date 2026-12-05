@@ -1,7 +1,6 @@
 /**
  * Ourela (especificação, 7.4): faixa de 28 px na borda esquerda da coluna de leitura, do topo do primeiro
- * bloco (ou de data-ourela-inicio, o primeiro cartão da página inicial) ao fim do último (ou de data-ourela-fim,
- * os botões de Participe), com arremates.
+ * bloco (na página inicial, o primeiro bloco da posição "inicio", ADR 0010) ao fim do último, com arremates.
  * O traço amadurece de esboço a projeto e a operação; o fundo só escurece na metade final; um losango azul
  * pequeno, fora da faixa, marca cada h2. Refeita quando a coluna muda de tamanho. Nada se move (RN-84). Losangos azuis e sem o indicador
  * que acompanhava a rolagem, a pedido do Bruno (chamado 12). O h2 com data-novidade ganha o losango laranja, que
@@ -34,8 +33,8 @@
       return null;
     }
     const topoDa = (e) => e.getBoundingClientRect().top - coluna.getBoundingClientRect().top;
-    const fim = coluna.querySelector('[data-ourela-fim]') || lista[lista.length - 1];
-    const primeiro = coluna.querySelector('[data-ourela-inicio]') || lista[0];
+    const fim = lista[lista.length - 1];
+    const primeiro = coluna.querySelector(':scope > .bloco') || lista[0];
     const inicio = topoDa(primeiro);
     const nDiamantes = Math.max(1, Math.floor((topoDa(fim) + fim.offsetHeight - inicio) / PASSO));
     return { inicio, fim: inicio + nDiamantes * PASSO, nDiamantes };

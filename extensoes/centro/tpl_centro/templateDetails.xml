@@ -21,10 +21,7 @@
         <folder>js</folder>
     </media>
     <positions>
-        <position>noticias</position>
-        <position>numeros</position>
-        <position>predio</position>
-        <position>participe</position>
+        <position>inicio</position>
         <position>rodape</position>
     </positions>
     <config>
