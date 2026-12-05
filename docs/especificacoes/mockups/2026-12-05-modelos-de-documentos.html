@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mockup: modelos de documentos</title><!-- Conteúdo fictício (exemplo.invalid). --><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500&family=Barlow:wght@400;500;600&display=swap"><style>
+:root{--azul:#2b3fa6;--laranja:#f28c28;--laranja-texto:#a3500a;--noite:#0a1430;--texto:#0d1a2b;--sec:#55657a;--borda:#d3dbe6;--fundo:#eef2f7;--erro:#9b2d1c}
+*{box-sizing:border-box}
+body{margin:0;background:#e3e8ef;font-family:Barlow,Arial,sans-serif;color:var(--texto)}
+.nota{max-width:780px;margin:22px auto 4px;font-size:14px;color:#3b4a5e;line-height:1.5;padding:0 12px}
+.nota h1{font-family:'Chakra Petch';font-weight:500;font-size:25px;color:var(--texto);margin:0 0 6px}
+.nota ol{margin:6px 0 0;padding-left:20px}
+.capd{width:min(1080px,96vw);margin:30px auto 0;font-weight:600;font-size:15px}
+.capd small{display:block;font-weight:400;color:#3b4a5e;font-size:13px;margin-top:2px;max-width:780px;line-height:1.45}
+.tela{width:min(1080px,96vw);margin:10px auto;border:1px solid #c3ccd8;background:var(--fundo)}
+/* barra do site */
+.barra{background:var(--noite);color:#fff;display:flex;align-items:center;gap:22px;padding:0 22px;height:56px}
+.logo{font-family:'Chakra Petch';font-size:17px;white-space:nowrap}
+.menu{display:flex;gap:20px;font-size:15px;flex:1}
+.menu span{padding:17px 0;white-space:nowrap}
+.menu .on{box-shadow:inset 0 -3px 0 var(--laranja)}
+.minha{font-size:14px;border:1px solid #4a5a80;padding:6px 10px;white-space:nowrap}
+.antes{background:#fff;border:1px dashed #c3ccd8;margin:8px 22px;padding:8px 12px;font-size:13px;color:var(--sec)}
+.antes s{color:#8a97a8}
+.pg{padding:22px 26px 30px;max-width:900px}
+.pg h1{font-family:'Chakra Petch';font-weight:500;font-size:27px;margin:0 0 4px}
+.pg .lead{color:var(--sec);margin:0 0 18px;font-size:15px}
+/* cartões de pedido */
+.pedidos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ped{background:#fff;border:1px solid var(--borda);padding:14px 14px 12px;display:flex;flex-direction:column;gap:4px;min-height:112px}
+.ped b{font-family:'Chakra Petch';font-weight:500;font-size:17px;color:var(--azul)}
+.ped span{font-size:14px;color:var(--sec);line-height:1.35;flex:1}
+.ped em{font-style:normal;font-size:13px;color:var(--laranja-texto)}
+.ped:hover{border-color:var(--azul);box-shadow:inset 3px 0 0 var(--azul)}
+.participe{background:#fff;border:1px solid var(--borda);padding:18px}
+.participe h2{font-family:'Chakra Petch';font-weight:500;font-size:21px;margin:0 0 4px}
+.participe p{margin:0 0 12px;color:var(--sec);font-size:14px}
+.participe .pedidos .ped{min-height:84px;background:var(--fundo)}
+/* formulário */
+.form{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 26px 30px}
+.indice{position:sticky;top:0;align-self:start;font-size:14px}
+.indice b{display:block;font-weight:600;margin-bottom:8px}
+.indice ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--borda)}
+.indice li{padding:6px 0 6px 12px;color:var(--sec);display:flex;gap:8px}
+.indice li i{font-style:normal;width:18px;color:var(--sec)}
+.indice li.ok{color:var(--texto)}.indice li.ok i{color:#2f6b3b}
+.indice li.ag{color:var(--texto);font-weight:600;border-left:2px solid var(--azul);margin-left:-2px}
+.indice li.err{color:var(--erro)}.indice li.err i{color:var(--erro)}
+.bloco{background:#fff;border:1px solid var(--borda);padding:16px 18px;margin:0 0 12px}
+.bloco h2{font-family:'Chakra Petch';font-weight:500;font-size:19px;margin:0 0 10px;display:flex;align-items:baseline;gap:10px}
+.bloco h2 small{font-family:Barlow;font-size:13px;color:var(--sec);font-weight:400}
+.lb{font-size:14px;font-weight:500;margin:12px 0 4px;display:block}
+.in{border:1px solid #b9c5d4;background:#fff;padding:8px 10px;font-size:15px;min-height:38px;color:var(--texto)}
+.in.vazio{color:#8a97a8}
+.in.mal{border-color:var(--erro);box-shadow:inset 3px 0 0 var(--erro)}
+.aj{font-size:13px;color:var(--sec);margin-top:3px;line-height:1.35}
+.msg-erro{font-size:13px;color:var(--erro);margin-top:4px}
+.msg-aviso{font-size:13px;color:var(--laranja-texto);margin-top:4px;background:#fff6e5;border-left:3px solid var(--laranja);padding:5px 8px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.tres{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:0 14px}
+.resumo{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--fundo);border:1px solid var(--borda);padding:10px 12px;font-size:15px}
+.resumo div span{display:block;font-size:13px;color:var(--sec)}
+.lk{color:var(--azul);text-decoration:underline;font-size:14px;white-space:nowrap}
+.esc{display:grid;gap:6px}
+.esc.lado{grid-template-columns:1fr 1fr}
+.it{display:flex;gap:10px;border:1px solid var(--borda);background:#fff;padding:9px 11px;font-size:15px;align-items:flex-start}
+.it .r{width:16px;height:16px;border:1.5px solid #6b7a90;border-radius:50%;flex:none;margin-top:3px}
+.it .q{border-radius:2px}
+.it.on{border-color:var(--azul);box-shadow:inset 3px 0 0 var(--azul)}
+.it.on .r{border:5px solid var(--azul)}
+.it.on .q{border:0;background:var(--azul);position:relative}
+.it.on .q::after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.it small{display:block;font-size:13px;color:var(--sec);line-height:1.35}
+.sel{border:1px solid #b9c5d4;background:#fff;padding:8px 10px;font-size:15px;display:flex;justify-content:space-between}
+.sel::after{content:"▾";color:var(--sec)}
+.ciencia{border:1px solid var(--laranja);background:#fff6e5;padding:12px 14px}
+.ciencia ul{margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.5}
+.ciencia .it{background:#fff;border-color:var(--laranja)}
+.ciencia .it.on{border-color:var(--azul)}
+.acoes{display:flex;gap:10px;align-items:center;margin-top:6px}
+.btn{background:var(--azul);color:#fff;padding:10px 18px;font-size:15px;font-weight:500;border:1px solid var(--azul)}
+.btn.sec{background:#fff;color:var(--azul)}
+.btn.lar{background:var(--laranja);border-color:var(--laranja);color:#1a0d00}
+.padrao{display:inline-block;font-size:12px;color:var(--laranja-texto);margin-left:6px;font-weight:400}
+.rev dl{display:grid;grid-template-columns:210px 1fr;gap:6px 14px;margin:0;font-size:15px}
+.rev dt{color:var(--sec)}.rev dd{margin:0}
+.rev h2{justify-content:space-between}
+/* painel */
+.painel{background:#fff;font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:14px;color:#1c2430}
+.ptop{background:#132f53;color:#fff;padding:10px 18px}
+.play{display:flex;min-height:250px}
+.side{width:190px;flex:none;background:#1c3d66;color:#dbe4ef;padding:12px 0;font-size:13px}
+.side div{padding:8px 18px}.side .on{background:#2a5185;color:#fff;font-weight:600}
+.pmain{flex:1;padding:16px 20px;background:#f4f6f9;min-width:0}
+.pmain h1{font-size:19px;margin:0 0 10px;font-weight:600}
+.abas{display:flex;gap:0;margin-bottom:10px;border-bottom:1px solid #c9d1dc}
+.abas span{padding:7px 14px;font-size:13px}.abas .on{border:1px solid #c9d1dc;border-bottom-color:#f4f6f9;background:#f4f6f9;margin-bottom:-1px;font-weight:600}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d6dde6;font-size:13px}
+th{background:#eef2f7;text-align:left;padding:8px 10px;font-weight:600;border-bottom:1px solid #d6dde6}
+td{padding:8px 10px;border-bottom:1px solid #e5eaf0}
+.novo{box-shadow:inset 3px 0 0 var(--laranja);background:#fffaf2}
+.pform{display:grid;grid-template-columns:190px 1fr;gap:10px 14px;background:#fff;border:1px solid #d6dde6;padding:14px;max-width:640px;align-items:center}
+.pform label{color:#3b4a5e;font-size:13px}
+.pinp{border:1px solid #b9c5d4;padding:6px 9px;border-radius:3px;font-size:13px;background:#fff}
+.pform .novo{padding:6px 9px}
+/* celular */
+.par{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin:10px auto}
+.cell{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cap{font-size:14px;max-width:300px;text-align:center;line-height:1.4}
+.ph{width:300px;height:580px;border:7px solid #03080f;border-radius:24px;overflow:hidden;background:var(--fundo)}
+.ph .barra{height:48px;padding:0 12px;gap:10px}
+.ph .barra .logo{font-size:14px;flex:1}
+.ph .pg{padding:14px}
+.ph .pg h1{font-size:21px}
+.ph .bloco{padding:12px}
+.ph .pedidos{grid-template-columns:1fr}
+.ph .ped{min-height:0}
+.passo{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--borda);padding:8px 10px;font-size:14px;margin-bottom:10px}
+.passo b{font-weight:600}
+@media (max-width:760px){.form{grid-template-columns:1fr}.indice{display:none}.pedidos{grid-template-columns:1fr}.duas,.tres,.esc.lado{grid-template-columns:1fr}.menu{display:none}.side{display:none}.rev dl{grid-template-columns:1fr}}
+.semu{color:var(--erro);font-weight:600}
+.tira{text-decoration:line-through;color:#8a97a8}
+.equipes{display:grid;gap:10px}
+.uni{background:#fff;border:1px solid var(--borda);padding:14px 16px}
+.uni b.nome{font-weight:600;font-size:16px;display:block}
+.uni .comp{font-size:13px;color:var(--sec);margin-bottom:8px}
+.coord{border-left:3px solid var(--azul);padding:4px 0 4px 10px;margin:8px 0}
+.coord .t{font-family:'Chakra Petch';font-weight:500;color:var(--azul);font-size:15px}
+.pessoa{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;padding:3px 0}
+.pessoa span{color:var(--sec)}
+.home{display:grid;gap:12px}
+.hb{background:#fff;border:1px solid var(--borda);padding:16px 18px}
+.hb h2{font-family:'Chakra Petch';font-weight:500;font-size:22px;margin:0 0 2px;color:var(--azul)}
+.hb .lead{margin:0 0 10px}
+.mini{font-size:14px;padding:4px 0;border-top:1px solid #eef2f7}
+.nums{font-size:14px;color:var(--sec)}.nums b{font-family:'Chakra Petch';font-size:26px;color:var(--texto);margin:0 4px 0 14px;font-weight:500}.nums b:first-child{margin-left:0}
+.est{font-style:normal;color:#8a97a8;font-size:17px;cursor:pointer}.est.on{color:var(--laranja)}
+.filtros{display:flex;gap:10px;align-items:center}
+.uni.fav{border-color:var(--laranja);box-shadow:inset 3px 0 0 var(--laranja)}
+.vazio-msg{font-size:14px;color:var(--sec);margin-top:12px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{background:#e6eaf8;color:var(--azul);padding:2px 8px;font-size:14px}
+.drop{border:1px solid #b9c5d4;border-top:0;background:#fff;font-size:15px}
+.opt{padding:7px 10px}.opt.ag{background:#e6eaf8}
+.btn-p{display:inline-block;border:1px solid #b9c5d4;background:#fff;padding:2px 8px;font-size:12px;margin-left:6px;border-radius:3px}
+.fixo{background:#eef2f7;color:var(--sec)}
+.desc{font-size:14px;background:var(--fundo);border-left:3px solid var(--azul);padding:6px 10px;margin-top:6px}
+.anexos{display:grid;gap:6px}
+.ax{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--borda);padding:9px 11px;font-size:15px}
+.ax b{font-weight:500}.ax.ok{border-color:#2f6b3b;box-shadow:inset 3px 0 0 #2f6b3b}
+.axd{display:block;font-size:13px;color:var(--sec);font-weight:400}.dc{font-size:13px;color:var(--sec);margin:0 0 5px;line-height:1.35}.opt small{display:block;font-size:13px;color:var(--sec)}.up{border:1px solid var(--azul);color:var(--azul);padding:4px 10px;font-size:14px}.ok-t{color:#2f6b3b;font-size:14px}
+.mmenu div{padding:12px 4px;border-bottom:1px solid var(--borda);font-size:16px}.mmenu .on{color:var(--azul);font-weight:600}
+/* modelos de documentos */
+.arq{border:1px solid var(--borda);background:#fff;padding:12px 14px;margin:10px 0}
+.arq .tit{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.arq .tit b{font-weight:600;font-size:15px}
+.arq .tit em{font-style:normal;font-size:13px;color:var(--sec)}
+.modelo{display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:var(--fundo);border:1px solid var(--borda);padding:8px 10px;margin:8px 0;font-size:14px}
+.modelo .doc{flex:1;min-width:180px}
+.modelo .doc small{display:block;color:var(--sec);font-size:13px}
+.solta{border:1.5px dashed #b9c5d4;padding:12px;text-align:center;font-size:14px;color:var(--sec);background:#fff}
+.gerado{display:flex;gap:12px;align-items:center;border:1px solid #9cc3a5;background:#f1f8f2;padding:9px 11px;font-size:14px;margin-top:8px}
+.gerado .pdf{background:#9b2d1c;color:#fff;font-size:11px;font-weight:600;padding:3px 5px;flex:none}
+.gerado .nm{flex:1}.gerado .nm small{display:block;color:var(--sec);font-size:13px}
+.gerado.assinar{border-color:var(--laranja);background:#fff6e5}
+.passos{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.55}
+.passos .feito{color:#2f6b3b}
+.veio{display:inline-block;font-size:12px;color:#2f6b3b;background:#e8f3ea;padding:1px 6px;margin-left:6px;font-weight:400}
+.sens{display:inline-block;font-size:12px;color:var(--laranja-texto);background:#fff6e5;padding:1px 6px;margin-left:6px;font-weight:400}
+.janela{background:#fff;border:1px solid var(--borda);box-shadow:0 10px 30px rgba(10,20,48,.25);max-width:620px;margin:20px auto}
+.janela .jt{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--borda)}
+.janela .jt b{font-family:'Chakra Petch';font-weight:500;font-size:19px}
+.janela .jc{padding:4px 16px 14px}
+.janela .jr{display:flex;gap:10px;justify-content:flex-end;padding:12px 16px;border-top:1px solid var(--borda);background:var(--fundo)}
+.fundo-esc{background:rgba(10,20,48,.45);padding:18px 0;margin:0}
+.grupo{margin:0 0 14px}
+.grupo h2{font-family:'Chakra Petch';font-weight:500;font-size:19px;margin:0 0 6px}
+.linha-mod{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--borda);padding:10px 12px;margin-top:-1px;font-size:15px}
+.linha-mod small{display:block;color:var(--sec);font-size:13px}
+.linha-mod .acs{display:flex;gap:12px}
+.mk{font-family:Consolas,monospace;font-size:12px;background:#eef2f7;padding:1px 4px}
+.pinp.sel2::after{content:" ▾";color:#55657a}
+.marca-ok{color:#2f6b3b;font-weight:600}
+.marca-n{color:#9b2d1c;font-weight:600}
+.fora{border-left:3px solid var(--erro);background:#fbeeec;padding:7px 10px;font-size:14px;color:#5a1c12;margin-top:8px}
+</style></head><body>
+
+<div class="nota">
+<h1>Modelos de documentos (chamado 111)</h1>
+Decisões do Bruno: 1A modelo no campo e numa página; 2B Word com marcadores, preenchido e convertido no servidor; 3A o PDF entra sozinho no campo; 4A cada modelo diz se pede assinatura; 5A pré-preenche do formulário; 6B guarda PDF e valores para corrigir. Segundo questionário: 1A conversão num contêiner à parte (Gotenberg); 2A valores apagados quando o pedido é concluído ou não atendido.
+<ol>
+<li>Campo de arquivo com modelo, no Pedido administrativo (três estados).</li>
+<li>Preencher no site.</li>
+<li>Página "Modelos de documentos".</li>
+<li>Corrigir um documento de um pedido aberto.</li>
+<li>Painel: lista dos modelos.</li>
+<li>Painel: cadastrar um modelo e os seus marcadores.</li>
+<li>Conversor desligado.</li>
+</ol>
+Conteúdo fictício. Os nomes dos documentos são os que o formulário já usa.
+</div>
+
+<!-- 1 -->
+<div class="capd">1. Campo de arquivo com modelo
+<small>Cada campo que tem modelo ganha uma faixa com "Baixar modelo (Word)" e "Preencher no site". O campo continua aceitando arquivo solto, como hoje. Três estados no mesmo bloco: sem nada, PDF gerado já anexado (modelo sem assinatura) e PDF gerado que pede assinatura.</small></div>
+<div class="tela">
+<div class="barra"><span class="logo">Centro de Tecnologia</span><div class="menu"><span>Agenda</span><span>Notícias</span><span>Unidade</span><span>Contatos</span><span class="on">Pedidos</span></div><span class="minha">Minha área</span></div>
+<div class="form">
+<div class="indice"><b>Pedido administrativo</b><ol><li class="ok"><i>✓</i>Solicitante</li><li class="ok"><i>✓</i>Tipo de pedido</li><li class="ag"><i>3</i>Compras</li><li><i>4</i>Revisar e enviar</li></ol></div>
+<div>
+<div class="bloco"><h2>3. Compras <small>Documentos da compra</small></h2>
+
+<div class="arq">
+<div class="tit"><b>Orçamento (MAT-15)</b><em>Obrigatório · PDF, imagem ou Office, até 10 MB</em></div>
+<div class="modelo"><div class="doc">Modelo: Solicitação de compra MAT-15<small>Preencha no site e o PDF entra aqui sozinho, ou baixe o Word e anexe depois.</small></div><span class="lk">Baixar modelo (Word)</span><span class="btn sec" style="padding:6px 12px">Preencher no site</span></div>
+<div class="solta">Arraste o arquivo para cá ou <span class="lk">escolha no computador</span></div>
+</div>
+
+<div class="arq">
+<div class="tit"><b>Justificativa técnica</b><em>Obrigatório</em></div>
+<div class="modelo"><div class="doc">Modelo: Justificativa de preço e técnica<small>Não pede assinatura.</small></div><span class="lk">Baixar modelo (Word)</span></div>
+<div class="gerado"><span class="pdf">PDF</span><div class="nm">Justificativa de preço e técnica.pdf<small>Gerado no site às 14:32 · 2 páginas</small></div><span class="lk">Ver</span><span class="lk">Refazer</span><span class="lk">Tirar</span></div>
+</div>
+
+<div class="arq">
+<div class="tit"><b>Anuência do líder</b><em>Obrigatório</em></div>
+<div class="modelo"><div class="doc">Modelo: Termo de anuência do líder<small>Pede assinatura do líder.</small></div><span class="lk">Baixar modelo (Word)</span></div>
+<div class="gerado assinar"><span class="pdf">PDF</span><div class="nm">Termo de anuência do líder.pdf<small>Gerado às 14:35. Falta a assinatura: este arquivo não vai no pedido.</small></div><span class="lk">Baixar para assinar</span><span class="lk">Refazer</span></div>
+<ol class="passos"><li class="feito">Preencher no site ✓</li><li>Baixar o PDF e assinar pelo gov.br ou à mão</li><li>Anexar o PDF assinado abaixo</li></ol>
+<div class="solta" style="margin-top:8px">Anexe aqui o PDF assinado</div>
+</div>
+
+</div>
+</div></div></div>
+
+<!-- 2 -->
+<div class="capd">2. Preencher no site
+<small>Abre sobre o formulário. Os campos com a marca verde vieram do Solicitante ou das respostas já dadas, e podem ser mudados aqui sem mudar o formulário. Campo sensível é guardado cifrado. "Gerar PDF" leva uns segundos e devolve a pessoa ao campo, com o PDF anexado (ou pronto para assinar).</small></div>
+<div class="tela fundo-esc">
+<div class="janela">
+<div class="jt"><b>Solicitação de compra MAT-15</b><span class="lk">Fechar</span></div>
+<div class="jc">
+<span class="lb">Nome de quem pede <span class="veio">do Solicitante</span></span><div class="in">Ana Exemplo</div>
+<div class="duas">
+<div><span class="lb">Unidade <span class="veio">do Solicitante</span></span><div class="in">Instituto SENAI de Inovação</div></div>
+<div><span class="lb">Centro de custo <span class="veio">do formulário</span></span><div class="in">9170100 · SVP</div></div>
+</div>
+<span class="lb">Descrição do item</span><div class="in vazio"></div><div class="aj">Descreva o item com marca, modelo e especificação.</div>
+<div class="duas">
+<div><span class="lb">Quantidade</span><div class="in">3</div></div>
+<div><span class="lb">Valor estimado (R$)</span><div class="in mal">0</div><div class="msg-erro">Informe um valor maior que zero.</div></div>
+</div>
+<span class="lb">Data da necessidade</span><div class="in">20/01/2027</div>
+<span class="lb">CPF do responsável <span class="sens">sensível</span></span><div class="in">000.000.000-00</div><div class="aj">Guardado cifrado até o pedido ser concluído ou não atendido.</div>
+</div>
+<div class="jr"><span class="btn sec">Cancelar</span><span class="btn">Gerar PDF</span></div>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="capd">3. Página "Modelos de documentos"
+<small>Item novo na página Pedidos (um cartão a mais) e acessível por endereço próprio. Agrupa os modelos pelo formulário; no Pedido administrativo, pelo tipo. Só baixa: preencher no site acontece dentro do formulário, porque o PDF entra no pedido.</small></div>
+<div class="tela">
+<div class="barra"><span class="logo">Centro de Tecnologia</span><div class="menu"><span>Agenda</span><span>Notícias</span><span>Unidade</span><span>Contatos</span><span class="on">Pedidos</span></div><span class="minha">Minha área</span></div>
+<div class="pg">
+<h1>Modelos de documentos</h1>
+<p class="lead">Os documentos que os pedidos pedem, para baixar e preencher. Dentro do formulário, dá para preencher no site e o PDF entra no pedido sozinho.</p>
+<div class="grupo"><h2>Pedido administrativo › Compras</h2>
+<div class="linha-mod"><div>Solicitação de compra MAT-15<small>Campo "Orçamento (MAT-15)" · Word, atualizado em 02/12/2026</small></div><div class="acs"><span class="lk">Baixar (Word)</span><span class="lk">Abrir o pedido</span></div></div>
+<div class="linha-mod"><div>Justificativa de preço e técnica<small>Campo "Justificativa técnica"</small></div><div class="acs"><span class="lk">Baixar (Word)</span><span class="lk">Abrir o pedido</span></div></div>
+</div>
+<div class="grupo"><h2>Pedido administrativo › Viagens</h2>
+<div class="linha-mod"><div>Termo de anuência do líder<small>Campo "Anuência do líder" · pede assinatura</small></div><div class="acs"><span class="lk">Baixar (Word)</span><span class="lk">Abrir o pedido</span></div></div>
+</div>
+<div class="grupo"><h2>Pedir acesso ao Parque</h2>
+<div class="linha-mod"><div>Termo de compromisso<small>Campo "De acordo" · pede assinatura</small></div><div class="acs"><span class="lk">Baixar (Word)</span><span class="lk">Abrir o pedido</span></div></div>
+</div>
+</div></div>
+
+<!-- 4 -->
+<div class="capd">4. Corrigir um documento de um pedido aberto
+<small>Em "Minhas solicitações", enquanto o pedido não foi concluído nem recusado, cada documento gerado no site tem "Corrigir": abre o preenchimento com os valores guardados, e o PDF novo entra no pedido como uma versão nova, sem apagar a anterior; a equipe recebe o aviso por e-mail como no "Enviar o que falta". Concluído ou não atendido, os valores se apagam e fica só o PDF.</small></div>
+<div class="tela">
+<div class="barra"><span class="logo">Centro de Tecnologia</span><div class="menu"><span>Agenda</span><span>Notícias</span><span>Unidade</span><span>Contatos</span><span>Pedidos</span></div><span class="minha">Minha área</span></div>
+<div class="pg">
+<h1>Pedido administrativo nº 42</h1>
+<p class="lead">Compras · recebido em 03/12/2026 · <b>Em andamento</b></p>
+<div class="bloco"><h2>Documentos</h2>
+<div class="gerado" style="background:#fff;border-color:var(--borda)"><span class="pdf">PDF</span><div class="nm">Solicitação de compra MAT-15.pdf<small>Gerado no site em 03/12 · versão 1</small></div><span class="lk">Ver</span><span class="btn sec" style="padding:5px 12px">Corrigir</span></div>
+<div class="gerado" style="background:#fff;border-color:var(--borda)"><span class="pdf">PDF</span><div class="nm">Justificativa de preço e técnica.pdf<small>Gerado no site em 03/12 · versão 2 (corrigida em 04/12)</small></div><span class="lk">Ver</span><span class="btn sec" style="padding:5px 12px">Corrigir</span></div>
+<div class="gerado" style="background:#fff;border-color:var(--borda)"><span class="pdf">PDF</span><div class="nm">Cotacao-fornecedor.pdf<small>Anexado pela pessoa: não tem correção pelo site</small></div><span class="lk">Ver</span></div>
+</div>
+</div></div>
+
+<!-- 5 -->
+<div class="capd">5. Painel: Centro › Modelos de documentos
+<small>Item novo em Cadastros (aba própria). Um modelo por campo de arquivo; um campo sem modelo fica como hoje. A coluna "Marcadores" avisa quando o Word tem marcador sem configuração.</small></div>
+<div class="tela painel">
+<div class="ptop">Centro de Tecnologia · Painel</div>
+<div class="play"><div class="side"><div>Agenda de visitas</div><div>Administrativo</div><div class="on">Cadastros</div><div>Formulários</div></div>
+<div class="pmain">
+<div class="abas"><span>Unidades</span><span>Coordenações</span><span>Listas de opções</span><span class="on">Modelos de documentos</span></div>
+<div style="display:flex;justify-content:space-between;margin-bottom:10px"><span class="pinp" style="width:280px;color:#8a97a8">Buscar pelo nome</span><span class="btn" style="padding:6px 14px;font-size:13px">Novo modelo</span></div>
+<table><tr><th>Modelo</th><th>Formulário › campo</th><th>Assinatura</th><th>Marcadores</th><th>Publicado</th></tr>
+<tr><td>Solicitação de compra MAT-15</td><td>Administrativo › Compras › Orçamento (MAT-15)</td><td>Não</td><td class="marca-ok">8 de 8</td><td>Sim</td></tr>
+<tr><td>Justificativa de preço e técnica</td><td>Administrativo › Compras › Justificativa técnica</td><td>Não</td><td class="marca-ok">5 de 5</td><td>Sim</td></tr>
+<tr class="novo"><td>Termo de anuência do líder</td><td>Administrativo › Viagens › Anuência do líder</td><td>Sim</td><td class="marca-n">4 de 6: falta configurar</td><td>Não</td></tr>
+<tr><td>Termo de compromisso</td><td>Pedir acesso › De acordo</td><td>Sim</td><td class="marca-ok">7 de 7</td><td>Sim</td></tr>
+</table>
+</div></div></div>
+
+<!-- 6 -->
+<div class="capd">6. Painel: cadastrar um modelo
+<small>A administração escreve no Word marcadores como <span class="mk">{{nome_completo}}</span> onde o valor vai. Ao enviar o Word, o painel lista os marcadores achados; para cada um, diz o nome que a pessoa vê, a ajuda que aparece sob o campo, o tipo, se é obrigatório, se é sensível e de onde vem o valor. Só publica com todos configurados, cada um com nome e ajuda. "Testar" gera um PDF com valores de exemplo, para conferir o estilo.</small></div>
+<div class="tela painel">
+<div class="ptop">Centro de Tecnologia · Painel</div>
+<div class="play"><div class="side"><div>Agenda de visitas</div><div>Administrativo</div><div class="on">Cadastros</div><div>Formulários</div></div>
+<div class="pmain">
+<h1>Modelo: Termo de anuência do líder</h1>
+<div class="pform" style="max-width:none">
+<label>Nome</label><span class="pinp">Termo de anuência do líder</span>
+<label>Campo de arquivo</label><span class="pinp sel2">Pedido administrativo › Viagens › Anuência do líder</span>
+<label>Arquivo Word (.docx)</label><span><span class="pinp">anuencia-lider.docx</span> <span class="lk">Trocar</span> <span class="lk">Baixar</span></span>
+<label>Pede assinatura</label><span class="pinp sel2">Sim: a pessoa baixa, assina e anexa</span>
+<label>Publicado</label><span class="pinp sel2">Não</span>
+</div>
+<h1 style="margin-top:16px;font-size:16px">Marcadores achados no Word</h1>
+<table><tr><th>Marcador</th><th>Nome que a pessoa vê</th><th>Ajuda</th><th>Tipo</th><th>Obrigatório</th><th>Sensível</th><th>Vem de</th></tr>
+<tr><td><span class="mk">{{nome}}</span></td><td><span class="pinp">Nome de quem viaja</span></td><td><span class="pinp">Nome completo, como no documento</span></td><td><span class="pinp sel2">Texto</span></td><td>Sim</td><td>Não</td><td><span class="pinp sel2">Solicitante › Nome</span></td></tr>
+<tr><td><span class="mk">{{cpf}}</span></td><td><span class="pinp">CPF</span></td><td><span class="pinp">Só números</span></td><td><span class="pinp sel2">CPF</span></td><td>Sim</td><td>Sim</td><td><span class="pinp sel2">Nenhum: a pessoa digita</span></td></tr>
+<tr><td><span class="mk">{{destino}}</span></td><td><span class="pinp">Destino</span></td><td><span class="pinp">Cidade e estado</span></td><td><span class="pinp sel2">Texto</span></td><td>Sim</td><td>Não</td><td><span class="pinp sel2">Viagens › Destino</span></td></tr>
+<tr><td><span class="mk">{{ida}}</span></td><td><span class="pinp">Data de ida</span></td><td><span class="pinp">Dia da saída</span></td><td><span class="pinp sel2">Data</span></td><td>Sim</td><td>Não</td><td><span class="pinp sel2">Viagens › Ida</span></td></tr>
+<tr class="novo"><td><span class="mk">{{lider}}</span></td><td><span class="pinp" style="color:#8a97a8">a configurar</span></td><td></td><td><span class="pinp sel2">Texto</span></td><td>—</td><td>—</td><td><span class="pinp sel2">Nenhum</span></td></tr>
+<tr class="novo"><td><span class="mk">{{motivo}}</span></td><td><span class="pinp" style="color:#8a97a8">a configurar</span></td><td></td><td><span class="pinp sel2">Texto longo</span></td><td>—</td><td>—</td><td><span class="pinp sel2">Nenhum</span></td></tr>
+</table>
+<div style="display:flex;gap:10px;margin-top:12px"><span class="btn" style="padding:6px 14px;font-size:13px">Salvar</span><span class="btn sec" style="padding:6px 14px;font-size:13px">Testar (gera PDF de exemplo)</span></div>
+</div></div></div>
+
+<!-- 7 -->
+<div class="capd">7. Conversor desligado
+<small>Se o contêiner de conversão não responde, o site some com "Preencher no site" e mostra só "Baixar modelo (Word)"; o formulário segue funcionando. O painel mostra o mesmo aviso no topo da lista dos modelos.</small></div>
+<div class="tela">
+<div class="pg" style="max-width:760px">
+<div class="arq">
+<div class="tit"><b>Orçamento (MAT-15)</b><em>Obrigatório</em></div>
+<div class="modelo"><div class="doc">Modelo: Solicitação de compra MAT-15<small>Baixe o Word, preencha e anexe abaixo.</small></div><span class="lk">Baixar modelo (Word)</span></div>
+<div class="fora">Preencher no site está fora do ar agora. Baixe o modelo, preencha no Word e anexe o arquivo.</div>
+<div class="solta" style="margin-top:8px">Arraste o arquivo para cá ou <span class="lk">escolha no computador</span></div>
+</div>
+</div></div>
+<div style="height:40px"></div>
+</body></html>
