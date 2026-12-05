@@ -72,16 +72,17 @@ trait ConfigurarBlocos
 
     private function criarModulosDosBlocos(): void
     {
-        $this->garantirModulo('A unidade em números', 'mod_articles', 'numeros', [
+        $this->garantirModulo('Unidade', 'mod_articles', 'numeros', [
             'catid' => [$this->categoria('blocos-da-pagina-inicial/numeros')],
             'count' => 1,
             'layout' => 'centro:numeros',
         ]);
-        // "Quem está no prédio" vem das listas do painel (chamado 33); o módulo antigo, de artigo fixo, sai.
+        // Contatos vem das listas do painel (chamado 33); o módulo antigo, de artigo fixo, sai. Os títulos dos
+        // módulos seguem os blocos da página inicial (RN-142).
         $this->retirarModulo('mod_articles', 'predio');
-        $this->garantirModulo('Quem está no prédio', 'mod_custom', 'predio', ['layout' => 'centro:predio'], '');
+        $this->garantirModulo('Contatos', 'mod_custom', 'predio', ['layout' => 'centro:predio'], '');
         $participe = ['layout' => 'centro:participe'];
-        $this->garantirModulo('Participe', 'mod_custom', 'participe', $participe, self::TEXTO_PARTICIPE);
+        $this->garantirModulo('Pedidos', 'mod_custom', 'participe', $participe, self::TEXTO_PARTICIPE);
         $this->garantirModulo('Rodapé', 'mod_custom', 'rodape', [], self::TEXTO_RODAPE);
     }
 
