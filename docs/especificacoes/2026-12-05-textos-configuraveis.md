@@ -1,6 +1,6 @@
 # Textos e e-mails configuráveis (PEN-008): especificação
 
-Data: 2026-12-05 · Pedido por: Bruno Xavier · Situação: rascunho (mockup aprovado em 05/12/2026)
+Data: 2026-12-05 · Pedido por: Bruno Xavier · Situação: aprovada (mockup e especificação, 05/12/2026)
 
 Decisões do questionário de 05/12/2026: 1D (todos os textos, inclusive faixas de aviso e de prazo), 2A (na tela Centro › Formulários), 3B (marcadores), 4A (texto simples). Continua a configuração dos formulários (ADR 0008, RN-114 a RN-120, RF-63), que deixou estes textos de fora.
 
