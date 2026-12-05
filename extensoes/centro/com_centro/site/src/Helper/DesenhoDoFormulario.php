@@ -8,6 +8,7 @@ use Closure;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\CampoEfetivo;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\ConfiguracaoEfetiva;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\Limites;
+use Firjan\Component\Centro\Administrator\Dominio\Formularios\TextoSimples;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\TipoDeCampo;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Joomla\CMS\Language\Text;
@@ -90,7 +91,7 @@ final class DesenhoDoFormulario
         $introducao = $this->configuracao->introducaoDoBloco($bloco);
 
         return $introducao === null ? '' : '<p class="centro-pedido__intro">'
-            . TextoConfigurado::paragrafos($introducao, [], 'centro-pedido__intro') . '</p>';
+            . TextoSimples::paragrafos($introducao, [], 'centro-pedido__intro') . '</p>';
     }
 
     /** O h2 do bloco seguido da introdução, para os leiautes que montam o bloco numa string. */

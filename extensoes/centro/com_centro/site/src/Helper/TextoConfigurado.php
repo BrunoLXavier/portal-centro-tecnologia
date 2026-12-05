@@ -4,15 +4,14 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\Helper;
 
-use Firjan\Component\Centro\Administrator\Dominio\Formularios\Marcadores;
+use Firjan\Component\Centro\Administrator\Dominio\Formularios\TextoSimples;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 
 \defined('_JEXEC') or die;
 
 /**
  * Os textos que a administração mudou num formulário (RN-121). Sem mudança, devolve o que o leiaute já passava, e o
- * HTML fica o de hoje. Com mudança, o texto é simples (RN-123): sai escapado, linha em branco separa parágrafos,
- * quebra simples vira <br> e endereço vira link; os marcadores viram os valores, também escapados (RN-122).
+ * HTML fica o de hoje. Com mudança, o TextoSimples faz o HTML (RN-122, RN-123).
  */
 final class TextoConfigurado
 {
@@ -42,7 +41,7 @@ final class TextoConfigurado
             return $deHoje;
         }
 
-        return self::comValores((string) preg_replace('/\s*\n\s*/', ' ', $this->mudados[$chave]), $valores);
+        return TextoSimples::linha($this->mudados[$chave], $valores);
     }
 
     /**
@@ -56,7 +55,7 @@ final class TextoConfigurado
             return $deHoje;
         }
 
-        return self::paragrafos($this->mudados[$chave], $valores, $classe);
+        return TextoSimples::paragrafos($this->mudados[$chave], $valores, $classe);
     }
 
     /**
@@ -74,48 +73,5 @@ final class TextoConfigurado
     public function modelo(string $chave): ?string
     {
         return $this->mudados[$chave] ?? null;
-    }
-
-    /**
-     * RN-123: o texto com os parágrafos separados por "</p><p class=...>", para ir dentro de um <p> do leiaute.
-     *
-     * @param array<string, string> $valores
-     */
-    public static function paragrafos(string $texto, array $valores, string $classe): string
-    {
-        $partes = preg_split('/\n\s*\n/', trim(str_replace("\r\n", "\n", $texto))) ?: [];
-        $html = array_map(
-            static fn (string $parte): string => nl2br(self::comValores(trim($parte), $valores), false),
-            $partes
-        );
-
-        $abre = $classe === '' ? '<p>' : '<p class="' . htmlspecialchars($classe, ENT_QUOTES, 'UTF-8') . '">';
-
-        return implode('</p>' . $abre, $html);
-    }
-
-    /** @param array<string, string> $valores */
-    private static function comValores(string $texto, array $valores): string
-    {
-        $escapados = array_map(
-            static fn (string $valor): string => htmlspecialchars($valor, ENT_QUOTES, 'UTF-8'),
-            $valores
-        );
-
-        return self::comLinks(Marcadores::trocar(htmlspecialchars($texto, ENT_QUOTES, 'UTF-8'), $escapados));
-    }
-
-    /** Endereço começado por http://, https:// ou www. vira link; a pontuação do fim fica fora dele. */
-    private static function comLinks(string $html): string
-    {
-        return (string) preg_replace_callback(
-            '~\b(?:https?://|www\.)[^\s<]+?(?=[.,;:!?)]*(?:\s|<|$))~u',
-            static function (array $achado): string {
-                $endereco = str_starts_with($achado[0], 'www.') ? 'https://' . $achado[0] : $achado[0];
-
-                return '<a href="' . $endereco . '">' . $achado[0] . '</a>';
-            },
-            $html
-        );
     }
 }
