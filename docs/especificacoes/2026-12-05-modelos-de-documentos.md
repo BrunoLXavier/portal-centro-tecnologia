@@ -31,13 +31,13 @@ Decisões do Bruno de 05/12/2026: primeiro questionário 1A 2B 3A 4A 5A 6B (3B d
 
 **RN-153 (novo): o modelo.** O modelo tem nome, campo de arquivo, arquivo Word (`.docx`, até 10 MB), "pede assinatura" (sim ou não) e publicado (sim ou não). Ao receber o Word, o painel lê os marcadores `{{nome}}` do texto, das tabelas, do cabeçalho e do rodapé. Cada marcador tem:
 - o nome que a pessoa vê (obrigatório);
-- a ajuda, um texto curto opcional que aparece sob o campo, como nos formulários (pedido do Bruno, 05/12/2026);
+- a ajuda, um texto curto que aparece sob o campo, como nos formulários (obrigatória, pedido do Bruno e resposta 2A do terceiro questionário, 05/12/2026);
 - o tipo: texto, texto longo, data, número, valor em reais, CPF, e-mail ou telefone;
 - obrigatório (sim ou não);
 - sensível (sim ou não);
 - de onde vem: nenhum (a pessoa digita), um campo do Solicitante ou um campo do mesmo formulário (no Pedido administrativo, também os do tipo do campo).
 
-O mesmo marcador repetido no Word recebe o mesmo valor. O modelo só é publicado com todos os marcadores configurados. Trocar o Word refaz a lista: os marcadores que continuam mantêm a configuração, os que saíram somem, e os novos ficam "a configurar" e despublicam o modelo até serem configurados. Origem: 2B e mockup (telas 5 e 6).
+O mesmo marcador repetido no Word recebe o mesmo valor. O modelo só é publicado com todos os marcadores configurados, cada um com nome e ajuda. Trocar o Word refaz a lista: os marcadores que continuam mantêm a configuração, os que saíram somem, e os novos ficam "a configurar" e despublicam o modelo até serem configurados. Origem: 2B e mockup (telas 5 e 6).
 
 **RN-154 (novo): o valor no documento.** Data sai como dd/mm/aaaa, valor em reais como "R$ 1.234,56", CPF e telefone no formato de RN-136, número como digitado. O texto é escrito como texto, sem formatação vinda da pessoa. Marcador opcional vazio some do documento. Origem: minha proposta, para o PDF seguir os formatos que o site já usa.
 
@@ -71,6 +71,10 @@ Origem: 6B e mockup (tela 4).
 **Alterações:** RN-109 e RN-147 passam a citar RN-155 (o PDF gerado é um dos arquivos do campo); RF-69 (a página Pedidos) ganha o cartão "Modelos de documentos"; RF-72 ganha a aba de RF-74.
 
 **Pendências:** PEN-001 passa a citar os valores dos documentos gerados (RN-157), que têm prazo próprio (o fim do pedido) mas guardam dado pessoal enquanto o pedido está aberto.
+
+**Ponto de partida (resposta 1A do terceiro questionário):** quando a tarefa terminar, nada fica sem descrição.
+- Os modelos iniciais são montados a partir dos documentos preenchidos achados no e-mail do Bruno (termo de compromisso da frota SL-006, ficha do produto, justificativa de preço e técnica, solicitação de enquadramento NIT, termo de referência): os dados apagados, os marcadores no lugar e a ajuda escrita em cada marcador. O campo de arquivo de cada um é proposto no plano e conferido pelo Bruno na instalação. Os Word ficam só no site local e na pasta do projeto, nunca no Git, porque vêm de documentos reais.
+- Todo campo dos formulários do site que hoje não tem ajuda ganha uma, gravada pelo painel (configuração dos formulários, RN-114) no site local, com cópia do banco antes. A lista dos textos vai ao Bruno antes de gravar.
 
 ## Mockups
 
