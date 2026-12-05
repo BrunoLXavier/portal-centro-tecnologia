@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\Extension;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\AjustesDosFormularios;
+use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\Catalogos;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\ConsultarConfiguracao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\RegistroDeCatalogos;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\SalvarConfiguracao;
@@ -33,7 +34,16 @@ final class ComposicaoDosFormularios
 
     public function registro(): RegistroDeCatalogos
     {
-        return new RegistroDeCatalogos([]);
+        return new RegistroDeCatalogos([
+            Catalogos\PedirVisita::catalogo(),
+            Catalogos\PedirEvento::catalogo(),
+            Catalogos\SolicitarManutencao::catalogo(),
+            Catalogos\PedirAcesso::catalogo(),
+            Catalogos\PedidoAdministrativo::catalogo(),
+            Catalogos\EnviarNoticia::catalogo(),
+            Catalogos\Solicitante::catalogo(),
+            Catalogos\Visitantes::catalogo(),
+        ]);
     }
 
     public function ajustes(): AjustesDosFormularios

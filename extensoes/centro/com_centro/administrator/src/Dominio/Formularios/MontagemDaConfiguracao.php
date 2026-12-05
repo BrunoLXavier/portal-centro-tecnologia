@@ -38,43 +38,24 @@ final class MontagemDaConfiguracao
             ...self::ordenados($porPosicao['ultimo'])];
     }
 
-    /** @return list<CampoEfetivo> os de cima pela ordem ajustada, cada dependente logo depois do seu */
+    /** @return list<CampoEfetivo> os de cima pela ordem ajustada, cada um com os dependentes que o seguem */
     public function campos(BlocoDoCatalogo $bloco): array
     {
         $efetivos = [];
         foreach ($bloco->campos as $campo) {
             $efetivos[$campo->chave] = $this->efetivo($bloco, $campo, $efetivos);
         }
-        $raizes = [];
+        // Cada campo de cima leva consigo os dependentes que o seguem no catálogo, até o próximo campo de cima:
+        // sem ajuste de ordem, a ordem é a do catálogo (a do leiaute).
+        $grupos = [];
         foreach ($bloco->campos as $indice => $campo) {
-            if ($campo->pai === null || $bloco->campo($campo->pai) === null) {
-                $raizes[] = [$this->ordem($bloco->chave, $campo->chave, $indice), $indice, $campo];
+            if ($campo->pai === null || $bloco->campo($campo->pai) === null || $grupos === []) {
+                $grupos[] = [$this->ordem($bloco->chave, $campo->chave, $indice), $indice, []];
             }
-        }
-        $emOrdem = [];
-        foreach (self::ordenados($raizes) as $raiz) {
-            $this->comDependentes($bloco, $raiz, $efetivos, $emOrdem);
+            $grupos[array_key_last($grupos)][2][] = $efetivos[$campo->chave];
         }
 
-        return $emOrdem;
-    }
-
-    /**
-     * @param array<string, CampoEfetivo> $efetivos
-     * @param list<CampoEfetivo> $emOrdem
-     */
-    private function comDependentes(
-        BlocoDoCatalogo $bloco,
-        CampoDoCatalogo $campo,
-        array $efetivos,
-        array &$emOrdem
-    ): void {
-        $emOrdem[] = $efetivos[$campo->chave];
-        foreach ($bloco->campos as $filho) {
-            if ($filho->pai === $campo->chave) {
-                $this->comDependentes($bloco, $filho, $efetivos, $emOrdem);
-            }
-        }
+        return array_merge(...self::ordenados($grupos));
     }
 
     /** @param array<string, CampoEfetivo> $jaMontados os de cima vêm antes no catálogo */
