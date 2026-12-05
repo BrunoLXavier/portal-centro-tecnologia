@@ -35,7 +35,6 @@ final class HtmlView extends BaseHtmlView
             $this->opcoes[$sugestao->lista->value] ??= $repositorio->ativas($sugestao->lista);
         }
         ToolbarHelper::title(Text::_('COM_CENTRO_SUGESTOES'));
-        ToolbarHelper::back('JTOOLBAR_BACK', 'index.php?option=com_centro&view=opcoes');
         parent::display($tpl);
     }
 }

@@ -4,6 +4,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Helper\AbasDosCadastros;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -22,17 +23,7 @@ $editar = 'index.php?option=com_centro&task=unidade.edit&id=';
 ?>
 <form action="<?php echo Route::_('index.php?option=com_centro&view=unidades'); ?>" method="post"
     name="adminForm" id="adminForm">
-    <ul class="nav nav-tabs mb-3">
-        <li class="nav-item"><a class="nav-link active" aria-current="page"
-            href="<?php echo Route::_('index.php?option=com_centro&view=unidades'); ?>">
-            <?php echo Text::_('COM_CENTRO_UNIDADES'); ?></a></li>
-        <li class="nav-item"><a class="nav-link"
-            href="<?php echo Route::_('index.php?option=com_centro&view=coordenacoes'); ?>">
-            <?php echo Text::_('COM_CENTRO_COORDENACOES'); ?></a></li>
-        <li class="nav-item"><a class="nav-link"
-            href="<?php echo Route::_('index.php?option=com_centro&view=coordenadores'); ?>">
-            <?php echo Text::_('COM_CENTRO_COORDENADORES'); ?></a></li>
-    </ul>
+    <?php echo AbasDosCadastros::html('unidades'); ?>
     <?php if ($this->itens === []) : ?>
         <div class="alert alert-info"><?php echo Text::_('COM_CENTRO_UNIDADES_VAZIA'); ?></div>
     <?php else : ?>

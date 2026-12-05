@@ -34,9 +34,8 @@
             <menu link="option=com_centro&amp;view=acessos">COM_CENTRO_MENU_ACESSOS</menu>
             <menu link="option=com_centro&amp;view=visitantesdodia">COM_CENTRO_MENU_VISITANTES</menu>
             <menu link="option=com_centro&amp;view=administrativos">COM_CENTRO_MENU_ADMINISTRATIVOS</menu>
-            <menu link="option=com_centro&amp;view=opcoes">COM_CENTRO_MENU_LISTAS</menu>
+            <menu link="option=com_centro&amp;view=cadastros">COM_CENTRO_MENU_CADASTROS</menu>
             <menu link="option=com_centro&amp;view=formularios">COM_CENTRO_MENU_FORMULARIOS</menu>
-            <menu link="option=com_centro&amp;view=unidades">COM_CENTRO_MENU_PREDIO</menu>
             <menu link="option=com_centro&amp;view=noticiasenviadas">COM_CENTRO_MENU_NOTICIAS_ENVIADAS</menu>
         </submenu>
         <files folder="administrator">

@@ -52,10 +52,6 @@ final class HtmlView extends BaseHtmlView
             $barra->addNew('opcao.add', 'COM_CENTRO_NOVA_OPCAO');
             $barra->publish('opcoes.publish', 'COM_CENTRO_ATIVAR')->listCheck(true);
             $barra->unpublish('opcoes.unpublish', 'COM_CENTRO_DESATIVAR')->listCheck(true);
-            // RN-106: os tipos do administrativo são fixos; só o texto breve muda, numa tela própria.
-            $barra->linkButton('tipos-administrativos', 'COM_CENTRO_ADM_TIPOS')
-                ->url('index.php?option=com_centro&view=tiposadministrativos')
-                ->icon('icon-list');
         }
         if (Factory::getApplication()->getIdentity()?->authorise('core.admin', 'com_centro')) {
             ToolbarHelper::preferences('com_centro');

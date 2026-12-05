@@ -9,7 +9,7 @@ use Joomla\CMS\User\User;
 \defined('_JEXEC') or die;
 
 /**
- * Qual permissão cada tela do Centro no painel exige (RF-15, RF-56, RF-58, RF-61, RF-63): os grupos Manutenção,
+ * Qual permissão cada tela do Centro no painel exige (RF-15, RF-56, RF-58, RF-61, RF-63, RF-72): os grupos Manutenção,
  * Segurança, Recepção e Financeiro entram no componente, mas cada um vê só a sua lista. Vale para abrir a tela
  * (DisplayController) e para mostrar o item no menu do painel (plg_system_centro).
  */
@@ -22,9 +22,9 @@ final class PermissoesDasTelas
         'acessos' => ['centro.acesso.ver', 'com_centro'],
         'visitantesdodia' => ['centro.visitantes.ver', 'com_centro'],
         'administrativos' => ['centro.administrativo.gerir', 'com_centro'],
-        'opcoes' => ['centro.listas.gerir', 'com_centro'],
+        // RF-72: Cadastros reúne as listas de opções e as telas do prédio, com a mesma permissão.
+        'cadastros' => ['centro.listas.gerir', 'com_centro'],
         'formularios' => ['centro.formularios.gerir', 'com_centro'],
-        'unidades' => ['centro.listas.gerir', 'com_centro'],
         'noticiasenviadas' => ['core.create', 'com_content'],
     ];
 
@@ -35,14 +35,16 @@ final class PermissoesDasTelas
         'acesso' => 'acessos',
         'visitanteavulso' => 'visitantesdodia',
         'administrativo' => 'administrativos',
-        'opcao' => 'opcoes',
-        'sugestoes' => 'opcoes',
-        'unidade' => 'unidades',
-        'tiposadministrativos' => 'opcoes',
-        'coordenacoes' => 'unidades',
-        'coordenacao' => 'unidades',
-        'coordenadores' => 'unidades',
-        'coordenador' => 'unidades',
+        'opcoes' => 'cadastros',
+        'opcao' => 'cadastros',
+        'sugestoes' => 'cadastros',
+        'unidades' => 'cadastros',
+        'unidade' => 'cadastros',
+        'tiposadministrativos' => 'cadastros',
+        'coordenacoes' => 'cadastros',
+        'coordenacao' => 'cadastros',
+        'coordenadores' => 'cadastros',
+        'coordenador' => 'cadastros',
         'noticiaenviada' => 'noticiasenviadas',
         'formulario' => 'formularios',
     ];
