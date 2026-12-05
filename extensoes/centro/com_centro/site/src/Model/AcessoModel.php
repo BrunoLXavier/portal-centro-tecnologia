@@ -66,7 +66,7 @@ final class AcessoModel extends BaseDatabaseModel
             'nome' => (string) $usuario->name,
             'email' => (string) $usuario->email,
             'cargo_id' => (string) Perfil::cargo((int) $usuario->id),
-        ] + Perfil::unidade((int) $usuario->id);
+        ] + Perfil::unidade((int) $usuario->id) + Perfil::telefone((int) $usuario->id);
     }
 
     /** @return array<string, mixed> */
