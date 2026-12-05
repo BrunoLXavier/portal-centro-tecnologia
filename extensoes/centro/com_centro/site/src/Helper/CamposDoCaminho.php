@@ -87,14 +87,14 @@ final class CamposDoCaminho
         if (!$this->aparece($nome)) {
             return '';
         }
-        $html = '<fieldset class="control-group"><legend class="fs-6">'
+        // RN-128 (achado 94): em cartões; dois lado a lado, como Sim e Não.
+        $html = '<fieldset class="escolha' . (count($opcoes) === 2 ? ' escolha--lado' : '') . '"><legend>'
             . $this->rotulo($nome, $rotulo, $this->obrigatorio($nome, $obrigatorio)) . '</legend>';
         foreach ($opcoes as $valor => $chave) {
-            $id = $this->id($nome) . '_' . $valor;
             $marcado = ($this->valores[$nome] ?? '') === (string) $valor ? ' checked' : '';
-            $html .= '<div class="form-check form-check-inline"><input class="form-check-input" type="radio" id="'
-                . $id . '" name="' . $this->nome($nome) . '" value="' . $valor . '"' . $marcado . '><label'
-                . ' class="form-check-label" for="' . $id . '">' . Text::_($chave) . '</label></div>';
+            $html .= '<label class="escolha__item"><input type="radio" id="' . $this->id($nome) . '_' . $valor
+                . '" name="' . $this->nome($nome) . '" value="' . $valor . '"' . $marcado . '><span'
+                . ' class="escolha__texto">' . Text::_($chave) . '</span></label>';
         }
 
         return $html . $this->erro($nome) . '</fieldset>';

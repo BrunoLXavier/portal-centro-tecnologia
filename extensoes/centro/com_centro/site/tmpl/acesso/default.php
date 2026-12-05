@@ -98,14 +98,15 @@ JS);
                 Text::_('COM_CENTRO_SITE_ACESSO_QUEM_RECEBE')
             )
                 . $desenho->campos('quem_recebe', [
-                    'para_mim' => fn (): string => '<div class="form-check mb-2"><input class="form-check-input" '
+                    // RN-128: a caixa é um cartão, com a explicação dentro.
+                    'para_mim' => fn (): string => '<div class="escolha"><label class="escolha__item"><input '
                         . 'type="checkbox" name="jform[para_mim]" id="jform_para_mim" value="1" '
                         . 'aria-describedby="para_mim-dica"' . ($paraMim ? ' checked' : '') . '>'
-                        . '<label class="form-check-label" for="jform_para_mim">'
-                        . $desenho->rotulo('para_mim', 'COM_CENTRO_SITE_ACESSO_PARA_MIM') . '</label>'
-                        . '<div class="form-text" id="para_mim-dica">'
+                        . '<span class="escolha__texto">'
+                        . $desenho->rotulo('para_mim', 'COM_CENTRO_SITE_ACESSO_PARA_MIM')
+                        . '<small class="escolha__definicao" id="para_mim-dica">'
                         . $desenho->ajuda('para_mim', 'COM_CENTRO_SITE_ACESSO_PARA_MIM_DICA') . ' '
-                        . Text::_('COM_CENTRO_SITE_ACESSO_TELEFONE_OBRIGATORIO') . '</div></div>',
+                        . Text::_('COM_CENTRO_SITE_ACESSO_TELEFONE_OBRIGATORIO') . '</small></span></label></div>',
                     // Os dois abrem e fecham juntos (RN-86): vão no lugar do nome, na ordem entre eles.
                     'recebe_nome' => fn (): string => '<div class="centro-pedido__revela" data-quem-recebe'
                         . ($paraMim ? ' hidden' : '') . '>' . $desenho->campos('quem_recebe', [

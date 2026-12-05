@@ -29,12 +29,32 @@ final class Escolha
         string $vazio = '',
         string $erro = '',
     ): string {
+        if (count($opcoes) > self::LIMITE_EM_LINHAS) {
+            $legenda = htmlspecialchars($rotulo) . ($vazio === '' ? ' *' : '');
+
+            return self::selecao($nome, 'jform_' . $nome, $legenda, $opcoes, $selecionado, $vazio, $erro);
+        }
+
+        return self::emCartoes($nome, $rotulo, $opcoes, $selecionado, $vazio, $erro);
+    }
+
+    /**
+     * Sempre em cartões, qualquer que seja o número de opções: o Tipo de solicitação, que traz a descrição de cada
+     * tipo dentro do cartão (RN-128, tela 6 do mockup da melhoria dos formulários).
+     *
+     * @param list<array{valor: string, texto: string, definicao?: ?string, atributos?: string}> $opcoes
+     */
+    public static function emCartoes(
+        string $nome,
+        string $rotulo,
+        array $opcoes,
+        string $selecionado,
+        string $vazio = '',
+        string $erro = '',
+    ): string {
         $obrigatorio = $vazio === '';
         $legenda = htmlspecialchars($rotulo) . ($obrigatorio ? ' *' : '');
         $id = 'jform_' . $nome;
-        if (count($opcoes) > self::LIMITE_EM_LINHAS) {
-            return self::selecao($nome, $id, $legenda, $opcoes, $selecionado, $vazio, $erro);
-        }
         if (!$obrigatorio) {
             array_unshift($opcoes, ['valor' => '', 'texto' => $vazio]);
         }

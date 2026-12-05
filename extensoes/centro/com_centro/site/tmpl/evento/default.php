@@ -76,12 +76,7 @@ $oEvento = function () use ($tela, $desenho, $iniciativas, $aceitos): string {
 ?>
 <div class="centro-pedido">
     <h1><?php echo $textos->linha('titulo', Text::_('COM_CENTRO_EVENTO_TITULO')); ?></h1>
-    <?php echo $textos->introducao(); ?><p class="centro-pedido__prazo"><?php echo $textos->corpo(
-        'faixa_prazo',
-        Text::sprintf('COM_CENTRO_EVENTO_PRAZO', $this->prazoDias),
-        'centro-pedido__prazo',
-        ['prazo_dias' => (string) $this->prazoDias]
-    ); ?></p>
+    <?php echo $textos->introducao(); ?>
     <form action="<?php echo Route::_('index.php?option=com_centro&task=evento.enviar'); ?>" method="post"
         enctype="multipart/form-data" id="centro-pedido" class="form-validate" novalidate
         data-gerente="<?php echo $this->ehGerente ? '1' : '0'; ?>"

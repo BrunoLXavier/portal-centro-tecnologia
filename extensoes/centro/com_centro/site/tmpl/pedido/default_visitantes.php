@@ -95,11 +95,12 @@ $cartao = function (string $indice, array $valores) use ($erro, $texto, $desenho
     <button type="button" class="btn btn-primary" data-colar-adicionar>
         <?php echo Text::_('COM_CENTRO_VISITANTES_COLAR_ADICIONAR'); ?></button>
 </div>
-<div class="form-check mb-3">
-    <input class="form-check-input" type="checkbox" name="jform[visitantes_ciente]" id="jform_visitantes_ciente"
-        value="1"<?php echo $this->visitantesCiente ? ' checked' : ''; ?>>
-    <label class="form-check-label" for="jform_visitantes_ciente">
-        <?php echo Text::_('COM_CENTRO_VISITANTES_CIENTE'); ?></label>
+<div class="escolha">
+    <label class="escolha__item">
+        <input type="checkbox" name="jform[visitantes_ciente]" id="jform_visitantes_ciente"
+            value="1"<?php echo $this->visitantesCiente ? ' checked' : ''; ?>>
+        <span class="escolha__texto"><?php echo Text::_('COM_CENTRO_VISITANTES_CIENTE'); ?></span>
+    </label>
     <?php echo $erro('visitantes_ciente'); ?>
 </div>
 <?php // O evento inclui este arquivo da visita; o script vem pelo caminho, não por loadTemplate. ?>

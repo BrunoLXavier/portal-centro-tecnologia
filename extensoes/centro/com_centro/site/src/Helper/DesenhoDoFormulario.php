@@ -25,6 +25,9 @@ final class DesenhoDoFormulario
 {
     private ?TextoConfigurado $textos = null;
 
+    /** @var array<string, true> os campos cuja ajuda o leiaute já desenhou, para campos() pôr só as que faltam */
+    private static array $ajudasDesenhadas = [];
+
     /** @param ?string $bloco com bloco, os campos são os dele: no pedido administrativo, as chaves se repetem */
     public function __construct(
         private readonly ConfiguracaoEfetiva $configuracao,
@@ -114,7 +117,8 @@ final class DesenhoDoFormulario
                 continue;
             }
             foreach ($campos as $campo) {
-                $html .= $campo->aparece && isset($trechos[$campo->chave()]) ? $trechos[$campo->chave()]() : '';
+                $html .= $campo->aparece && isset($trechos[$campo->chave()])
+                    ? $this->comAjuda($campo, $trechos[$campo->chave()]) : '';
                 unset($trechos[$campo->chave()]);
             }
         }
@@ -185,6 +189,7 @@ final class DesenhoDoFormulario
 
     public function ajuda(string $campo, string $chave): string
     {
+        self::$ajudasDesenhadas[$campo] = true;
         $digitada = $this->campo($campo)?->ajudaDigitada;
 
         return $digitada === null ? Text::_($chave) : htmlspecialchars($digitada, ENT_QUOTES, 'UTF-8');
@@ -205,6 +210,24 @@ final class DesenhoDoFormulario
         $outros = trim((string) preg_replace('/\s*\b(' . $tirar . ')/', '', $deHoje));
 
         return trim($outros . self::atributosDosLimites($efetivo) . ($obrigatorio === true ? ' required' : ''));
+    }
+
+    /**
+     * RN-129: a ajuda configurada aparece em todo campo; o que o leiaute não desenha com ajuda() (escolhas, campos do
+     * Joomla, os feitos à mão) a ganha logo abaixo. Sem ajuda digitada, o HTML fica o de hoje.
+     *
+     * @param Closure(): string $trecho
+     */
+    private function comAjuda(CampoEfetivo $campo, Closure $trecho): string
+    {
+        unset(self::$ajudasDesenhadas[$campo->chave()]);
+        $html = $trecho();
+        if ($html === '' || $campo->ajudaDigitada === null || isset(self::$ajudasDesenhadas[$campo->chave()])) {
+            return $html;
+        }
+
+        return $html . '<div class="form-text">' . htmlspecialchars($campo->ajudaDigitada, ENT_QUOTES, 'UTF-8')
+            . '</div>';
     }
 
     private function obrigatorioMudado(?CampoEfetivo $efetivo): ?bool

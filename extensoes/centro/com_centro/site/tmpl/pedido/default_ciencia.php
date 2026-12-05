@@ -1,8 +1,9 @@
 <?php
 
 /**
- * "Antes de enviar" (tela 6 do mockup dos formulários, RN-48): o aviso a mais quando o início fica antes do prazo,
- * sem impedir o envio, e a ciência obrigatória. Também a armadilha para robôs (RN-23).
+ * "Antes de enviar" (tela 6 do mockup dos formulários, RN-48; RN-128): um cartão destacado com a faixa do prazo, o
+ * aviso a mais quando o início fica antes do prazo, sem impedir o envio, e a ciência obrigatória. Também a armadilha
+ * para robôs (RN-23).
  */
 
 declare(strict_types=1);
@@ -20,18 +21,25 @@ $dataTexto = $modelo === null ? '' : ' data-texto="' . $this->escape($modelo) . 
 $valores = ['dias_ate_inicio' => (string) $this->diasAteInicio, 'prazo_dias' => (string) $this->prazoDias];
 ?>
 <h2><?php echo $this->desenho->tituloDoBloco('ciencia', Text::_('COM_CENTRO_PEDIDO_ANTES_DE_ENVIAR')); ?></h2>
-<?php echo $this->desenho->introducaoDoBloco('ciencia'); ?><p class="centro-pedido__prazo" data-prazo-perto="<?php
-    echo $this->prazoDias; ?>"<?php echo $dataTexto; ?> aria-live="polite"
-    <?php echo $perto ? '' : 'hidden'; ?>><?php echo $perto ? $textos->linha(
-        'faixa_prazo_perto',
-        Text::sprintf('COM_CENTRO_PEDIDO_PRAZO_PERTO', $this->diasAteInicio, $this->prazoDias),
-        $valores
-    ) : ''; ?></p>
-<div class="form-check">
-    <input class="form-check-input" type="checkbox" name="jform[ciente]" id="jform_ciente" value="1" required
-        <?php echo $this->tela->valor('ciente') === '1' ? 'checked' : ''; ?>>
-    <label class="form-check-label" for="jform_ciente"><?php
-        echo $this->desenho->rotulo('ciente', 'COM_CENTRO_PEDIDO_CIENTE'); ?> *</label>
+<?php echo $this->desenho->introducaoDoBloco('ciencia'); ?><div class="escolha escolha--ciencia">
+    <p class="centro-pedido__prazo"><?php echo $textos->corpo(
+        'faixa_prazo',
+        Text::sprintf($this::PRAZO, $this->prazoDias),
+        'centro-pedido__prazo',
+        ['prazo_dias' => (string) $this->prazoDias]
+    ); ?></p>
+    <p class="centro-pedido__prazo" data-prazo-perto="<?php echo $this->prazoDias; ?>"<?php echo $dataTexto; ?>
+        aria-live="polite"<?php echo $perto ? '' : ' hidden'; ?>><?php echo $perto ? $textos->linha(
+            'faixa_prazo_perto',
+            Text::sprintf('COM_CENTRO_PEDIDO_PRAZO_PERTO', $this->diasAteInicio, $this->prazoDias),
+            $valores
+        ) : ''; ?></p>
+    <label class="escolha__item">
+        <input type="checkbox" name="jform[ciente]" id="jform_ciente" value="1" required
+            <?php echo $this->tela->valor('ciente') === '1' ? 'checked' : ''; ?>>
+        <span class="escolha__texto"><?php
+            echo $this->desenho->rotulo('ciente', 'COM_CENTRO_PEDIDO_CIENTE'); ?> *</span>
+    </label>
     <?php echo $this->tela->erro('ciente'); ?>
 </div>
 
