@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Tela 27: unidade de "Quem está no prédio" (RN-42). -->
-<form>
+<form addfieldprefix="Firjan\Component\Centro\Administrator\Field">
     <fieldset name="unidade">
         <field name="id" type="hidden" filter="integer"/>
         <field name="ordem" type="hidden" filter="integer"/>
@@ -13,6 +13,9 @@
         </field>
         <field name="competencias" type="text" label="COM_CENTRO_UNIDADE_COMPETENCIAS"
             description="COM_CENTRO_UNIDADE_COMPETENCIAS_DESC" maxlength="255" filter="string"/>
+        <field name="centros_custo" type="listacentro" lista="CentrosCusto" multiple="true"
+            layout="joomla.form.field.list-fancy-select"
+            label="COM_CENTRO_CENTROS_CUSTO" description="COM_CENTRO_CENTROS_CUSTO_DESC" filter="array"/>
         <field name="publicada" type="radio" label="COM_CENTRO_OPCAO_SITUACAO"
             layout="joomla.form.field.radio.switcher" default="1" filter="integer">
             <option value="0">JUNPUBLISHED</option>

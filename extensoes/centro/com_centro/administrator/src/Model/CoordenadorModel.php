@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Model;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Predio\RepositorioDoPredio;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
@@ -15,6 +16,10 @@ use Joomla\CMS\Table\Table;
 /** Formulário de um coordenador (tela 27, RN-42): nome, unidade, e-mail institucional e ramal. */
 final class CoordenadorModel extends AdminModel
 {
+    use ComCentrosDeCusto;
+
+    private const DONO = RepositorioDoPredio::GESTOR;
+
     /** @param array<string, mixed> $data */
     public function getForm($data = [], $loadData = true): Form
     {
@@ -23,6 +28,20 @@ final class CoordenadorModel extends AdminModel
             'coordenador',
             ['control' => 'jform', 'load_data' => $loadData]
         );
+    }
+
+    /**
+     * @param array<int|string> $pks
+     * @param-out array<mixed> $pks
+     */
+    public function delete(&$pks): bool
+    {
+        if (!parent::delete($pks)) {
+            return false;
+        }
+        array_map(fn ($pk) => $this->apagarCentrosDeCusto((int) $pk), (array) $pks);
+
+        return true;
     }
 
     /** @param array<string, mixed> $options */
