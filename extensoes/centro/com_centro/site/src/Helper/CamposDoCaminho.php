@@ -138,7 +138,6 @@ final class CamposDoCaminho
         return $html . $this->revela($nome, 'outro', $this->texto($nome . '_outro', 'COM_CENTRO_ADM_QUAL', true));
     }
 
-    /** O anexo com o número de arquivos, o tamanho e o obrigatório da configuração (RN-118). */
     /**
      * RN-147: um campo de arquivo para cada documento do grupo, pela chave, para a ordem da configuração.
      *
@@ -169,9 +168,12 @@ final class CamposDoCaminho
     /** RN-147: "Outros anexos", opcional, no fim do caminho. */
     public function outros(): string
     {
-        return $this->anexo(new CampoDeAnexo(DocumentosDoAnexo::OUTROS, 10, false), 'COM_CENTRO_ADM_OUTROS_ANEXOS');
+        $outros = new CampoDeAnexo(DocumentosDoAnexo::OUTROS, CampoDeAnexo::MAXIMO_PADRAO, false);
+
+        return $this->anexo($outros, 'COM_CENTRO_ADM_OUTROS_ANEXOS');
     }
 
+    /** O anexo com o número de arquivos, o tamanho e o obrigatório da configuração (RN-118). */
     public function anexo(CampoDeAnexo $campo, string $rotulo, string $dica = ''): string
     {
         if (!$this->aparece($campo->nome)) {

@@ -199,11 +199,11 @@
   };
 
   // RN-148: a busca (Choices.js) que nasce dentro de um caminho desligado se desliga, e a seleção junto, para sempre;
-  // quando o script da página liga o caminho, as duas voltam. Desligado de novo, o caminho some e não vai no envio.
+  // quando o script da página liga e mostra o caminho, as duas voltam. Escondida, a busca fica como está.
   const ligarBuscas = (form) => {
     const ligar = () => form.querySelectorAll('joomla-field-fancy-select').forEach((campo) => {
       const busca = campo.choicesInstance;
-      if (busca && busca.containerOuter.isDisabled && !campo.closest('fieldset:disabled')) {
+      if (busca && busca.containerOuter.isDisabled && !campo.closest('fieldset:disabled, [hidden]')) {
         busca.enable();
       }
     });

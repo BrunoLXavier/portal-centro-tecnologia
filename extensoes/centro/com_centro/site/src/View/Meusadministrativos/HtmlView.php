@@ -36,12 +36,13 @@ final class HtmlView extends BaseHtmlView
         $administrativo = CentroComponent::instancia()->administrativo();
         $this->pedidos = $administrativo->meus()->executar((int) $usuario->id);
         $nomes = NomesDaFicha::de(PedidoAdministrativo::CHAVE);
+        $documentosQueFaltam = $administrativo->documentosQueFaltam();
         foreach ($this->pedidos as $pedido) {
             if ($pedido->estado === EstadoAdministrativo::AguardandoCorrecao) {
                 $doTipo = $nomes->bloco($pedido->tipo->value);
                 $this->faltam[$pedido->numero] = array_map(
                     static fn (string $campo): string => $doTipo->nomePelaChave($campo, ''),
-                    $administrativo->documentosQueFaltam()->executar($pedido)
+                    $documentosQueFaltam->executar($pedido)
                 );
             }
         }
