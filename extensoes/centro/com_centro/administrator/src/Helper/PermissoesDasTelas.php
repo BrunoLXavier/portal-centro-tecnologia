@@ -9,9 +9,9 @@ use Joomla\CMS\User\User;
 \defined('_JEXEC') or die;
 
 /**
- * Qual permissão cada tela do Centro no painel exige (RF-15, RF-56): os grupos Manutenção e Segurança entram no
- * componente, mas cada um vê só a sua lista. Vale para abrir a tela (DisplayController) e para mostrar o item no menu
- * do painel (plg_system_centro).
+ * Qual permissão cada tela do Centro no painel exige (RF-15, RF-56, RF-58): os grupos Manutenção, Segurança e
+ * Recepção entram no componente, mas cada um vê só a sua lista. Vale para abrir a tela (DisplayController) e para
+ * mostrar o item no menu do painel (plg_system_centro).
  */
 final class PermissoesDasTelas
 {
@@ -20,6 +20,7 @@ final class PermissoesDasTelas
         'visitas' => ['centro.visitas.gerir', 'com_centro'],
         'manutencoes' => ['centro.manutencao.gerir', 'com_centro'],
         'acessos' => ['centro.acesso.ver', 'com_centro'],
+        'visitantesdodia' => ['centro.visitantes.ver', 'com_centro'],
         'opcoes' => ['centro.listas.gerir', 'com_centro'],
         'unidades' => ['centro.listas.gerir', 'com_centro'],
         'noticiasenviadas' => ['core.create', 'com_content'],
@@ -30,6 +31,7 @@ final class PermissoesDasTelas
         'visita' => 'visitas',
         'manutencao' => 'manutencoes',
         'acesso' => 'acessos',
+        'visitanteavulso' => 'visitantesdodia',
         'opcao' => 'opcoes',
         'sugestoes' => 'opcoes',
         'unidade' => 'unidades',

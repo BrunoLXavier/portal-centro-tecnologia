@@ -28,4 +28,14 @@ interface RepositorioDeVisitantes
 
     /** O fim do pedido do site feito por esta conta, ou nulo quando não é dela (RN-100). */
     public function fimDoPedidoDaConta(int $visitaId, int $contaId): ?DateTimeImmutable;
+
+    /**
+     * Visitantes dos pedidos aprovados que ocupam o dia e os avulsos do dia, em ordem de horário (RN-102, RN-103).
+     * A busca acha pelo nome ou pela empresa.
+     *
+     * @return list<VisitanteDoDia>
+     */
+    public function doDia(DateTimeImmutable $dia, string $busca): array;
+
+    public function gravarAvulso(VisitanteAvulso $visitante, CpfGuardado $cpf, DateTimeImmutable $quando): void;
 }
