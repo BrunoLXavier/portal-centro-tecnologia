@@ -4,8 +4,7 @@
  * Barra superior escura (especificação, 7.8; achados 9 e 10, mockup 2026-12-04-barra-e-logos): logo das opções do
  * tema, "Relatar achado" e "Minha área" (Minhas visitas, Minhas pautas, Meus achados, Minha conta, Sair) para quem
  * entrou; só "Entrar" para quem não entrou, porque o logo já leva ao início (chamado 37). Com senha provisória,
- * só "Sair" (tela 19). Menu do site (RN-45, achado 72; RN-126): Agenda, Notícias, Unidade, Contatos e
- * Pedidos; no
+ * só "Sair" (tela 19). Menu do site (RN-45, achado 72; RN-126): Agenda, Notícias, Unidade, Contatos e Pedidos; no
  * computador, numa linha abaixo da barra; no celular, no botão "Menu".
  */
 
