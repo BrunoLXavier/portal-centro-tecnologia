@@ -26,7 +26,17 @@ final class PedirAcesso
             self::quemRecebe(),
             self::acessos(),
             self::biosseguranca(),
-        ], 'index.php?option=com_centro&view=acesso');
+        ], 'index.php?option=com_centro&view=acesso', [
+            ...Textos::daPagina(
+                ['COM_CENTRO_SITE_ACESSO_TITULO', 'COM_CENTRO_SITE_ACESSO_PARA_QUE'],
+                ['COM_CENTRO_SITE_MANUTENCAO_ENVIADO_TITULO', 'COM_CENTRO_SITE_ACESSO_AVISADA']
+            ),
+            ...Textos::doEmail(
+                'pedido_novo',
+                ['COM_CENTRO_SITE_AVISO_ACESSO_ASSUNTO', ['numero', 'quem_recebe', 'area']],
+                ['COM_CENTRO_SITE_AVISO_ACESSO_TEXTO', ['numero', 'link', 'quem_recebe', 'area']]
+            ),
+        ]);
     }
 
     private static function quemRecebe(): BlocoDoCatalogo

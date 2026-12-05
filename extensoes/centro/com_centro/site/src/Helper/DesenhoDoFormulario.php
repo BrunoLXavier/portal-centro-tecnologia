@@ -8,6 +8,7 @@ use Closure;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\CampoEfetivo;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\ConfiguracaoEfetiva;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\Limites;
+use Firjan\Component\Centro\Administrator\Dominio\Formularios\TextoSimples;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\TipoDeCampo;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Joomla\CMS\Language\Text;
@@ -22,6 +23,8 @@ use RuntimeException;
  */
 final class DesenhoDoFormulario
 {
+    private ?TextoConfigurado $textos = null;
+
     /** @param ?string $bloco com bloco, os campos são os dele: no pedido administrativo, as chaves se repetem */
     public function __construct(
         private readonly ConfiguracaoEfetiva $configuracao,
@@ -66,6 +69,35 @@ final class DesenhoDoFormulario
         }
 
         return $html;
+    }
+
+    /** Os textos da página que a administração mudou neste formulário (RN-121). */
+    public function textos(): TextoConfigurado
+    {
+        return $this->textos ??= TextoConfigurado::de($this->configuracao->catalogo->chave);
+    }
+
+    /** O título do bloco: o que a administração escreveu (escapado) ou o de hoje, já traduzido (RN-121). */
+    public function tituloDoBloco(string $bloco, string $deHoje): string
+    {
+        $titulo = $this->configuracao->tituloDoBloco($bloco);
+
+        return $titulo === null ? $deHoje : htmlspecialchars($titulo, ENT_QUOTES, 'UTF-8');
+    }
+
+    /** A introdução do bloco em parágrafos (RN-123); sem introdução, vazio, e o HTML fica o de hoje. */
+    public function introducaoDoBloco(string $bloco): string
+    {
+        $introducao = $this->configuracao->introducaoDoBloco($bloco);
+
+        return $introducao === null ? '' : '<p class="centro-pedido__intro">'
+            . TextoSimples::paragrafos($introducao, [], 'centro-pedido__intro') . '</p>';
+    }
+
+    /** O h2 do bloco seguido da introdução, para os leiautes que montam o bloco numa string. */
+    public function cabecalhoDoBloco(string $bloco, string $deHoje): string
+    {
+        return '<h2>' . $this->tituloDoBloco($bloco, $deHoje) . '</h2>' . $this->introducaoDoBloco($bloco);
     }
 
     /**

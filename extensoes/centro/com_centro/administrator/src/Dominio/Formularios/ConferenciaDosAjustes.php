@@ -39,7 +39,7 @@ final class ConferenciaDosAjustes
             return 'Este bloco não é deste formulário.';
         }
         if ($ajuste->campo === null) {
-            return self::doBloco($bloco, $ajuste);
+            return self::textos($ajuste) ?? self::doBloco($bloco, $ajuste);
         }
         $campo = $bloco->campo($ajuste->campo);
         if ($campo === null) {

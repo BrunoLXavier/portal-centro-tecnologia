@@ -98,8 +98,8 @@ $organizacoesTexto = function () use ($tela, $desenho): string {
     <?php return (string) ob_get_clean();
 };
 ?>
-        <h2><?php echo Text::_('COM_CENTRO_PEDIDO_A_VISITA'); ?></h2>
-        <?php echo $desenho->campos('a_visita', [
+        <h2><?php echo $desenho->tituloDoBloco('a_visita', Text::_('COM_CENTRO_PEDIDO_A_VISITA')); ?></h2>
+        <?php echo $desenho->introducaoDoBloco('a_visita') . $desenho->campos('a_visita', [
             'tipo_id' => fn (): string => $escolha('tipo_id', 'COM_CENTRO_PEDIDO_TIPO', $this->tipos),
             'organizacoes' => $organizacoes,
             'organizacoes_texto' => $organizacoesTexto,

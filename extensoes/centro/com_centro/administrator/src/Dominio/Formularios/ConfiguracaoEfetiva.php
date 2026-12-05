@@ -19,11 +19,13 @@ final class ConfiguracaoEfetiva
      *
      * @param list<array{BlocoDoCatalogo, list<CampoEfetivo>}> $blocos
      * @param array<string, self> $comuns
+     * @param array<string, Ajuste> $doBloco o título e a introdução que a administração deu a cada bloco (RN-121)
      */
     private function __construct(
         public readonly Catalogo $catalogo,
         private readonly array $blocos,
         private readonly array $comuns,
+        private readonly array $doBloco = [],
     ) {
         foreach ($blocos as [$bloco, $campos]) {
             foreach ($bloco->comum === null ? $campos : [] as $campo) {
@@ -46,8 +48,26 @@ final class ConfiguracaoEfetiva
                 : (isset($comuns[$bloco->comum]) ? $comuns[$bloco->comum]->todosOsCampos() : []);
             $blocos[] = [$bloco, $campos];
         }
+        $doBloco = [];
+        foreach ($ajustes as $ajuste) {
+            if ($ajuste->campo === null) {
+                $doBloco[$ajuste->bloco] = $ajuste;
+            }
+        }
 
-        return new self($catalogo, $blocos, $comuns);
+        return new self($catalogo, $blocos, $comuns, $doBloco);
+    }
+
+    /** O título que a administração deu ao bloco; nulo: o do catálogo (RN-121). */
+    public function tituloDoBloco(string $bloco): ?string
+    {
+        return $this->doBloco[$bloco]->rotulo ?? null;
+    }
+
+    /** A introdução que a administração deu ao bloco; nula: o bloco fica sem texto, como hoje (RN-121). */
+    public function introducaoDoBloco(string $bloco): ?string
+    {
+        return $this->doBloco[$bloco]->ajuda ?? null;
     }
 
     /** @return list<array{BlocoDoCatalogo, list<CampoEfetivo>}> na ordem efetiva, também os campos desligados */
