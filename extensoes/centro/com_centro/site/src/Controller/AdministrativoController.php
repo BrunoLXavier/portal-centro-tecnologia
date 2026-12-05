@@ -30,10 +30,10 @@ final class AdministrativoController extends BaseController
         $this->checkToken();
         $pedir = CentroComponent::instancia()->administrativo()->pedir();
         $bruto = $this->input->post->get('jform', [], 'array');
-        $dados = is_array($bruto) ? $bruto : [];
+        $conta = $this->conta();
+        $dados = $this->comDadosDaConta(is_array($bruto) ? $bruto : [], $conta);
         $pedido = $pedir->lerPedido($dados);
         $anexos = $this->anexos();
-        $conta = $this->conta();
         $resultado = $pedir->executar($pedido, $anexos, $conta, $this->chaveDoEnvio());
         if ($resultado->foiEnviado()) {
             $this->aplicacao()->setUserState(AdministrativoModel::ESTADO_FORMULARIO, null);
@@ -50,12 +50,39 @@ final class AdministrativoController extends BaseController
             Text::_($resultado->foiBloqueado() ? 'COM_CENTRO_PEDIDO_BLOQUEADO' : 'COM_CENTRO_PEDIDO_REVISE'),
             $resultado->foiBloqueado() ? 'warning' : 'error'
         );
+        $this->voltarAoFormulario($dados, $pedido, $resultado->erros, $anexos);
+    }
+
+    /**
+     * RN-113: na viagem de quem entrou, os dados do viajante vêm de Minha conta; o pedido grava uma cópia cifrada.
+     *
+     * @param array<mixed> $dados
+     * @return array<mixed>
+     */
+    private function comDadosDaConta(array $dados, ?Conta $conta): array
+    {
+        $daConta = $conta === null || ($dados['tipo'] ?? '') !== 'viagens' ? null
+            : CentroComponent::instancia()->administrativo()->dadosDeViagem()->ler($conta->id);
+        if ($daConta !== null) {
+            $dados['caminho'] = (is_array($dados['caminho'] ?? null) ? $dados['caminho'] : []) + $daConta->valores;
+        }
+
+        return $dados;
+    }
+
+    /**
+     * RN-109 e RN-111: as respostas voltam, menos os sensíveis; os anexos precisam ser escolhidos de novo.
+     *
+     * @param array<mixed> $dados
+     * @param array<string, string> $erros
+     * @param array<string, list<DocumentoEnviado>> $anexos
+     */
+    private function voltarAoFormulario(array $dados, PedidoAdministrativo $pedido, array $erros, array $anexos): void
+    {
         unset($dados[PedidoAdministrativo::ARMADILHA]);
-        // RN-111: dado sensível não volta pela sessão; a pessoa digita de novo.
-        foreach ($pedido->respostas->sensiveis as $campo) {
+        foreach ($pedido->respostas->naoVoltam as $campo) {
             unset($dados['caminho'][$campo]);
         }
-        $erros = $resultado->erros;
         foreach ($anexos as $campo => $documentos) {
             $escolheu = array_filter($documentos, static fn (DocumentoEnviado $arquivo): bool => $arquivo->enviada());
             if ($escolheu !== [] && !isset($erros['anexos.' . $campo])) {

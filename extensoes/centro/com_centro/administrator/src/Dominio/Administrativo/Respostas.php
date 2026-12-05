@@ -15,12 +15,14 @@ final readonly class Respostas
      * @param array<string, string> $erros
      * @param list<string> $sensiveis
      * @param list<CampoDeAnexo> $anexos
+     * @param list<string> $naoVoltam os sensíveis perguntados, mesmo sem resposta válida (RN-111)
      */
     public function __construct(
         public array $valores,
         public array $erros,
         public array $sensiveis,
         public array $anexos,
+        public array $naoVoltam = [],
     ) {
     }
 

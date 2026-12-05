@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\Dominio\Administrativo;
 
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
+use Firjan\Component\Centro\Administrator\Dominio\Pessoas\Cpf;
 
 /**
  * Lê as respostas de um caminho do formulário (RN-107): cada chamada confere um campo, guarda o valor limpo ou o
@@ -29,6 +30,9 @@ final class Leitura
     /** @var list<CampoDeAnexo> */
     private array $anexos = [];
 
+    /** @var list<?string> os sensíveis que o caminho perguntou, com resposta ou não: não voltam pela sessão */
+    private array $naoVoltam = [];
+
     /**
      * @param array<string, mixed> $entrada os campos do formulário
      * @param array<string, list<int>> $opcoes os ids ativos por lista (valor de Lista)
@@ -39,6 +43,7 @@ final class Leitura
 
     public function texto(string $nome, bool $obrigatorio = true, int $maximo = 255, bool $sensivel = false): string
     {
+        $this->naoVoltam[] = $sensivel ? $nome : null;
         $valor = $this->bruto($nome);
         if (mb_strlen($valor) > $maximo) {
             return $this->erro($nome, "Use até {$maximo} caracteres.");
@@ -47,8 +52,21 @@ final class Leitura
         return $this->guardar($nome, $valor, $obrigatorio, $sensivel);
     }
 
+    /** CPF obrigatório e sensível, com os dígitos verificadores conferidos (RN-86, RN-111). */
+    public function cpf(string $nome): string
+    {
+        $this->naoVoltam[] = $nome;
+        $valor = $this->bruto($nome);
+        if ($valor !== '' && Cpf::deTexto($valor) === null) {
+            return $this->erro($nome, 'Confira o CPF: os dígitos não batem.');
+        }
+
+        return $this->guardar($nome, $valor, true, true);
+    }
+
     public function data(string $nome, bool $obrigatorio = true, bool $sensivel = false): string
     {
+        $this->naoVoltam[] = $sensivel ? $nome : null;
         $valor = $this->bruto($nome);
         $data = \DateTimeImmutable::createFromFormat('!Y-m-d', $valor);
         if ($valor !== '' && ($data === false || $data->format('Y-m-d') !== $valor)) {
@@ -115,7 +133,13 @@ final class Leitura
 
     public function respostas(): Respostas
     {
-        return new Respostas($this->valores, $this->erros, $this->sensiveis, $this->anexos);
+        return new Respostas(
+            $this->valores,
+            $this->erros,
+            $this->sensiveis,
+            $this->anexos,
+            array_values(array_filter($this->naoVoltam, 'is_string'))
+        );
     }
 
     private function bruto(string $nome): string
