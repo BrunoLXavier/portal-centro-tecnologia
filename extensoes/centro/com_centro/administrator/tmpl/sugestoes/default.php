@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Sugestao;
+use Firjan\Component\Centro\Administrator\Helper\AbasDosCadastros;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -29,6 +30,7 @@ $origem = static function (Sugestao $sugestao): string {
         . Text::sprintf($texto, $numero) . '</a>';
 };
 ?>
+<?php echo AbasDosCadastros::html('sugestoes'); ?>
 <p><?php echo Text::_('COM_CENTRO_SUGESTOES_EXPLICACAO'); ?></p>
 
 <?php if ($this->sugestoes === []) : ?>

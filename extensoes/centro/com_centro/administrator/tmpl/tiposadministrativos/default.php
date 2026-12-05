@@ -5,6 +5,7 @@
 declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\TipoAdministrativo;
+use Firjan\Component\Centro\Administrator\Helper\AbasDosCadastros;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -13,6 +14,7 @@ use Joomla\CMS\Router\Route;
 
 /** @var \Firjan\Component\Centro\Administrator\View\Tiposadministrativos\HtmlView $this */
 ?>
+<?php echo AbasDosCadastros::html('tiposadministrativos'); ?>
 <form action="<?php echo Route::_('index.php?option=com_centro&task=tiposadministrativos.salvar'); ?>" method="post">
     <table class="table">
         <caption class="visually-hidden"><?php echo Text::_('COM_CENTRO_ADM_TIPOS'); ?></caption>

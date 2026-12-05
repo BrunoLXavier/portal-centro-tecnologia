@@ -24,7 +24,6 @@ final class HtmlView extends BaseHtmlView
     {
         $this->textos = CentroComponent::instancia()->administrativo()->textos()->todos();
         ToolbarHelper::title(Text::_('COM_CENTRO_ADM_TIPOS'));
-        ToolbarHelper::back('JTOOLBAR_BACK', 'index.php?option=com_centro&view=opcoes');
         parent::display($tpl);
     }
 }

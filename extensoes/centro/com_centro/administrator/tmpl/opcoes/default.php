@@ -5,6 +5,7 @@
 declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
+use Firjan\Component\Centro\Administrator\Helper\AbasDosCadastros;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -27,7 +28,8 @@ $editar = 'index.php?option=com_centro&task=opcao.edit&id=';
 ?>
 <form action="<?php echo Route::_('index.php?option=com_centro&view=opcoes'); ?>" method="post"
     name="adminForm" id="adminForm">
-    <ul class="nav nav-tabs mb-3" role="tablist" aria-label="<?php echo Text::_('COM_CENTRO_ESCOLHA_A_LISTA'); ?>">
+    <?php echo AbasDosCadastros::html('opcoes'); ?>
+    <ul class="nav nav-pills mb-3" role="tablist" aria-label="<?php echo Text::_('COM_CENTRO_ESCOLHA_A_LISTA'); ?>">
         <?php foreach (Lista::naTelaDeListas() as $lista) : ?>
             <li class="nav-item">
                 <a class="nav-link<?php echo $lista === $this->lista ? ' active' : ''; ?>"
