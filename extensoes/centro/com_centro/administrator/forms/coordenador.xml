@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Tela 27: coordenador de uma unidade (RN-42); o ramal só aparece no site para quem entrou (RN-43). -->
-<form>
+<!-- Tela 27: coordenador de uma unidade (RN-42); o ramal só aparece no site para quem entrou (RN-43). Coordenação e
+     centros de custo: RF-68. -->
+<form addfieldprefix="Firjan\Component\Centro\Administrator\Field">
     <fieldset name="coordenador">
         <field name="id" type="hidden" filter="integer"/>
         <field name="ordem" type="hidden" filter="integer"/>
@@ -13,6 +14,11 @@
         </field>
         <field name="email" type="email" label="COM_CENTRO_COORDENADOR_EMAIL" required="true" maxlength="150"
             validate="email" filter="string"/>
+        <field name="coordenacao" type="text" label="COM_CENTRO_COORDENADOR_COORDENACAO"
+            description="COM_CENTRO_COORDENADOR_COORDENACAO_DESC" maxlength="150" filter="string"/>
+        <field name="centros_custo" type="listacentro" lista="CentrosCusto" multiple="true"
+            layout="joomla.form.field.list-fancy-select"
+            label="COM_CENTRO_CENTROS_CUSTO" description="COM_CENTRO_CENTROS_CUSTO_GESTOR_DESC" filter="array"/>
         <field name="ramal" type="text" label="COM_CENTRO_COORDENADOR_RAMAL"
             description="COM_CENTRO_COORDENADOR_RAMAL_DESC" maxlength="20" filter="string"/>
         <field name="celular" type="tel" label="COM_CENTRO_COORDENADOR_CELULAR" maxlength="20" filter="string"/>

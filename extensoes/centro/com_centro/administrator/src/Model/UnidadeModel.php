@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Model;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Predio\RepositorioDoPredio;
 use Firjan\Component\Centro\Administrator\Infra\Predio\RepositorioDoPredioJoomla;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
@@ -18,6 +19,10 @@ use Joomla\Database\ParameterType;
 /** Formulário de uma unidade do prédio (tela 27, RN-42). Unidade com coordenadores não é excluída. */
 final class UnidadeModel extends AdminModel
 {
+    use ComCentrosDeCusto;
+
+    private const DONO = RepositorioDoPredio::UNIDADE;
+
     /** @param array<string, mixed> $data */
     public function getForm($data = [], $loadData = true): Form
     {
@@ -37,7 +42,12 @@ final class UnidadeModel extends AdminModel
             }
         }
 
-        return $pks !== [] && parent::delete($pks);
+        if ($pks === [] || !parent::delete($pks)) {
+            return false;
+        }
+        array_map(fn ($pk) => $this->apagarCentrosDeCusto((int) $pk), (array) $pks);
+
+        return true;
     }
 
     /** @param array<string, mixed> $options */
