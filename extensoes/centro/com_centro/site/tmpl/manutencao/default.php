@@ -12,6 +12,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Manutencao\Prioridade;
 use Firjan\Component\Centro\Administrator\Dominio\Manutencao\TipoDeServico;
 use Firjan\Component\Centro\Site\Helper\BlocoSolicitante;
 use Firjan\Component\Centro\Site\Helper\Escolha;
+use Firjan\Component\Centro\Site\Helper\FormularioDoSite;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -22,6 +23,7 @@ use Joomla\CMS\Uri\Uri;
 /** @var \Firjan\Component\Centro\Site\View\Manutencao\HtmlView $this */
 
 $recursos = $this->getDocument()->getWebAssetManager()->useScript('form.validate');
+FormularioDoSite::usar($recursos);
 $valor = fn (string $nome): string => $this->escape($this->dados[$nome] ?? '');
 $erro = fn (string $nome): string => isset($this->erros[$nome])
     ? '<div class="invalid-feedback d-block" id="erro-' . $nome . '">' . $this->escape($this->erros[$nome]) . '</div>'
@@ -67,7 +69,7 @@ JS);
         'centro-pedido__prazo'
     ); ?></p>
     <form action="<?php echo Route::_('index.php?option=com_centro&task=manutencao.enviar'); ?>" method="post"
-        id="centro-manutencao" class="form-validate" novalidate>
+        id="centro-manutencao" class="form-validate" novalidate data-resumo>
         <?php echo $desenho->blocos([
             'solicitante' => fn (): string => $solicitante->html(
                 $this->unidades,

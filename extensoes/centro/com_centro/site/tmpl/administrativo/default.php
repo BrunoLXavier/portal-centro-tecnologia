@@ -60,7 +60,8 @@ include __DIR__ . '/default_script.php';
         'centro-pedido__prazo'
     ); ?></p>
     <form action="<?php echo Route::_('index.php?option=com_centro&task=administrativo.enviar'); ?>" method="post"
-        id="centro-administrativo" class="form-validate" enctype="multipart/form-data" novalidate data-indice>
+        id="centro-administrativo" class="form-validate" enctype="multipart/form-data" novalidate data-indice
+        data-resumo>
         <?php echo $solicitante->html(
             $this->unidades,
             $this->cargos,

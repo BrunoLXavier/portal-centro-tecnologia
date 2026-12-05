@@ -135,4 +135,18 @@ h2,.h4{font-size:1.375rem;margin:2.1rem 0 .75rem}
     box-shadow:none;background:none}
 }
 
+/* Resumo antes de enviar (RN-133). */
+.resumo-do-pedido{scroll-margin-top:calc(var(--altura-barra,52px) + 16px)}
+.resumo-do-pedido__titulo{font-size:1.6rem;margin:0 0 4px}
+.resumo-do-pedido__titulo:focus{outline:none}
+.resumo-do-pedido__ainda{color:var(--texto-secundario);margin:0 0 16px}
+.resumo-do-pedido__bloco{background:#fff;border:1px solid var(--borda);padding:14px 16px;margin:0 0 12px}
+.resumo-do-pedido__cabeca{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:1.15rem;
+  margin:0 0 10px}
+.resumo-do-pedido__cabeca .btn-link{padding:0;font-size:15px;color:var(--azul)}
+.resumo-do-pedido dl{display:grid;grid-template-columns:210px 1fr;gap:6px 14px;margin:0}
+.resumo-do-pedido dt{font-weight:400;color:var(--texto-secundario)}
+.resumo-do-pedido dd{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+@media (max-width:575.98px){.resumo-do-pedido dl{grid-template-columns:1fr;gap:2px}.resumo-do-pedido dd{margin-bottom:8px}}
+
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
