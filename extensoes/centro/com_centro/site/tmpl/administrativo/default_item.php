@@ -4,7 +4,7 @@
 
 declare(strict_types=1);
 
-use Firjan\Component\Centro\Administrator\Dominio\Administrativo\CampoDeAnexo;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\DocumentosDoAnexo;
 
 \defined('_JEXEC') or die;
 
@@ -20,10 +20,7 @@ echo $campos->ordem([
         true,
         'COM_CENTRO_ADM_CODIGO_PRODUTO_DICA'
     ),
-    'de_acordo' => fn (): string => $campos->anexo(
-        new CampoDeAnexo('de_acordo', 4, true),
-        'COM_CENTRO_ADM_DE_ACORDO',
-        'COM_CENTRO_ADM_DE_ACORDO_DICA'
-    ),
+    ...$campos->documentos('de_acordo', 4),
+    DocumentosDoAnexo::OUTROS => fn (): string => $campos->outros(),
 ]);
 include __DIR__ . '/default_entrega.php';

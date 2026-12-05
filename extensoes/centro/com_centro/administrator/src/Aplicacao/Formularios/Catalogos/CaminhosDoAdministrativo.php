@@ -54,9 +54,10 @@ final class CaminhosDoAdministrativo
             self::desvio('tipo_pagamento', TipoDeCampo::Escolha)->dependenteDe('cnpj', $cetiqt),
         ];
         foreach (Pagamentos::TIPOS_CETIQT as $tipo => $arquivos) {
-            $rotulo = $tipo === 'notas_fiscais' ? 'ANEXOS_NF' : 'ANEXOS_' . strtoupper($tipo);
-            $campos[] = PedidoAdministrativo::anexo('anexos_' . $tipo, $rotulo, $arquivos, true)
-                ->dependenteDe('tipo_pagamento', [$tipo]);
+            $campos = [
+                ...$campos,
+                ...PedidoAdministrativo::documentos('anexos_' . $tipo, $arquivos, true, ['tipo_pagamento', [$tipo]]),
+            ];
         }
         $comFirjan = static fn (CampoDoCatalogo $campo): CampoDoCatalogo => $campo->dependenteDe('cnpj', $firjan);
         $campos = [
@@ -68,7 +69,11 @@ final class CaminhosDoAdministrativo
             ...array_map($comFirjan, CaminhosDoPagamento::firjan()),
         ];
 
-        $campos = [...$campos, ...CaminhosDoPagamento::despesa()];
+        $campos = [
+            ...$campos,
+            ...CaminhosDoPagamento::despesa(),
+            PedidoAdministrativo::outros()->dependenteDe('cnpj', Pagamentos::CNPJS),
+        ];
 
         return PedidoAdministrativo::tipo(TipoAdministrativo::Pagamentos, $campos);
     }

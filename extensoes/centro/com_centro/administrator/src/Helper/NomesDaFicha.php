@@ -50,6 +50,14 @@ final class NomesDaFicha
         return $digitado === null ? Text::_($chave) : htmlspecialchars($digitado, ENT_QUOTES, 'UTF-8');
     }
 
+    /** RN-147: o nome atual do campo pelo rótulo do catálogo; fora dele (pedido antigo), o texto da reserva. */
+    public function nomePelaChave(string $campo, string $reserva): string
+    {
+        $efetivo = $this->campo($campo);
+
+        return $efetivo === null ? Text::_($reserva) : $this->nome($campo, $efetivo->catalogo->rotulo);
+    }
+
     /** O nome, com a marca do campo desligado embaixo. */
     public function rotulo(string $campo, string $chave): string
     {

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos;
 
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminho;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\DocumentosDoAnexo;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Leitura;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\TipoAdministrativo;
 
@@ -25,7 +26,8 @@ final class Armazem implements Caminho
     public static function lerItem(Leitura $leitura): void
     {
         $leitura->texto('codigo_produto', true, 2000);
-        $leitura->anexo('de_acordo', 4);
+        DocumentosDoAnexo::ler($leitura, 'de_acordo', 4);
+        DocumentosDoAnexo::lerOutros($leitura);
         EntregaEContabil::ler($leitura);
     }
 }

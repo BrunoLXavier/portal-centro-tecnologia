@@ -49,15 +49,14 @@ final class CaminhosDoPagamento
 
         return [
             ...$campos,
-            PedidoAdministrativo::anexo('nf_danfe', 'ANEXOS_NF_DANFE', 10, true)
-                ->dependenteDe('tipo_despesa', array_values($numeros)),
+            ...PedidoAdministrativo::documentos('nf_danfe', 10, true, ['tipo_despesa', array_values($numeros)]),
             Campos::simNao('contabeis_no_documento', PedidoAdministrativo::rotulo('contabeis_no_documento'), true)
                 ->dependenteDe('tipo_despesa', ['ci_boletos']),
             PedidoAdministrativo::anexo('ci_documentos', 'ANEXOS_CI', 10, true)
                 ->dependenteDe('tipo_despesa', ['ci_boletos']),
             Campos::texto('numero_pedido_rpci', PedidoAdministrativo::rotulo('numero_pedido_rpci'), 100, true)
                 ->dependenteDe('tipo_despesa', ['rpci']),
-            PedidoAdministrativo::anexo('rpci', 'ANEXOS_RPCI', 10, true)->dependenteDe('tipo_despesa', ['rpci']),
+            ...PedidoAdministrativo::documentos('rpci', 10, true, ['tipo_despesa', ['rpci']]),
             CaminhosDoAdministrativo::desvio('problema_fornecedor', TipoDeCampo::SimNao)
                 ->dependenteDe('cnpj', ['firjan_senai']),
             Campos::area('problema_descricao', PedidoAdministrativo::rotulo('problema_descricao'), 2000)

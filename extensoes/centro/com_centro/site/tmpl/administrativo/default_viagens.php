@@ -102,11 +102,7 @@ echo $campos->ordem([
             '1',
             $doViajante('cnh', 'COM_CENTRO_ADM_CNH')
                 . $campos->area('retirada_entrega', 'COM_CENTRO_ADM_RETIRADA_ENTREGA')
-                . $campos->anexo(
-                    new CampoDeAnexo('locacao_documentos', 4),
-                    'COM_CENTRO_ADM_ANEXOS_LOCACAO',
-                    'COM_CENTRO_ADM_ANEXOS_LOCACAO_DICA'
-                )
+                . $campos->documentosJuntos('locacao_documentos', 4)
         )),
     'hotel' => $grupo('estadia', fn (): string => $campos->area('hotel', 'COM_CENTRO_ADM_HOTEL')),
     'motivo' => $grupo('estadia', fn (): string => $campos->area('motivo', 'COM_CENTRO_ADM_MOTIVO')),
@@ -118,5 +114,6 @@ echo $campos->ordem([
             ))),
     'anuencia_lider' => $grupo('estadia', fn (): string
         => $campos->anexo(new CampoDeAnexo('anuencia_lider', 1), 'COM_CENTRO_ADM_ANEXO_ANUENCIA')),
+    'outros_anexos' => $grupo('estadia', fn (): string => $campos->outros()),
 ])
     . $campos->contabil(false);

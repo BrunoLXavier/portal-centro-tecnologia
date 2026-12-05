@@ -23,8 +23,10 @@ $estado = static fn (string $valor): string => Text::_('COM_CENTRO_ADMINISTRATIV
 $solicitante = implode(', ', array_filter([(string) $item->nome, (string) $item->unidade, (string) $item->cargo]));
 $contato = implode(' · ', array_filter([(string) $item->email, (string) $item->telefone]));
 $conta = Text::_((int) $item->conta_id > 0 ? 'COM_CENTRO_NOTICIA_COM_CONTA' : 'COM_CENTRO_NOTICIA_SEM_CONTA');
+// RN-147: o nome do documento antes de cada arquivo.
 $anexos = array_map(
-    fn ($anexo): string => '<a href="' . Route::_('index.php?option=com_centro&task=administrativo.anexo&id='
+    fn ($anexo): string => '<span class="text-muted">' . ($this->documentos[$anexo->campo] ?? '') . ':</span> '
+        . '<a href="' . Route::_('index.php?option=com_centro&task=administrativo.anexo&id='
         . $anexo->id . '&' . Session::getFormToken() . '=1') . '">' . $this->escape($anexo->nomeOriginal) . '</a>'
         . ($anexo->rodada > 0 ? ' <span class="badge text-bg-info">' . Text::_('COM_CENTRO_ADMINISTRATIVO_CORRECAO')
         . '</span>' : ''),

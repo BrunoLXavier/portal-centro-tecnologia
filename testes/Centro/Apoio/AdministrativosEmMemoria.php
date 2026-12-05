@@ -34,6 +34,11 @@ final class AdministrativosEmMemoria implements RepositorioDeAdministrativos
         return [];
     }
 
+    public function respostasDe(int $numero): array
+    {
+        return [];
+    }
+
     public function daContaPorNumero(int $numero, int $contaId): ?AdministrativoResumido
     {
         return null;

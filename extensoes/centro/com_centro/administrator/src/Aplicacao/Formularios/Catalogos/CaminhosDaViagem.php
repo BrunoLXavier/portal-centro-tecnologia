@@ -65,13 +65,13 @@ final class CaminhosDaViagem
             CaminhosDoAdministrativo::desvio('locacao', TipoDeCampo::SimNao),
             Campos::texto('cnh', self::rotulo('cnh'), 30, true)->dependenteDe('locacao', ['1']),
             Campos::area('retirada_entrega', self::rotulo('retirada_entrega'), 2000)->dependenteDe('locacao', ['1']),
-            PedidoAdministrativo::anexo('locacao_documentos', 'ANEXOS_LOCACAO', 4, true)
-                ->comAjuda('COM_CENTRO_ADM_ANEXOS_LOCACAO_DICA')->dependenteDe('locacao', ['1']),
+            ...PedidoAdministrativo::documentos('locacao_documentos', 4, true, ['locacao', ['1']]),
             Campos::area('hotel', self::rotulo('hotel'), 2000),
             Campos::area('motivo', self::rotulo('motivo'), 2000),
             CaminhosDoAdministrativo::desvio('reembolsavel_dn', TipoDeCampo::SimNao),
             PedidoAdministrativo::anexo('autorizacao_dn', 'ANEXO_DN', 1, true)->dependenteDe('reembolsavel_dn', ['1']),
             PedidoAdministrativo::anexo('anuencia_lider', 'ANEXO_ANUENCIA', 1, true),
+            PedidoAdministrativo::outros(),
         ];
     }
 

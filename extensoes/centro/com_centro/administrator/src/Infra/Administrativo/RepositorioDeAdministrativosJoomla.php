@@ -80,6 +80,19 @@ final class RepositorioDeAdministrativosJoomla implements RepositorioDeAdministr
         return $linhas === [] ? null : self::resumido($linhas[0]);
     }
 
+    public function respostasDe(int $numero): array
+    {
+        $consulta = $this->banco->getQuery(true)
+            ->select('respostas')
+            ->from($this->banco->quoteName(self::TABELA))
+            ->where('id = :id')
+            ->bind(':id', $numero, ParameterType::INTEGER);
+        $respostas = json_decode((string) $this->banco->setQuery($consulta)->loadResult(), true);
+        $valores = is_array($respostas) ? ($respostas['valores'] ?? []) : [];
+
+        return is_array($valores) ? $valores : [];
+    }
+
     public function registrarCorrecao(int $numero, string $comentario, DateTimeImmutable $quando): int
     {
         $consulta = $this->banco->getQuery(true)

@@ -7,6 +7,7 @@ namespace Firjan\Component\Centro\Administrator\Extension;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\ApagarSensiveisVencidos;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\ConsultarMeusAdministrativos;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\DadosDeViagemDaConta;
+use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\DocumentosQueFaltam;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\EnviarOQueFalta;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\GuardaDoAdministrativo;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\MudarEstadoDoAdministrativo;
@@ -68,6 +69,11 @@ final class ComposicaoDoAdministrativo
     public function enviarOQueFalta(): EnviarOQueFalta
     {
         return new EnviarOQueFalta($this->guarda(), $this->relogio, ComposicaoDosAvisos::financeiro());
+    }
+
+    public function documentosQueFaltam(): DocumentosQueFaltam
+    {
+        return new DocumentosQueFaltam($this->guarda(), (new ComposicaoDosFormularios($this->banco))->consultar());
     }
 
     public function dadosDeViagem(): DadosDeViagemDaConta

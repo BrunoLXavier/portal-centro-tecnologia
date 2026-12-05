@@ -18,18 +18,20 @@ use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 $campos = $this->campos->para('pagamentos');
 $anexo = static fn (string $nome, int $maximo, string $rotulo): string
     => $campos->anexo(new CampoDeAnexo($nome, $maximo), $rotulo, $rotulo . '_DICA');
+// RN-147: um campo para cada documento.
+$documentos = static fn (string $grupo, int $maximo): string => $campos->documentosJuntos($grupo, $maximo);
 $cetiqt = $campos->escolha('tipo_pagamento', 'COM_CENTRO_ADM_TIPO_PAGAMENTO', [
     'notas_fiscais' => 'COM_CENTRO_ADM_PAGAMENTO_NOTAS_FISCAIS',
     'reembolsos' => 'COM_CENTRO_ADM_PAGAMENTO_REEMBOLSOS',
     'taxas' => 'COM_CENTRO_ADM_PAGAMENTO_TAXAS',
 ])
-    . $campos->revela('tipo_pagamento', 'notas_fiscais', $anexo('anexos_notas_fiscais', 4, 'COM_CENTRO_ADM_ANEXOS_NF'))
+    . $campos->revela('tipo_pagamento', 'notas_fiscais', $documentos('anexos_notas_fiscais', 4))
     . $campos->revela(
         'tipo_pagamento',
         'reembolsos',
-        $anexo('anexos_reembolsos', 10, 'COM_CENTRO_ADM_ANEXOS_REEMBOLSOS')
+        $documentos('anexos_reembolsos', 10)
     )
-    . $campos->revela('tipo_pagamento', 'taxas', $anexo('anexos_taxas', 10, 'COM_CENTRO_ADM_ANEXOS_TAXAS'))
+    . $campos->revela('tipo_pagamento', 'taxas', $documentos('anexos_taxas', 10))
     . $campos->texto('cr_projeto', 'COM_CENTRO_ADM_CR_PROJETO', true, 'maxlength="100"')
     . $campos->area('observacoes', 'COM_CENTRO_ADM_OBSERVACOES', false);
 $despesa = $campos->escolha('tipo_despesa', 'COM_CENTRO_ADM_TIPO_DESPESA', [
@@ -51,11 +53,7 @@ $despesa = $campos->escolha('tipo_despesa', 'COM_CENTRO_ADM_TIPO_DESPESA', [
         'numero_pedido_contrato',
         'COM_CENTRO_ADM_NUMERO_PEDIDO_CONTRATO'
     ))
-    . $campos->revela('tipo_despesa', 'compra_direta|pedido_compras|contrato_locacao', $anexo(
-        'nf_danfe',
-        10,
-        'COM_CENTRO_ADM_ANEXOS_NF_DANFE'
-    ))
+    . $campos->revela('tipo_despesa', 'compra_direta|pedido_compras|contrato_locacao', $documentos('nf_danfe', 10))
     . $campos->revela(
         'tipo_despesa',
         'ci_boletos',
@@ -66,7 +64,7 @@ $despesa = $campos->escolha('tipo_despesa', 'COM_CENTRO_ADM_TIPO_DESPESA', [
         'tipo_despesa',
         'rpci',
         $campos->texto('numero_pedido_rpci', 'COM_CENTRO_ADM_NUMERO_PEDIDO_RPCI')
-            . $anexo('rpci', 10, 'COM_CENTRO_ADM_ANEXOS_RPCI')
+            . $documentos('rpci', 10)
     );
 $firjan = $campos->escolha('tipo_documento', 'COM_CENTRO_ADM_TIPO_DOCUMENTO', [
     'servico' => 'COM_CENTRO_ADM_DOCUMENTO_SERVICO',
@@ -112,4 +110,5 @@ echo $campos->ordem(['cnpj' => fn (): string => $campos->escolha('cnpj', 'COM_CE
     'senai_cetiqt' => 'COM_CENTRO_ADM_CNPJ_SENAI_CETIQT',
 ])
     . $campos->revela('cnpj', 'senai_cetiqt', $cetiqt)
-    . $campos->revela('cnpj', 'firjan_senai', $firjan)]);
+    . $campos->revela('cnpj', 'firjan_senai', $firjan)
+    . $campos->revela('cnpj', 'firjan_senai|senai_cetiqt', $campos->outros())]);
