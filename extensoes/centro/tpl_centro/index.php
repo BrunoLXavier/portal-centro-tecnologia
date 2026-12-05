@@ -1,10 +1,10 @@
 <?php
 
 /**
- * Página inicial: palco (7.2) e área de leitura com os blocos da posição "inicio", módulos na ordem do painel, cada
- * um com a âncora do menu (7.3, RN-142, RN-149, ADR 0010).
- * Demais telas: classe pagina-interna. A barra superior escura (7.8) vale em todas as telas, também na inicial,
- * acima do palco, com "Entrar" para quem não entrou (chamado 16); o logo das opções do tema vai na barra e no rodapé.
+ * Página inicial: palco (7.2) e área de leitura com os blocos da posição "inicio", módulos na ordem do painel,
+ * cada um com a âncora do menu (7.3, RN-142, RN-149, ADR 0010). Demais telas: classe pagina-interna. A barra
+ * superior escura (7.8) vale em todas as telas, também na inicial, acima do palco, com "Entrar" para quem não
+ * entrou (chamado 16); o logo das opções do tema vai na barra e no rodapé.
  */
 
 declare(strict_types=1);

@@ -13,9 +13,9 @@ use Joomla\Registry\Registry;
 \defined('_JEXEC') or die;
 
 /**
- * Blocos da página inicial (ADR 0010): os módulos publicados da posição "inicio" com o título à mostra, na ordem do
- * Gerenciador de módulos (RN-149). Dá ao estilo "bloco" do tema o título, a frase (Nota), a âncora e a classe de
- * cada bloco (RN-150), e ao menu do site os mesmos itens, na mesma ordem (RN-126).
+ * Blocos da página inicial (ADR 0010): os módulos publicados da posição "inicio" com o título à mostra, na ordem
+ * do Gerenciador de módulos (RN-149). Dá ao estilo "bloco" do tema o título, a frase (Nota), a âncora e a classe
+ * de cada bloco (RN-150), e ao menu do site os mesmos itens, na mesma ordem (RN-126).
  */
 final class BlocosDaInicial
 {

@@ -2,8 +2,8 @@
 
 /**
  * Estilo "bloco" dos módulos da posição "inicio" (ADR 0010, RN-150): com o título à mostra, abre o bloco com a
- * âncora do menu, o título do módulo e a frase da Nota; o losango de novidade vale na agenda e nas notícias (RN-46).
- * Com o título oculto, o conteúdo continua o bloco de cima. Módulo sem conteúdo não aparece.
+ * âncora do menu, o título do módulo e a frase da Nota; o losango de novidade vale na agenda e nas notícias
+ * (RN-46). Com o título oculto, o conteúdo continua o bloco de cima. Módulo sem conteúdo não aparece.
  */
 
 declare(strict_types=1);

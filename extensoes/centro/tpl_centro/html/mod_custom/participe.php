@@ -1,9 +1,10 @@
 <?php
 
 /**
- * Bloco Pedidos, antes Participe (6.7, RF-40, RN-142): o texto do módulo, editável pela administração, os cartões dos
- * formulários, os mesmos da página Pedidos (RN-127, achado 98), e o e-mail do setor. Corrigir visitantes fica nos
- * pedidos e na Minha área (achado 97). Título, frase e âncora vêm do estilo "bloco" do tema (RN-150).
+ * Bloco Pedidos, antes Participe (6.7, RF-40, RN-142): o texto do módulo, editável pela administração, os
+ * cartões dos formulários, os mesmos da página Pedidos (RN-127, achado 98), e o e-mail do setor. Corrigir
+ * visitantes fica nos pedidos e na Minha área (achado 97). Título, frase e âncora vêm do estilo "bloco" do tema
+ * (RN-150).
  */
 
 declare(strict_types=1);
