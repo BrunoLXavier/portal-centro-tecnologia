@@ -32,7 +32,7 @@ Data: 2026-12-05 · Especificação: `docs/especificacoes/2026-12-05-textos-conf
 
 - [x] Mockup aprovado (05/12/2026)
 - [x] Especificação e plano aprovados (05/12/2026)
-- [ ] Implementado e conferido pelos checks (tarefas 1 a 6 nos PRs 100 a 105)
-- [ ] Verificado pelo Bruno
-- [ ] Testes automatizados
-- [ ] Merge
+- [x] Implementado e conferido pelos checks (tarefas 1 a 6 nos PRs 100 a 105)
+- [x] Verificado pelo Bruno no 8081 (05/12/2026)
+- [x] Merge (PRs 100 a 105 no `main` em 05/12/2026, pacote 1.22.1 com a produção)
+- [x] Testes automatizados (tarefa 7: `TextosTest` e `SalvarTextosTest`)
