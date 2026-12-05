@@ -31,6 +31,7 @@ Decisões do Bruno de 05/12/2026: primeiro questionário 1A 2B 3A 4A 5A 6B (3B d
 
 **RN-153 (novo): o modelo.** O modelo tem nome, campo de arquivo, arquivo Word (`.docx`, até 10 MB), "pede assinatura" (sim ou não) e publicado (sim ou não). Ao receber o Word, o painel lê os marcadores `{{nome}}` do texto, das tabelas, do cabeçalho e do rodapé. Cada marcador tem:
 - o nome que a pessoa vê (obrigatório);
+- a ajuda, um texto curto opcional que aparece sob o campo, como nos formulários (pedido do Bruno, 05/12/2026);
 - o tipo: texto, texto longo, data, número, valor em reais, CPF, e-mail ou telefone;
 - obrigatório (sim ou não);
 - sensível (sim ou não);
@@ -42,7 +43,7 @@ O mesmo marcador repetido no Word recebe o mesmo valor. O modelo só é publicad
 
 **RN-155 (novo): no formulário.** O campo com modelo publicado mostra o nome do modelo, se pede assinatura, "Baixar modelo (Word)" e, com o conversor no ar, "Preencher no site". O campo continua aceitando arquivo solto, com os limites de hoje (RN-109, RN-118); o PDF gerado conta como um dos arquivos do campo. Origem: 1A, 3A.
 
-**RN-156 (novo): preencher no site.** "Preencher no site" abre o preenchimento sobre o formulário, com um campo para cada marcador, na ordem em que aparecem no Word.
+**RN-156 (novo): preencher no site.** "Preencher no site" abre o preenchimento sobre o formulário, com um campo para cada marcador, na ordem em que aparecem no Word, com o nome e a ajuda configurados.
 - O marcador com origem vem preenchido com o valor que está no formulário naquele momento, com a marca "do Solicitante" ou "do formulário". A pessoa pode mudar o valor ali sem mudar o formulário (5A).
 - Os tipos são conferidos como nos formulários (RN-136, RN-138). O obrigatório vazio impede gerar.
 - "Gerar PDF" preenche o Word e o converte. Sem assinatura, o PDF entra no campo como arquivo anexado, com "Ver", "Refazer" e "Tirar" (3A). Com assinatura, o PDF não entra no pedido: a faixa mostra "Baixar para assinar", os três passos (preencher, assinar pelo gov.br ou à mão, anexar) e o campo espera o PDF assinado como arquivo solto (4A).
@@ -63,7 +64,7 @@ Origem: 6B e mockup (tela 4).
 
 **RN-160 (novo): a página Modelos de documentos.** A página lista os modelos publicados, agrupados pelo formulário e, no Pedido administrativo, pelo tipo, com o campo, se pede assinatura, "Baixar (Word)" e "Abrir o pedido". Só baixa: preencher acontece dentro do formulário. A página Pedidos ganha o cartão "Modelos de documentos". Sem modelo publicado, a página diz "Nenhum modelo publicado ainda." Origem: 1A e mockup (tela 3).
 
-**RF-74 (novo): painel.** Aba "Modelos de documentos" em Centro › Cadastros (RF-72), com a mesma permissão da aba Listas de opções: lista (busca pelo nome; colunas Modelo, Formulário › campo, Assinatura, Marcadores, com "N de M" e destaque quando falta configurar, e Publicado) e ficha (nome, campo, Word com Trocar e Baixar, pede assinatura, publicado, tabela de marcadores e "Testar", que gera um PDF com valores de exemplo de cada tipo, sem guardar nada).
+**RF-74 (novo): painel.** Aba "Modelos de documentos" em Centro › Cadastros (RF-72), com a mesma permissão da aba Listas de opções: lista (busca pelo nome; colunas Modelo, Formulário › campo, Assinatura, Marcadores, com "N de M" e destaque quando falta configurar, e Publicado) e ficha (nome, campo, Word com Trocar e Baixar, pede assinatura, publicado, tabela de marcadores com nome, ajuda, tipo, obrigatório, sensível e origem, e "Testar", que gera um PDF com valores de exemplo de cada tipo, sem guardar nada).
 
 **RF-75 (novo): conversor.** Serviço `conversor` (Gotenberg) no `compose.yaml` e no `compose.producao.yaml`, sem porta publicada, com a versão fixada; endereço em `CENTRO_CONVERSOR_URL`. Vazio, o site trata como fora do ar (RN-159).
 

@@ -240,7 +240,7 @@ Conteúdo fictício. Os nomes dos documentos são os que o formulário já usa.
 <div><span class="lb">Unidade <span class="veio">do Solicitante</span></span><div class="in">Instituto SENAI de Inovação</div></div>
 <div><span class="lb">Centro de custo <span class="veio">do formulário</span></span><div class="in">9170100 · SVP</div></div>
 </div>
-<span class="lb">Descrição do item</span><div class="in vazio">O que será comprado, com a especificação</div>
+<span class="lb">Descrição do item</span><div class="in vazio"></div><div class="aj">Descreva o item com marca, modelo e especificação.</div>
 <div class="duas">
 <div><span class="lb">Quantidade</span><div class="in">3</div></div>
 <div><span class="lb">Valor estimado (R$)</span><div class="in mal">0</div><div class="msg-erro">Informe um valor maior que zero.</div></div>
@@ -306,7 +306,7 @@ Conteúdo fictício. Os nomes dos documentos são os que o formulário já usa.
 
 <!-- 6 -->
 <div class="capd">6. Painel: cadastrar um modelo
-<small>A administração escreve no Word marcadores como <span class="mk">{{nome_completo}}</span> onde o valor vai. Ao enviar o Word, o painel lista os marcadores achados; para cada um, diz o nome que a pessoa vê, o tipo, se é obrigatório, se é sensível e de onde vem o valor. Só publica com todos configurados. "Testar" gera um PDF com valores de exemplo, para conferir o estilo.</small></div>
+<small>A administração escreve no Word marcadores como <span class="mk">{{nome_completo}}</span> onde o valor vai. Ao enviar o Word, o painel lista os marcadores achados; para cada um, diz o nome que a pessoa vê, a ajuda que aparece sob o campo, o tipo, se é obrigatório, se é sensível e de onde vem o valor. Só publica com todos configurados. "Testar" gera um PDF com valores de exemplo, para conferir o estilo.</small></div>
 <div class="tela painel">
 <div class="ptop">Centro de Tecnologia · Painel</div>
 <div class="play"><div class="side"><div>Agenda de visitas</div><div>Administrativo</div><div class="on">Cadastros</div><div>Formulários</div></div>
@@ -320,13 +320,13 @@ Conteúdo fictício. Os nomes dos documentos são os que o formulário já usa.
 <label>Publicado</label><span class="pinp sel2">Não</span>
 </div>
 <h1 style="margin-top:16px;font-size:16px">Marcadores achados no Word</h1>
-<table><tr><th>Marcador</th><th>Nome que a pessoa vê</th><th>Tipo</th><th>Obrigatório</th><th>Sensível</th><th>Vem de</th></tr>
-<tr><td><span class="mk">{{nome}}</span></td><td><span class="pinp">Nome de quem viaja</span></td><td><span class="pinp sel2">Texto</span></td><td>Sim</td><td>Não</td><td><span class="pinp sel2">Solicitante › Nome</span></td></tr>
-<tr><td><span class="mk">{{cpf}}</span></td><td><span class="pinp">CPF</span></td><td><span class="pinp sel2">CPF</span></td><td>Sim</td><td>Sim</td><td><span class="pinp sel2">Nenhum: a pessoa digita</span></td></tr>
-<tr><td><span class="mk">{{destino}}</span></td><td><span class="pinp">Destino</span></td><td><span class="pinp sel2">Texto</span></td><td>Sim</td><td>Não</td><td><span class="pinp sel2">Viagens › Destino</span></td></tr>
-<tr><td><span class="mk">{{ida}}</span></td><td><span class="pinp">Data de ida</span></td><td><span class="pinp sel2">Data</span></td><td>Sim</td><td>Não</td><td><span class="pinp sel2">Viagens › Ida</span></td></tr>
-<tr class="novo"><td><span class="mk">{{lider}}</span></td><td><span class="pinp" style="color:#8a97a8">a configurar</span></td><td><span class="pinp sel2">Texto</span></td><td>—</td><td>—</td><td><span class="pinp sel2">Nenhum</span></td></tr>
-<tr class="novo"><td><span class="mk">{{motivo}}</span></td><td><span class="pinp" style="color:#8a97a8">a configurar</span></td><td><span class="pinp sel2">Texto longo</span></td><td>—</td><td>—</td><td><span class="pinp sel2">Nenhum</span></td></tr>
+<table><tr><th>Marcador</th><th>Nome que a pessoa vê</th><th>Ajuda</th><th>Tipo</th><th>Obrigatório</th><th>Sensível</th><th>Vem de</th></tr>
+<tr><td><span class="mk">{{nome}}</span></td><td><span class="pinp">Nome de quem viaja</span></td><td><span class="pinp" style="color:#8a97a8">sem ajuda</span></td><td><span class="pinp sel2">Texto</span></td><td>Sim</td><td>Não</td><td><span class="pinp sel2">Solicitante › Nome</span></td></tr>
+<tr><td><span class="mk">{{cpf}}</span></td><td><span class="pinp">CPF</span></td><td><span class="pinp">Só números</span></td><td><span class="pinp sel2">CPF</span></td><td>Sim</td><td>Sim</td><td><span class="pinp sel2">Nenhum: a pessoa digita</span></td></tr>
+<tr><td><span class="mk">{{destino}}</span></td><td><span class="pinp">Destino</span></td><td><span class="pinp">Cidade e estado</span></td><td><span class="pinp sel2">Texto</span></td><td>Sim</td><td>Não</td><td><span class="pinp sel2">Viagens › Destino</span></td></tr>
+<tr><td><span class="mk">{{ida}}</span></td><td><span class="pinp">Data de ida</span></td><td><span class="pinp" style="color:#8a97a8">sem ajuda</span></td><td><span class="pinp sel2">Data</span></td><td>Sim</td><td>Não</td><td><span class="pinp sel2">Viagens › Ida</span></td></tr>
+<tr class="novo"><td><span class="mk">{{lider}}</span></td><td><span class="pinp" style="color:#8a97a8">a configurar</span></td><td></td><td><span class="pinp sel2">Texto</span></td><td>—</td><td>—</td><td><span class="pinp sel2">Nenhum</span></td></tr>
+<tr class="novo"><td><span class="mk">{{motivo}}</span></td><td><span class="pinp" style="color:#8a97a8">a configurar</span></td><td></td><td><span class="pinp sel2">Texto longo</span></td><td>—</td><td>—</td><td><span class="pinp sel2">Nenhum</span></td></tr>
 </table>
 <div style="display:flex;gap:10px;margin-top:12px"><span class="btn" style="padding:6px 14px;font-size:13px">Salvar</span><span class="btn sec" style="padding:6px 14px;font-size:13px">Testar (gera PDF de exemplo)</span></div>
 </div></div></div>
