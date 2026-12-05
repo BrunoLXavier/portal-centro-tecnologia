@@ -6,6 +6,7 @@ namespace Firjan\Component\Centro\Administrator\Helper;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Cifra\Cifra;
 use Firjan\Component\Centro\Administrator\Aplicacao\Listas\RepositorioDeOpcoes;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Joomla\CMS\Language\Text;
 
 \defined('_JEXEC') or die;
@@ -17,8 +18,17 @@ use Joomla\CMS\Language\Text;
  */
 final class RespostasDaFicha
 {
-    /** Campos que guardam o id de uma opção de lista editável (RN-108). */
-    private const OPCOES = ['rubrica', 'local_entrega', 'centro_custo'];
+    /**
+     * Campos que guardam o id de uma opção de lista editável (RN-108, RN-148). Os dados contábeis também podem ser o
+     * texto digitado com a lista vazia: só a opção da mesma lista vira nome.
+     */
+    private const OPCOES = [
+        'rubrica' => Lista::Rubricas,
+        'local_entrega' => Lista::LocaisEntrega,
+        'centro_custo' => Lista::CentrosCusto,
+        'item_contabil' => Lista::ItensContabeis,
+        'classe_valor' => Lista::ClassesValor,
+    ];
 
     /** Campos de escolha fixa e o prefixo da chave de idioma de cada valor. */
     private const ESCOLHAS = [
@@ -101,8 +111,10 @@ final class RespostasDaFicha
             return Text::_('COM_CENTRO_ADM_OUTRO');
         }
 
+        $opcao = isset(self::OPCOES[$campo]) && ctype_digit($valor) ? $this->opcoes->opcao((int) $valor) : null;
+
         return match (true) {
-            in_array($campo, self::OPCOES, true) => $this->opcoes->opcao((int) $valor)->nome ?? $valor,
+            $opcao !== null && $opcao->lista === self::OPCOES[$campo] => $opcao->nome,
             isset(self::ESCOLHAS[$campo]) => Text::_(self::ESCOLHAS[$campo] . strtoupper($valor)),
             in_array($campo, self::SIM_OU_NAO, true) => Text::_($valor === '1' ? 'COM_CENTRO_SIM' : 'COM_CENTRO_NAO'),
             in_array($campo, self::DINHEIRO, true) => 'R$ ' . number_format((float) $valor, 2, ',', '.'),

@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// RN-28 e RN-137: a alimentação marcada "pede dados contábeis" na lista abre os três campos, com ou sem sala.
+// RN-28, RN-137 e RN-148: a alimentação marcada "pede dados contábeis" na lista abre os três campos, com ou sem sala.
 document.addEventListener('DOMContentLoaded', () => {
     const blocos = [...document.querySelectorAll('[data-contabeis]')];
     if (blocos.length === 0) {
@@ -51,7 +51,23 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
         filtrarCentros();
+        mostrarOutros();
     };
+    // RN-148: o texto do "Outro" de cada dado contábil aparece só com "Outro" escolhido na lista ligada.
+    const outros = [...document.querySelectorAll('[data-outro-de]')];
+    const mostrarOutros = () => outros.forEach((caixa) => {
+        const lista = document.getElementById(caixa.dataset.outroDe);
+        const aberto = Boolean(lista) && !lista.disabled && lista.value === 'outro';
+        caixa.hidden = !aberto;
+        caixa.querySelectorAll('input').forEach((campo) => {
+            campo.disabled = !aberto;
+            campo.required = aberto;
+            campo.classList.toggle('required', aberto);
+        });
+    });
+    outros.forEach((caixa) => {
+        document.getElementById(caixa.dataset.outroDe)?.addEventListener('change', mostrarOutros);
+    });
     // RN-135, RN-137: só os centros ligados à unidade de quem pede; um só já vem marcado; nenhum, a lista inteira.
     const centros = document.querySelector('[data-centros-de-custo]');
     const unidadeAtual = () => document.querySelector('input[name="jform[unidade_id]"]:checked')?.value

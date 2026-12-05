@@ -17,7 +17,16 @@ final class EntregaEContabil
     /** O bloco do formulário, configurado uma vez para todos os tipos que o usam (RN-116). */
     public const BLOCO = 'entrega';
 
+    /** Os dados contábeis e as listas deles (RN-148). */
+    public const CONTABEIS = [
+        'centro_custo' => Lista::CentrosCusto,
+        'item_contabil' => Lista::ItensContabeis,
+        'classe_valor' => Lista::ClassesValor,
+    ];
+
     private const OBSERVACOES_MAXIMO = 2000;
+
+    private const CONTABIL_MAXIMO = 100;
 
     public static function ler(Leitura $leitura): void
     {
@@ -34,11 +43,16 @@ final class EntregaEContabil
         $leitura->noBloco($tipo);
     }
 
+    /** RN-137, RN-148: cada dado contábil é uma opção da lista, com "Outro"; com a lista vazia, o texto digitado. */
     private static function contabil(Leitura $leitura): void
     {
-        $leitura->opcao('centro_custo', Lista::CentrosCusto);
-        $leitura->texto('item_contabil', true, 100);
-        $leitura->texto('classe_valor', true, 100);
+        foreach (self::CONTABEIS as $nome => $lista) {
+            if ($leitura->temOpcoes($lista)) {
+                $leitura->opcao($nome, $lista, true);
+            } else {
+                $leitura->texto($nome, true, self::CONTABIL_MAXIMO);
+            }
+        }
         $leitura->texto('observacoes', false, self::OBSERVACOES_MAXIMO);
     }
 }

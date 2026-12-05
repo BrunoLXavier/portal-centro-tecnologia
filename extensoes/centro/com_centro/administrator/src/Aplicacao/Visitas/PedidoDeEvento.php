@@ -53,8 +53,12 @@ final readonly class PedidoDeEvento
         $this->caiuNaArmadilha = CamposDoFormulario::texto($campos, PedidoDeVisita::ARMADILHA) !== '';
     }
 
-    /** RN-21, RN-25: entra como solicitado, com a natureza de evento e a conta que pediu, se houver. */
-    public function paraDados(?Conta $conta, string $cienteEm, ?bool $centroPelaLista): DadosDaVisita
+    /**
+     * RN-21, RN-25: entra como solicitado, com a natureza de evento e a conta que pediu, se houver.
+     *
+     * @param ?array<string, bool> $contabeisPelaLista ConferenciasDoPedido::contabeisPelaLista
+     */
+    public function paraDados(?Conta $conta, string $cienteEm, ?array $contabeisPelaLista): DadosDaVisita
     {
         return new DadosDaVisita([
             'natureza' => NaturezaPedido::Evento->value,
@@ -71,6 +75,6 @@ final readonly class PedidoDeEvento
             'projeto' => $this->projeto,
             'iniciativa' => $this->iniciativa,
             'ciente_em' => $cienteEm,
-        ] + $this->quem->paraColunas() + $this->apoio->paraColunas($centroPelaLista));
+        ] + $this->quem->paraColunas() + $this->apoio->paraColunas($contabeisPelaLista));
     }
 }

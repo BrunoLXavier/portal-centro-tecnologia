@@ -21,15 +21,21 @@ final class RepositorioDeOpcoesJoomla implements RepositorioDeOpcoes
     private const OPCOES = '#__centro_opcoes';
     private const SUGESTOES = '#__centro_sugestoes';
 
-    /** Coluna da visita que guarda a opção de cada lista que aceita "Não está na lista" (organizações: à parte). */
+    /**
+     * Coluna da visita que guarda a opção de cada lista que recebe sugestões: "Não está na lista" (organizações: à
+     * parte) e o "Outro" dos dados contábeis (RN-148).
+     */
     private const COLUNA_DA_VISITA = [
         Lista::ObjetivosVisita->value => 'objetivo_id',
+        Lista::CentrosCusto->value => 'centro_custo_id',
+        Lista::ItensContabeis->value => 'item_contabil_id',
+        Lista::ClassesValor->value => 'classe_valor_id',
     ];
 
     /** Colunas da visita que guardam IDs de opção; os IDs são únicos entre as listas. */
     private const COLUNAS_DE_OPCAO_DA_VISITA = [
         'sala_id', 'objetivo_id', 'tipo_solicitacao_id', 'motivo_id', 'cargo_id', 'area_interesse_id', 'alimentacao_id',
-        'centro_custo_id',
+        'centro_custo_id', 'item_contabil_id', 'classe_valor_id',
     ];
 
     public function __construct(private readonly DatabaseInterface $banco)
@@ -123,12 +129,27 @@ final class RepositorioDeOpcoesJoomla implements RepositorioDeOpcoes
     public function sugestoesPendentes(): array
     {
         $consulta = $this->banco->getQuery(true)
-            ->select(['id', 'lista', 'texto', 'visita_id', 'recebida_em'])
+            ->select(['id', 'lista', 'texto', 'visita_id', 'administrativo_id', 'recebida_em'])
             ->from($this->banco->quoteName(self::SUGESTOES))
             ->where("situacao = 'pendente'")
             ->order(['recebida_em', 'id']);
 
         return array_map($this->paraSugestao(...), $this->banco->setQuery($consulta)->loadObjectList());
+    }
+
+    public function sugerirDoAdministrativo(
+        Lista $lista,
+        string $texto,
+        int $administrativoId,
+        DateTimeImmutable $quando
+    ): void {
+        $sugestao = (object) [
+            'lista' => $lista->value,
+            'texto' => $texto,
+            'administrativo_id' => $administrativoId,
+            'recebida_em' => $quando->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i:s'),
+        ];
+        $this->banco->insertObject(self::SUGESTOES, $sugestao);
     }
 
     public function resolverSugestao(Sugestao $sugestao, AcaoSugestao $acao, ?int $opcaoId): void
@@ -137,8 +158,9 @@ final class RepositorioDeOpcoesJoomla implements RepositorioDeOpcoes
         try {
             $decisao = (object) ['id' => $sugestao->id, 'situacao' => $acao->value, 'opcao_id' => $opcaoId];
             $this->banco->updateObject(self::SUGESTOES, $decisao, 'id', true);
-            if ($opcaoId !== null) {
-                $this->apontarVisita($sugestao, $opcaoId);
+            // RN-148: do Pedido administrativo, só a decisão: as respostas dele ficam como vieram.
+            if ($opcaoId !== null && $sugestao->visitaId !== null) {
+                $this->apontarVisita($sugestao, $sugestao->visitaId, $opcaoId);
             }
             $this->banco->transactionCommit();
         } catch (\Throwable $erro) {
@@ -147,16 +169,15 @@ final class RepositorioDeOpcoesJoomla implements RepositorioDeOpcoes
         }
     }
 
-    private function apontarVisita(Sugestao $sugestao, int $opcaoId): void
+    private function apontarVisita(Sugestao $sugestao, int $visita, int $opcaoId): void
     {
         if ($sugestao->lista === Lista::OrganizacoesVisitantes) {
-            $this->apontarOrganizacao($sugestao, $opcaoId);
+            $this->apontarOrganizacao($sugestao, $visita, $opcaoId);
 
             return;
         }
         $coluna = self::COLUNA_DA_VISITA[$sugestao->lista->value]
             ?? throw new \DomainException('Esta lista não recebe sugestões.');
-        $visita = $sugestao->visitaId;
         $consulta = $this->banco->getQuery(true)
             ->update($this->banco->quoteName('#__centro_visitas'))
             ->set($this->banco->quoteName($coluna) . ' = :opcao')
@@ -167,9 +188,8 @@ final class RepositorioDeOpcoesJoomla implements RepositorioDeOpcoes
     }
 
     /** RN-05: a linha da organização digitada passa a apontar para a opção; o texto fica no registro. */
-    private function apontarOrganizacao(Sugestao $sugestao, int $opcaoId): void
+    private function apontarOrganizacao(Sugestao $sugestao, int $visita, int $opcaoId): void
     {
-        $visita = $sugestao->visitaId;
         $texto = $sugestao->texto;
         $consulta = $this->banco->getQuery(true)
             ->update($this->banco->quoteName(OrganizacoesDaVisita::TABELA))
@@ -233,8 +253,9 @@ final class RepositorioDeOpcoesJoomla implements RepositorioDeOpcoes
             (int) $linha->id,
             Lista::from((string) $linha->lista),
             (string) $linha->texto,
-            (int) $linha->visita_id,
+            $linha->visita_id === null ? null : (int) $linha->visita_id,
             new DateTimeImmutable((string) $linha->recebida_em, new DateTimeZone('UTC')),
+            $linha->administrativo_id === null ? null : (int) $linha->administrativo_id,
         );
     }
 }

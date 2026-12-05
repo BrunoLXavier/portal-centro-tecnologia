@@ -133,6 +133,12 @@ final class Leitura
     }
 
     /** Uma opção de lista editável; com $comOutro, "outro" pede o texto em "{nome}_outro". */
+    /** Se a lista tem opções ativas para escolher (RN-148: sem nenhuma, o dado contábil é digitado). */
+    public function temOpcoes(Lista $lista): bool
+    {
+        return ($this->opcoes[$lista->value] ?? []) !== [];
+    }
+
     public function opcao(string $nome, Lista $lista, bool $comOutro = false): string
     {
         if (!$this->aparece($nome)) {

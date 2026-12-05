@@ -101,7 +101,8 @@ final class HtmlView extends BaseHtmlView
         $this->unidades = Unidades::paraEscolha();
         $this->coordenacoes = self::coordenacoes($administrativo->guarda()->predio->coordenacoesPorUnidade());
         $listas = [];
-        foreach ([Lista::Rubricas, Lista::CentrosCusto, Lista::LocaisEntrega] as $lista) {
+        $editaveis = [Lista::Rubricas, Lista::CentrosCusto, Lista::LocaisEntrega];
+        foreach ([...$editaveis, Lista::ItensContabeis, Lista::ClassesValor] as $lista) {
             $listas[$lista->value] = $paraEscolha($lista);
         }
         $ligados = $administrativo->guarda()->predio->centrosDeCusto()->porOpcao();

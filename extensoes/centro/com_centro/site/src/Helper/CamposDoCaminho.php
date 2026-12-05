@@ -127,11 +127,9 @@ final class CamposDoCaminho
             $opcoes[] = ['valor' => 'outro', 'texto' => Text::_('COM_CENTRO_ADM_OUTRO')];
         }
         foreach ($opcoes as $opcao) {
-            $html .= '<option value="' . htmlspecialchars($opcao['valor']) . '"' . self::atributosDaOpcao($opcao)
-                . ($opcao['valor'] === $atual ? ' selected' : '') . '>' . htmlspecialchars($opcao['texto'])
-                . '</option>';
+            $html .= Escolha::opcaoDaSelecao($opcao, $atual);
         }
-        $html .= '</select>' . Escolha::descricaoAbaixo($this->id($nome), $opcoes);
+        $html = Escolha::comBusca($html . '</select>', $opcoes) . Escolha::descricaoAbaixo($this->id($nome), $opcoes);
         $html = $this->grupo($nome, $this->rotulo($nome, $rotulo, $obrigatorio), $html);
         if (!$comOutro) {
             return $html;
@@ -213,11 +211,11 @@ final class CamposDoCaminho
             'local_entrega' => fn (): string => $comEntrega
                 ? $campos->opcao('local_entrega', 'COM_CENTRO_ADM_LOCAL_ENTREGA', Lista::LocaisEntrega, true) : '',
             'centro_custo' => fn (): string
-                => $campos->opcao('centro_custo', 'COM_CENTRO_ADM_CENTRO_CUSTO', Lista::CentrosCusto),
+                => $campos->contabilDaLista('centro_custo', 'COM_CENTRO_ADM_CENTRO_CUSTO', Lista::CentrosCusto),
             'item_contabil' => fn (): string
-                => $campos->texto('item_contabil', 'COM_CENTRO_ADM_ITEM_CONTABIL', true, 'maxlength="100"'),
+                => $campos->contabilDaLista('item_contabil', 'COM_CENTRO_ADM_ITEM_CONTABIL', Lista::ItensContabeis),
             'classe_valor' => fn (): string
-                => $campos->texto('classe_valor', 'COM_CENTRO_ADM_CLASSE_VALOR', true, 'maxlength="100"'),
+                => $campos->contabilDaLista('classe_valor', 'COM_CENTRO_ADM_CLASSE_VALOR', Lista::ClassesValor),
             'observacoes' => fn (): string => $campos->area('observacoes', 'COM_CENTRO_ADM_OBSERVACOES', false),
         ];
 
@@ -227,6 +225,13 @@ final class CamposDoCaminho
             . $this->desenho?->introducaoDoBloco(PedidoAdministrativo::ENTREGA)
             . ($this->desenho === null ? $campos->ordem($trechos)
                 : $this->desenho->campos(PedidoAdministrativo::ENTREGA, $trechos));
+    }
+
+    /** RN-137, RN-148: a opção da lista, com "Outro"; com a lista vazia, o texto digitado. */
+    private function contabilDaLista(string $nome, string $rotulo, Lista $lista): string
+    {
+        return ($this->listas[$lista->value] ?? []) === [] ? $this->texto($nome, $rotulo, true, 'maxlength="100"')
+            : $this->opcao($nome, $rotulo, $lista, true);
     }
 
     /** O desvio interno do caminho: o bloco aparece só quando o campo tem um dos valores (separados por |). */
@@ -320,11 +325,5 @@ final class CamposDoCaminho
     private function valor(string $nome): string
     {
         return htmlspecialchars($this->valores[$nome] ?? '');
-    }
-
-    /** @param array{atributos?: string} $opcao */
-    private static function atributosDaOpcao(array $opcao): string
-    {
-        return ($opcao['atributos'] ?? '') === '' ? '' : ' ' . $opcao['atributos'];
     }
 }

@@ -70,12 +70,16 @@ final readonly class PedidoDeVisita
         $this->caiuNaArmadilha = CamposDoFormulario::texto($campos, self::ARMADILHA) !== '';
     }
 
-    /** RN-21: entra como solicitada, com o tipo escolhido (chamado 20) e a conta que pediu, se houver. */
+    /**
+     * RN-21: entra como solicitada, com o tipo escolhido (chamado 20) e a conta que pediu, se houver.
+     *
+     * @param ?array<string, bool> $contabeisPelaLista ConferenciasDoPedido::contabeisPelaLista
+     */
     public function paraDados(
         ?int $tipoSolicitacao,
         ?Conta $conta,
         ?string $cienteEm,
-        ?bool $centroPelaLista
+        ?array $contabeisPelaLista
     ): DadosDaVisita {
         return new DadosDaVisita([
             'inicio_em' => $this->inicioEm,
@@ -94,6 +98,6 @@ final readonly class PedidoDeVisita
             'projeto' => $this->projeto,
             'iniciativa' => $this->iniciativa,
             'ciente_em' => $cienteEm,
-        ] + $this->quem->paraColunas() + $this->apoio->paraColunas($centroPelaLista));
+        ] + $this->quem->paraColunas() + $this->apoio->paraColunas($contabeisPelaLista));
     }
 }
