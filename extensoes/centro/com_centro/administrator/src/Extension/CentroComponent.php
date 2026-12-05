@@ -9,6 +9,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Listas\RepositorioDeOpcoes;
 use Firjan\Component\Centro\Administrator\Aplicacao\Listas\ResolverSugestao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\EnviarNoticia;
 use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\RepositorioDeNoticiasEnviadas;
+use Firjan\Component\Centro\Administrator\Aplicacao\Predio\ConsultarContatos;
 use Firjan\Component\Centro\Administrator\Aplicacao\Predio\ConsultarQuemEstaNoPredio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Predio\RepositorioDoPredio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\AnexosDoPedido;
@@ -147,10 +148,10 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
         return $this->predio->unidadesPublicadas();
     }
 
-    /** Bloco "Quem está no prédio" da página inicial (6.5, chamado 33). */
-    public function consultarQuemEstaNoPredio(): ConsultarQuemEstaNoPredio
+    /** Página Contatos e bloco Contatos da página inicial (6.5, RN-142, RN-143). */
+    public function consultarContatos(): ConsultarContatos
     {
-        return new ConsultarQuemEstaNoPredio($this->predio);
+        return new ConsultarContatos(new ConsultarQuemEstaNoPredio($this->predio));
     }
 
     public function ligarEdicoes(EdicoesDaConecta $edicoes): void

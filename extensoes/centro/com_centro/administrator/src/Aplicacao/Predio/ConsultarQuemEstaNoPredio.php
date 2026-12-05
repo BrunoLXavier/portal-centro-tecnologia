@@ -35,7 +35,11 @@ final class ConsultarQuemEstaNoPredio
                 static fn (int $id): ?Coordenador => $gestores[$id] ?? null,
                 $coordenacao->gestores
             )));
-            $coordenacoes[$coordenacao->unidadeId][] = ['nome' => $coordenacao->nome, 'gestores' => $dela];
+            $coordenacoes[$coordenacao->unidadeId][] = [
+                'id' => $coordenacao->id,
+                'nome' => $coordenacao->nome,
+                'gestores' => $dela,
+            ];
             array_push($comCoordenacao, ...$coordenacao->gestores);
         }
 

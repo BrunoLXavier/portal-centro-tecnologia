@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
   "name": "com_centro",
-  "version": "1.23.0",
+  "version": "1.24.0",
   "description": "Scripts do site do Centro de Tecnologia",
   "license": "GPL-2.0-or-later",
   "assets": [
@@ -35,6 +35,15 @@
       "dependencies": [
         "core"
       ],
+      "attributes": {
+        "defer": true
+      }
+    },
+    {
+      "name": "com_centro.contatos",
+      "type": "script",
+      "uri": "com_centro/contatos.js",
+      "dependencies": [],
       "attributes": {
         "defer": true
       }

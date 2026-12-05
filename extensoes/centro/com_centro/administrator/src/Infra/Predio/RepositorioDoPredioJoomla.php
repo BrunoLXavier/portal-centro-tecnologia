@@ -59,7 +59,7 @@ final class RepositorioDoPredioJoomla implements RepositorioDoPredio
     public function coordenadores(): array
     {
         $consulta = $this->banco->getQuery(true)
-            ->select(['id', 'unidade_id', 'nome', 'email', 'ramal', 'celular', 'whatsapp'])
+            ->select(['id', 'unidade_id', 'nome', 'email', 'ramal', 'celular', 'whatsapp', 'destaque'])
             ->from($this->banco->quoteName(self::COORDENADORES))
             ->order(['ordem ASC', 'nome ASC']);
 
@@ -71,7 +71,8 @@ final class RepositorioDoPredioJoomla implements RepositorioDoPredio
                 (string) $linha->ramal,
                 (string) $linha->celular,
                 (string) $linha->whatsapp,
-                (int) $linha->id
+                (int) $linha->id,
+                (bool) $linha->destaque
             ),
             $this->banco->setQuery($consulta)->loadObjectList()
         ));

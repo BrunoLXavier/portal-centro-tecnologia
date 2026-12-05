@@ -40,6 +40,7 @@ $editar = 'index.php?option=com_centro&task=coordenador.edit&id=';
                     <th scope="col"><?php echo Text::_('COM_CENTRO_COORDENACOES'); ?></th>
                     <th scope="col"><?php echo Text::_('COM_CENTRO_COORDENADOR_EMAIL'); ?></th>
                     <th scope="col" class="w-10"><?php echo Text::_('COM_CENTRO_COORDENADOR_RAMAL'); ?></th>
+                    <th scope="col" class="w-10"><?php echo Text::_('COM_CENTRO_COORDENADOR_DESTAQUE'); ?></th>
                 </tr>
             </thead>
             <tbody>
@@ -57,6 +58,8 @@ $editar = 'index.php?option=com_centro&task=coordenador.edit&id=';
                         <td><?php echo $this->escape((string) $coordenador->coordenacoes); ?></td>
                         <td><?php echo $this->escape($coordenador->email); ?></td>
                         <td><?php echo $this->escape($coordenador->ramal); ?></td>
+                        <?php $destaque = (int) $coordenador->destaque === 1 ? 'COM_CENTRO_SIM' : 'COM_CENTRO_NAO'; ?>
+                        <td><?php echo Text::_($destaque); ?></td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>

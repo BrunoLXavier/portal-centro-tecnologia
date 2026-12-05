@@ -19,5 +19,12 @@
         <field name="celular" type="tel" label="COM_CENTRO_COORDENADOR_CELULAR" maxlength="20" filter="string"/>
         <field name="whatsapp" type="tel" label="COM_CENTRO_COORDENADOR_WHATSAPP"
             description="COM_CENTRO_COORDENADOR_WHATSAPP_DESC" maxlength="20" filter="string"/>
+        <!-- RN-143: em destaque, vem na frente na página Contatos e aparece no bloco Contatos da página inicial. -->
+        <field name="destaque" type="radio" label="COM_CENTRO_COORDENADOR_DESTAQUE"
+            description="COM_CENTRO_COORDENADOR_DESTAQUE_DESC" layout="joomla.form.field.radio.switcher" default="0"
+            filter="integer">
+            <option value="0">COM_CENTRO_NAO</option>
+            <option value="1">COM_CENTRO_SIM</option>
+        </field>
     </fieldset>
 </form>

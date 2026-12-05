@@ -15,7 +15,7 @@ final readonly class UnidadeNaTela
 {
     /**
      * @param list<Coordenador> $coordenadores os gestores sem coordenação
-     * @param list<array{nome: string, gestores: list<Coordenador>}> $coordenacoes
+     * @param list<array{id: int, nome: string, gestores: list<Coordenador>}> $coordenacoes
      */
     public function __construct(public Unidade $unidade, public array $coordenadores, public array $coordenacoes = [])
     {

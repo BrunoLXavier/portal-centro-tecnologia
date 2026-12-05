@@ -15,11 +15,11 @@ use Joomla\Database\DatabaseInterface;
  */
 trait ComCoordenadoresDeExemplo
 {
-    /** Posição da unidade na ordem, nome, e-mail e ramal. */
+    /** Posição da unidade na ordem, nome, e-mail, ramal e se está em destaque (RN-143). */
     private const COORDENADORES = [
-        [0, 'Pessoa Exemplo A', 'pessoa.a@exemplo.invalid', '1234'],
-        [0, 'Pessoa Exemplo B', 'pessoa.b@exemplo.invalid', '1235'],
-        [1, 'Pessoa Exemplo C', 'pessoa.c@exemplo.invalid', '1300'],
+        [0, 'Pessoa Exemplo A', 'pessoa.a@exemplo.invalid', '1234', 0],
+        [0, 'Pessoa Exemplo B', 'pessoa.b@exemplo.invalid', '1235', 0],
+        [1, 'Pessoa Exemplo C', 'pessoa.c@exemplo.invalid', '1300', 1],
     ];
 
     abstract private function banco(): DatabaseInterface;
@@ -36,7 +36,7 @@ trait ComCoordenadoresDeExemplo
                 ->order(['ordem ASC', 'id ASC'])
         )->loadColumn();
         $criados = 0;
-        foreach (self::COORDENADORES as $ordem => [$posicao, $nome, $email, $ramal]) {
+        foreach (self::COORDENADORES as $ordem => [$posicao, $nome, $email, $ramal, $destaque]) {
             if (!isset($unidades[$posicao])) {
                 continue;
             }
@@ -45,6 +45,7 @@ trait ComCoordenadoresDeExemplo
                 'nome' => $nome,
                 'email' => $email,
                 'ramal' => $ramal,
+                'destaque' => $destaque,
                 'ordem' => $ordem + 1,
             ];
             $banco->insertObject($tabela, $linha);
