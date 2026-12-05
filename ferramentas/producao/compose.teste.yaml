@@ -1,0 +1,12 @@
+# Teste do compose.producao.yaml no PC (restauração mensal, docs/producao.md): portas altas e sem subir sozinho.
+# Use sempre com outro nome de projeto (-p centro-restauracao): o 8081 é o projeto centro-tecnologia.
+services:
+  banco:
+    restart: "no"
+  joomla:
+    restart: "no"
+  proxy:
+    restart: "no"
+    ports: !override
+      - "127.0.0.1:8088:80"
+      - "127.0.0.1:8443:443"
