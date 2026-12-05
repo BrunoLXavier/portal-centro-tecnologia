@@ -16,12 +16,12 @@ use Joomla\CMS\Language\Text;
 $perto = $this->diasAteInicio !== null && $this->diasAteInicio >= 0 && $this->diasAteInicio < $this->prazoDias;
 $textos = $this->desenho->textos();
 $modelo = $textos->modelo('faixa_prazo_perto');
+$dataTexto = $modelo === null ? '' : ' data-texto="' . $this->escape($modelo) . '"';
 $valores = ['dias_ate_inicio' => (string) $this->diasAteInicio, 'prazo_dias' => (string) $this->prazoDias];
 ?>
 <h2><?php echo $this->desenho->tituloDoBloco('ciencia', Text::_('COM_CENTRO_PEDIDO_ANTES_DE_ENVIAR')); ?></h2>
 <?php echo $this->desenho->introducaoDoBloco('ciencia'); ?><p class="centro-pedido__prazo" data-prazo-perto="<?php
-    echo $this->prazoDias; ?>"<?php echo $modelo === null ? '' : ' data-texto="' . $this->escape($modelo) . '"';
-    ?> aria-live="polite"
+    echo $this->prazoDias; ?>"<?php echo $dataTexto; ?> aria-live="polite"
     <?php echo $perto ? '' : 'hidden'; ?>><?php echo $perto ? $textos->linha(
         'faixa_prazo_perto',
         Text::sprintf('COM_CENTRO_PEDIDO_PRAZO_PERTO', $this->diasAteInicio, $this->prazoDias),

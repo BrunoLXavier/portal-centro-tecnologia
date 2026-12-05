@@ -27,8 +27,8 @@ $rotulo = fn (string $nome, string $chave): string => '<label for="jform_' . $no
 ?>
 <div class="centro-pedido__revela" data-biosseguranca<?php echo $escolhidaPede ? '' : ' hidden'; ?>>
     <h2><?php echo $desenho->tituloDoBloco('biosseguranca', Text::_('COM_CENTRO_SITE_ACESSO_BIOSSEGURANCA')); ?></h2>
-    <?php echo $desenho->introducaoDoBloco('biosseguranca'); ?><p class="form-text"><?php
-        echo Text::_('COM_CENTRO_SITE_ACESSO_BIOSSEGURANCA_DICA'); ?></p>
+    <?php echo $desenho->introducaoDoBloco('biosseguranca') . '<p class="form-text">'
+        . Text::_('COM_CENTRO_SITE_ACESSO_BIOSSEGURANCA_DICA') . '</p>'; ?>
     <?php echo $desenho->campos('biosseguranca', [
         'treinamento' => fn (): string => '<div class="control-group">'
             . $rotulo('treinamento', 'COM_CENTRO_SITE_ACESSO_TREINAMENTO')
