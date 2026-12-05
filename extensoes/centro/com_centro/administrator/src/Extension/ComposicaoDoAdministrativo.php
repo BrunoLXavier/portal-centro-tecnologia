@@ -23,6 +23,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\Correi
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\Malote;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\Pagamentos;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\PrestacaoDeContas;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\Viagens;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\RegistroDeCaminhos;
 use Firjan\Component\Centro\Administrator\Infra\Administrativo\AnexosDoAdministrativoEmDisco;
 use Firjan\Component\Centro\Administrator\Infra\Administrativo\DadosDeViagemJoomla;
@@ -103,7 +104,8 @@ final class ComposicaoDoAdministrativo
             new Correios(),
             new Malote(),
             new Pagamentos(),
-            new PrestacaoDeContas()
+            new PrestacaoDeContas(),
+            new Viagens()
         );
     }
 

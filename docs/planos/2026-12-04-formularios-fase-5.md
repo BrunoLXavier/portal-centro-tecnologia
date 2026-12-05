@@ -51,6 +51,6 @@ Data: 2026-12-04 · Especificação: `docs/especificacoes/2026-12-04-formularios
 - [x] Especificação e plano aprovados
 - [x] 5a implementada e conferida
 - [x] 5b implementada e conferida
-- [ ] 5c implementada e conferida
+- [x] 5c implementada e conferida
 - [ ] Verificado pelo Bruno
 - [ ] Merge

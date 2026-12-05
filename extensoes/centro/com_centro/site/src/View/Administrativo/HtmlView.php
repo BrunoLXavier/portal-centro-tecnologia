@@ -12,6 +12,7 @@ use Firjan\Component\Centro\Site\Helper\CamposDoCaminho;
 use Firjan\Component\Centro\Site\Helper\Unidades;
 use Firjan\Component\Centro\Site\Model\AdministrativoModel;
 use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use RuntimeException;
@@ -46,6 +47,9 @@ final class HtmlView extends BaseHtmlView
     public array $textos = [];
 
     public ?CamposDoCaminho $campos = null;
+
+    /** @var array<string, string> os "Dados para viagem" da conta, mascarados (RN-113) */
+    public array $viajante = [];
 
     /** @var array<string, mixed> número, tipo e se veio de uma conta */
     public array $resumo = [];
@@ -96,5 +100,14 @@ final class HtmlView extends BaseHtmlView
             $listas[$lista->value] = $paraEscolha($lista);
         }
         $this->campos = new CamposDoCaminho($caminho, $this->erros, $listas);
+        $usuario = Factory::getApplication()->getIdentity();
+        $daConta = $usuario === null || $usuario->guest ? null
+            : $administrativo->dadosDeViagem()->ler((int) $usuario->id);
+        // RN-113 (tela 6 do mockup): a data de nascimento aparece inteira; os outros, só nos últimos caracteres.
+        foreach ($daConta === null ? [] : $daConta->valores as $campo => $valor) {
+            $this->viajante[$campo] = $campo === 'nascimento'
+                ? implode('/', array_reverse(explode('-', $valor)))
+                : str_repeat('•', max(0, mb_strlen($valor) - 3)) . mb_substr($valor, -3);
+        }
     }
 }

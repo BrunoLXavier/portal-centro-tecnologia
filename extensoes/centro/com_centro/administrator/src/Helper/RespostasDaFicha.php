@@ -30,6 +30,8 @@ final class RespostasDaFicha
         'controlados' => 'COM_CENTRO_ADM_CONTROLADOS_',
         'forma_pagamento' => 'COM_CENTRO_ADM_FORMA_',
         'tipo_despesa' => 'COM_CENTRO_ADM_DESPESA_',
+        'meio_ida' => 'COM_CENTRO_ADM_MEIO_',
+        'meio_volta' => 'COM_CENTRO_ADM_MEIO_',
     ];
 
     private const SIM_OU_NAO = [
@@ -38,9 +40,15 @@ final class RespostasDaFicha
         'contabeis_no_documento',
         'problema_fornecedor',
         'houve_adiantamento',
+        'adiantamento',
+        'seguro_viagem',
+        'manter_trajeto',
+        'bagagem',
+        'locacao',
+        'reembolsavel_dn',
     ];
 
-    private const DATAS = ['vencimento'];
+    private const DATAS = ['vencimento', 'nascimento', 'passaporte_validade', 'data_ida', 'data_volta'];
 
     private const DINHEIRO = ['valor_conteudo'];
 
