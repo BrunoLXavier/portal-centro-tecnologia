@@ -15,6 +15,8 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\RepositorioDeVisi
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RepositorioDeVisitas;
 use Firjan\Component\Centro\Administrator\Infra\Avisos\AvisoPeloJoomla;
+use Firjan\Component\Centro\Administrator\Infra\Avisos\TextoDoAviso;
+use Firjan\Component\Centro\Administrator\Infra\Formularios\TextosPeloJoomla;
 use Firjan\Component\Centro\Site\Helper\Formato;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
@@ -69,7 +71,8 @@ final class ComposicaoDosAvisos
         return new AvisoPeloJoomla(
             $container->get(DatabaseInterface::class),
             $container->get(MailerFactoryInterface::class),
-            Formato::periodo(...)
+            Formato::periodo(...),
+            new TextoDoAviso(new TextosPeloJoomla($container->get(DatabaseInterface::class)))
         );
     }
 

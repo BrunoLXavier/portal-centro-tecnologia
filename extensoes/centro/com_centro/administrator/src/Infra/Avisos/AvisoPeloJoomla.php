@@ -19,7 +19,6 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Log\Log;
 use Joomla\CMS\Mail\Mail;
 use Joomla\CMS\Mail\MailerFactoryInterface;
-use Joomla\CMS\Uri\Uri;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Throwable;
@@ -38,6 +37,7 @@ final class AvisoPeloJoomla implements AvisoPorEmail
         private readonly DatabaseInterface $banco,
         private readonly MailerFactoryInterface $correio,
         private readonly Closure $periodo,
+        private readonly TextoDoAviso $texto,
     ) {
     }
 
@@ -57,7 +57,7 @@ final class AvisoPeloJoomla implements AvisoPorEmail
         $prioridade = 'COM_CENTRO_SITE_MANUTENCAO_PRIORIDADE_' . strtoupper((string) $pedido->prioridade);
         $tipo = Text::_('COM_CENTRO_SITE_MANUTENCAO_TIPO_' . strtoupper((string) $pedido->tipo));
         $assunto = Text::sprintf('COM_CENTRO_SITE_AVISO_MANUTENCAO_ASSUNTO', $numero, Text::_($prioridade), $tipo);
-        $this->enviar(new MensagemDoAviso(
+        $this->enviar($this->texto->aplicar(new MensagemDoAviso(
             $para,
             $assunto,
             Text::_('COM_CENTRO_SITE_AVISO_MANUTENCAO_CHEGOU'),
@@ -69,7 +69,12 @@ final class AvisoPeloJoomla implements AvisoPorEmail
                 'COM_CENTRO_SITE_AVISO_ENVIADO' => (string) HTMLHelper::_('date', $pedido->criado_em, 'd/m/Y, H:i'),
             ],
             'index.php?option=com_centro&view=manutencao&id=' . $numero
-        ));
+        ), ['manutencao', 'pedido_novo'], [
+            'numero' => (string) $numero,
+            'prioridade' => Text::_($prioridade),
+            'tipo' => $tipo,
+            'unidade' => (string) $pedido->unidade,
+        ]));
     }
 
     public function pedidoDeVisita(int $visitaId, int $conflitos, string $para): void
@@ -127,7 +132,7 @@ final class AvisoPeloJoomla implements AvisoPorEmail
             ? ''
             : ' (' . Text::sprintf('COM_CENTRO_SITE_AVISO_ACESSO_TREINADO', $dataDoTreinamento) . ')';
         $solicitante = $pedido->solicitante;
-        $this->enviar(new MensagemDoAviso(
+        $this->enviar($this->texto->aplicar(new MensagemDoAviso(
             $para,
             Text::sprintf('COM_CENTRO_SITE_AVISO_ACESSO_ASSUNTO', $numero, $pedido->recebeNome, $area),
             Text::_('COM_CENTRO_SITE_AVISO_ACESSO_CHEGOU'),
@@ -144,7 +149,11 @@ final class AvisoPeloJoomla implements AvisoPorEmail
                 'COM_CENTRO_SITE_AVISO_ENVIADO' => (string) HTMLHelper::_('date', 'now', 'd/m/Y, H:i'),
             ],
             'index.php?option=com_centro&view=acesso&id=' . $numero
-        ));
+        ), ['acesso', 'pedido_novo'], [
+            'numero' => (string) $numero,
+            'quem_recebe' => $pedido->recebeNome,
+            'area' => $area,
+        ]));
     }
 
     /**
@@ -192,14 +201,18 @@ final class AvisoPeloJoomla implements AvisoPorEmail
                 'COM_CENTRO_SITE_AVISO_RECEPCAO_PEDIDOS',
                 $pedidos
             ));
-        $this->enviar(new MensagemDoAviso(
+        $this->enviar($this->texto->aplicar(new MensagemDoAviso(
             $para,
             Text::sprintf('COM_CENTRO_SITE_AVISO_RECEPCAO_ASSUNTO', $porExtenso, $visitantes),
             $frase,
             [],
             'index.php?option=com_centro&view=visitantesdodia&dia=' . $dia->format('Y-m-d'),
             'COM_CENTRO_SITE_AVISO_RECEPCAO_ABRIR'
-        ));
+        ), ['visitantes', 'resumo_do_dia'], [
+            'dia' => $porExtenso,
+            'visitantes' => (string) $visitantes,
+            'pedidos' => (string) $pedidos,
+        ]));
     }
 
     public function pedidoAdministrativo(int $numero, TipoAdministrativo $tipo, bool $corrigido, string $para): void
@@ -214,13 +227,17 @@ final class AvisoPeloJoomla implements AvisoPorEmail
         )->loadResult();
         $nomeDoTipo = Text::_('COM_CENTRO_ADM_TIPO_' . strtoupper($tipo->value));
         $chave = $corrigido ? 'COM_CENTRO_SITE_AVISO_ADM_CORRIGIDO' : 'COM_CENTRO_SITE_AVISO_ADM_NOVO';
-        $this->enviar(new MensagemDoAviso(
+        $this->enviar($this->texto->aplicar(new MensagemDoAviso(
             $para,
             Text::sprintf($chave . '_ASSUNTO', $numero, $nomeDoTipo),
             Text::_($chave),
             ['COM_CENTRO_SITE_ADM_TIPO' => $nomeDoTipo, 'COM_CENTRO_SITE_ADM_PLATAFORMA' => $plataforma],
             'index.php?option=com_centro&view=administrativo&id=' . $numero
-        ));
+        ), ['administrativo', $corrigido ? 'o_que_falta' : 'pedido_novo'], [
+            'numero' => (string) $numero,
+            'tipo' => $nomeDoTipo,
+            'plataforma' => $plataforma,
+        ]));
     }
 
     /** Falha no envio não impede o pedido: vai para o registro do Joomla (ADR 0006). */
@@ -234,7 +251,7 @@ final class AvisoPeloJoomla implements AvisoPorEmail
             if ($email instanceof Mail) {
                 $email->isHtml(true);
             }
-            $email->setBody($mensagem->html(Uri::root() . 'administrator/' . $mensagem->caminhoNoPainel));
+            $email->setBody($mensagem->html($mensagem->link()));
             $email->send();
         } catch (Throwable $falha) {
             Log::add('Aviso por e-mail não enviado: ' . $falha->getMessage(), Log::ERROR, 'com_centro');
