@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Dominio\Predio;
 
-/** RN-42: quem coordena uma unidade; uma unidade pode ter vários. Em destaque, vem na frente em Contatos (RN-143). */
+/**
+ * RN-42: quem coordena uma unidade; uma unidade pode ter vários. Em destaque, vem na frente em Contatos (RN-143); o
+ * cargo, Coordenador ou Gerente, vale para a conta com o mesmo e-mail (RN-145).
+ */
 final readonly class Coordenador
 {
     public function __construct(
@@ -16,6 +19,7 @@ final readonly class Coordenador
         public string $whatsapp = '',
         public int $id = 0,
         public bool $destaque = false,
+        public CargoDeGestor $cargo = CargoDeGestor::Coordenador,
     ) {
     }
 
@@ -31,7 +35,8 @@ final readonly class Coordenador
                 $this->celular,
                 $this->whatsapp,
                 $this->id,
-                $this->destaque
+                $this->destaque,
+                $this->cargo
             );
     }
 

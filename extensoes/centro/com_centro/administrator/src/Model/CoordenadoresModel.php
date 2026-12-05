@@ -18,7 +18,7 @@ final class CoordenadoresModel extends ListModel
         $banco = $this->getDatabase();
 
         return $banco->getQuery(true)
-            ->select(['c.id', 'c.nome', 'c.email', 'c.ramal', 'c.destaque', 'c.ordem', 'c.unidade_id'])
+            ->select(['c.id', 'c.nome', 'c.email', 'c.ramal', 'c.destaque', 'c.cargo', 'c.ordem', 'c.unidade_id'])
             ->select('u.nome AS unidade')
             ->select('(' . $this->coordenacoes() . ') AS coordenacoes')
             ->from($banco->quoteName(RepositorioDoPredioJoomla::COORDENADORES, 'c'))

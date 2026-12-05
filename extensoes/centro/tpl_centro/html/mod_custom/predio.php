@@ -18,7 +18,7 @@ use Joomla\CMS\Router\Route;
 \defined('_JEXEC') or die;
 
 $usuario = Factory::getApplication()->getIdentity();
-$unidades = CentroComponent::instancia()->consultarContatos()->executar(
+$unidades = CentroComponent::instancia()->predio()->consultarContatos()->executar(
     $usuario !== null && !$usuario->guest,
     FiltroDeContatos::soDestaque()
 );

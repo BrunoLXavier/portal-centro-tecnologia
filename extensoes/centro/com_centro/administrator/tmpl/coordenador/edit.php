@@ -5,6 +5,7 @@
 declare(strict_types=1);
 
 use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
 \defined('_JEXEC') or die;
@@ -18,6 +19,15 @@ $acao = Route::_('index.php?option=com_centro&layout=edit&view=coordenador&id=' 
     <div class="card">
         <div class="card-body">
             <?php echo $this->form->renderFieldset('coordenador'); ?>
+            <?php // RN-145: a conta do site é reconhecida pelo e-mail; a administração confere aqui. ?>
+            <?php if ($this->temConta !== null) : ?>
+                <div class="control-group">
+                    <div class="control-label"><?php echo Text::_('COM_CENTRO_COORDENADOR_CONTA'); ?></div>
+                    <div class="controls"><?php echo Text::_($this->temConta
+                        ? 'COM_CENTRO_COORDENADOR_CONTA_ENCONTRADA' : 'COM_CENTRO_COORDENADOR_CONTA_NAO_ENCONTRADA'); ?>
+                    </div>
+                </div>
+            <?php endif; ?>
         </div>
     </div>
     <input type="hidden" name="task" value="">

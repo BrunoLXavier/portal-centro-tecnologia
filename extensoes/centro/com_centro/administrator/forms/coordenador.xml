@@ -14,6 +14,12 @@
         </field>
         <field name="email" type="email" label="COM_CENTRO_COORDENADOR_EMAIL" required="true" maxlength="150"
             validate="email" filter="string"/>
+        <!-- RN-145: o cargo vale para a conta do site com o mesmo e-mail; Gerente pode pedir sala ocupada (RN-15). -->
+        <field name="cargo" type="list" label="COM_CENTRO_COORDENADOR_CARGO"
+            description="COM_CENTRO_COORDENADOR_CARGO_DESC" default="Coordenador" validate="options" filter="string">
+            <option value="Coordenador">COM_CENTRO_COORDENADOR_CARGO_COORDENADOR</option>
+            <option value="Gerente">COM_CENTRO_COORDENADOR_CARGO_GERENTE</option>
+        </field>
         <field name="ramal" type="text" label="COM_CENTRO_COORDENADOR_RAMAL"
             description="COM_CENTRO_COORDENADOR_RAMAL_DESC" maxlength="20" filter="string"/>
         <field name="celular" type="tel" label="COM_CENTRO_COORDENADOR_CELULAR" maxlength="20" filter="string"/>

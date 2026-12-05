@@ -1,9 +1,9 @@
 <?php
 
 /**
- * Editar "Minha conta" (tela 30, chamado 26, RN-95): só nome, e-mail, cargo, unidade e senha nova. Com senha
- * provisória (tela 19, recurso nativo "exigir troca de senha"), só a senha nova. Os demais campos seguem ocultos
- * no formulário, para o salvar nativo manter os valores e passar na validação.
+ * Editar "Minha conta" (tela 30, chamado 26, RN-95, RN-144): só nome, e-mail, unidade, coordenação, cargo e senha
+ * nova. Com senha provisória (tela 19, recurso nativo "exigir troca de senha"), só a senha nova. Os demais campos
+ * seguem ocultos no formulário, para o salvar nativo manter os valores e passar na validação.
  */
 
 declare(strict_types=1);
@@ -24,9 +24,10 @@ $rotulos = $trocaObrigatoria
     : [
         'name' => 'TPL_CENTRO_CONTA_NOME',
         'email1' => 'TPL_CENTRO_CONTA_EMAIL',
-        'cargo' => 'TPL_CENTRO_CONTA_CARGO',
         'unidade' => 'TPL_CENTRO_CONTA_UNIDADE',
         'unidade-outra' => 'TPL_CENTRO_CONTA_UNIDADE_QUAL',
+        'coordenacao' => 'TPL_CENTRO_CONTA_COORDENACAO',
+        'cargo' => 'TPL_CENTRO_CONTA_CARGO',
         'password1' => 'TPL_CENTRO_CONTA_SENHA_NOVA',
         'password2' => 'TPL_CENTRO_CONTA_SENHA_REPETIR',
     ];
@@ -60,11 +61,16 @@ foreach ($this->form->getFieldsets() as $grupo => $conjunto) {
     <form id="member-profile" action="<?php echo Route::_('index.php'); ?>" method="post" class="form-validate">
         <?php foreach ($rotulos as $nome => $rotulo) : ?>
             <?php if (isset($visiveis[$nome])) : ?>
-                <?php // RN-95: "Qual unidade?" só com "Outra", pelo script abaixo. ?>
-                <div class="mb-3"<?php echo $nome === 'unidade-outra' ? ' data-unidade-outra' : ''; ?>>
+                <?php // RN-95: "Qual unidade?" só com "Outra"; RN-144: a coordenação só com unidade da lista. ?>
+                <?php $marca = ['unidade-outra' => ' data-unidade-outra', 'coordenacao' => ' data-coordenacao']; ?>
+                <div class="mb-3"<?php echo $marca[$nome] ?? ''; ?>>
                     <label class="form-label" for="<?php echo $visiveis[$nome]->id; ?>">
                         <?php echo Text::_($rotulo); ?></label>
                     <?php echo $visiveis[$nome]->input; ?>
+                    <?php // RN-145: no gestor, a explicação de cargo e coordenação só para leitura. ?>
+                    <?php if ((string) $visiveis[$nome]->description !== '') : ?>
+                        <div class="form-text"><?php echo Text::_((string) $visiveis[$nome]->description); ?></div>
+                    <?php endif; ?>
                 </div>
             <?php endif; ?>
         <?php endforeach; ?>

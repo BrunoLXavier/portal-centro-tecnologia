@@ -25,7 +25,14 @@ $recursos = $this->getDocument()->getWebAssetManager()->useScript('form.validate
 FormularioDoSite::usar($this->getDocument());
 $erro = fn (string $nome): string => isset($this->erros[$nome])
     ? '<div class="invalid-feedback d-block">' . $this->escape($this->erros[$nome]) . '</div>' : '';
-$solicitante = new BlocoSolicitante($this->dados, $this->erros, 'nome', 'COM_CENTRO_SITE_ADM_QUEM_VE');
+$coordenacaoEscolhida = $this->dados['coordenacao'] ?? '';
+$nomeDaCoordenacao = (string) (array_column($this->coordenacoes, 'texto', 'valor')[$coordenacaoEscolhida] ?? '');
+$solicitante = new BlocoSolicitante(
+    $this->dados + ['coordenacao_nome' => $nomeDaCoordenacao],
+    $this->erros,
+    'nome',
+    'COM_CENTRO_SITE_ADM_QUEM_VE'
+);
 $tipoAtual = $this->dados['tipo'] ?? '';
 $desenho = $this->desenho->bloco('o_pedido');
 $ajudaDaCoordenacao = $desenho->ajuda('coordenacao', '');

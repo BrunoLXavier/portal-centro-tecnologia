@@ -37,7 +37,7 @@ final class HtmlView extends BaseHtmlView
         $entrada = $aplicacao->getInput();
         $usuario = $aplicacao->getIdentity();
         $entrou = $usuario !== null && !$usuario->guest;
-        $consulta = CentroComponent::instancia()->consultarContatos();
+        $consulta = CentroComponent::instancia()->predio()->consultarContatos();
         foreach ($consulta->executar($entrou, new FiltroDeContatos()) as $naTela) {
             $this->opcoesDeUnidade[$naTela->unidade->id] = $naTela->unidade->nome;
             foreach ($naTela->coordenacoes as $coordenacao) {

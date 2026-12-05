@@ -12,6 +12,9 @@ use Joomla\CMS\Language\Text;
 ?>
 <div class="predio__coordenador">
     <?php echo htmlspecialchars($coordenador->nome); ?><br>
+    <?php // RN-145: Coordenador ou Gerente, da ficha do gestor. ?>
+    <?php $cargo = 'TPL_CENTRO_PREDIO_CARGO_' . strtoupper($coordenador->cargo->value); ?>
+    <span class="small"><?php echo Text::_($cargo); ?></span><br>
     <a href="mailto:<?php echo htmlspecialchars($coordenador->email); ?>">
         <?php echo htmlspecialchars($coordenador->email); ?></a>
     <?php if ($coordenador->celular !== '') : ?>
