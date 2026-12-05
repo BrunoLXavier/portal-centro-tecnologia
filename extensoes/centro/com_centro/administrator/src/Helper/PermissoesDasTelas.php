@@ -35,6 +35,7 @@ final class PermissoesDasTelas
         'opcao' => 'opcoes',
         'sugestoes' => 'opcoes',
         'unidade' => 'unidades',
+        'tiposadministrativos' => 'opcoes',
         'coordenadores' => 'unidades',
         'coordenador' => 'unidades',
         'noticiaenviada' => 'noticiasenviadas',

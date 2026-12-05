@@ -23,6 +23,10 @@
             <option value="AcessosHub">COM_CENTRO_LISTA_ACESSOSHUB</option>
             <option value="AcessosComuns">COM_CENTRO_LISTA_ACESSOSCOMUNS</option>
             <option value="AreasRestritas">COM_CENTRO_LISTA_AREASRESTRITAS</option>
+            <option value="Plataformas">COM_CENTRO_LISTA_PLATAFORMAS</option>
+            <option value="Rubricas">COM_CENTRO_LISTA_RUBRICAS</option>
+            <option value="CentrosCusto">COM_CENTRO_LISTA_CENTROSCUSTO</option>
+            <option value="LocaisEntrega">COM_CENTRO_LISTA_LOCAISENTREGA</option>
         </field>
         <field name="nome" type="text" label="COM_CENTRO_OPCAO_NOME" required="true" maxlength="150" filter="string"/>
         <field name="complemento" type="text" label="COM_CENTRO_OPCAO_COMPLEMENTO"
