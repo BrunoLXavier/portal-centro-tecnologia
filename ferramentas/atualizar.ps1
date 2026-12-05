@@ -45,6 +45,10 @@ foreach ($pacote in $pacotes) {
 # As capturas dos achados ficam num volume fora da raiz do site, que nasce do root (RN-ACH-12).
 Invoke-Passo 'Preparar as pastas das capturas e dos documentos' { docker compose exec -T joomla chown www-data:www-data /var/www/achados-capturas /var/www/centro-documentos }
 
+# A versão dos arquivos de mídia (o ?xxxx do CSS e do JS) fica num cache do site, e o extension:install pelo terminal
+# grava a nova numa entrada que o site não lê: sem apagar o cache, o navegador continua com o CSS de antes.
+Invoke-Passo 'Renovar a versão dos arquivos de mídia' { docker compose exec -T joomla sh -c 'rm -rf administrator/cache/_media_version' }
+
 if ($pacotes.Name -contains 'pkg_centro.zip') {
     Invoke-Passo 'Configurar o site' { docker compose exec -T -u www-data joomla php cli/joomla.php centro:configurar }
 }

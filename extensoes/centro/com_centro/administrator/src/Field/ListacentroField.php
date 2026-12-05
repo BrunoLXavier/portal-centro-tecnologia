@@ -34,10 +34,7 @@ final class ListacentroField extends ListField
         }
         $repositorio = CentroComponent::instancia()->repositorioDeOpcoes();
         $opcoes = $repositorio->ativas($lista);
-        $gravada = $this->opcaoGravadaInativa($lista);
-        if ($gravada !== null) {
-            $opcoes[] = $gravada;
-        }
+        $opcoes = [...$opcoes, ...$this->opcoesGravadasInativas($lista)];
         // O campo também aparece em formulários de outros componentes, como o perfil do usuário.
         Factory::getApplication()->getLanguage()->load('com_centro', JPATH_ADMINISTRATOR . '/components/com_centro');
         $html = array_map(
@@ -81,15 +78,24 @@ final class ListacentroField extends ListField
         return [HTMLHelper::_('select.option', '', Text::_('COM_CENTRO_SELECIONE'))];
     }
 
-    private function opcaoGravadaInativa(Lista $lista): ?Opcao
+    /**
+     * RN-03: as opções gravadas que ficaram inativas continuam na lista, para salvar sem perdê-las; no campo de
+     * várias escolhas (centros de custo da unidade e do gestor), todas.
+     *
+     * @return list<Opcao>
+     */
+    private function opcoesGravadasInativas(Lista $lista): array
     {
-        $id = (int) (is_array($this->value) ? reset($this->value) : $this->value);
-        if ($id === 0) {
-            return null;
+        $repositorio = CentroComponent::instancia()->repositorioDeOpcoes();
+        $gravadas = [];
+        foreach (array_filter(array_map('intval', (array) $this->value)) as $id) {
+            $opcao = $repositorio->opcao($id);
+            if ($opcao !== null && !$opcao->ativa && $opcao->lista === $lista) {
+                $gravadas[] = $opcao;
+            }
         }
-        $opcao = CentroComponent::instancia()->repositorioDeOpcoes()->opcao($id);
 
-        return $opcao !== null && !$opcao->ativa && $opcao->lista === $lista ? $opcao : null;
+        return $gravadas;
     }
 
     private static function rotulo(Opcao $opcao): string

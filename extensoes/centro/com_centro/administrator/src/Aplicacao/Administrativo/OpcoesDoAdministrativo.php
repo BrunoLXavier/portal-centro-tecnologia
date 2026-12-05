@@ -39,17 +39,18 @@ final readonly class OpcoesDoAdministrativo
     }
 
     /**
-     * RN-137: os ids aceitos por lista, com o Centro de custo restrito aos ligados à coordenação ou à unidade; sem
-     * nenhum ligado, a lista inteira.
+     * RN-137: os ids aceitos por lista, com o Centro de custo restrito aos ligados à coordenação; sem nenhum, aos da
+     * unidade; sem nenhum ligado, a lista inteira.
      *
      * @return array<string, list<int>>
      */
     public function idsPara(?int $unidadeId, string $coordenacao): array
     {
-        $ligados = array_values(array_intersect(
-            $this->centros->de($unidadeId, $coordenacao),
-            $this->ids[Lista::CentrosCusto->value] ?? []
-        ));
+        $ativos = $this->ids[Lista::CentrosCusto->value] ?? [];
+        $ligados = array_values(array_intersect($this->centros->de($unidadeId, $coordenacao), $ativos));
+        if ($ligados === [] && $coordenacao !== '') {
+            $ligados = array_values(array_intersect($this->centros->de($unidadeId), $ativos));
+        }
 
         return $ligados === [] ? $this->ids : [Lista::CentrosCusto->value => $ligados] + $this->ids;
     }

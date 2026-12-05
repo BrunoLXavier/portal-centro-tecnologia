@@ -34,21 +34,22 @@ final readonly class ApoioDoPredio
     }
 
     /**
-     * @param bool $centroPelaLista o Centro de custo é o id de uma opção; senão, o texto digitado
+     * @param ?bool $centroPelaLista o Centro de custo é o id de uma opção (true) ou o texto digitado (false); null
+     *     quando a alimentação não pede dados contábeis: eles não foram conferidos e não se gravam
      * @return array<string, mixed>
      */
-    public function paraColunas(bool $centroPelaLista): array
+    public function paraColunas(?bool $centroPelaLista): array
     {
-        $centro = $this->centroCusto === '' ? null : $this->centroCusto;
+        $centro = $this->centroCusto === '' || $centroPelaLista === null ? null : $this->centroCusto;
 
         return [
             'pessoas' => $this->pessoas,
             'placas' => $this->placas,
             'alimentacao_id' => $this->alimentacaoId,
             'centro_custo_id' => $centroPelaLista && $centro !== null ? (int) $centro : null,
-            'centro_custo_texto' => $centroPelaLista ? null : $centro,
-            'item_contabil' => $this->itemContabil,
-            'classe_valor' => $this->classeValor,
+            'centro_custo_texto' => $centroPelaLista === false ? $centro : null,
+            'item_contabil' => $centroPelaLista === null ? '' : $this->itemContabil,
+            'classe_valor' => $centroPelaLista === null ? '' : $this->classeValor,
         ];
     }
 }

@@ -249,6 +249,7 @@ Ao fim de cada mudança, registre aqui uma linha com o aprendizado durável (com
 - O validador JavaScript do Joomla só confere o campo com a classe `required` (o atributo booleano sozinho dá `getAttribute('required') === ''`): os campos desenhados à mão, só com o atributo, eram conferidos só pelo servidor, e o resumo usa também a conferência do navegador. O validador confere campo desligado que tenha a classe: o script tira o `required` dos fechados. Para saber se um campo vai no envio, use `matches(':disabled')`: a propriedade `disabled` não pega o campo de um `fieldset` desligado.
 - Telefone do perfil (RN-131): tipo `telefone` do `plg_fields_centro`; no `onCustomFieldsPrepareDom`, a regra entra por `FormHelper::addRulePrefix` (`Rule\TelefoneRule`) e o filtro aceita o callable estático `TelefoneField::formatar`. O Solicitante resumido (`BlocoSolicitante`) deixa os campos no HTML: o script só os esconde.
 - Menu do site e Pedidos (RN-126, RN-127): a barra mostra só Início, Notícias, Conecta News e Pedidos; os cartões da página Pedidos e do Participe saem de `Site\Helper\CartoesDosPedidos`, com título e descrição do texto `descricao_cartao` de cada catálogo (`Textos::daPagina`).
+- CSS ou JS novo que não aparece depois de instalar: a versão dos arquivos de mídia (o `?xxxx` da URL) fica em `administrator/cache/_media_version`, e o `extension:install` pelo terminal não renova a entrada que o site lê. O `atualizar.ps1` apaga essa pasta depois de instalar.
 
 ## 16. Nunca
 

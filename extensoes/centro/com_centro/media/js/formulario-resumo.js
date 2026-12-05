@@ -120,7 +120,9 @@
   };
 
   const iniciar = (form) => {
-    const botao = form.querySelector('button[type="submit"]');
+    // O botão principal leva a classe validate; outros (como "Enviar mesmo assim", do conflito de sala) também passam
+    // pelo resumo, e "Enviar" aperta o que a pessoa escolheu.
+    const botao = form.querySelector('button[type="submit"].validate') || form.querySelector('button[type="submit"]');
     if (!botao) {
       return;
     }
@@ -130,6 +132,7 @@
     const secao = elemento('section', 'resumo-do-pedido');
     secao.hidden = true;
     let confirmado = false;
+    let escolhido = botao;
     const formulario = () => form.closest('.indice-forma') || form;
 
     const voltar = (destino) => {
@@ -171,7 +174,7 @@
       mandar.addEventListener('click', () => {
         confirmado = true;
         mandar.disabled = true;
-        botao.click();
+        escolhido.click();
       });
       desistir.addEventListener('click', () => voltar(null));
       acoes.append(mandar, desistir);
@@ -191,11 +194,12 @@
     form.addEventListener('input', corrigido);
     form.addEventListener('change', corrigido);
 
-    botao.addEventListener('click', (evento) => {
+    const revisar = (evento) => {
       if (confirmado) {
         return;
       }
       evento.preventDefault();
+      escolhido = evento.currentTarget;
       const errado = conferir(form);
       if (errado) {
         mostrarErro(form, errado);
@@ -209,7 +213,8 @@
       secao.hidden = false;
       titulo.scrollIntoView({ block: 'start' });
       titulo.focus({ preventScroll: true });
-    });
+    };
+    form.querySelectorAll('button[type="submit"]').forEach((b) => b.addEventListener('click', revisar));
   };
 
   const comecar = () => document.querySelectorAll('form[data-resumo]').forEach(iniciar);

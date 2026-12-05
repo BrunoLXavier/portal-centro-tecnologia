@@ -28,12 +28,9 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RegistroDeEnvios;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RepositorioDeLembretes;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RepositorioDeVisitas;
-use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
-use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Dominio\Predio\Unidade;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\DetectorDeConflito;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\GradeDeHorarios;
-use Firjan\Component\Centro\Administrator\Infra\Listas\DetalhesDaAlimentacao;
 use Firjan\Component\Centro\Administrator\Infra\Noticias\EdicoesDaConecta;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\AnexosEmDisco;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\RepositorioDeLembretesJoomla;
@@ -205,20 +202,13 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
     /** Grade, alimentações que pedem dados contábeis e centros de custo, lidos a cada uso (RF-02, RN-28, RN-137). */
     public function opcoesDoPedido(): OpcoesDoPedido
     {
-        $contabeis = (new DetalhesDaAlimentacao(Factory::getContainer()->get(DatabaseInterface::class)))
-            ->quePedemContabeis();
-        $centros = array_map(
-            static fn (Opcao $opcao): int => (int) $opcao->id,
-            $this->repositorioDeOpcoes()->ativas(Lista::CentrosCusto)
-        );
         $configuracao = $this->formularios()->consultar();
 
-        return new OpcoesDoPedido(
+        return ComposicaoDoPedido::opcoes(
             $this->gradeDeHorarios(),
-            $contabeis,
+            $this->repositorioDeOpcoes(),
             $configuracao,
-            $centros,
-            $this->predio->centrosDeCusto()
+            $this->predio
         );
     }
 

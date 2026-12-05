@@ -86,10 +86,13 @@ final class ConferenciasDoPedido
         }
     }
 
-    /** RN-137: o Centro de custo vem da lista quando ela tem opções; senão, é digitado. */
-    public function centroPelaLista(): bool
+    /**
+     * RN-137: o Centro de custo vem da lista quando ela tem opções; senão, é digitado. Null quando a alimentação não
+     * pede dados contábeis: o que veio neles não foi conferido e não se grava.
+     */
+    public function contabeisPelaLista(?int $alimentacaoId): ?bool
     {
-        return $this->opcoes->centroPelaLista();
+        return $this->opcoes->pedeContabeis($alimentacaoId) ? $this->opcoes->centroPelaLista() : null;
     }
 
     /**

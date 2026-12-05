@@ -38,7 +38,7 @@
     telefone: (v) => {
       if (v.startsWith('+')) {
         const n = digitos(v).length;
-        return /^\+[\d ]+$/.test(v) && n >= 8 && n <= 15 ? v : null;
+        return /^\+[\d ]+$/.test(v) && n >= 8 && n <= 15 ? v.replace(/^\+ +/, '+').replace(/ {2,}/g, ' ') : null;
       }
       const n = digitos(v).length;
       return /^[\d ()\-.]+$/.test(v) && (n === 10 || n === 11) ? telefoneAoDigitar(v) : null;
@@ -46,7 +46,7 @@
     cep: (v) => (/^\d{5}-?\d{3}$/.test(v) ? cepAoDigitar(v) : null),
     valor: (v) => {
       const limpo = v.replace(/^R\$\s*/i, '').trim();
-      if (!/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(limpo) && !/^\d+(,\d{1,2})?$/.test(limpo)) {
+      if (!/^\d{1,3}(\.\d{3}){1,3}(,\d{1,2})?$/.test(limpo) && !/^\d{1,12}(,\d{1,2})?$/.test(limpo)) {
         return null;
       }
       const [reais, fracao = ''] = limpo.replace(/\./g, '').split(',');
