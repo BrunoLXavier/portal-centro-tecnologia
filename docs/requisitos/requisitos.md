@@ -219,4 +219,5 @@ Prefixo próprio porque o componente é reutilizável (ADR 0003).
 | ID | Regra | Seção |
 | --- | --- | --- |
 | RF-64 | O `centro:configurar` liga a autenticação do SMTP quando `CENTRO_SMTP_USUARIO` está no ambiente, com a senha de `CENTRO_SMTP_SENHA` e a criptografia de `CENTRO_SMTP_SEGURANCA` (`tls` ou `ssl`); sem usuário, segue sem autenticação. A senha nunca vai para log nem para a saída do comando. | produção |
-| RF-65 | Na produção, o site só responde por HTTPS, com o certificado da autoridade local do proxy; HTTP leva a HTTPS. O Joomla grava `force_ssl = 2` e `live_site` com o endereço da VM (`CENTRO_ENDERECO`). | produção |
+| RF-65 | Na produção, o site só responde por HTTPS, com o certificado da autoridade local do proxy; HTTP leva a HTTPS. O Joomla grava `force_ssl = 2` e `live_site` com o endereço da VM (`CENTRO_ENDERECO`), pelo `centro:configurar --producao`. | produção |
+| RF-66 | Na produção, as tarefas agendadas rodam por um cron da VM a cada minuto (`scheduler:run --all`), e o agendador preguiçoso fica desligado, para o resumo diário da recepção (RN-104) sair na hora mesmo sem visita ao site. O `centro:configurar --producao` desliga o agendador e grava o RF-65. | produção |

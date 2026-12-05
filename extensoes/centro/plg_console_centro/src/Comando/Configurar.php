@@ -11,6 +11,7 @@ use Joomla\Registry\Registry;
 use RuntimeException;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\NullOutput;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
@@ -32,6 +33,7 @@ final class Configurar extends AbstractCommand
     use ConfigurarMenus;
     use ConfigurarNoticias;
     use ConfigurarPermissoes;
+    use ConfigurarProducao;
     use ConfigurarTema;
 
     /** @var string */
@@ -66,6 +68,7 @@ final class Configurar extends AbstractCommand
         $this->setDescription(
             'Cria ou atualiza grupos, categorias, fluxo de pautas, listas, campos, menus, tema e configuração do site.'
         );
+        $this->addOption('producao', null, InputOption::VALUE_NONE, 'Só HTTPS e tarefas pelo cron da VM (ADR 0009).');
     }
 
     protected function doExecute(InputInterface $input, OutputInterface $output): int
@@ -75,6 +78,9 @@ final class Configurar extends AbstractCommand
         $this->criarCategorias(self::CATEGORIAS, 1, '');
         $this->criarFluxoDePautas();
         $this->ajustarConfiguracaoGlobal($output);
+        if ($input->getOption('producao')) {
+            $this->configurarProducao($output);
+        }
         $this->definirIdiomaPadrao();
         $this->preencherOpcoesDoSite();
         $this->configurarListas();
