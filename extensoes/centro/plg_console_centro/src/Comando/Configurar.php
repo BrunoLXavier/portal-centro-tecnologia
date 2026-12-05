@@ -9,9 +9,7 @@ use Joomla\Console\Command\AbstractCommand;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Registry\Registry;
 use RuntimeException;
-use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\Console\Output\NullOutput;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
@@ -23,6 +21,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  */
 final class Configurar extends AbstractCommand
 {
+    use ComConfiguracaoGlobal;
     use ComModelosDoJoomla;
     use ConfigurarAgenda;
     use ConfigurarBlocos;
@@ -74,7 +73,7 @@ final class Configurar extends AbstractCommand
         $this->criarGrupos();
         $this->criarCategorias(self::CATEGORIAS, 1, '');
         $this->criarFluxoDePautas();
-        $this->ajustarConfiguracaoGlobal($output);
+        $this->ajustarConfiguracaoGlobal();
         $this->definirIdiomaPadrao();
         $this->preencherOpcoesDoSite();
         $this->configurarListas();
@@ -192,33 +191,17 @@ final class Configurar extends AbstractCommand
     }
 
     /**
-     * RF-64: a senha do SMTP num config:set só dela, com a saída descartada, para nunca aparecer na saída do comando
-     * nem em log. Sem usuário, a senha gravada fica vazia.
-     */
-    private function gravarSenhaDoCorreio(): void
-    {
-        $opcoes = new ArrayInput(['options' => ['smtppass=' . CorreioDoAmbiente::senha()]]);
-        if ($this->aplicacao()->getCommand('config:set')->execute($opcoes, new NullOutput()) !== 0) {
-            throw new RuntimeException('Falha ao gravar a senha do correio.');
-        }
-    }
-
-    /**
      * Fuso de São Paulo, e-mail só para os avisos (RN-52, ADR 0006), sem cadastro aberto (RN-50) e sem envio de
      * estatísticas (RN-82).
      */
-    private function ajustarConfiguracaoGlobal(OutputInterface $saida): void
+    private function ajustarConfiguracaoGlobal(): void
     {
         // frontediting=0: sem "Editar módulo" sobre os blocos para quem tem permissão no painel (chamado 13).
-        $opcoes = new ArrayInput(['options' => [
-            'offset=America/Sao_Paulo',
-            'frontediting=0',
+        $this->gravarConfiguracao([
+            'offset' => 'America/Sao_Paulo',
+            'frontediting' => 0,
             ...CorreioDoAmbiente::opcoes(),
-        ]]);
-        if ($this->aplicacao()->getCommand('config:set')->execute($opcoes, $saida) !== 0) {
-            throw new RuntimeException('Falha ao gravar a configuração global.');
-        }
-        $this->gravarSenhaDoCorreio();
+        ]);
         $this->ajustarParametros('com_users', ['allowUserRegistration' => 0]);
         $this->ajustarParametros('com_content', ['workflow_enabled' => 1]);
         $estatisticas = $this->extensao(['type' => 'plugin', 'folder' => 'system', 'element' => 'stats']);
