@@ -1,6 +1,6 @@
 # Melhoria dos formulários e achados 93 a 98: especificação
 
-Data: 2026-12-05 · Pedido por: Bruno Xavier · Situação: rascunho (mockup aprovado em 05/12/2026)
+Data: 2026-12-05 · Pedido por: Bruno Xavier · Situação: aprovada (mockup, especificação e plano, 05/12/2026)
 
 Respostas do questionário de 05/12/2026: 1A, 2A (reaproveitar o cadastro de gestores), 3A (lista suspensa acima de 8 escolhas), 4B, 5A, 6A (telefone no perfil), 7A (com o resumo antes de enviar), 8A (com C definido no painel), 9A, 10A, 11A, 12 (proposta de nomes e ajudas aplicada pelo painel). Ajuste da aprovação do mockup: uma unidade ou um gestor pode ter mais de um centro de custo.
 

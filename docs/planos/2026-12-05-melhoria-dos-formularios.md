@@ -109,7 +109,7 @@ Data: 2026-12-05 · Especificação: `docs/especificacoes/2026-12-05-melhoria-do
 ## Andamento
 
 - [x] Mockup aprovado (05/12/2026, com vários centros de custo por unidade e gestor)
-- [ ] Especificação e plano aprovados
+- [x] Especificação e plano aprovados (05/12/2026)
 - [ ] Implementado e conferido pelos checks
 - [ ] Verificado pelo Bruno no 8081
 - [ ] Merge
