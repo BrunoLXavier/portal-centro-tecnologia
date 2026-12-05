@@ -9,6 +9,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\Catalogos;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\ConsultarConfiguracao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\RegistroDeCatalogos;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\SalvarConfiguracao;
+use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\TetoDoServidorAtual;
 use Firjan\Component\Centro\Administrator\Infra\Formularios\AjustesPeloJoomla;
 use Firjan\Component\Centro\Administrator\Infra\Formularios\TetoPeloPhp;
 use Joomla\Database\DatabaseInterface;
@@ -24,12 +25,12 @@ final class ComposicaoDosFormularios
 
     public function consultar(): ConsultarConfiguracao
     {
-        return new ConsultarConfiguracao($this->registro(), $this->ajustes(), new TetoPeloPhp());
+        return new ConsultarConfiguracao($this->registro(), $this->ajustes(), $this->teto());
     }
 
     public function salvar(): SalvarConfiguracao
     {
-        return new SalvarConfiguracao($this->registro(), $this->ajustes(), new TetoPeloPhp());
+        return new SalvarConfiguracao($this->registro(), $this->ajustes(), $this->teto());
     }
 
     public function registro(): RegistroDeCatalogos
@@ -44,6 +45,11 @@ final class ComposicaoDosFormularios
             Catalogos\Solicitante::catalogo(),
             Catalogos\Visitantes::catalogo(),
         ]);
+    }
+
+    public function teto(): TetoDoServidorAtual
+    {
+        return new TetoPeloPhp();
     }
 
     public function ajustes(): AjustesDosFormularios
