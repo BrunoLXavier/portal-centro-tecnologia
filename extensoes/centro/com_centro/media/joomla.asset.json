@@ -27,6 +27,17 @@
       "attributes": {
         "defer": true
       }
+    },
+    {
+      "name": "com_centro.formatos-site",
+      "type": "script",
+      "uri": "com_centro/formatos-site.js",
+      "dependencies": [
+        "core"
+      ],
+      "attributes": {
+        "defer": true
+      }
     }
   ]
 }

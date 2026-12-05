@@ -30,7 +30,12 @@ echo $campos->ordem([
     'valor_conteudo' => fn (): string => $campos->revela(
         'seguro',
         '1',
-        $campos->texto('valor_conteudo', 'COM_CENTRO_ADM_VALOR_CONTEUDO', true, 'inputmode="decimal"')
+        $campos->texto(
+            'valor_conteudo',
+            'COM_CENTRO_ADM_VALOR_CONTEUDO',
+            true,
+            'inputmode="decimal" data-formato="valor"'
+        )
     ),
     'remetente' => fn (): string => $campos->texto('remetente', 'COM_CENTRO_ADM_REMETENTE', true, 'maxlength="255"'),
     'destinatario' => fn (): string
@@ -38,7 +43,7 @@ echo $campos->ordem([
     'cep' => fn (): string => $campos->revela(
         'seguro',
         '1',
-        $campos->texto('cep', 'COM_CENTRO_ADM_CEP', true, 'inputmode="numeric" maxlength="9"')
+        $campos->texto('cep', 'COM_CENTRO_ADM_CEP', true, 'inputmode="numeric" maxlength="9" data-formato="cep"')
     ),
     'descricao_item' => fn (): string => $campos->area('descricao_item', 'COM_CENTRO_ADM_DESCRICAO_ITEM'),
 ]);

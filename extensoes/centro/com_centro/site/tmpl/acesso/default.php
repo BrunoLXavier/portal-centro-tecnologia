@@ -29,7 +29,7 @@ if (!$this->disponivel) : ?>
 endif;
 
 $recursos = $this->getDocument()->getWebAssetManager()->useScript('form.validate');
-FormularioDoSite::usar($recursos);
+FormularioDoSite::usar($this->getDocument());
 $texto = fn (string $nome): string => is_string($this->dados[$nome] ?? null) ? $this->dados[$nome] : '';
 $valor = fn (string $nome): string => $this->escape($texto($nome));
 $erro = fn (string $nome): string => isset($this->erros[$nome])
@@ -120,7 +120,7 @@ JS);
                             'recebe_telefone' => fn (): string => $campo(
                                 'recebe_telefone',
                                 'COM_CENTRO_SITE_ACESSO_RECEBE_TELEFONE',
-                                'type="tel" maxlength="30" required'
+                                'type="tel" maxlength="30" required data-formato="telefone"'
                             ),
                         ]) . '</div>',
                     'recebe_telefone' => fn (): string => '',

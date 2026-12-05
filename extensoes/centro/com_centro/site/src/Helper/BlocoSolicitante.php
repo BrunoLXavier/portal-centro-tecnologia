@@ -63,7 +63,12 @@ final class BlocoSolicitante
             'email' => fn (): string
                 => $this->texto('email', 'COM_CENTRO_PEDIDO_EMAIL', true, 'type="email" maxlength="150"'),
             'telefone' => fn (): string
-                => $this->texto('telefone', 'COM_CENTRO_PEDIDO_TELEFONE', false, 'type="tel" maxlength="30"'),
+                => $this->texto(
+                    'telefone',
+                    'COM_CENTRO_PEDIDO_TELEFONE',
+                    false,
+                    'type="tel" maxlength="30" data-formato="telefone"'
+                ),
         ];
         $campos = $desenho === null ? implode('', array_map(static fn ($trecho): string => $trecho(), $trechos))
             : $desenho->campos(Solicitante::COMUM, $trechos);

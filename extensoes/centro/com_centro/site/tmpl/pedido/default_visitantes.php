@@ -50,7 +50,11 @@ $cartao = function (string $indice, array $valores) use ($erro, $texto, $desenho
         ),
         'empresa' => fn (): string => $campo('empresa', 'COM_CENTRO_VISITANTE_EMPRESA', 'maxlength="150"'),
         'cargo' => fn (): string => $campo('cargo', 'COM_CENTRO_VISITANTE_CARGO', 'maxlength="150"'),
-        'telefone' => fn (): string => $campo('telefone', 'COM_CENTRO_VISITANTE_TELEFONE', 'type="tel" maxlength="30"'),
+        'telefone' => fn (): string => $campo(
+            'telefone',
+            'COM_CENTRO_VISITANTE_TELEFONE',
+            'type="tel" maxlength="30" data-formato="telefone"'
+        ),
         'cpf' => fn (): string => ($this->cpfDisponivel
             ? $campo('cpf', 'COM_CENTRO_VISITANTE_CPF', 'inputmode="numeric" maxlength="14"') : '')
             . ($texto($valores, 'cpf_gravado') === '' ? '' : '<div class="form-text">'
