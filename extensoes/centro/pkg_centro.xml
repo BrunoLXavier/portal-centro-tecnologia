@@ -15,6 +15,7 @@
         <file type="plugin" id="centro" group="task">plg_task_centro.zip</file>
         <file type="plugin" id="centro" group="system">plg_system_centro.zip</file>
         <file type="plugin" id="centro" group="workflow">plg_workflow_centro.zip</file>
+        <file type="module" id="mod_centro_agenda" client="site">mod_centro_agenda.zip</file>
         <file type="template" id="centro" client="site">tpl_centro.zip</file>
         <file type="template" id="atum_centro" client="administrator">atum_centro.zip</file>
     </files>

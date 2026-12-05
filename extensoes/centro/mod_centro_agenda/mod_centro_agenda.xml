@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>mod_centro_agenda</name>
+    <version>0.1.0</version>
+    <creationDate>2026-12</creationDate>
+    <author>Firjan SENAI SESI</author>
+    <description>MOD_CENTRO_AGENDA_XML_DESCRIPTION</description>
+    <namespace path="src">Firjan\Module\CentroAgenda</namespace>
+    <files>
+        <folder module="mod_centro_agenda">services</folder>
+        <folder>language</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+    <languages folder="language">
+        <language tag="pt-BR">pt-BR/mod_centro_agenda.ini</language>
+        <language tag="pt-BR">pt-BR/mod_centro_agenda.sys.ini</language>
+    </languages>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="mostrar" type="list" default="hoje" label="MOD_CENTRO_AGENDA_MOSTRAR"
+                    description="MOD_CENTRO_AGENDA_MOSTRAR_DESC">
+                    <option value="hoje">MOD_CENTRO_AGENDA_MOSTRAR_HOJE</option>
+                    <option value="semana">MOD_CENTRO_AGENDA_MOSTRAR_SEMANA</option>
+                </field>
+                <field name="agenda_completa" type="radio" default="0" layout="joomla.form.field.radio.switcher"
+                    label="MOD_CENTRO_AGENDA_COMPLETA" description="MOD_CENTRO_AGENDA_COMPLETA_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+            </fieldset>
+            <fieldset name="advanced">
+                <field name="layout" type="modulelayout" label="JFIELD_ALT_LAYOUT_LABEL"
+                    class="form-select" validate="moduleLayout"/>
+            </fieldset>
+        </fields>
+    </config>
+</extension>
