@@ -27,7 +27,7 @@ Especificação e plano aprovados pelo Bruno em 05/12/2026. Decisões do Bruno d
 
 **RN-150 (novo):** o título do bloco é o título do módulo e a frase abaixo dele é o campo Nota do módulo (vazio, sem frase). O módulo com "Mostrar título" desligado não abre bloco novo: o conteúdo continua o bloco de cima (Agenda da semana, lista de Notícias). O endereço do bloco (a âncora do menu) é o título sem acentos, em minúsculas, com hífens ("Contatos" vira `#contatos`).
 
-**RN-151 (novo):** "Centro - Agenda" é um tipo de módulo com a opção "O que mostrar": Hoje (o cartão "Agora / A seguir", RN-19) ou Semana (os cartões da agenda da semana, RN-17, RN-20), e a opção "Botão Ver a agenda completa" (RN-94). A janela da semana continua a das opções do Centro. O losango de novidade (RN-46) vale no título do bloco de agenda e no de notícias.
+**RN-151 (novo):** "Centro - Agenda" é um tipo de módulo com a opção "O que mostrar": Hoje (o cartão "Agora / A seguir", RN-19) ou Semana (os cartões da agenda da semana, RN-17, RN-20), e a opção "Botão Ver a agenda completa" (RN-94), da largura do texto, como os botões dos outros blocos. A janela da semana continua a das opções do Centro. O losango de novidade (RN-46) vale no título do bloco de agenda e no de notícias.
 
 **RN-126 (alterada):** o menu do site tem um item para cada módulo publicado da posição `inicio` com "Mostrar título" ligado, na mesma ordem, com o título do módulo; cada item desce até o bloco da página inicial (chamado 113). Bloco despublicado sai da página e do menu.
 

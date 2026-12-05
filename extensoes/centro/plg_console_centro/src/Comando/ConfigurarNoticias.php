@@ -133,6 +133,9 @@ trait ConfigurarNoticias
     /** @param array<string, mixed> $parametros */
     private function garantirModuloDeNoticias(string $titulo, int $ordem, int $noticias, array $parametros): void
     {
+        if ($this->jaNaInicial('mod_articles', (string) $parametros['layout'])) {
+            return;
+        }
         $chave = ['module' => 'mod_articles', 'position' => 'noticias', 'title' => $titulo];
         $this->garantir($this->modelo('com_modules', 'Module'), $chave, [
             'title' => $titulo,

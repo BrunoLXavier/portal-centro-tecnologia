@@ -27,6 +27,7 @@ final class Configurar extends AbstractCommand
     use ConfigurarAgenda;
     use ConfigurarBlocos;
     use ConfigurarConecta;
+    use ConfigurarInicial;
     use ConfigurarListas;
     use ConfigurarListasDoForms;
     use ConfigurarMenus;
