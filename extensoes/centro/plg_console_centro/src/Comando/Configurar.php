@@ -11,6 +11,7 @@ use Joomla\Registry\Registry;
 use RuntimeException;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\NullOutput;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
@@ -191,26 +192,15 @@ final class Configurar extends AbstractCommand
     }
 
     /**
-     * O correio dos avisos vem do ambiente, fora do repositório (ADR 0006): sem servidor, o envio fica desligado.
-     *
-     * @return list<string>
+     * RF-64: a senha do SMTP num config:set só dela, com a saída descartada, para nunca aparecer na saída do comando
+     * nem em log. Sem usuário, a senha gravada fica vazia.
      */
-    private static function correio(): array
+    private function gravarSenhaDoCorreio(): void
     {
-        $servidor = trim((string) getenv('CENTRO_SMTP_HOST'));
-        if ($servidor === '') {
-            return ['mailonline=false'];
+        $opcoes = new ArrayInput(['options' => ['smtppass=' . CorreioDoAmbiente::senha()]]);
+        if ($this->aplicacao()->getCommand('config:set')->execute($opcoes, new NullOutput()) !== 0) {
+            throw new RuntimeException('Falha ao gravar a senha do correio.');
         }
-
-        return [
-            'mailonline=true',
-            'mailer=smtp',
-            'smtphost=' . $servidor,
-            'smtpport=' . (int) (getenv('CENTRO_SMTP_PORTA') ?: 25),
-            'smtpauth=false',
-            'mailfrom=' . trim((string) getenv('CENTRO_EMAIL_REMETENTE')),
-            'fromname=Site do Centro de Tecnologia',
-        ];
     }
 
     /**
@@ -220,10 +210,11 @@ final class Configurar extends AbstractCommand
     private function ajustarConfiguracaoGlobal(OutputInterface $saida): void
     {
         // frontediting=0: sem "Editar módulo" sobre os blocos para quem tem permissão no painel (chamado 13).
-        $opcoes = new ArrayInput(['options' => ['offset=America/Sao_Paulo', 'frontediting=0', ...self::correio()]]);
+        $opcoes = new ArrayInput(['options' => ['offset=America/Sao_Paulo', 'frontediting=0', ...CorreioDoAmbiente::opcoes()]]);
         if ($this->aplicacao()->getCommand('config:set')->execute($opcoes, $saida) !== 0) {
             throw new RuntimeException('Falha ao gravar a configuração global.');
         }
+        $this->gravarSenhaDoCorreio();
         $this->ajustarParametros('com_users', ['allowUserRegistration' => 0]);
         $this->ajustarParametros('com_content', ['workflow_enabled' => 1]);
         $estatisticas = $this->extensao(['type' => 'plugin', 'folder' => 'system', 'element' => 'stats']);

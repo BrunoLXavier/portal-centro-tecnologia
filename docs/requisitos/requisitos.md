@@ -213,3 +213,9 @@ Prefixo próprio porque o componente é reutilizável (ADR 0003).
 | RN-82 | Fontes, scripts e imagens são servidos pelo próprio site; ele funciona sem internet. | 4, 12 |
 | RN-83 | Contraste mínimo de 4,5:1 no texto, navegação por teclado com foco visível. | 4 |
 | RN-84 | Movimento só no palco, com duas exceções curtas: os números de "A unidade em números" contam uma vez ao aparecer, e o losango de uma seção com novidade pulsa três vezes (RN-46). A animação do palco para quando ele sai da tela; a rolagem é a nativa; quem pediu menos movimento no sistema não vê nenhuma das duas exceções. | 7.7 |
+
+## Produção na rede interna (etapa B, ADR 0009)
+
+| ID | Regra | Seção |
+| --- | --- | --- |
+| RF-64 | O `centro:configurar` liga a autenticação do SMTP quando `CENTRO_SMTP_USUARIO` está no ambiente, com a senha de `CENTRO_SMTP_SENHA` e a criptografia de `CENTRO_SMTP_SEGURANCA` (`tls` ou `ssl`); sem usuário, segue sem autenticação. A senha nunca vai para log nem para a saída do comando. | produção |
