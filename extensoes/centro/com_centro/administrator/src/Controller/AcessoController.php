@@ -23,7 +23,7 @@ final class AcessoController extends BaseController
     {
         $this->checkToken();
         $this->exigir('centro.acesso.estado');
-        $numero = $this->input->getInt('id');
+        $numero = $this->input->getInt('id', 0);
         $erro = CentroComponent::instancia()->acesso()->mudarEstado()->executar(
             $numero,
             $this->input->getCmd('estado', ''),
@@ -41,7 +41,7 @@ final class AcessoController extends BaseController
         $this->checkToken('get');
         $this->exigir('centro.acesso.decifrar');
         $arquivos = CentroComponent::instancia()->acesso()->guarda()->arquivos;
-        $documento = $arquivos->abrir($this->input->getInt('id'));
+        $documento = $arquivos->abrir($this->input->getInt('id', 0));
         $caminho = $documento === null ? '' : $arquivos->caminho($documento);
         if ($documento === null || !is_file($caminho) || !$this->app instanceof CMSApplication) {
             throw new RuntimeException(Text::_('COM_CENTRO_DOCUMENTO_NAO_ENCONTRADO'), 404);

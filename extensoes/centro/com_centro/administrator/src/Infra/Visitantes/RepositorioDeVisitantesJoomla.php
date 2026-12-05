@@ -114,6 +114,19 @@ final class RepositorioDeVisitantesJoomla implements RepositorioDeVisitantes
         $this->banco->updateObject(self::VISITAS, $linha, 'id', true);
     }
 
+
+    public function fimDoPedidoDaConta(int $visitaId, int $contaId): ?DateTimeImmutable
+    {
+        $consulta = $this->banco->getQuery(true)
+            ->select('fim_em')
+            ->from($this->banco->quoteName(self::VISITAS))
+            ->where('id = :id AND registrado_por = :conta AND origem = ' . $this->banco->quote('site'))
+            ->bind(':id', $visitaId, ParameterType::INTEGER)
+            ->bind(':conta', $contaId, ParameterType::INTEGER);
+        $fim = $this->banco->setQuery($consulta)->loadResult();
+
+        return $fim === null ? null : new DateTimeImmutable((string) $fim);
+    }
     /** @return array<int, array{cifrado: ?string, finais: ?string}> */
     private function cpfsGuardados(int $visitaId): array
     {

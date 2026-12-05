@@ -25,4 +25,7 @@ interface RepositorioDeVisitantes
     public function codigo(int $visitaId): ?CodigoGuardado;
 
     public function registrarTentativa(int $visitaId, int $tentativas, ?DateTimeImmutable $bloqueadoAte): void;
+
+    /** O fim do pedido do site feito por esta conta, ou nulo quando não é dela (RN-100). */
+    public function fimDoPedidoDaConta(int $visitaId, int $contaId): ?DateTimeImmutable;
 }
