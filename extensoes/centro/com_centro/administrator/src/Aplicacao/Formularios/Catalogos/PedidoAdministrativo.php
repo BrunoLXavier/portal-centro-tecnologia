@@ -180,8 +180,8 @@ final class PedidoAdministrativo
         return new BlocoDoCatalogo(self::ENTREGA, 'COM_CENTRO_ADM_ENTREGA_E_CONTABIL', [
             Campos::escolha('local_entrega', self::rotulo('local_entrega'), true),
             Campos::escolha('centro_custo', self::rotulo('centro_custo'), true),
-            Campos::texto('item_contabil', self::rotulo('item_contabil'), 100, true),
-            Campos::texto('classe_valor', self::rotulo('classe_valor'), 100, true),
+            Campos::escolha('item_contabil', self::rotulo('item_contabil'), true),
+            Campos::escolha('classe_valor', self::rotulo('classe_valor'), true),
             Campos::area('observacoes', self::rotulo('observacoes'), 2000, false),
         ]);
     }

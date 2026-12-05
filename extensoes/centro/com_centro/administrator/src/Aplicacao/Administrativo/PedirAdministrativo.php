@@ -15,6 +15,8 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\LimitadorDeEnvios;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ResultadoDoPedido;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\CampoDeAnexo;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\EntregaEContabil;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Leitura;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\RegraDosAnexos;
 use Firjan\Component\Centro\Administrator\Dominio\Formatos\ConferenciaDeDatas;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\ConfiguracaoEfetiva;
@@ -27,7 +29,13 @@ use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
  */
 final class PedirAdministrativo
 {
-    private const LISTAS = [Lista::Rubricas, Lista::CentrosCusto, Lista::LocaisEntrega];
+    private const LISTAS = [
+        Lista::Rubricas,
+        Lista::CentrosCusto,
+        Lista::LocaisEntrega,
+        Lista::ItensContabeis,
+        Lista::ClassesValor,
+    ];
 
     public function __construct(
         private readonly GuardaDoAdministrativo $guarda,
@@ -91,6 +99,7 @@ final class PedirAdministrativo
                 $this->guarda->arquivos->guardar($numero, $campo->nome, 0, $documento);
             }
         }
+        $this->sugerirContabeis($pedido, $numero, $agora);
         if ($conta === null) {
             $this->limitador->registrar($chaveDoEnvio, $agora);
         }
@@ -100,6 +109,17 @@ final class PedirAdministrativo
         }
 
         return ResultadoDoPedido::enviado($numero, []);
+    }
+
+    /** RN-148: o texto do "Outro" de cada dado contábil vira sugestão pendente da lista (RN-04). */
+    private function sugerirContabeis(PedidoAdministrativo $pedido, int $numero, \DateTimeImmutable $agora): void
+    {
+        $valores = $pedido->respostas->valores;
+        foreach (EntregaEContabil::CONTABEIS as $nome => $lista) {
+            if (($valores[$nome] ?? '') === Leitura::OUTRO && ($valores[$nome . '_outro'] ?? '') !== '') {
+                $this->guarda->opcoes->sugerirDoAdministrativo($lista, $valores[$nome . '_outro'], $numero, $agora);
+            }
+        }
     }
 
     /**

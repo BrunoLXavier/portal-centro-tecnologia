@@ -90,6 +90,13 @@ class HtmlView extends BaseHtmlView
      */
     public array $centrosDeCusto = [];
 
+    /**
+     * RN-148: os itens contábeis e as classes de valor ativos, por campo; vazia, o campo é texto.
+     *
+     * @var array<string, list<array{valor: string, texto: string, definicao: ?string}>>
+     */
+    public array $listasContabeis = [];
+
     /** RN-48: dias do prazo do pedido com contratação ou peças de comunicação. */
     public int $prazoDias = 40;
 
@@ -160,7 +167,10 @@ class HtmlView extends BaseHtmlView
         $this->prepararVisitantes(is_array($guardado['dados'] ?? null) ? $guardado['dados'] : []);
     }
 
-    /** RN-28, RN-137: as alimentações que pedem dados contábeis e os centros de custo com as unidades ligadas. */
+    /**
+     * RN-28, RN-137, RN-148: as alimentações que pedem dados contábeis, os centros de custo com as unidades ligadas e
+     * as listas de itens contábeis e classes de valor.
+     */
     private function prepararContabeis(): void
     {
         $doPedido = CentroComponent::instancia()->opcoesDoPedido();
@@ -175,6 +185,14 @@ class HtmlView extends BaseHtmlView
             ],
             CentroComponent::instancia()->repositorioDeOpcoes()->ativas(Lista::CentrosCusto)
         );
+        $listas = ['item_contabil' => Lista::ItensContabeis, 'classe_valor' => Lista::ClassesValor];
+        foreach ($listas as $campo => $lista) {
+            $this->listasContabeis[$campo] = array_map(
+                static fn (Opcao $opcao): array
+                    => ['valor' => (string) $opcao->id, 'texto' => $opcao->nome, 'definicao' => $opcao->complemento],
+                CentroComponent::instancia()->repositorioDeOpcoes()->ativas($lista)
+            );
+        }
         // Obrigatórios só quando abertos: fechados, o script os desliga e o navegador não os confere.
         foreach (['centro_custo', 'item_contabil', 'classe_valor'] as $campo) {
             $this->form->setFieldAttribute($campo, 'required', 'true');

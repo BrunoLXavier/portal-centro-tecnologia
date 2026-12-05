@@ -22,7 +22,12 @@ final class ConferenciasDoPedido
     private const PROJETO_MAXIMO = 255;
     private const INICIATIVAS = ['interna', 'cliente'];
     private const CONTABIL_MAXIMO = 100;
-    private const CONTABEIS = ['centro_custo', 'item_contabil', 'classe_valor'];
+    /** Os dados contábeis e as mensagens de cada um: sem o texto e sem a escolha. */
+    private const CONTABEIS = [
+        'centro_custo' => ['Informe o centro de custo', 'Escolha o centro de custo.'],
+        'item_contabil' => ['Informe o item contábil', 'Escolha o item contábil.'],
+        'classe_valor' => ['Informe a classe de valor', 'Escolha a classe de valor.'],
+    ];
 
     public function __construct(private readonly OpcoesDoPedido $opcoes)
     {
@@ -87,29 +92,35 @@ final class ConferenciasDoPedido
     }
 
     /**
-     * RN-137: o Centro de custo vem da lista quando ela tem opções; senão, é digitado. Null quando a alimentação não
-     * pede dados contábeis: o que veio neles não foi conferido e não se grava.
+     * RN-137, RN-148: se cada dado contábil vem da lista. Null quando a alimentação não pede dados contábeis: o que
+     * veio neles não foi conferido e não se grava.
+     *
+     * @return ?array<string, bool>
      */
-    public function contabeisPelaLista(?int $alimentacaoId): ?bool
+    public function contabeisPelaLista(?int $alimentacaoId): ?array
     {
-        return $this->opcoes->pedeContabeis($alimentacaoId) ? $this->opcoes->centroPelaLista() : null;
+        return $this->opcoes->pedeContabeis($alimentacaoId) ? $this->opcoes->contabeisPelaLista() : null;
     }
 
     /**
-     * RN-137: Centro de custo entre os ligados à unidade (ou digitado, com a lista vazia), Item contábil e Classe de
-     * valor, os três obrigatórios.
+     * RN-137, RN-148: os três obrigatórios. Da lista, uma opção aceita (o centro de custo, entre os ligados à unidade)
+     * ou o texto do "Outro"; com a lista vazia, o texto digitado.
      *
      * @param array<string, string> $erros
      */
     private function contabeis(ApoioDoPredio $apoio, ?int $unidadeId, array &$erros): void
     {
-        if (!$this->opcoes->centroPelaLista()) {
-            $this->textoContabil('centro_custo', $apoio->centroCusto, 'Informe o centro de custo', $erros);
-        } elseif (!in_array((int) $apoio->centroCusto, $this->opcoes->centrosPara($unidadeId), true)) {
-            $erros['centro_custo'] = 'Escolha o centro de custo.';
+        $pelaLista = $this->opcoes->contabeisPelaLista();
+        foreach (self::CONTABEIS as $campo => [$informe, $escolha]) {
+            $valor = $apoio->contabeis[$campo];
+            if (!$pelaLista[$campo]) {
+                $this->textoContabil($campo, $valor, $informe, $erros);
+            } elseif ($valor === ApoioDoPredio::OUTRO) {
+                $this->textoContabil($campo . '_outro', $apoio->outros[$campo], $informe, $erros);
+            } elseif (!in_array((int) $valor, $this->opcoes->contabeisAceitos($campo, $unidadeId), true)) {
+                $erros[$campo] = $escolha;
+            }
         }
-        $this->textoContabil('item_contabil', $apoio->itemContabil, 'Informe o item contábil', $erros);
-        $this->textoContabil('classe_valor', $apoio->classeValor, 'Informe a classe de valor', $erros);
     }
 
     /** @param array<string, string> $erros */
@@ -146,7 +157,7 @@ final class ConferenciasDoPedido
     public function ajustar(string $formulario, array $campos, array &$erros, array $arquivos = []): void
     {
         $fechados = $this->opcoes->pedeContabeis(CamposDoFormulario::id($campos, 'alimentacao_id'))
-            ? [] : self::CONTABEIS;
+            ? [] : array_keys(self::CONTABEIS);
         $erros = $this->ajuste($formulario)->erros($erros, $campos, $arquivos, $fechados);
     }
 

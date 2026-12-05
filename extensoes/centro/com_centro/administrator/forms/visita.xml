@@ -97,17 +97,25 @@
             label="COM_CENTRO_VISITA_ALIMENTACAO">
             <option value="">COM_CENTRO_VISITA_SEM_ALIMENTACAO</option>
         </field>
-        <!-- RN-137: os três dados contábeis; o Centro de custo é da lista ou, com ela vazia, o texto digitado. -->
+        <!-- RN-137, RN-148: os três dados contábeis, cada um da lista ou digitado (lista vazia ou "Outro"). -->
         <field name="centro_custo_id" type="listacentro" lista="CentrosCusto" filter="integer"
             label="COM_CENTRO_VISITA_CENTRO_CUSTO">
             <option value="">JNONE</option>
         </field>
         <field name="centro_custo_texto" type="text" maxlength="100" filter="string"
             label="COM_CENTRO_VISITA_CENTRO_CUSTO_TEXTO"/>
+        <field name="item_contabil_id" type="listacentro" lista="ItensContabeis" filter="integer"
+            label="COM_CENTRO_VISITA_ITEM_CONTABIL">
+            <option value="">JNONE</option>
+        </field>
         <field name="item_contabil" type="text" maxlength="100" filter="string"
-            label="COM_CENTRO_VISITA_ITEM_CONTABIL"/>
+            label="COM_CENTRO_VISITA_ITEM_CONTABIL_TEXTO"/>
+        <field name="classe_valor_id" type="listacentro" lista="ClassesValor" filter="integer"
+            label="COM_CENTRO_VISITA_CLASSE_VALOR">
+            <option value="">JNONE</option>
+        </field>
         <field name="classe_valor" type="text" maxlength="100" filter="string"
-            label="COM_CENTRO_VISITA_CLASSE_VALOR"/>
+            label="COM_CENTRO_VISITA_CLASSE_VALOR_TEXTO"/>
         <field name="dados_contabeis" type="textarea" rows="2" filter="string" readonly="true"
             label="COM_CENTRO_VISITA_DADOS_CONTABEIS" description="COM_CENTRO_VISITA_DADOS_CONTABEIS_DESC"
             showon="dados_contabeis!:"/>

@@ -179,6 +179,9 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
         if ($dados->objetivoTexto !== null) {
             $textos[] = [Lista::ObjetivosVisita->value, $dados->objetivoTexto];
         }
+        foreach ($dados->detalhes->contabeisSugeridos as $lista => $texto) {
+            $textos[] = [$lista, $texto];
+        }
         foreach ($textos as [$lista, $texto]) {
             $sugestao = (object) [
                 'lista' => $lista,

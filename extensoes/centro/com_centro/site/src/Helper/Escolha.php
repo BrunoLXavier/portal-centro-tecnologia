@@ -42,6 +42,23 @@ final class Escolha
     }
 
     /**
+     * RN-148: sempre em seleção, obrigatória, qualquer que seja o número de opções: os dados contábeis, com busca.
+     *
+     * @param list<array{valor: string, texto: string, definicao?: ?string, atributos?: string}> $opcoes
+     */
+    public static function emSelecao(
+        string $nome,
+        string $rotulo,
+        array $opcoes,
+        string $selecionado,
+        string $erro = '',
+    ): string {
+        $legenda = htmlspecialchars($rotulo) . ' *';
+
+        return self::selecao($nome, 'jform_' . $nome, $legenda, $opcoes, $selecionado, '', $erro);
+    }
+
+    /**
      * Sempre em cartões, qualquer que seja o número de opções: o Tipo de solicitação, que traz a descrição de cada
      * tipo dentro do cartão (RN-128, tela 6 do mockup da melhoria dos formulários).
      *
@@ -77,8 +94,7 @@ final class Escolha
 
     /**
      * RN-146 (chamado 103): a seleção mostra a descrição da opção na lista da busca (Choices.js, com
-     * data-label-description) e, depois de escolher, abaixo do campo (descricaoAbaixo). A lista que o script da página
-     * filtra (opções com atributos, como os centros de custo por unidade, RN-134) fica na seleção comum.
+     * data-label-description) e, depois de escolher, abaixo do campo (descricaoAbaixo).
      *
      * @param list<array{valor: string, texto: string, definicao?: ?string, atributos?: string}> $opcoes
      */
@@ -92,23 +108,13 @@ final class Escolha
         string $erro,
     ): string {
         $primeira = $vazio === '' ? Text::_('COM_CENTRO_SELECIONE') : $vazio;
-        $comBusca = array_filter($opcoes, static fn (array $opcao): bool => ($opcao['atributos'] ?? '') !== '') === [];
         $html = '<select class="form-select' . ($erro === '' ? '' : ' is-invalid') . '" id="' . $id
             . '" name="jform[' . $nome . ']"' . ($vazio === '' ? ' required' : '')
             . '><option value="">' . htmlspecialchars($primeira) . '</option>';
         foreach ($opcoes as $opcao) {
-            $descricao = trim((string) ($opcao['definicao'] ?? ''));
-            $html .= '<option value="' . htmlspecialchars($opcao['valor']) . '"' . self::atributos($opcao)
-                . ($descricao === '' ? '' : ' data-label-description="' . htmlspecialchars($descricao) . '"')
-                . ($opcao['valor'] === $selecionado ? ' selected' : '') . '>' . htmlspecialchars($opcao['texto'])
-                . '</option>';
+            $html .= self::opcaoDaSelecao($opcao, $selecionado);
         }
-        $html .= '</select>';
-        if ($comBusca) {
-            self::usarBusca();
-            $html = '<joomla-field-fancy-select search-placeholder="'
-                . htmlspecialchars(Text::_('COM_CENTRO_ESCOLHA_BUSCA')) . '">' . $html . '</joomla-field-fancy-select>';
-        }
+        $html = self::comBusca($html . '</select>', $opcoes);
 
         return '<div class="control-group"><label for="' . $id . '">' . $legenda . '</label>' . $html
             . self::descricaoAbaixo($id, $opcoes) . $erro . '</div>';
@@ -133,6 +139,38 @@ final class Escolha
         return $descricoes === [] ? '' : '<div class="escolha__descricao form-text" data-descricao-de="' . $id
             . '" data-descricoes="' . htmlspecialchars((string) json_encode($descricoes, JSON_UNESCAPED_UNICODE))
             . '" hidden></div>';
+    }
+
+    /**
+     * RN-146: a opção da seleção, com a descrição que a busca mostra.
+     *
+     * @param array{valor: string, texto: string, definicao?: ?string, atributos?: string} $opcao
+     */
+    public static function opcaoDaSelecao(array $opcao, string $selecionado): string
+    {
+        $descricao = trim((string) ($opcao['definicao'] ?? ''));
+
+        return '<option value="' . htmlspecialchars($opcao['valor']) . '"' . self::atributos($opcao)
+            . ($descricao === '' ? '' : ' data-label-description="' . htmlspecialchars($descricao) . '"')
+            . ($opcao['valor'] === $selecionado ? ' selected' : '') . '>' . htmlspecialchars($opcao['texto'])
+            . '</option>';
+    }
+
+    /**
+     * RN-146, RN-148: a seleção com a busca por digitação (Choices.js), que mostra a descrição de cada opção. A lista
+     * que o script da página filtra (opções com atributos, como os centros de custo por unidade, RN-134) fica comum.
+     *
+     * @param list<array{valor: string, texto: string, definicao?: ?string, atributos?: string}> $opcoes
+     */
+    public static function comBusca(string $selecao, array $opcoes): string
+    {
+        if (array_filter($opcoes, static fn (array $opcao): bool => ($opcao['atributos'] ?? '') !== '') !== []) {
+            return $selecao;
+        }
+        self::usarBusca();
+
+        return '<joomla-field-fancy-select search-placeholder="'
+            . htmlspecialchars(Text::_('COM_CENTRO_ESCOLHA_BUSCA')) . '">' . $selecao . '</joomla-field-fancy-select>';
     }
 
     private static function usarBusca(): void

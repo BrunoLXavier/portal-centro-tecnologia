@@ -198,8 +198,25 @@
     }
   };
 
+  // RN-148: a busca (Choices.js) que nasce dentro de um caminho desligado se desliga, e a seleção junto, para sempre;
+  // quando o script da página liga o caminho, as duas voltam. Desligado de novo, o caminho some e não vai no envio.
+  const ligarBuscas = (form) => {
+    const ligar = () => form.querySelectorAll('joomla-field-fancy-select').forEach((campo) => {
+      const busca = campo.choicesInstance;
+      if (busca && busca.containerOuter.isDisabled && !campo.closest('fieldset:disabled')) {
+        busca.enable();
+      }
+    });
+    // Depois dos outros ouvintes da mudança, que ligam e desligam os blocos.
+    form.addEventListener('change', () => setTimeout(ligar));
+    if (window.customElements) {
+      customElements.whenDefined('joomla-field-fancy-select').then(ligar);
+    }
+  };
+
   const comecar = () => {
     document.querySelectorAll('form[data-indice]').forEach(iniciar);
+    document.querySelectorAll('form[data-indice]').forEach(ligarBuscas);
     document.querySelectorAll('[data-descricao-de]').forEach(descrever);
   };
   if (document.readyState === 'loading') {

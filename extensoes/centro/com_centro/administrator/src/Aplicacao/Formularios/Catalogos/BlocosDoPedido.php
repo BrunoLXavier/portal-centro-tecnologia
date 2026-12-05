@@ -56,8 +56,8 @@ final class BlocosDoPedido
             Campos::escolha('alimentacao_id', 'COM_CENTRO_PEDIDO_ALIMENTACAO'),
             Campos::escolha('centro_custo', 'COM_CENTRO_PEDIDO_CENTRO_CUSTO', true)
                 ->comAjuda('COM_CENTRO_PEDIDO_CENTRO_CUSTO_DICA'),
-            Campos::texto('item_contabil', 'COM_CENTRO_PEDIDO_ITEM_CONTABIL', 100, true),
-            Campos::texto('classe_valor', 'COM_CENTRO_PEDIDO_CLASSE_VALOR', 100, true),
+            Campos::escolha('item_contabil', 'COM_CENTRO_PEDIDO_ITEM_CONTABIL', true),
+            Campos::escolha('classe_valor', 'COM_CENTRO_PEDIDO_CLASSE_VALOR', true),
         ]);
     }
 

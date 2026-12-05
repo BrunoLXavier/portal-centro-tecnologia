@@ -14,6 +14,8 @@ final readonly class OpcoesDoPedido
     /**
      * @param list<int> $alimentacoesComContabeis opções de Alimentação marcadas "pede dados contábeis"
      * @param list<int> $centrosDeCusto os ids ativos da lista Centros de custo (RN-137)
+     * @param list<int> $itensContabeis os ids ativos da lista Itens contábeis (RN-148)
+     * @param list<int> $classesValor os ids ativos da lista Classes de valor (RN-148)
      */
     public function __construct(
         public GradeDeHorarios $grade,
@@ -21,6 +23,8 @@ final readonly class OpcoesDoPedido
         public ?ConsultarConfiguracao $configuracao = null,
         public array $centrosDeCusto = [],
         public CentrosDeCusto $ligacoes = new CentrosDeCusto([]),
+        public array $itensContabeis = [],
+        public array $classesValor = [],
     ) {
     }
 
@@ -29,10 +33,32 @@ final readonly class OpcoesDoPedido
         return $alimentacaoId !== null && in_array($alimentacaoId, $this->alimentacoesComContabeis, true);
     }
 
-    /** RN-137: com a lista Centros de custo vazia, a pessoa digita o centro de custo. */
-    public function centroPelaLista(): bool
+    /**
+     * RN-137, RN-148: cada dado contábil vem da lista quando ela tem opções; com a lista vazia, a pessoa digita.
+     *
+     * @return array<string, bool> por campo de ApoioDoPredio::CONTABEIS
+     */
+    public function contabeisPelaLista(): array
     {
-        return $this->centrosDeCusto !== [];
+        return [
+            'centro_custo' => $this->centrosDeCusto !== [],
+            'item_contabil' => $this->itensContabeis !== [],
+            'classe_valor' => $this->classesValor !== [],
+        ];
+    }
+
+    /**
+     * As opções aceitas em cada dado contábil; o centro de custo, pela unidade de quem pede (RN-135).
+     *
+     * @return list<int>
+     */
+    public function contabeisAceitos(string $campo, ?int $unidadeId): array
+    {
+        return match ($campo) {
+            'centro_custo' => $this->centrosPara($unidadeId),
+            'item_contabil' => $this->itensContabeis,
+            default => $this->classesValor,
+        };
     }
 
     /**

@@ -26,6 +26,8 @@
             <option value="Rubricas">COM_CENTRO_LISTA_RUBRICAS</option>
             <option value="CentrosCusto">COM_CENTRO_LISTA_CENTROSCUSTO</option>
             <option value="LocaisEntrega">COM_CENTRO_LISTA_LOCAISENTREGA</option>
+            <option value="ItensContabeis">COM_CENTRO_LISTA_ITENSCONTABEIS</option>
+            <option value="ClassesValor">COM_CENTRO_LISTA_CLASSESVALOR</option>
         </field>
         <field name="nome" type="text" label="COM_CENTRO_OPCAO_NOME" required="true" maxlength="150" filter="string"/>
         <field name="complemento" type="text" label="COM_CENTRO_OPCAO_COMPLEMENTO"

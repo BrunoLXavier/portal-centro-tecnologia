@@ -1,9 +1,13 @@
 <?php
 
-/** Tela 21: sugestões de "Não está na lista" (RN-04), com as opções parecidas para associar num clique (4B). */
+/**
+ * Tela 21: sugestões de "Não está na lista" e do "Outro" dos dados contábeis (RN-04, RN-148), com as opções parecidas
+ * para associar num clique (4B) e o link para o pedido de origem.
+ */
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Dominio\Listas\Sugestao;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -15,6 +19,15 @@ use Joomla\CMS\Router\Route;
 $acao = Route::_('index.php?option=com_centro');
 $formato = 'd/m H\hi';
 $iso = 'Y-m-d H:i:s';
+// RN-148: a sugestão vem de uma visita ou, no "Outro" dos dados contábeis, de um Pedido administrativo.
+$origem = static function (Sugestao $sugestao): string {
+    [$endereco, $texto, $numero] = $sugestao->visitaId !== null
+        ? ['task=visita.edit&id=', 'COM_CENTRO_SUGESTAO_DA_VISITA', $sugestao->visitaId]
+        : ['view=administrativo&id=', 'COM_CENTRO_SUGESTAO_DO_ADMINISTRATIVO', (int) $sugestao->administrativoId];
+
+    return '<a href="' . Route::_('index.php?option=com_centro&' . $endereco . $numero) . '">'
+        . Text::sprintf($texto, $numero) . '</a>';
+};
 ?>
 <p><?php echo Text::_('COM_CENTRO_SUGESTOES_EXPLICACAO'); ?></p>
 
@@ -54,7 +67,7 @@ $iso = 'Y-m-d H:i:s';
                             <span class="text-muted"><?php echo Text::_('COM_CENTRO_NENHUMA_PARECIDA'); ?></span>
                         <?php endif; ?>
                     </td>
-                    <td><?php echo Text::_('COM_CENTRO_UMA_VISITA'); ?></td>
+                    <td><?php echo $origem($sugestao); ?></td>
                     <td><?php echo HTMLHelper::_('date', $sugestao->recebidaEm->format($iso), $formato); ?></td>
                     <td>
                         <form action="<?php echo $acao; ?>" method="post"

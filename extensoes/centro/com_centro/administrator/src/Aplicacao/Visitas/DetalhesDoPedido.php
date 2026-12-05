@@ -26,10 +26,15 @@ final readonly class DetalhesDoPedido
     /** Texto livre dos pedidos de antes da 1.23.0 (RN-137): fica só para mostrar. */
     public ?string $dadosContabeis;
     public ?int $centroCustoId;
-    /** Com a lista Centros de custo vazia, o que a pessoa digitou (RN-137). */
+    /** O que a pessoa digitou, com a lista Centros de custo vazia (RN-137) ou no "Outro" (RN-148). */
     public ?string $centroCustoTexto;
+    public ?int $itemContabilId;
+    /** Como o centro de custo: digitado com a lista vazia ou no "Outro" (RN-148). */
     public ?string $itemContabil;
+    public ?int $classeValorId;
     public ?string $classeValor;
+    /** @var array<string, string> o texto de cada "Outro" dos dados contábeis, pela lista, que vira sugestão (RN-04) */
+    public array $contabeisSugeridos;
     public ?string $eventoNome;
     public ?string $eventoDescricao;
     public ?string $eventoCronograma;
@@ -51,8 +56,12 @@ final readonly class DetalhesDoPedido
         $this->dadosContabeis = self::textoOuNulo($campos, 'dados_contabeis');
         $this->centroCustoId = CamposDoFormulario::id($campos, 'centro_custo_id');
         $this->centroCustoTexto = self::textoOuNulo($campos, 'centro_custo_texto');
+        $this->itemContabilId = CamposDoFormulario::id($campos, 'item_contabil_id');
         $this->itemContabil = self::textoOuNulo($campos, 'item_contabil');
+        $this->classeValorId = CamposDoFormulario::id($campos, 'classe_valor_id');
         $this->classeValor = self::textoOuNulo($campos, 'classe_valor');
+        $sugeridos = $campos['sugestoes_contabeis'] ?? [];
+        $this->contabeisSugeridos = is_array($sugeridos) ? array_map('strval', $sugeridos) : [];
         $this->eventoNome = self::textoOuNulo($campos, 'evento_nome');
         $this->eventoDescricao = self::textoOuNulo($campos, 'evento_descricao');
         $this->eventoCronograma = self::textoOuNulo($campos, 'evento_cronograma');

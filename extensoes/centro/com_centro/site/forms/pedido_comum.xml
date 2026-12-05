@@ -41,13 +41,20 @@
             label="COM_CENTRO_PEDIDO_ALIMENTACAO">
             <option value="">COM_CENTRO_PEDIDO_SEM_ALIMENTACAO</option>
         </field>
-        <!-- RN-137: o Centro de custo é desenhado no leiaute (escolha ou, com a lista vazia, texto). -->
+        <!-- RN-137, RN-148: os dados contábeis são desenhados no leiaute (seleção com "Outro" ou, com a lista vazia,
+            texto); o texto do "Outro" vem logo abaixo de cada um. -->
         <field name="centro_custo" type="text" filter="string" maxlength="100"
             label="COM_CENTRO_PEDIDO_CENTRO_CUSTO"/>
+        <field name="centro_custo_outro" type="text" filter="string" maxlength="100"
+            label="COM_CENTRO_PEDIDO_CONTABIL_OUTRO"/>
         <field name="item_contabil" type="text" filter="string" maxlength="100"
             label="COM_CENTRO_PEDIDO_ITEM_CONTABIL" hint="COM_CENTRO_PEDIDO_CONTABEIS_EXEMPLO_ITEM"/>
+        <field name="item_contabil_outro" type="text" filter="string" maxlength="100"
+            label="COM_CENTRO_PEDIDO_CONTABIL_OUTRO" hint="COM_CENTRO_PEDIDO_CONTABEIS_EXEMPLO_ITEM"/>
         <field name="classe_valor" type="text" filter="string" maxlength="100"
             label="COM_CENTRO_PEDIDO_CLASSE_VALOR" hint="COM_CENTRO_PEDIDO_CONTABEIS_EXEMPLO_CLASSE"/>
+        <field name="classe_valor_outro" type="text" filter="string" maxlength="100"
+            label="COM_CENTRO_PEDIDO_CONTABIL_OUTRO" hint="COM_CENTRO_PEDIDO_CONTABEIS_EXEMPLO_CLASSE"/>
     </fieldset>
     <fieldset name="ciencia">
         <field name="ciente" type="checkbox" value="1" filter="string" required="true"

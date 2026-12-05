@@ -33,6 +33,8 @@ enum Lista: string
     case Rubricas = 'Rubricas';
     case CentrosCusto = 'CentrosCusto';
     case LocaisEntrega = 'LocaisEntrega';
+    case ItensContabeis = 'ItensContabeis';
+    case ClassesValor = 'ClassesValor';
 
     /**
      * As listas da tela de listas. Plataformas saiu (RN-134): a coordenação vem dos gestores; a lista fica só para
