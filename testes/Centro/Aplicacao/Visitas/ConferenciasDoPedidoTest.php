@@ -8,6 +8,7 @@ use DateTimeImmutable;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ApoioDoPredio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ConferenciasDoPedido;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\OpcoesDoPedido;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\GradeDeHorarios;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
@@ -56,6 +57,42 @@ final class ConferenciasDoPedidoTest extends TestCase
         self::assertSame([], $this->apoio(['alimentacao_id' => '5']));
     }
 
+    #[TestDox('RN-148: com as listas cadastradas, o dado contábil é uma opção aceita ou o texto do "Outro"')]
+    public function testContabeisPelaLista(): void
+    {
+        self::assertSame(
+            [],
+            $this->contabeisDaLista(['centro_custo' => '20', 'item_contabil' => '30', 'classe_valor' => '40'])
+        );
+        self::assertSame(
+            ['centro_custo', 'item_contabil_outro', 'classe_valor_outro'],
+            array_keys($this->contabeisDaLista([
+                'centro_custo' => '99', 'item_contabil' => 'outro', 'classe_valor' => 'outro',
+                'classe_valor_outro' => str_repeat('x', 101),
+            ]))
+        );
+        self::assertSame([], $this->contabeisDaLista([
+            'centro_custo' => '20', 'item_contabil' => 'outro', 'item_contabil_outro' => '123',
+            'classe_valor' => '40',
+        ]));
+    }
+
+    #[TestDox('RN-148, RN-04: o "Outro" grava o texto, sem opção, e vira sugestão da lista')]
+    public function testOutroViraSugestao(): void
+    {
+        $apoio = new ApoioDoPredio([
+            'pessoas' => '10', 'centro_custo' => '20', 'item_contabil' => 'outro', 'item_contabil_outro' => '123',
+            'classe_valor' => 'Texto livre',
+        ]);
+        $colunas = $apoio->paraColunas(['centro_custo' => true, 'item_contabil' => true, 'classe_valor' => false]);
+
+        self::assertSame([20, null], [$colunas['centro_custo_id'], $colunas['centro_custo_texto']]);
+        self::assertSame([null, '123'], [$colunas['item_contabil_id'], $colunas['item_contabil']]);
+        self::assertSame([null, 'Texto livre'], [$colunas['classe_valor_id'], $colunas['classe_valor']]);
+        self::assertSame([Lista::ItensContabeis->value => '123'], $colunas['sugestoes_contabeis']);
+        self::assertSame([], $apoio->paraColunas(null)['sugestoes_contabeis'], 'sem a alimentação, nada se grava');
+    }
+
     #[TestDox('RN-26, RN-27: "Qual projeto?" só com Sim; a iniciativa é interna ou cliente')]
     public function testProjetoEIniciativa(): void
     {
@@ -76,6 +113,25 @@ final class ConferenciasDoPedidoTest extends TestCase
         self::assertSame([], $erros);
         $this->conferencias->ciencia(false, $erros);
         self::assertSame(['ciente'], array_keys($erros));
+    }
+
+    /**
+     * @param array<string, string> $campos
+     * @return array<string, string>
+     */
+    private function contabeisDaLista(array $campos): array
+    {
+        $conferencias = new ConferenciasDoPedido(new OpcoesDoPedido(
+            new GradeDeHorarios('08:00', '18:00', [1, 2, 3, 4, 5]),
+            [self::ALIMENTACAO_COM_CONTABEIS],
+            centrosDeCusto: [20],
+            itensContabeis: [30],
+            classesValor: [40],
+        ));
+        $erros = [];
+        $conferencias->apoio(new ApoioDoPredio($campos + ['pessoas' => '10', 'alimentacao_id' => '6']), null, $erros);
+
+        return $erros;
     }
 
     /** @return array<string, string> */
