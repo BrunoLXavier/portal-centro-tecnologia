@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitantes;
+
+use DateTimeImmutable;
+use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\CpfGuardado;
+
+/** Onde ficam os visitantes dos pedidos e o código de correção (RN-98 a RN-101). O CPF já chega cifrado. */
+interface RepositorioDeVisitantes
+{
+    /**
+     * Troca a lista do pedido. Visitante com id e CPF vazio mantém o CPF já gravado.
+     *
+     * @param list<array{Visitante, CpfGuardado}> $visitantes
+     */
+    public function substituir(int $visitaId, array $visitantes, DateTimeImmutable $quando): void;
+
+    /** @return list<VisitanteGravado> */
+    public function daVisita(int $visitaId): array;
+
+    public function gravarCodigo(int $visitaId, string $resumo): void;
+
+    public function codigo(int $visitaId): ?CodigoGuardado;
+
+    public function registrarTentativa(int $visitaId, int $tentativas, ?DateTimeImmutable $bloqueadoAte): void;
+}
