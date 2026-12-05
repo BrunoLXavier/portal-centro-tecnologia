@@ -1,6 +1,6 @@
 # Modelos de documentos e PDF gerado no site: especificação
 
-Data: 2026-12-05 · Pedido por: Bruno Xavier (chamado 111) · Situação: rascunho
+Data: 2026-12-05 · Pedido por: Bruno Xavier (chamado 111) · Situação: aprovada (05/12/2026)
 
 ## Objetivo
 
