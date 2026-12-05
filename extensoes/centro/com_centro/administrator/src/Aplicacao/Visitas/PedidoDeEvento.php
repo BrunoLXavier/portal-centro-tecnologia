@@ -54,7 +54,7 @@ final readonly class PedidoDeEvento
     }
 
     /** RN-21, RN-25: entra como solicitado, com a natureza de evento e a conta que pediu, se houver. */
-    public function paraDados(?Conta $conta, string $cienteEm): DadosDaVisita
+    public function paraDados(?Conta $conta, string $cienteEm, bool $centroPelaLista): DadosDaVisita
     {
         return new DadosDaVisita([
             'natureza' => NaturezaPedido::Evento->value,
@@ -71,6 +71,6 @@ final readonly class PedidoDeEvento
             'projeto' => $this->projeto,
             'iniciativa' => $this->iniciativa,
             'ciente_em' => $cienteEm,
-        ] + $this->quem->paraColunas() + $this->apoio->paraColunas());
+        ] + $this->quem->paraColunas() + $this->apoio->paraColunas($centroPelaLista));
     }
 }

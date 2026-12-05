@@ -61,7 +61,8 @@ final class PedirEvento
         if ($parado !== null) {
             return $parado;
         }
-        $dados = $pedido->paraDados($conta, $this->passos->cienteEm($agora));
+        $pelaLista = $this->conferencias->centroPelaLista();
+        $dados = $pedido->paraDados($conta, $this->passos->cienteEm($agora), $pelaLista);
         $id = $this->repositorio->registrar($dados, OrigemVisita::Site);
         foreach ($enviados as $documento) {
             $this->anexos->guardar($id, $documento);
@@ -90,7 +91,7 @@ final class PedirEvento
         }
         $this->conferencias->projetoEIniciativa($pedido->deProjeto, $pedido->projeto, $pedido->iniciativa, $erros);
         $this->conferencias->quemPede($pedido->quem, $erros);
-        $this->conferencias->apoio($pedido->apoio, $erros);
+        $this->conferencias->apoio($pedido->apoio, $pedido->quem->unidadeId, $erros);
         $this->conferencias->ciencia($pedido->ciente, $erros);
     }
 

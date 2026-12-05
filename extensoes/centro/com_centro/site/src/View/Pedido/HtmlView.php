@@ -80,6 +80,13 @@ class HtmlView extends BaseHtmlView
     /** @var list<int> as alimentações que pedem dados contábeis (RN-28) */
     public array $alimentacoesComContabeis = [];
 
+    /**
+     * RN-137: os centros de custo ativos, com as unidades ligadas a cada um em data-unidades; vazia, o campo é texto.
+     *
+     * @var list<array{valor: string, texto: string, atributos: string}>
+     */
+    public array $centrosDeCusto = [];
+
     /** RN-48: dias do prazo do pedido com contratação ou peças de comunicação. */
     public int $prazoDias = 40;
 
@@ -136,7 +143,7 @@ class HtmlView extends BaseHtmlView
         $this->areas = $opcoes->ativas(Lista::AreasInteresse);
         $this->laboratorios = $opcoes->ativas(Lista::Laboratorios);
         $this->alimentacoes = $opcoes->ativas(Lista::Alimentacao);
-        $this->alimentacoesComContabeis = CentroComponent::instancia()->opcoesDoPedido()->alimentacoesComContabeis;
+        $this->prepararContabeis();
         $this->prepararPrazo();
         $this->detalhesDasSalas = (new DetalhesDaSala(Factory::getContainer()->get(DatabaseInterface::class)))->todas();
         $usuario = Factory::getApplication()->getIdentity();
@@ -148,6 +155,26 @@ class HtmlView extends BaseHtmlView
         $this->desenho = new DesenhoDoFormulario($modelo->configuracao());
         $this->tela = new TelaDoPedido($this->form, $this->erros, $this->desenho);
         $this->prepararVisitantes(is_array($guardado['dados'] ?? null) ? $guardado['dados'] : []);
+    }
+
+    /** RN-28, RN-137: as alimentações que pedem dados contábeis e os centros de custo com as unidades ligadas. */
+    private function prepararContabeis(): void
+    {
+        $doPedido = CentroComponent::instancia()->opcoesDoPedido();
+        $this->alimentacoesComContabeis = $doPedido->alimentacoesComContabeis;
+        $ligados = $doPedido->ligacoes->porOpcao();
+        $this->centrosDeCusto = array_map(
+            static fn (Opcao $opcao): array => [
+                'valor' => (string) $opcao->id,
+                'texto' => $opcao->nome,
+                'atributos' => 'data-unidades="' . implode(' ', $ligados[(int) $opcao->id]['unidades'] ?? []) . '"',
+            ],
+            CentroComponent::instancia()->repositorioDeOpcoes()->ativas(Lista::CentrosCusto)
+        );
+        // Obrigatórios só quando abertos: fechados, o script os desliga e o navegador não os confere.
+        foreach (['centro_custo', 'item_contabil', 'classe_valor'] as $campo) {
+            $this->form->setFieldAttribute($campo, 'required', 'true');
+        }
     }
 
     /**

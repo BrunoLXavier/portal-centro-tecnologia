@@ -29,6 +29,7 @@ final class RepositorioDeOpcoesJoomla implements RepositorioDeOpcoes
     /** Colunas da visita que guardam IDs de opção; os IDs são únicos entre as listas. */
     private const COLUNAS_DE_OPCAO_DA_VISITA = [
         'sala_id', 'objetivo_id', 'tipo_solicitacao_id', 'motivo_id', 'cargo_id', 'area_interesse_id', 'alimentacao_id',
+        'centro_custo_id',
     ];
 
     public function __construct(private readonly DatabaseInterface $banco)

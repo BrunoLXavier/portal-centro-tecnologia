@@ -28,6 +28,8 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RegistroDeEnvios;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RepositorioDeLembretes;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RepositorioDeVisitas;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Dominio\Predio\Unidade;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\DetectorDeConflito;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\GradeDeHorarios;
@@ -200,14 +202,24 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
         return new AnexosEmDisco(Factory::getContainer()->get(DatabaseInterface::class));
     }
 
-    /** Grade e alimentações que pedem dados contábeis, lidas a cada uso (RF-02, RN-28). */
+    /** Grade, alimentações que pedem dados contábeis e centros de custo, lidos a cada uso (RF-02, RN-28, RN-137). */
     public function opcoesDoPedido(): OpcoesDoPedido
     {
-        $banco = Factory::getContainer()->get(DatabaseInterface::class);
+        $contabeis = (new DetalhesDaAlimentacao(Factory::getContainer()->get(DatabaseInterface::class)))
+            ->quePedemContabeis();
+        $centros = array_map(
+            static fn (Opcao $opcao): int => (int) $opcao->id,
+            $this->repositorioDeOpcoes()->ativas(Lista::CentrosCusto)
+        );
+        $configuracao = $this->formularios()->consultar();
 
-        $contabeis = (new DetalhesDaAlimentacao($banco))->quePedemContabeis();
-
-        return new OpcoesDoPedido($this->gradeDeHorarios(), $contabeis, $this->formularios()->consultar());
+        return new OpcoesDoPedido(
+            $this->gradeDeHorarios(),
+            $contabeis,
+            $configuracao,
+            $centros,
+            $this->predio->centrosDeCusto()
+        );
     }
 
     /** Formulários, fase 2: pedido, painel e acompanhamento da manutenção (RN-57 a RN-63). */

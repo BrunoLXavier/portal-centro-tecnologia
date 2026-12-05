@@ -42,14 +42,17 @@ final class ConferenciasDoPedidoTest extends TestCase
         self::assertSame([], $this->periodo('2026-12-07 10:00', '2026-12-07 11:00'), 'hoje vale');
     }
 
-    #[TestDox('RN-28: pessoas sempre; placas só com estacionamento; dados contábeis só com a alimentação que pede')]
+    #[TestDox('RN-28, RN-137: pessoas sempre; placas só com estacionamento; contábeis só com a alimentação que pede')]
     public function testApoio(): void
     {
         self::assertSame(['pessoas'], array_keys($this->apoio(['pessoas' => '0'])));
         self::assertSame(['pessoas'], array_keys($this->apoio(['pessoas' => 'dez'])));
         self::assertSame(['placas'], array_keys($this->apoio(['estacionamento' => '1'])));
         self::assertSame([], $this->apoio(['estacionamento' => '0']));
-        self::assertSame(['dados_contabeis'], array_keys($this->apoio(['alimentacao_id' => '6'])));
+        self::assertSame(
+            ['centro_custo', 'item_contabil', 'classe_valor'],
+            array_keys($this->apoio(['alimentacao_id' => '6']))
+        );
         self::assertSame([], $this->apoio(['alimentacao_id' => '5']));
     }
 
@@ -91,7 +94,7 @@ final class ConferenciasDoPedidoTest extends TestCase
     private function apoio(array $campos): array
     {
         $erros = [];
-        $this->conferencias->apoio(new ApoioDoPredio($campos + ['pessoas' => '10']), $erros);
+        $this->conferencias->apoio(new ApoioDoPredio($campos + ['pessoas' => '10']), null, $erros);
 
         return $erros;
     }

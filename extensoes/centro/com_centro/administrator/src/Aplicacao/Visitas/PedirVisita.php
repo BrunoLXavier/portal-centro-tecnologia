@@ -54,7 +54,8 @@ final class PedirVisita
         if ($parado !== null) {
             return $parado;
         }
-        $dados = $pedido->paraDados($pedido->tipoId, $conta, $this->passos->cienteEm($agora));
+        $pelaLista = $this->conferencias->centroPelaLista();
+        $dados = $pedido->paraDados($pedido->tipoId, $conta, $this->passos->cienteEm($agora), $pelaLista);
         $id = $this->repositorio->registrar($dados, OrigemVisita::Site);
         $this->passos->registrarEnvio($conta, $chaveDoEnvio, $agora);
         // RN-62: o pedido do site avisa a administração.
@@ -73,7 +74,7 @@ final class PedirVisita
             $erros['tipo_id'] = 'Preencha este campo.';
         }
         $this->conferencias->quemPede($pedido->quem, $erros);
-        $this->conferencias->apoio($pedido->apoio, $erros);
+        $this->conferencias->apoio($pedido->apoio, $pedido->quem->unidadeId, $erros);
         $this->conferencias->ciencia($pedido->ciente, $erros);
     }
 
