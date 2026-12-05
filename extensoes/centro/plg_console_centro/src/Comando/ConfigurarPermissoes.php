@@ -35,6 +35,7 @@ trait ConfigurarPermissoes
             'centro.acesso.ver',
             'centro.visitantes.ver',
             'centro.administrativo.gerir',
+            'centro.formularios.gerir',
         ],
         'com_achados' => ['core.manage', 'achados.gerir'],
     ];

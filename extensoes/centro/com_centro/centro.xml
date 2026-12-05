@@ -22,6 +22,9 @@
         <folder>src</folder>
         <folder>tmpl</folder>
     </files>
+    <media destination="com_centro" folder="media">
+        <folder>js</folder>
+    </media>
     <administration>
         <menu>COM_CENTRO</menu>
         <submenu>
@@ -31,6 +34,7 @@
             <menu link="option=com_centro&amp;view=visitantesdodia">COM_CENTRO_MENU_VISITANTES</menu>
             <menu link="option=com_centro&amp;view=administrativos">COM_CENTRO_MENU_ADMINISTRATIVOS</menu>
             <menu link="option=com_centro&amp;view=opcoes">COM_CENTRO_MENU_LISTAS</menu>
+            <menu link="option=com_centro&amp;view=formularios">COM_CENTRO_MENU_FORMULARIOS</menu>
             <menu link="option=com_centro&amp;view=unidades">COM_CENTRO_MENU_PREDIO</menu>
             <menu link="option=com_centro&amp;view=noticiasenviadas">COM_CENTRO_MENU_NOTICIAS_ENVIADAS</menu>
         </submenu>
