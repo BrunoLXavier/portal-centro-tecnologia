@@ -8,7 +8,9 @@ use Closure;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\CampoEfetivo;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\ConfiguracaoEfetiva;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\TipoDeCampo;
+use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Joomla\CMS\Language\Text;
+use RuntimeException;
 
 \defined('_JEXEC') or die;
 
@@ -21,6 +23,17 @@ final class DesenhoDoFormulario
 {
     public function __construct(private readonly ConfiguracaoEfetiva $configuracao)
     {
+    }
+
+    /** O desenho do formulário do catálogo pela chave, com os ajustes salvos. */
+    public static function de(string $formulario): self
+    {
+        $configuracao = (CentroComponent::instancia()->formularios()->consultar())($formulario);
+        if ($configuracao === null) {
+            throw new RuntimeException("Formulário sem catálogo: {$formulario}.");
+        }
+
+        return new self($configuracao);
     }
 
     public function comum(string $chave): ?self
@@ -72,11 +85,10 @@ final class DesenhoDoFormulario
         return $this->campo($campo)->aparece ?? true;
     }
 
+    /** Obrigatório só muda quando a administração o mudou; o leiaute sabe as regras de hoje (Alta e Urgente). */
     public function obrigatorio(string $campo, bool $padrao): bool
     {
-        $efetivo = $this->campo($campo);
-
-        return $efetivo === null || !$efetivo->mudado ? $padrao : $efetivo->obrigatorio;
+        return $this->obrigatorioMudado($this->campo($campo)) ?? $padrao;
     }
 
     /** O nome digitado, escapado, ou o texto da chave que o leiaute usa hoje. */
@@ -114,8 +126,8 @@ final class DesenhoDoFormulario
     }
 
     /**
-     * Os atributos do campo desenhado à mão: sem ajuste, os de hoje; com ajuste, os de hoje sem required, maxlength,
-     * min e max, mais os da configuração.
+     * Os atributos do campo desenhado à mão: sem ajuste, os de hoje; com ajuste, os de hoje com maxlength, min e max
+     * da configuração e, se a administração mudou o obrigatório, com ou sem required.
      */
     public function atributos(string $campo, string $deHoje): string
     {
@@ -123,9 +135,18 @@ final class DesenhoDoFormulario
         if ($efetivo === null || !$efetivo->mudado) {
             return $deHoje;
         }
-        $outros = trim((string) preg_replace('/\s*\b(required|(maxlength|min|max)="[^"]*")/', '', $deHoje));
+        $obrigatorio = $this->obrigatorioMudado($efetivo);
+        $tirar = '(maxlength|min|max)="[^"]*"' . ($obrigatorio === null ? '' : '|required');
+        $outros = trim((string) preg_replace('/\s*\b(' . $tirar . ')/', '', $deHoje));
 
-        return trim($outros . self::limites($efetivo) . ($efetivo->obrigatorio ? ' required' : ''));
+        return trim($outros . self::limites($efetivo) . ($obrigatorio === true ? ' required' : ''));
+    }
+
+    private function obrigatorioMudado(?CampoEfetivo $efetivo): ?bool
+    {
+        return $efetivo === null || $efetivo->obrigatorio === $efetivo->catalogo->obrigatorio
+            ? null
+            : $efetivo->obrigatorio;
     }
 
     private static function limites(CampoEfetivo $campo): string

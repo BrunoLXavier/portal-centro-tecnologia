@@ -28,7 +28,7 @@ final readonly class PedidoDeManutencao
     public bool $caiuNaArmadilha;
 
     /** @param array<string, mixed> $campos com os nomes dos campos do formulário */
-    public function __construct(array $campos)
+    public function __construct(public array $campos)
     {
         $this->solicitante = new Solicitante($campos);
         $this->tipo = TipoDeServico::tryFrom(CamposDoFormulario::texto($campos, 'tipo'));

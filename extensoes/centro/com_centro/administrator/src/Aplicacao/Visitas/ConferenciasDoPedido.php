@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 
 use DateTimeImmutable;
-use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\ConferenciaAjustada;
+use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\AjusteDoEnvio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\Limites;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
@@ -104,25 +104,25 @@ final class ConferenciasDoPedido
      */
     public function ajustar(string $formulario, array $campos, array &$erros, array $arquivos = []): void
     {
-        $configuracao = $this->opcoes->configuracao === null ? null : ($this->opcoes->configuracao)($formulario);
-        if ($configuracao === null) {
-            return;
-        }
         $fechados = $this->opcoes->pedeContabeis(CamposDoFormulario::id($campos, 'alimentacao_id'))
             ? [] : ['dados_contabeis'];
-        $erros = (new ConferenciaAjustada($configuracao))->juntar($erros, $campos, $arquivos, $fechados);
-        $solicitante = $configuracao->comum(Solicitante::COMUM);
-        if ($solicitante !== null) {
-            $erros = (new ConferenciaAjustada($solicitante, ['nome' => 'demandante']))->juntar($erros, $campos);
-        }
+        $erros = $this->ajuste($formulario)->erros($erros, $campos, $arquivos, $fechados);
     }
 
     /** Os limites do campo pela configuração (RN-118), ou nulo sem ela. */
     public function limites(string $formulario, string $campo): ?Limites
     {
-        $configuracao = $this->opcoes->configuracao === null ? null : ($this->opcoes->configuracao)($formulario);
+        return $this->ajuste($formulario)->limites($campo);
+    }
 
-        return $configuracao?->campo($campo)?->limites;
+    public function aparece(string $formulario, string $campo): bool
+    {
+        return $this->ajuste($formulario)->aparece($campo);
+    }
+
+    private function ajuste(string $formulario): AjusteDoEnvio
+    {
+        return AjusteDoEnvio::de($this->opcoes->configuracao, $formulario, ['nome' => 'demandante']);
     }
 
     /**
