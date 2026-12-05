@@ -35,7 +35,11 @@ $onde = CartaoDaAgenda::onde(...);
 ?>
 <div class="centro-agenda" id="agenda">
     <h1 class="visually-hidden"><?php echo Text::_('COM_CENTRO_AGENDA_TITULO'); ?></h1>
-    <div class="card card-body mb-3" data-ourela-inicio>
+    <?php // Bloco Agenda da página inicial (RN-142); o losango laranja marca visita nova (RN-46, achado 77). ?>
+    <h2 data-ourela-inicio<?php echo Novidades::naAgenda() ? ' data-novidade' : ''; ?>>
+        <?php echo Text::_('COM_CENTRO_AGENDA_BLOCO'); ?></h2>
+    <p class="bloco-frase"><?php echo Text::_('COM_CENTRO_AGENDA_FRASE'); ?></p>
+    <div class="card card-body mb-3">
         <div class="small"><?php echo $this->escape(Formato::dia($hoje)); ?></div>
         <?php if ($agenda->emAndamento === null && $agenda->aSeguir === null) : ?>
             <p class="mb-0 mt-2"><?php echo Text::_('COM_CENTRO_AGENDA_NENHUMA_PROXIMA'); ?></p>
@@ -72,9 +76,7 @@ $onde = CartaoDaAgenda::onde(...);
         <?php endif; ?>
     </div>
 
-    <?php // Losango laranja na ourela com visita nova nos últimos 7 dias (RN-46, achado 77). ?>
-    <h2 class="h4"<?php echo Novidades::naAgenda() ? ' data-novidade' : ''; ?>>
-        <?php echo Text::_('COM_CENTRO_AGENDA_DA_SEMANA'); ?></h2>
+    <h3 class="h4"><?php echo Text::_('COM_CENTRO_AGENDA_DA_SEMANA'); ?></h3>
     <?php if ($agenda->visitas === []) : ?>
         <p><?php echo Text::_('COM_CENTRO_AGENDA_SEMANA_VAZIA'); ?></p>
     <?php endif; ?>

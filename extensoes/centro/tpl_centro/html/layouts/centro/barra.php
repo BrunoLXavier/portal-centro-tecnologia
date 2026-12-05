@@ -4,7 +4,8 @@
  * Barra superior escura (especificação, 7.8; achados 9 e 10, mockup 2026-12-04-barra-e-logos): logo das opções do
  * tema, "Relatar achado" e "Minha área" (Minhas visitas, Minhas pautas, Meus achados, Minha conta, Sair) para quem
  * entrou; só "Entrar" para quem não entrou, porque o logo já leva ao início (chamado 37). Com senha provisória,
- * só "Sair" (tela 19). Menu do site (RN-45, achado 72; RN-126): Agenda, Notícias, Conecta News e Pedidos; no
+ * só "Sair" (tela 19). Menu do site (RN-45, achado 72; RN-126): Agenda, Notícias, Unidade, Contatos e
+ * Pedidos; no
  * computador, numa linha abaixo da barra; no celular, no botão "Menu".
  */
 
@@ -47,19 +48,21 @@ $area = array_filter([
         ? Route::_('index.php?option=com_achados&view=meusachados') : '',
     'TPL_CENTRO_MINHA_CONTA' => Route::_('index.php?option=com_users&view=profile'),
 ]);
-// Os itens do menu principal pelo alias (RN-126, achado 96): os formulários ficam na página Pedidos.
-$itensDoMenu = ['inicio' => 'TPL_CENTRO_MENU_AGENDA', 'noticias' => 'TPL_CENTRO_MENU_NOTICIAS',
-    'conecta-news' => 'TPL_CENTRO_MENU_CONECTA', 'pedidos' => 'TPL_CENTRO_MENU_PEDIDOS'];
+// Os itens do menu principal pelo alias (RN-126, achado 96): os formulários ficam na página Pedidos. Agenda e Unidade
+// descem até o bloco da página inicial (RN-142); a Conecta News fica no botão do bloco Notícias.
+$itensDoMenu = [['inicio', '#agenda', 'TPL_CENTRO_MENU_AGENDA'], ['noticias', '', 'TPL_CENTRO_MENU_NOTICIAS'],
+    ['inicio', '#unidade', 'TPL_CENTRO_MENU_UNIDADE'], ['contatos', '', 'TPL_CENTRO_MENU_CONTATOS'],
+    ['pedidos', '', 'TPL_CENTRO_MENU_PEDIDOS']];
 $menuDoSite = Factory::getApplication()->getMenu();
 $ativo = (int) $menuDoSite->getActive()?->id;
 $menu = [];
-foreach ($itensDoMenu as $alias => $chave) {
+foreach ($itensDoMenu as [$alias, $ancora, $chave]) {
     $item = $menuDoSite->getItems(['menutype', 'alias'], ['mainmenu', $alias], true);
     if (is_object($item)) {
-        // "Agenda" desce até a agenda da página inicial, em vez de só recarregá-la (achado 74).
-        $ancora = $alias === 'inicio' ? '#agenda' : '';
         $link = Route::_('index.php?Itemid=' . (int) $item->id) . $ancora;
-        $menu[] = ['texto' => Text::_($chave), 'link' => $link, 'atual' => (int) $item->id === $ativo];
+        // Na página inicial, o servidor não vê a âncora: Agenda, o primeiro bloco, fica marcada.
+        $atual = (int) $item->id === $ativo && $ancora !== '#unidade';
+        $menu[] = ['texto' => Text::_($chave), 'link' => $link, 'atual' => $atual];
     }
 }
 $links = static fn (string $classe): string => implode('', array_map(

@@ -1,7 +1,8 @@
 <?php
 
 /**
- * Página inicial: palco (7.2) e área de leitura com os blocos na ordem da especificação (7.3).
+ * Página inicial: palco (7.2) e área de leitura com os blocos Agenda, Notícias, Unidade, Contatos e Pedidos, nessa
+ * ordem (7.3, RN-142); cada bloco tem um id para o menu.
  * Demais telas: classe pagina-interna. A barra superior escura (7.8) vale em todas as telas, também na inicial,
  * acima do palco, com "Entrar" para quem não entrou (chamado 16); o logo das opções do tema vai na barra e no rodapé.
  */
@@ -81,9 +82,10 @@ $linkedin = trim((string) $this->params->get('linkedin', $linkedinPadrao));
             <?php if ($inicial) : ?>
                 <?php // Notícias: destaques com foto e as demais em texto, sob um título só (chamado 31). ?>
                 <?php if ($this->countModules('noticias')) : ?>
-                    <section class="bloco-noticias">
+                    <section class="bloco-noticias" id="noticias">
                         <h2<?php echo Novidades::nasNoticias() ? ' data-novidade' : ''; ?>>
                             <?php echo Text::_('TPL_CENTRO_NOTICIAS_TITULO'); ?></h2>
+                        <p class="bloco-frase"><?php echo Text::_('TPL_CENTRO_NOTICIAS_FRASE'); ?></p>
                         <jdoc:include type="modules" name="noticias" style="none" />
                     </section>
                 <?php endif; ?>

@@ -155,3 +155,7 @@ h2,.h4{font-size:1.375rem;margin:2.1rem 0 .75rem}
 .centro-aviso-campo--erro{color:var(--bs-form-invalid-color,#b42318);padding-left:0}
 
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Frase de cada bloco da página inicial e âncoras do menu (RN-142): o bloco não fica sob a barra fixa. */
+.bloco-frase{color:var(--texto-secundario);margin:-.25rem 0 .75rem}
+#noticias,#unidade,#contatos,#pedidos{scroll-margin-top:calc(var(--altura-barra,52px) + 12px)}
