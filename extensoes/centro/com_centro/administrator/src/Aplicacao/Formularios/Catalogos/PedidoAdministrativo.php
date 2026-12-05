@@ -64,7 +64,22 @@ final class PedidoAdministrativo
             CaminhosDoAdministrativo::correios(),
             self::tipo(TipoAdministrativo::Malote, CaminhosDoAdministrativo::envio()),
             self::entrega(),
-        ], 'index.php?option=com_centro&view=administrativo');
+        ], 'index.php?option=com_centro&view=administrativo', [
+            ...Textos::daPagina(
+                ['COM_CENTRO_SITE_ADM_TITULO', 'COM_CENTRO_SITE_ADM_PARA_QUE'],
+                ['COM_CENTRO_SITE_MANUTENCAO_ENVIADO_TITULO', 'COM_CENTRO_SITE_ADM_AVISADO']
+            ),
+            ...Textos::doEmail(
+                'pedido_novo',
+                ['COM_CENTRO_SITE_AVISO_ADM_NOVO_ASSUNTO', ['numero', 'tipo']],
+                ['COM_CENTRO_SITE_AVISO_ADM_NOVO_TEXTO', ['numero', 'tipo', 'link', 'plataforma']]
+            ),
+            ...Textos::doEmail(
+                'o_que_falta',
+                ['COM_CENTRO_SITE_AVISO_ADM_CORRIGIDO_ASSUNTO', ['numero', 'tipo']],
+                ['COM_CENTRO_SITE_AVISO_ADM_CORRIGIDO_TEXTO', ['numero', 'tipo', 'link', 'plataforma']]
+            ),
+        ]);
     }
 
     /** @param list<CampoDoCatalogo> $campos */

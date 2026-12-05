@@ -42,7 +42,12 @@ final class EnviarNoticia
                 Campos::texto('botao_texto', 'COM_CENTRO_NOTICIA_BOTAO_TEXTO', 60),
                 Campos::texto('botao_endereco', 'COM_CENTRO_NOTICIA_BOTAO_ENDERECO', 255),
             ]),
-        ], 'index.php?option=com_centro&view=noticia');
+        ], 'index.php?option=com_centro&view=noticia', [
+            ...Textos::daPagina(
+                ['COM_CENTRO_NOTICIA_TITULO', 'COM_CENTRO_NOTICIA_INTRO'],
+                ['COM_CENTRO_NOTICIA_ENVIADA_TITULO', 'COM_CENTRO_NOTICIA_ENVIADA_RESPOSTA', ['email']]
+            ),
+        ]);
     }
 
     /** @return list<\Firjan\Component\Centro\Administrator\Dominio\Formularios\CampoDoCatalogo> */
