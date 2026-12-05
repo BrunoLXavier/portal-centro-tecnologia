@@ -117,7 +117,10 @@ final class TextosTest extends TestCase
     #[TestDox('RN-123: título e assunto ficam numa linha só')]
     public function testLinha(): void
     {
-        self::assertSame('Pedido 7 de visita', TextoSimples::linha("  Pedido {numero}\n  de visita ", ['numero' => '7']));
+        self::assertSame(
+            'Pedido 7 de visita',
+            TextoSimples::linha("  Pedido {numero}\n  de visita ", ['numero' => '7'])
+        );
     }
 
     private static function faixa(): TextoDoCatalogo

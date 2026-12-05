@@ -108,11 +108,13 @@ final class SalvarTextosTest extends TestCase
 
     private function textosAjustados(): TextosAjustados
     {
-        $gravados = &$this->gravados;
+        $gravar = function (array $textos): void {
+            $this->gravados = $textos;
+        };
 
-        return new class ($gravados) implements TextosAjustados {
-            /** @param list<TextoAjustado>|null $gravados */
-            public function __construct(private ?array &$gravados)
+        return new class ($gravar) implements TextosAjustados {
+            /** @param \Closure(list<TextoAjustado>): void $gravar */
+            public function __construct(private \Closure $gravar)
             {
             }
 
@@ -124,7 +126,7 @@ final class SalvarTextosTest extends TestCase
             /** @param list<TextoAjustado> $textos */
             public function substituir(string $formulario, array $textos): void
             {
-                $this->gravados = $textos;
+                ($this->gravar)($textos);
             }
 
             public function ultimaMudanca(string $formulario): ?TextoAjustado
