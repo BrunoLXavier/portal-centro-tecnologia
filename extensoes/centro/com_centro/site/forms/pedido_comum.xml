@@ -35,7 +35,8 @@
             <option value="1">COM_CENTRO_PEDIDO_SIM</option>
             <option value="0">COM_CENTRO_PEDIDO_NAO</option>
         </field>
-        <field name="placas" type="textarea" filter="string" rows="3" label="COM_CENTRO_PEDIDO_PLACAS"/>
+        <field name="placas" type="textarea" filter="string" rows="3" label="COM_CENTRO_PEDIDO_PLACAS"
+            data-formato="placas"/>
         <field name="alimentacao_id" type="listacentro" lista="Alimentacao" filter="string" validate="options"
             label="COM_CENTRO_PEDIDO_ALIMENTACAO">
             <option value="">COM_CENTRO_PEDIDO_SEM_ALIMENTACAO</option>

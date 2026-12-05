@@ -14,7 +14,7 @@ use Joomla\CMS\Language\Text;
 
 /** @var \Joomla\CMS\MVC\View\HtmlView $this */
 
-FormularioDoSite::usar($this->getDocument()->getWebAssetManager());
+FormularioDoSite::usar($this->getDocument());
 $this->getDocument()->getWebAssetManager()->useScript('form.validate')->addInlineScript(<<<'JS'
 // RN-26 e RN-28: "Qual projeto?" e "Placa e modelo" só com Sim; fechado, o bloco não vai no envio.
 document.addEventListener('DOMContentLoaded', () => {

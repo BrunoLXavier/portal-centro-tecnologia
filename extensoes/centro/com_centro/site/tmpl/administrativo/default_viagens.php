@@ -46,7 +46,7 @@ $antes = function (string $grupo) use ($titulos): string {
 $grupo = static fn (string $nome, Closure $trecho): Closure => static fn (): string => $antes($nome) . $trecho();
 echo $campos->ordem([
     'nascimento' => $grupo('viajante', fn (): string
-        => $doViajante('nascimento', 'COM_CENTRO_ADM_NASCIMENTO', 'type="date"')),
+        => $doViajante('nascimento', 'COM_CENTRO_ADM_NASCIMENTO', 'type="date" data-aviso-data="nascimento"')),
     'rg' => $grupo('viajante', fn (): string => $doViajante('rg', 'COM_CENTRO_ADM_RG')),
     'cpf' => $grupo('viajante', fn (): string
         => $doViajante('cpf', 'COM_CENTRO_ADM_CPF', 'inputmode="numeric" maxlength="14"')),
@@ -62,17 +62,18 @@ echo $campos->ordem([
                 'seguro_viagem',
                 '1',
                 $doViajante('passaporte', 'COM_CENTRO_ADM_PASSAPORTE')
-                    . $doViajante('passaporte_validade', 'COM_CENTRO_ADM_PASSAPORTE_VALIDADE', 'type="date"')
+                    . $doViajante('passaporte_validade', 'COM_CENTRO_ADM_PASSAPORTE_VALIDADE', 'type="date"'
+                        . ' data-aviso-data="passaporte"')
                     . $campos->texto(
                         'telefone_contato',
                         'COM_CENTRO_ADM_TELEFONE_CONTATO',
                         true,
-                        'type="tel" maxlength="30"'
+                        'type="tel" maxlength="30" data-formato="telefone"'
                     )
                     . $doViajante('endereco', 'COM_CENTRO_ADM_ENDERECO', 'maxlength="500"')
             )),
     'data_ida' => $grupo('ida', fn (): string
-        => $campos->texto('data_ida', 'COM_CENTRO_ADM_DATA_IDA', true, 'type="date"')),
+        => $campos->texto('data_ida', 'COM_CENTRO_ADM_DATA_IDA', true, 'type="date" data-aviso-data="ida"')),
     'meio_ida' => $grupo('ida', fn (): string => $campos->escolha('meio_ida', 'COM_CENTRO_ADM_MEIO_IDA', $meios)
         . $campos->revela(
             'meio_ida',
@@ -82,7 +83,7 @@ echo $campos->ordem([
                 . $campos->texto('horarios_ida', 'COM_CENTRO_ADM_HORARIOS_IDA')
         )),
     'data_volta' => $grupo('volta', fn (): string
-        => $campos->texto('data_volta', 'COM_CENTRO_ADM_DATA_VOLTA', true, 'type="date"')),
+        => $campos->texto('data_volta', 'COM_CENTRO_ADM_DATA_VOLTA', true, 'type="date" data-aviso-data="volta"')),
     'horarios_volta' => $grupo('volta', fn (): string
         => $campos->texto('horarios_volta', 'COM_CENTRO_ADM_HORARIOS_VOLTA')),
     'manter_trajeto' => $grupo('volta', fn (): string
