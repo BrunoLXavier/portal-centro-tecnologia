@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: melhoria dos formulários e achados 93 a 98</title>
+<!-- Mockup de referência no estilo dos de 04 e 05/12/2026. Conteúdo fictício (exemplo.invalid). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--azul:#2b3fa6;--laranja:#f28c28;--laranja-texto:#a3500a;--noite:#0a1430;--texto:#0d1a2b;--sec:#55657a;--borda:#d3dbe6;--fundo:#eef2f7;--erro:#9b2d1c}
+*{box-sizing:border-box}
+body{margin:0;background:#e3e8ef;font-family:Barlow,Arial,sans-serif;color:var(--texto)}
+.nota{max-width:780px;margin:22px auto 4px;font-size:14px;color:#3b4a5e;line-height:1.5;padding:0 12px}
+.nota h1{font-family:'Chakra Petch';font-weight:500;font-size:25px;color:var(--texto);margin:0 0 6px}
+.nota ol{margin:6px 0 0;padding-left:20px}
+.capd{width:min(1080px,96vw);margin:30px auto 0;font-weight:600;font-size:15px}
+.capd small{display:block;font-weight:400;color:#3b4a5e;font-size:13px;margin-top:2px;max-width:780px;line-height:1.45}
+.tela{width:min(1080px,96vw);margin:10px auto;border:1px solid #c3ccd8;background:var(--fundo)}
+/* barra do site */
+.barra{background:var(--noite);color:#fff;display:flex;align-items:center;gap:22px;padding:0 22px;height:56px}
+.logo{font-family:'Chakra Petch';font-size:17px;white-space:nowrap}
+.menu{display:flex;gap:20px;font-size:15px;flex:1}
+.menu span{padding:17px 0;white-space:nowrap}
+.menu .on{box-shadow:inset 0 -3px 0 var(--laranja)}
+.minha{font-size:14px;border:1px solid #4a5a80;padding:6px 10px;white-space:nowrap}
+.antes{background:#fff;border:1px dashed #c3ccd8;margin:8px 22px;padding:8px 12px;font-size:13px;color:var(--sec)}
+.antes s{color:#8a97a8}
+.pg{padding:22px 26px 30px;max-width:900px}
+.pg h1{font-family:'Chakra Petch';font-weight:500;font-size:27px;margin:0 0 4px}
+.pg .lead{color:var(--sec);margin:0 0 18px;font-size:15px}
+/* cartões de pedido */
+.pedidos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ped{background:#fff;border:1px solid var(--borda);padding:14px 14px 12px;display:flex;flex-direction:column;gap:4px;min-height:112px}
+.ped b{font-family:'Chakra Petch';font-weight:500;font-size:17px;color:var(--azul)}
+.ped span{font-size:14px;color:var(--sec);line-height:1.35;flex:1}
+.ped em{font-style:normal;font-size:13px;color:var(--laranja-texto)}
+.ped:hover{border-color:var(--azul);box-shadow:inset 3px 0 0 var(--azul)}
+.participe{background:#fff;border:1px solid var(--borda);padding:18px}
+.participe h2{font-family:'Chakra Petch';font-weight:500;font-size:21px;margin:0 0 4px}
+.participe p{margin:0 0 12px;color:var(--sec);font-size:14px}
+.participe .pedidos .ped{min-height:84px;background:var(--fundo)}
+/* formulário */
+.form{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 26px 30px}
+.indice{position:sticky;top:0;align-self:start;font-size:14px}
+.indice b{display:block;font-weight:600;margin-bottom:8px}
+.indice ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--borda)}
+.indice li{padding:6px 0 6px 12px;color:var(--sec);display:flex;gap:8px}
+.indice li i{font-style:normal;width:18px;color:var(--sec)}
+.indice li.ok{color:var(--texto)}.indice li.ok i{color:#2f6b3b}
+.indice li.ag{color:var(--texto);font-weight:600;border-left:2px solid var(--azul);margin-left:-2px}
+.indice li.err{color:var(--erro)}.indice li.err i{color:var(--erro)}
+.bloco{background:#fff;border:1px solid var(--borda);padding:16px 18px;margin:0 0 12px}
+.bloco h2{font-family:'Chakra Petch';font-weight:500;font-size:19px;margin:0 0 10px;display:flex;align-items:baseline;gap:10px}
+.bloco h2 small{font-family:Barlow;font-size:13px;color:var(--sec);font-weight:400}
+.lb{font-size:14px;font-weight:500;margin:12px 0 4px;display:block}
+.in{border:1px solid #b9c5d4;background:#fff;padding:8px 10px;font-size:15px;min-height:38px;color:var(--texto)}
+.in.vazio{color:#8a97a8}
+.in.mal{border-color:var(--erro);box-shadow:inset 3px 0 0 var(--erro)}
+.aj{font-size:13px;color:var(--sec);margin-top:3px;line-height:1.35}
+.msg-erro{font-size:13px;color:var(--erro);margin-top:4px}
+.msg-aviso{font-size:13px;color:var(--laranja-texto);margin-top:4px;background:#fff6e5;border-left:3px solid var(--laranja);padding:5px 8px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.tres{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:0 14px}
+.resumo{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--fundo);border:1px solid var(--borda);padding:10px 12px;font-size:15px}
+.resumo div span{display:block;font-size:13px;color:var(--sec)}
+.lk{color:var(--azul);text-decoration:underline;font-size:14px;white-space:nowrap}
+.esc{display:grid;gap:6px}
+.esc.lado{grid-template-columns:1fr 1fr}
+.it{display:flex;gap:10px;border:1px solid var(--borda);background:#fff;padding:9px 11px;font-size:15px;align-items:flex-start}
+.it .r{width:16px;height:16px;border:1.5px solid #6b7a90;border-radius:50%;flex:none;margin-top:3px}
+.it .q{border-radius:2px}
+.it.on{border-color:var(--azul);box-shadow:inset 3px 0 0 var(--azul)}
+.it.on .r{border:5px solid var(--azul)}
+.it.on .q{border:0;background:var(--azul);position:relative}
+.it.on .q::after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.it small{display:block;font-size:13px;color:var(--sec);line-height:1.35}
+.sel{border:1px solid #b9c5d4;background:#fff;padding:8px 10px;font-size:15px;display:flex;justify-content:space-between}
+.sel::after{content:"▾";color:var(--sec)}
+.ciencia{border:1px solid var(--laranja);background:#fff6e5;padding:12px 14px}
+.ciencia ul{margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.5}
+.ciencia .it{background:#fff;border-color:var(--laranja)}
+.ciencia .it.on{border-color:var(--azul)}
+.acoes{display:flex;gap:10px;align-items:center;margin-top:6px}
+.btn{background:var(--azul);color:#fff;padding:10px 18px;font-size:15px;font-weight:500;border:1px solid var(--azul)}
+.btn.sec{background:#fff;color:var(--azul)}
+.btn.lar{background:var(--laranja);border-color:var(--laranja);color:#1a0d00}
+.padrao{display:inline-block;font-size:12px;color:var(--laranja-texto);margin-left:6px;font-weight:400}
+.rev dl{display:grid;grid-template-columns:210px 1fr;gap:6px 14px;margin:0;font-size:15px}
+.rev dt{color:var(--sec)}.rev dd{margin:0}
+.rev h2{justify-content:space-between}
+/* painel */
+.painel{background:#fff;font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:14px;color:#1c2430}
+.ptop{background:#132f53;color:#fff;padding:10px 18px}
+.play{display:flex;min-height:250px}
+.side{width:190px;flex:none;background:#1c3d66;color:#dbe4ef;padding:12px 0;font-size:13px}
+.side div{padding:8px 18px}.side .on{background:#2a5185;color:#fff;font-weight:600}
+.pmain{flex:1;padding:16px 20px;background:#f4f6f9;min-width:0}
+.pmain h1{font-size:19px;margin:0 0 10px;font-weight:600}
+.abas{display:flex;gap:0;margin-bottom:10px;border-bottom:1px solid #c9d1dc}
+.abas span{padding:7px 14px;font-size:13px}.abas .on{border:1px solid #c9d1dc;border-bottom-color:#f4f6f9;background:#f4f6f9;margin-bottom:-1px;font-weight:600}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d6dde6;font-size:13px}
+th{background:#eef2f7;text-align:left;padding:8px 10px;font-weight:600;border-bottom:1px solid #d6dde6}
+td{padding:8px 10px;border-bottom:1px solid #e5eaf0}
+.novo{box-shadow:inset 3px 0 0 var(--laranja);background:#fffaf2}
+.pform{display:grid;grid-template-columns:190px 1fr;gap:10px 14px;background:#fff;border:1px solid #d6dde6;padding:14px;max-width:640px;align-items:center}
+.pform label{color:#3b4a5e;font-size:13px}
+.pinp{border:1px solid #b9c5d4;padding:6px 9px;border-radius:3px;font-size:13px;background:#fff}
+.pform .novo{padding:6px 9px}
+/* celular */
+.par{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin:10px auto}
+.cell{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cap{font-size:14px;max-width:300px;text-align:center;line-height:1.4}
+.ph{width:300px;height:580px;border:7px solid #03080f;border-radius:24px;overflow:hidden;background:var(--fundo)}
+.ph .barra{height:48px;padding:0 12px;gap:10px}
+.ph .barra .logo{font-size:14px;flex:1}
+.ph .pg{padding:14px}
+.ph .pg h1{font-size:21px}
+.ph .bloco{padding:12px}
+.ph .pedidos{grid-template-columns:1fr}
+.ph .ped{min-height:0}
+.passo{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--borda);padding:8px 10px;font-size:14px;margin-bottom:10px}
+.passo b{font-weight:600}
+@media (max-width:760px){.form{grid-template-columns:1fr}.indice{display:none}.pedidos{grid-template-columns:1fr}.duas,.tres,.esc.lado{grid-template-columns:1fr}.menu{display:none}.side{display:none}.rev dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="nota">
+<h1>Melhoria dos formulários e achados 93 a 98</h1>
+Com as respostas de 05/12/2026 (1A a 12). Três frentes num plano só:
+<ol>
+<li><b>Visual e navegação</b>: item Pedidos no menu e página com um cartão por formulário (4B, achado 96); cartões no Participe (5A, achado 98); Corrigir visitantes só em Minhas visitas e Meus eventos (achado 97); todas as escolhas em cartões, lista suspensa acima de 8 opções (3A, achados 94 e 95).</li>
+<li><b>Preenchimento mais curto</b>: Solicitante em uma linha para quem tem login, telefone no perfil (6A); blocos numerados com índice e resumo antes de enviar (7A).</li>
+<li><b>Dados melhores</b>: Coordenação no lugar da Plataforma, tirada do cadastro de gestores e filtrada pela unidade (2A, achado 93); dados contábeis em três campos, com os centros de custo da unidade ou do gestor para escolher (8A e ajuste de 05/12); datas conferidas (9A); formato de telefone, CEP, valor e placa (10A); data passada sempre recusada, obrigatórios pelo painel (11A, PEN-006).</li>
+</ol>
+Nomes e ajudas novos (12) vão direto pelo painel, sem mockup. Tudo aqui é fictício.
+</div>
+
+<!-- 1 -->
+<div class="capd">1. Menu com Pedidos e a página dos pedidos (achado 96, resposta 4B)
+<small>O menu cabe numa linha com quatro itens. Pedidos leva a uma página com um cartão por formulário, cada um com uma linha do que ele resolve. Os nomes vêm dos itens de menu de hoje; as descrições são minha proposta.</small></div>
+<div class="tela">
+ <div class="barra"><span class="logo">Centro de Tecnologia</span>
+  <nav class="menu"><span>Agenda</span><span>Notícias</span><span>Conecta News</span><span class="on">Pedidos</span></nav>
+  <span class="minha">Minha área ▾</span></div>
+ <div class="antes">Hoje: <s>Agenda · Notícias · Conecta News · Pedir visita · Pedir evento · Pedir manutenção · Pedido administrativo · Enviar notícia</s> (quebra em duas linhas)</div>
+ <div class="pg">
+  <h1>Pedidos</h1>
+  <p class="lead">Escolha o que você precisa. Com login, seus dados já vêm preenchidos e você acompanha tudo na Minha área.</p>
+  <div class="pedidos">
+   <div class="ped"><b>Pedir visita</b><span>Receber um grupo no prédio: sala, laboratórios, estacionamento e alimentação.</span></div>
+   <div class="ped"><b>Pedir evento</b><span>Workshop, seminário ou encontro, com cronograma, público e o que o evento precisa.</span></div>
+   <div class="ped"><b>Pedir manutenção</b><span>Conserto ou instalação em sala, laboratório ou equipamento.</span></div>
+   <div class="ped"><b>Pedir acesso</b><span>Crachá e liberação das áreas do Parque e do Hub+ para você ou para outra pessoa.</span></div>
+   <div class="ped"><b>Pedido administrativo</b><span>Compras, cadastro de produto, viagens, pagamentos, prestação de contas, Correios e malote.</span></div>
+   <div class="ped"><b>Enviar notícia</b><span>Conte o que aconteceu numa visita, evento ou atividade externa.</span></div>
+  </div>
+ </div>
+</div>
+
+<!-- 2 -->
+<div class="capd">2. Bloco Participe da página inicial (achados 97 e 98, resposta 5A)
+<small>Os mesmos seis cartões, em grade, no lugar dos sete botões que estouravam a largura. Corrigir visitantes sai daqui e vai para cada pedido em Minhas visitas e Meus eventos (tela 8).</small></div>
+<div class="tela"><div class="pg" style="max-width:none">
+ <div class="participe"><h2>Participe</h2><p>Peça uma visita, um evento ou um serviço do prédio, ou conte uma novidade.</p>
+  <div class="pedidos">
+   <div class="ped"><b>Pedir visita</b><span>Receber um grupo no prédio.</span></div>
+   <div class="ped"><b>Pedir evento</b><span>Workshop, seminário ou encontro.</span></div>
+   <div class="ped"><b>Pedir manutenção</b><span>Conserto ou instalação.</span></div>
+   <div class="ped"><b>Pedir acesso</b><span>Crachá e áreas do Parque e do Hub+.</span></div>
+   <div class="ped"><b>Pedido administrativo</b><span>Compras, viagens, pagamentos e envios.</span></div>
+   <div class="ped"><b>Enviar notícia</b><span>Conte o que aconteceu.</span></div>
+  </div></div>
+</div></div>
+
+<!-- 3 -->
+<div class="capd">3. Pedir visita com login: índice, blocos numerados, Solicitante em uma linha (respostas 6A, 7A, 3A, 8A, 9A)
+<small>O índice à esquerda mostra onde a pessoa está e o que falta; um bloco com erro fica vermelho e o erro leva até ele. O Solicitante vira uma linha com Corrigir, que abre os campos de hoje. Na visita e no evento, os dados contábeis passam a ser três campos, com os centros de custo da unidade (ou da coordenação, no administrativo) para escolher; se houver só um, já vem marcado. A ciência dos prazos vira um cartão com o resumo dos prazos. O botão passa a ser Revisar pedido (tela 4). Sem login, o Solicitante continua com os campos abertos.</small></div>
+<div class="tela"><div class="form">
+ <aside class="indice"><b>Pedir visita</b><ol>
+  <li class="ok"><i>✓</i>1. Solicitante</li><li class="ok"><i>✓</i>2. Quando</li><li class="ok"><i>✓</i>3. A visita</li><li class="ok"><i>✓</i>4. Visitantes</li><li class="ag"><i>›</i>5. Apoio do prédio</li><li><i></i>6. Antes de enviar</li></ol></aside>
+ <div>
+  <div class="bloco"><h2>1. Solicitante <small>1 de 6</small></h2>
+   <div class="resumo"><div>Ana Exemplo, Instituto de Química Verde e Biossintéticos<span>Pesquisadora · ana@exemplo.invalid · (21) 99999-0000</span></div><span class="lk">Corrigir</span></div>
+   <div class="aj">Vem da sua conta. Corrigir muda só este pedido; para mudar sempre, use Minha conta.</div></div>
+  <div class="bloco"><h2>2. Quando <small>2 de 6</small></h2>
+   <div class="duas"><div><span class="lb">Começa *</span><div class="in">10/12/2026 09:00</div></div><div><span class="lb">Termina *</span><div class="in">10/12/2026 12:00</div></div></div>
+   <div class="msg-aviso">Começa em 5 dias. Se o pedido precisar de contratação ou de peças de comunicação, o prazo é de N dias. (Faixa de hoje, sem mudança.)</div></div>
+  <div class="bloco" style="opacity:.55"><h2>3. A visita · 4. Visitantes</h2><div class="aj">Como hoje, com os nomes novos da resposta 12.</div></div>
+  <div class="bloco"><h2>5. Apoio do prédio <small>5 de 6</small></h2>
+   <span class="lb">Vagas no estacionamento</span>
+   <div class="esc lado"><div class="it on"><span class="r"></span>Sim</div><div class="it"><span class="r"></span>Não</div></div>
+   <span class="lb">Placa e modelo, um por linha *</span><div class="in">RIO-2A19 · Onix branco</div><div class="aj">Formato da placa conferido: ABC-1D23 ou ABC-1234. No máximo 3 vagas no Parque e 5 no Hub+.</div>
+   <span class="lb">Alimentação</span>
+   <div class="esc lado"><div class="it on"><span class="r"></span>Coffee break</div><div class="it"><span class="r"></span>Sem alimentação</div></div>
+   <span class="lb" style="margin-top:16px">Dados contábeis da alimentação</span>
+   <span class="lb">Centro de custo * <span class="padrao">os da sua unidade</span></span><div class="esc lado"><div class="it on"><span class="r"></span>4120 · Química Verde</div><div class="it"><span class="r"></span>4121 · Biossintéticos</div></div><div class="aj">Só um ligado à unidade: já vem marcado. Nenhum: a lista inteira. Mais de 8: lista suspensa.</div><div class="duas">
+   <div><span class="lb">Item contábil *</span><div class="in vazio">Ex.: 31010</div></div><div><span class="lb">Classe de valor *</span><div class="in vazio">Ex.: 0402</div></div></div></div>
+  <div class="bloco"><h2>6. Antes de enviar <small>6 de 6</small></h2>
+   <div class="ciencia"><ul><li>Visitas são combinadas com a administração. Se precisar de contratação ou de peças de comunicação, o prazo é de N dias.</li><li>O texto é o da faixa de prazo de hoje (configurável pelo painel); só muda o lugar.</li></ul>
+   <div class="it on"><span class="r q"></span><span>Li os prazos e sei que mudanças de véspera podem inviabilizar a preparação. *</span></div></div></div>
+  <div class="acoes"><span class="btn">Revisar pedido</span><span class="aj">Nada é enviado ainda.</span></div>
+ </div></div></div>
+
+<!-- 4 -->
+<div class="capd">4. Resumo antes de enviar (resposta 7A)
+<small>Mesma página, sem recarregar: os campos dão lugar ao resumo, bloco a bloco, com Corrigir em cada um. Enviar pedido manda; o servidor confere tudo de novo, e um erro volta ao formulário com o bloco marcado. Sem JavaScript, o botão envia direto, como hoje.</small></div>
+<div class="tela"><div class="pg rev" style="max-width:760px">
+ <h1>Confira o seu pedido</h1><p class="lead">Pedir visita · ainda não enviado</p>
+ <div class="bloco"><h2>2. Quando <span class="lk">Corrigir</span></h2><dl><dt>Começa</dt><dd>10/12/2026, 9h</dd><dt>Termina</dt><dd>10/12/2026, 12h</dd></dl></div>
+ <div class="bloco"><h2>3. A visita <span class="lk">Corrigir</span></h2><dl><dt>Tipo</dt><dd>Visita técnica</dd><dt>Organizações visitantes</dt><dd>Empresa Exemplo e Associação Exemplo</dd><dt>Nacional ou internacional?</dt><dd>Nacional</dd><dt>Objetivo</dt><dd>Reunião de prospecção</dd></dl></div>
+ <div class="bloco"><h2>5. Apoio do prédio <span class="lk">Corrigir</span></h2><dl><dt>Sala desejada</dt><dd>Auditório</dd><dt>Pessoas previstas</dt><dd>12</dd><dt>Estacionamento</dt><dd>RIO-2A19 · Onix branco</dd><dt>Alimentação</dt><dd>Coffee break · centro de custo 4120, item 31010, classe 0402</dd></dl></div>
+ <div class="acoes"><span class="btn lar">Enviar pedido</span><span class="btn sec">Voltar ao formulário</span></div>
+</div></div>
+
+<!-- 5 -->
+<div class="capd">5. Pedido administrativo: Coordenação, tipo em cartões e datas da viagem (achados 93 e 94, respostas 2A, 3A, 9A, 10A)
+<small>A Coordenação lista só as coordenações da unidade escolhida no Solicitante, tiradas do cadastro de gestores (tela 7); até 8 opções aparecem em cartões, acima disso em lista suspensa. O Tipo de solicitação usa os cartões de todos os formulários, com a descrição dentro; as descrições são os textos breves dos tipos que a administração já edita no painel (as daqui são exemplo). Na viagem, a volta antes da ida é recusada (vermelho); o passaporte que vence antes da volta também.</small></div>
+<div class="tela"><div class="form">
+ <aside class="indice"><b>Pedido administrativo</b><ol><li class="ok"><i>✓</i>1. Solicitante</li><li class="ag"><i>›</i>2. O pedido</li><li class="err"><i>!</i>3. Viagens</li><li><i></i>4. Entrega e dados contábeis</li></ol></aside>
+ <div>
+  <div class="bloco"><h2>2. O pedido <small>2 de 4</small></h2>
+   <span class="lb">Coordenação *</span><div class="aj" style="margin:0 0 6px">Coordenações do Instituto de Química Verde e Biossintéticos.</div>
+   <div class="esc lado"><div class="it on"><span class="r"></span>ISI - Química Verde</div><div class="it"><span class="r"></span>CBT - Coord. de Biotecnologia</div><div class="it"><span class="r"></span>CPQ - Plataforma de Processos Químicos</div><div class="it"><span class="r"></span>CIN - Plataforma de Inteligência de Negócios</div></div>
+   <span class="lb" style="margin-top:14px">Tipo de solicitação *</span>
+   <div class="esc lado">
+    <div class="it"><span class="r"></span><span>Abertura de SC<small>Solicitação de compra de produto com código no Protheus.</small></span></div>
+    <div class="it"><span class="r"></span><span>Cadastro de produto<small>Produto novo, de consumo ou de patrimônio.</small></span></div>
+    <div class="it on"><span class="r"></span><span>Viagens<small>Passagem, hotel, locação de carro e seguro.</small></span></div>
+    <div class="it"><span class="r"></span><span>Pagamentos<small>Notas fiscais, boletos, reembolsos e taxas.</small></span></div>
+    <div class="it"><span class="r"></span><span>Prestação de contas<small>Comprovantes de um adiantamento.</small></span></div>
+    <div class="it"><span class="r"></span><span>Armazém, Compra direta, Correios, Malote<small>…os demais tipos, no mesmo cartão.</small></span></div>
+   </div></div>
+  <div class="bloco"><h2>3. Viagens <small>3 de 4</small></h2>
+   <div class="duas"><div><span class="lb">Data da ida *</span><div class="in">14/12/2026</div></div><div><span class="lb">Data da volta *</span><div class="in mal">12/12/2026</div><div class="msg-erro">A volta é antes da ida (14/12/2026).</div></div></div>
+   <div class="duas"><div><span class="lb">Validade do passaporte *</span><div class="in mal">13/12/2026</div><div class="msg-erro">O passaporte vence antes da volta.</div></div><div><span class="lb">Telefone para contato *</span><div class="in">(21) 99999-0000</div><div class="aj">O formato aparece enquanto você digita.</div></div></div>
+  </div>
+ </div></div></div>
+
+<!-- 6 -->
+<div class="capd">6. Pagamentos e Correios: avisos e formatos (respostas 9A e 10A)
+<small>Boleto já vencido não é recusado, porque pode ser um caso real: aparece um aviso e o pedido segue. CEP e valor em reais ganham formato. Avisos ficam em laranja; erros, em vermelho.</small></div>
+<div class="tela"><div class="pg" style="max-width:760px">
+ <div class="bloco"><h2>Pagamentos</h2>
+  <div class="duas"><div><span class="lb">Vencimento do boleto *</span><div class="in">02/12/2026</div><div class="msg-aviso">Este boleto venceu em 02/12/2026. Confira antes de enviar.</div></div>
+  <div><span class="lb">Agência *</span><div class="in">1234</div></div></div></div>
+ <div class="bloco"><h2>Correios</h2>
+  <div class="duas"><div><span class="lb">Valor do conteúdo *</span><div class="in">R$ 1.250,00</div></div><div><span class="lb">CEP do destinatário *</span><div class="in">21941-907</div></div></div></div>
+</div></div>
+
+<!-- 7 -->
+<div class="capd">7. Painel: gestores com a coordenação e centros de custo por unidade e por gestor (respostas 2A e 8A, ajuste de 05/12)
+<small>A tela Quem está no prédio já guarda os gestores por unidade. Cada gestor ganha o campo Coordenação (sigla e nome); a lista Plataformas sai, e as 10 de hoje passam para os gestores (eu proponho a ligação e você confere). A unidade e o gestor ganham Centros de custo, um ou mais, escolhidos da lista Centros de custo, que hoje está vazia e o financeiro preenche. No formulário, aparecem os da coordenação escolhida; sem coordenação, os da unidade.</small></div>
+<div class="tela painel"><div class="ptop">Painel · Centro de Tecnologia</div><div class="play">
+ <div class="side"><div>Agenda de visitas</div><div class="on">Quem está no prédio</div><div>Formulários</div><div>Listas de opções</div></div>
+ <div class="pmain"><h1>Quem está no prédio</h1>
+  <div class="abas"><span>Unidades</span><span class="on">Gestores</span></div>
+  <table><tr><th>Gestor</th><th>Unidade</th><th class="novo">Coordenação</th><th class="novo">Centros de custo</th></tr>
+   <tr><td>Gestor Exemplo 1</td><td>Instituto de Química Verde e Biossintéticos</td><td class="novo">ISI - Química Verde</td><td class="novo">4120</td></tr>
+   <tr><td>Gestor Exemplo 2</td><td>Instituto de Química Verde e Biossintéticos</td><td class="novo">CBT - Coord. de Biotecnologia</td><td class="novo">4121, 4125</td></tr>
+   <tr><td>Gestor Exemplo 3</td><td>Instituto de Sistemas Virtuais de Produção</td><td class="novo">ISI - Sistema Virtual de Produção</td><td class="novo">4300</td></tr>
+  </table>
+  <p style="font-size:13px;margin:16px 0 6px;font-weight:600">Unidade: Instituto de Química Verde e Biossintéticos</p>
+  <div class="pform"><label>Nome</label><span class="pinp">Instituto de Química Verde e Biossintéticos</span><label>Centros de custo</label><span class="pinp novo">4120 · Química Verde ✕ &nbsp; 4121 · Biossintéticos ✕ &nbsp; + acrescentar</span><label></label><span style="font-size:12px;color:#5b6b80">Aparecem para escolha nos dados contábeis de quem é desta unidade. O gestor tem o mesmo campo.</span></div>
+ </div></div></div>
+
+<!-- 8 -->
+<div class="capd">8. Minha conta com telefone e Minhas visitas com Corrigir visitantes (respostas 6A e achado 97)
+<small>No celular. O telefone entra na conta e passa a vir no Solicitante. Corrigir visitantes aparece em cada pedido de Minhas visitas e Meus eventos que ainda não aconteceu, já com o número do pedido. Proposta minha, a confirmar: com login, o dono do pedido não precisa digitar o código; sem login, segue o código de hoje.</small></div>
+<div class="par">
+ <div class="cell"><div class="ph"><div class="barra"><span class="logo">Centro de Tecnologia</span><span class="minha">Menu</span></div><div class="pg">
+  <h1>Minha conta</h1>
+  <span class="lb">Nome</span><div class="in">Ana Exemplo</div>
+  <span class="lb">Unidade</span><div class="sel">Instituto de Química Verde…</div>
+  <span class="lb">Cargo</span><div class="sel">Pesquisadora</div>
+  <span class="lb" style="color:var(--laranja-texto)">Telefone (novo)</span><div class="in">(21) 99999-0000</div><div class="aj">Vem preenchido nos seus pedidos.</div>
+  <div class="acoes" style="margin-top:14px"><span class="btn">Salvar</span></div></div></div><div class="cap">Minha conta</div></div>
+ <div class="cell"><div class="ph"><div class="barra"><span class="logo">Centro de Tecnologia</span><span class="minha">Menu</span></div><div class="pg">
+  <h1>Minhas visitas</h1>
+  <div class="bloco"><b>Visita técnica · 10/12, 9h</b><div class="aj">Pedido 123 · aprovada</div><div class="aj">Empresa Exemplo · 12 pessoas</div><div class="acoes" style="margin-top:10px"><span class="btn sec" style="padding:7px 12px;font-size:14px">Corrigir visitantes</span></div></div>
+  <div class="bloco"><b>Workshop · 03/11, 14h</b><div class="aj">Pedido 98 · realizada</div><div class="aj">Sem Corrigir visitantes: já aconteceu.</div></div>
+ </div></div><div class="cap">Minhas visitas</div></div>
+ <div class="cell"><div class="ph"><div class="barra"><span class="logo">Centro de Tecnologia</span><span class="minha">Menu</span></div><div class="pg">
+  <h1>Pedir visita</h1>
+  <div class="passo"><span><b>5 de 6</b> · Apoio do prédio</span><span class="lk">Blocos ▾</span></div>
+  <div class="bloco"><span class="lb" style="margin-top:0">Centro de custo * <span class="padrao">os da sua unidade</span></span><div class="esc"><div class="it on"><span class="r"></span>4120 · Química Verde</div><div class="it"><span class="r"></span>4121 · Biossintéticos</div></div>
+  <span class="lb">Item contábil *</span><div class="in vazio">Ex.: 31010</div>
+  <span class="lb">Classe de valor *</span><div class="in vazio">Ex.: 0402</div></div>
+  <div class="acoes"><span class="btn">Revisar pedido</span></div></div></div><div class="cap">No celular, o índice vira a linha "5 de 6" que abre a lista dos blocos.</div></div>
+</div>
+<div style="height:40px"></div>
+</body>
+</html>
