@@ -38,7 +38,7 @@ trait ComEnvioPeloSite
         $dados['visitantes'] = is_array($bruto['visitantes'] ?? null) ? array_values($bruto['visitantes']) : [];
         $dados['visitantes_ciente'] = (string) ($bruto['visitantes_ciente'] ?? '');
 
-        return $dados;
+        return $modelo->semDesligados($dados);
     }
 
     /**

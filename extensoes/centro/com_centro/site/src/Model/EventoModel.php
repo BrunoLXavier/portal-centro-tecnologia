@@ -14,6 +14,7 @@ use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 final class EventoModel extends PedidoModel
 {
     public const FORMULARIO = 'evento';
+    public const CATALOGO = 'evento';
     public const ESTADO_FORMULARIO = 'com_centro.evento.formulario';
     public const ESTADO_ENVIADO = 'com_centro.evento.enviado';
 

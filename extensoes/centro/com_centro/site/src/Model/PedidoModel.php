@@ -4,14 +4,19 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\Model;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\Catalogos\Visitantes;
+use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\ConferenciaAjustada;
+use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\ListaDeVisitantes;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DadosDaVisita;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\PedidoDeVisita;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ResultadoDoPedido;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\VisitaPublica;
+use Firjan\Component\Centro\Administrator\Dominio\Formularios\ConfiguracaoEfetiva;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\OrganizacoesDaVisita;
 use Firjan\Component\Centro\Site\Helper\Formato;
+use Firjan\Component\Centro\Site\Helper\FormularioAjustado;
 use Firjan\Component\Centro\Site\Helper\Perfil;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Component\ComponentHelper;
@@ -26,20 +31,64 @@ use Joomla\Database\ParameterType;
 class PedidoModel extends FormModel
 {
     public const FORMULARIO = 'pedido';
+    /** A chave do formulário na configuração dos formulários (ADR 0008). */
+    public const CATALOGO = 'visita';
     public const ESTADO_FORMULARIO = 'com_centro.pedido.formulario';
     public const ESTADO_ENVIADO = 'com_centro.pedido.enviado';
 
     /** @var ?array<string, mixed> */
     private ?array $guardado = null;
 
+    private ?ConfiguracaoEfetiva $configuracao = null;
+
     /** @param array<string, mixed> $data */
     public function getForm($data = [], $loadData = true): Form
     {
-        return $this->loadForm(
+        $form = $this->loadForm(
             'com_centro.' . static::FORMULARIO,
             static::FORMULARIO,
             ['control' => 'jform', 'load_data' => $loadData]
         );
+        $configuracao = $this->configuracao();
+        FormularioAjustado::aplicar($form, $configuracao);
+        $solicitante = $configuracao->comum(Solicitante::COMUM);
+        if ($solicitante !== null) {
+            FormularioAjustado::aplicar($form, $solicitante, ['nome' => 'demandante']);
+        }
+
+        return $form;
+    }
+
+    /** A configuração do formulário (ADR 0008), lida uma vez por requisição. */
+    public function configuracao(): ConfiguracaoEfetiva
+    {
+        if ($this->configuracao === null) {
+            $this->configuracao = (CentroComponent::instancia()->formularios()->consultar())(static::CATALOGO)
+                ?? throw new \RuntimeException('Formulário sem catálogo: ' . static::CATALOGO);
+        }
+
+        return $this->configuracao;
+    }
+
+    /**
+     * Foco 3: os visitantes não passam pelo filtro do Joomla; o campo desligado sai de cada cartão aqui.
+     *
+     * @param array<string, mixed> $dados
+     * @return array<string, mixed>
+     */
+    public function semDesligados(array $dados): array
+    {
+        $visitantes = $this->configuracao()->comum(Visitantes::CHAVE);
+        if ($visitantes !== null && is_array($dados['visitantes'] ?? null)) {
+            $dados['visitantes'] = array_map(
+                static fn (mixed $cartao): mixed => is_array($cartao)
+                    ? $visitantes->descartarDesligados($cartao)
+                    : $cartao,
+                $dados['visitantes']
+            );
+        }
+
+        return $this->configuracao()->descartarDesligados($dados);
     }
 
     /**
@@ -71,7 +120,25 @@ class PedidoModel extends FormModel
         }
 
         // RN-98: os visitantes vêm fora do formulário do Joomla e são conferidos aqui, antes de gravar o pedido.
-        return $erros + ListaDeVisitantes::doFormulario($dados)->erros();
+        return $erros + $this->comAjustes(ListaDeVisitantes::doFormulario($dados)->erros(), $dados);
+    }
+
+    /**
+     * RN-120: cada cartão de visitante pela configuração do bloco comum.
+     *
+     * @param array<string, string> $erros
+     * @param array<string, mixed> $dados
+     * @return array<string, string>
+     */
+    private function comAjustes(array $erros, array $dados): array
+    {
+        $visitantes = $this->configuracao()->comum(Visitantes::CHAVE);
+        foreach ($visitantes === null ? [] : (array) ($dados['visitantes'] ?? []) as $indice => $cartao) {
+            $conferencia = new ConferenciaAjustada($visitantes, [], "visitantes.{$indice}.");
+            $erros = $conferencia->juntar($erros, is_array($cartao) ? $cartao : []);
+        }
+
+        return $erros;
     }
 
     /**

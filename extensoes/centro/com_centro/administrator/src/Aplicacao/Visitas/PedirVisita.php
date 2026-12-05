@@ -45,6 +45,7 @@ final class PedirVisita
         $erros = [];
         $intervalo = $this->conferencias->periodo($pedido->inicioEm, $pedido->fimEm, $agora, $erros);
         $this->conferirCampos($pedido, $erros);
+        $this->conferencias->ajustar('visita', $pedido->campos, $erros);
         if ($erros !== [] || $intervalo === null) {
             return ResultadoDoPedido::invalido($erros);
         }

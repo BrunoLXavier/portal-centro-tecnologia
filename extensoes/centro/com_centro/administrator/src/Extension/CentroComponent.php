@@ -203,7 +203,9 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
     {
         $banco = Factory::getContainer()->get(DatabaseInterface::class);
 
-        return new OpcoesDoPedido($this->gradeDeHorarios(), (new DetalhesDaAlimentacao($banco))->quePedemContabeis());
+        $contabeis = (new DetalhesDaAlimentacao($banco))->quePedemContabeis();
+
+        return new OpcoesDoPedido($this->gradeDeHorarios(), $contabeis, $this->formularios()->consultar());
     }
 
     /** Formulários, fase 2: pedido, painel e acompanhamento da manutenção (RN-57 a RN-63). */

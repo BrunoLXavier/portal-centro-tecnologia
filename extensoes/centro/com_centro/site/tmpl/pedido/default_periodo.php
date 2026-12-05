@@ -12,7 +12,9 @@ use Joomla\CMS\Language\Text;
 ?>
 <h2><?php echo Text::_('COM_CENTRO_PEDIDO_QUANDO'); ?></h2>
 <div class="row">
-    <div class="col-sm-6"><?php echo $this->tela->campo('inicio_em'); ?></div>
-    <div class="col-sm-6"><?php echo $this->tela->campo('fim_em'); ?></div>
+    <?php echo $this->desenho->campos('quando', [
+        'inicio_em' => fn (): string => '<div class="col-sm-6">' . $this->tela->campo('inicio_em') . '</div>',
+        'fim_em' => fn (): string => '<div class="col-sm-6">' . $this->tela->campo('fim_em') . '</div>',
+    ]); ?>
 </div>
 <p class="form-text mt-0"><?php echo Text::_('COM_CENTRO_PEDIDO_PERIODO_DICA'); ?></p>

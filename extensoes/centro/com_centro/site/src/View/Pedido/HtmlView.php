@@ -9,6 +9,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Infra\Listas\DetalhesDaSala;
+use Firjan\Component\Centro\Site\Helper\DesenhoDoFormulario;
 use Firjan\Component\Centro\Site\Helper\TelaDoPedido;
 use Firjan\Component\Centro\Site\Helper\Unidades;
 use Firjan\Component\Centro\Site\Model\PedidoModel;
@@ -87,6 +88,9 @@ class HtmlView extends BaseHtmlView
 
     public TelaDoPedido $tela;
 
+    /** A ordem, os nomes e os atributos pela configuração dos formulários (ADR 0008). */
+    public DesenhoDoFormulario $desenho;
+
     /** @var list<array<string, mixed>> os cartões de visitantes que voltam ao formulário (RN-98) */
     public array $visitantes = [];
 
@@ -141,7 +145,8 @@ class HtmlView extends BaseHtmlView
         foreach (array_keys($this->erros) as $campo) {
             $this->form->setFieldAttribute($campo, 'class', 'is-invalid');
         }
-        $this->tela = new TelaDoPedido($this->form, $this->erros);
+        $this->desenho = new DesenhoDoFormulario($modelo->configuracao());
+        $this->tela = new TelaDoPedido($this->form, $this->erros, $this->desenho);
         $this->prepararVisitantes(is_array($guardado['dados'] ?? null) ? $guardado['dados'] : []);
     }
 

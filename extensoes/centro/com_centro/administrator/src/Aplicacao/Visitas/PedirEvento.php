@@ -51,6 +51,8 @@ final class PedirEvento
         $intervalo = $this->conferencias->periodo($pedido->inicioEm, $pedido->fimEm, $agora, $erros);
         $this->conferirCampos($pedido, $erros);
         $this->conferirDocumentos($enviados, $erros);
+        $tamanhos = array_map(static fn (DocumentoDoEnvio $documento): int => $documento->bytes(), $enviados);
+        $this->conferencias->ajustar('evento', $pedido->campos, $erros, ['documentos' => $tamanhos]);
         if ($erros !== [] || $intervalo === null) {
             return ResultadoDoPedido::invalido($erros);
         }
@@ -93,23 +95,27 @@ final class PedirEvento
     }
 
     /**
-     * RN-49: até 5 arquivos de até 10 MB, pelo tipo real do conteúdo.
+     * RN-49: até 5 arquivos de até 10 MB, ou o que a configuração mudou (RN-118), pelo tipo real do conteúdo.
      *
      * @param list<DocumentoDoEnvio> $documentos
      * @param array<string, string> $erros
      */
     private function conferirDocumentos(array $documentos, array &$erros): void
     {
-        if (count($documentos) > RegraDosDocumentos::MAXIMO_DE_ARQUIVOS) {
-            $erros['documentos'] = 'Envie no máximo 5 arquivos.';
+        $limites = $this->conferencias->limites('evento', 'documentos');
+        $maximo = $limites->arquivos ?? RegraDosDocumentos::MAXIMO_DE_ARQUIVOS;
+        $bytes = ($limites->megabytes ?? null) === null ? RegraDosDocumentos::MAXIMO_DE_BYTES
+            : $limites->megabytes * RegraDosDocumentos::MEGABYTE;
+        if (count($documentos) > $maximo) {
+            $erros['documentos'] = "Envie no máximo {$maximo} arquivos.";
 
             return;
         }
         foreach ($documentos as $documento) {
             $recusa = match (true) {
-                $documento->grandeDemais() => 'passa de 10 MB',
+                $documento->grandeDemais() => RegraDosDocumentos::passaDe($bytes),
                 $documento->falhou() => 'não chegou inteiro; tente de novo',
-                default => RegraDosDocumentos::recusa($documento->tipoReal(), $documento->bytes()),
+                default => RegraDosDocumentos::recusa($documento->tipoReal(), $documento->bytes(), $bytes),
             };
             if ($recusa !== null) {
                 $erros['documentos'] = "O arquivo {$documento->nomeOriginal()} {$recusa}. Escolha os arquivos de novo.";

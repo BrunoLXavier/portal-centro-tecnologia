@@ -26,6 +26,51 @@ $iniciativas = [
     ['valor' => 'cliente', 'texto' => Text::_('COM_CENTRO_PEDIDO_CLIENTE')],
 ];
 $aceitos = implode(',', array_keys(RegraDosDocumentos::TIPOS));
+$desenho = $this->desenho;
+// Os blocos da visita, incluídos pelo caminho: loadTemplate procuraria em tmpl/evento.
+$incluir = function (string $arquivo) use ($blocos): string {
+    ob_start();
+    include $blocos . $arquivo;
+
+    return (string) ob_get_clean();
+};
+$oEvento = function () use ($tela, $desenho, $iniciativas, $aceitos): string {
+    $documentos = function () use ($tela, $desenho, $aceitos): string {
+        ob_start(); ?>
+        <div class="control-group">
+            <label for="jform_documentos"><?php echo $desenho->rotulo('documentos', 'COM_CENTRO_EVENTO_DOCUMENTOS')
+                . ($desenho->obrigatorio('documentos', false) ? ' *' : ''); ?></label>
+            <input class="form-control" type="file" id="jform_documentos" name="jform[documentos][]" multiple
+                accept="<?php echo $this->escape($aceitos); ?>" aria-describedby="documentos-dica"<?php
+                echo $desenho->obrigatorio('documentos', false) ? ' required' : ''; ?>>
+            <div class="form-text" id="documentos-dica">
+                <?php echo $desenho->ajuda('documentos', 'COM_CENTRO_EVENTO_DOCUMENTOS_DICA'); ?></div>
+            <?php echo $tela->erro('documentos'); ?>
+        </div>
+        <?php return (string) ob_get_clean();
+    };
+
+    return '<h2>' . Text::_('COM_CENTRO_EVENTO_O_EVENTO') . '</h2>' . $desenho->campos('o_evento', [
+        'evento_nome' => fn (): string => $tela->campo('evento_nome'),
+        'evento_descricao' => fn (): string => $tela->campo('evento_descricao'),
+        'evento_cronograma' => fn (): string => $tela->campo('evento_cronograma'),
+        'publicos' => fn (): string => $tela->varias('publicos', 'COM_CENTRO_EVENTO_PUBLICO', $this->publicos),
+        'necessidades' => fn (): string
+            => $tela->varias('necessidades', 'COM_CENTRO_EVENTO_NECESSIDADES', $this->necessidades),
+        'documentos' => $documentos,
+        'de_projeto' => fn (): string => $tela->simNao('de_projeto', 'COM_CENTRO_PEDIDO_DE_PROJETO', false),
+        'projeto' => fn (): string => '<div class="centro-pedido__revela" data-revela="de_projeto">'
+            . $tela->campo('projeto') . '</div>',
+        'iniciativa' => fn (): string => Escolha::campo(
+            'iniciativa',
+            $desenho->texto('iniciativa', 'COM_CENTRO_PEDIDO_INICIATIVA'),
+            $iniciativas,
+            $tela->valor('iniciativa'),
+            $desenho->vazio('iniciativa', ''),
+            $tela->erro('iniciativa')
+        ),
+    ]);
+};
 ?>
 <div class="centro-pedido">
     <h1><?php echo Text::_('COM_CENTRO_EVENTO_TITULO'); ?></h1>
@@ -34,35 +79,14 @@ $aceitos = implode(',', array_keys(RegraDosDocumentos::TIPOS));
         enctype="multipart/form-data" id="centro-pedido" class="form-validate" novalidate
         data-gerente="<?php echo $this->ehGerente ? '1' : '0'; ?>"
         data-ocupacao="<?php echo Uri::base(); ?>index.php?option=com_centro&amp;task=pedido.ocupacao">
-        <?php include $blocos . 'default_quem.php'; ?>
-        <?php include $blocos . 'default_periodo.php'; ?>
-
-        <h2><?php echo Text::_('COM_CENTRO_EVENTO_O_EVENTO'); ?></h2>
-        <?php echo $tela->campo('evento_nome') . $tela->campo('evento_descricao') . $tela->campo('evento_cronograma')
-            . $tela->varias('publicos', 'COM_CENTRO_EVENTO_PUBLICO', $this->publicos)
-            . $tela->varias('necessidades', 'COM_CENTRO_EVENTO_NECESSIDADES', $this->necessidades); ?>
-        <div class="control-group">
-            <label for="jform_documentos"><?php echo Text::_('COM_CENTRO_EVENTO_DOCUMENTOS'); ?></label>
-            <input class="form-control" type="file" id="jform_documentos" name="jform[documentos][]" multiple
-                accept="<?php echo $this->escape($aceitos); ?>" aria-describedby="documentos-dica">
-            <div class="form-text" id="documentos-dica">
-                <?php echo Text::_('COM_CENTRO_EVENTO_DOCUMENTOS_DICA'); ?></div>
-            <?php echo $tela->erro('documentos'); ?>
-        </div>
-        <?php echo $tela->simNao('de_projeto', 'COM_CENTRO_PEDIDO_DE_PROJETO', false); ?>
-        <div class="centro-pedido__revela" data-revela="de_projeto"><?php echo $tela->campo('projeto'); ?></div>
-        <?php echo Escolha::campo(
-            'iniciativa',
-            Text::_('COM_CENTRO_PEDIDO_INICIATIVA'),
-            $iniciativas,
-            $tela->valor('iniciativa'),
-            '',
-            $tela->erro('iniciativa')
-        ); ?>
-
-        <?php include $blocos . 'default_visitantes.php'; ?>
-        <?php include $blocos . 'default_apoio.php'; ?>
-        <?php include $blocos . 'default_ciencia.php'; ?>
+        <?php echo $this->desenho->blocos([
+            'solicitante' => fn (): string => $incluir('default_quem.php'),
+            'quando' => fn (): string => $incluir('default_periodo.php'),
+            'o_evento' => fn (): string => $oEvento(),
+            'visitantes' => fn (): string => $incluir('default_visitantes.php'),
+            'apoio' => fn (): string => $incluir('default_apoio.php'),
+            'ciencia' => fn (): string => $incluir('default_ciencia.php'),
+        ]); ?>
 
         <div class="d-flex gap-2 mt-3">
             <button type="submit" class="btn btn-primary flex-fill validate">

@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 
 use DateTimeImmutable;
+use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\ConferenciaAjustada;
 use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
+use Firjan\Component\Centro\Administrator\Dominio\Formularios\Limites;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
 use InvalidArgumentException;
 
@@ -90,6 +92,37 @@ final class ConferenciasDoPedido
         if (!in_array($iniciativa, self::INICIATIVAS, true)) {
             $erros['iniciativa'] = 'Escolha de quem foi a iniciativa.';
         }
+    }
+
+    /**
+     * RN-120: as mensagens de hoje juntas com a configuração do formulário e do Solicitante. Os dados contábeis se
+     * fecham quando a alimentação escolhida não os pede (RN-28).
+     *
+     * @param array<string, mixed> $campos como vêm do site
+     * @param array<string, string> $erros
+     * @param array<string, list<int>> $arquivos
+     */
+    public function ajustar(string $formulario, array $campos, array &$erros, array $arquivos = []): void
+    {
+        $configuracao = $this->opcoes->configuracao === null ? null : ($this->opcoes->configuracao)($formulario);
+        if ($configuracao === null) {
+            return;
+        }
+        $fechados = $this->opcoes->pedeContabeis(CamposDoFormulario::id($campos, 'alimentacao_id'))
+            ? [] : ['dados_contabeis'];
+        $erros = (new ConferenciaAjustada($configuracao))->juntar($erros, $campos, $arquivos, $fechados);
+        $solicitante = $configuracao->comum(Solicitante::COMUM);
+        if ($solicitante !== null) {
+            $erros = (new ConferenciaAjustada($solicitante, ['nome' => 'demandante']))->juntar($erros, $campos);
+        }
+    }
+
+    /** Os limites do campo pela configuração (RN-118), ou nulo sem ela. */
+    public function limites(string $formulario, string $campo): ?Limites
+    {
+        $configuracao = $this->opcoes->configuracao === null ? null : ($this->opcoes->configuracao)($formulario);
+
+        return $configuracao?->campo($campo)?->limites;
     }
 
     /**

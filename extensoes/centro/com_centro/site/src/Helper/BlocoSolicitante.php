@@ -17,6 +17,8 @@ use Joomla\CMS\WebAsset\WebAssetManager;
  */
 final class BlocoSolicitante
 {
+    private ?DesenhoDoFormulario $desenho = null;
+
     /**
      * @param array<string, string> $valores valor de cada campo, sem escapar
      * @param array<string, string> $erros mensagem por nome de campo
@@ -34,40 +36,82 @@ final class BlocoSolicitante
     /**
      * @param list<array{valor: string, texto: string, definicao?: ?string}> $unidades
      * @param list<array{valor: string, texto: string, definicao?: ?string}> $cargos
+     * @param ?DesenhoDoFormulario $desenho o bloco comum pela configuração (RN-116); sem ele, o de hoje
      */
-    public function html(array $unidades, array $cargos, WebAssetManager $recursos): string
-    {
+    public function html(
+        array $unidades,
+        array $cargos,
+        WebAssetManager $recursos,
+        ?DesenhoDoFormulario $desenho = null
+    ): string {
         self::registrarScript($recursos);
+        $this->desenho = $desenho;
         $unidades[] = ['valor' => Solicitante::OUTRA, 'texto' => Text::_('COM_CENTRO_SITE_UNIDADE_OUTRA')];
         $outra = ($this->valores['unidade_id'] ?? '') === Solicitante::OUTRA;
+        $trechos = [
+            'nome' => fn (): string
+                => $this->texto('nome', 'COM_CENTRO_PEDIDO_NOME', true, 'maxlength="150" autocomplete="name"'),
+            'unidade_id' => fn (): string => $this->escolha('unidade_id', 'COM_CENTRO_PEDIDO_UNIDADE', $unidades),
+            'unidade_nome' => fn (): string => '<div class="centro-pedido__revela" data-unidade-outra'
+                . ($outra ? '' : ' hidden') . '>'
+                . $this->texto('unidade_nome', 'COM_CENTRO_SITE_UNIDADE_QUAL', true, 'maxlength="150"') . '</div>',
+            'cargo_id' => fn (): string => $this->escolha('cargo_id', 'COM_CENTRO_PEDIDO_CARGO', $cargos),
+            'email' => fn (): string
+                => $this->texto('email', 'COM_CENTRO_PEDIDO_EMAIL', true, 'type="email" maxlength="150"'),
+            'telefone' => fn (): string
+                => $this->texto('telefone', 'COM_CENTRO_PEDIDO_TELEFONE', false, 'type="tel" maxlength="30"'),
+        ];
+        $campos = $desenho === null ? implode('', array_map(static fn ($trecho): string => $trecho(), $trechos))
+            : $desenho->campos(Solicitante::COMUM, $trechos);
 
-        return '<h2>' . Text::_('COM_CENTRO_SITE_SOLICITANTE') . '</h2>'
-            . $this->texto($this->campoDoNome, 'COM_CENTRO_PEDIDO_NOME', true, 'maxlength="150" autocomplete="name"')
-            . $this->escolha('unidade_id', 'COM_CENTRO_PEDIDO_UNIDADE', $unidades)
-            . '<div class="centro-pedido__revela" data-unidade-outra' . ($outra ? '' : ' hidden') . '>'
-            . $this->texto('unidade_nome', 'COM_CENTRO_SITE_UNIDADE_QUAL', true, 'maxlength="150"') . '</div>'
-            . $this->escolha('cargo_id', 'COM_CENTRO_PEDIDO_CARGO', $cargos)
-            . $this->texto('email', 'COM_CENTRO_PEDIDO_EMAIL', true, 'type="email" maxlength="150"')
-            . $this->texto('telefone', 'COM_CENTRO_PEDIDO_TELEFONE', false, 'type="tel" maxlength="30"')
+        return '<h2>' . Text::_('COM_CENTRO_SITE_SOLICITANTE') . '</h2>' . $campos
             . '<p class="small">' . Text::_($this->quemVe) . '</p>';
     }
 
-    private function texto(string $nome, string $chave, bool $obrigatorio, string $extra): string
+    /** O nome do campo no formulário: o nome de quem pede é "demandante" na visita e no evento. */
+    private function nome(string $chave): string
     {
+        return $chave === 'nome' ? $this->campoDoNome : $chave;
+    }
+
+    private function texto(string $chave, string $rotulo, bool $obrigatorio, string $extra): string
+    {
+        $nome = $this->nome($chave);
         $id = 'jform_' . $nome;
         $tipo = str_contains($extra, 'type=') ? '' : 'type="text" ';
+        [$texto, $obrigatorio, $extra] = $this->ajustado($chave, $rotulo, $obrigatorio, $extra);
 
-        return '<div class="control-group"><label for="' . $id . '">' . Text::_($chave) . ($obrigatorio ? ' *' : '')
+        return '<div class="control-group"><label for="' . $id . '">' . $texto . ($obrigatorio ? ' *' : '')
             . '</label><input class="form-control' . (isset($this->erros[$nome]) ? ' is-invalid' : '') . '" '
             . $tipo . 'id="' . $id . '" name="jform[' . $nome . ']" value="'
-            . htmlspecialchars($this->valores[$nome] ?? '') . '"' . ($obrigatorio ? ' required ' : ' ') . $extra . '>'
+            . htmlspecialchars($this->valores[$nome] ?? '') . '" ' . $extra . '>'
             . $this->erro($nome) . '</div>';
+    }
+
+    /**
+     * Nome, obrigatoriedade e atributos depois dos ajustes do painel; sem ajuste, os de hoje.
+     *
+     * @return array{string, bool, string}
+     */
+    private function ajustado(string $chave, string $rotulo, bool $obrigatorio, string $extra): array
+    {
+        $obrigatorio = $this->desenho?->obrigatorio($chave, $obrigatorio) ?? $obrigatorio;
+        $extra = ($obrigatorio ? 'required ' : '') . $extra;
+
+        return [
+            $this->desenho?->rotulo($chave, $rotulo) ?? Text::_($rotulo),
+            $obrigatorio,
+            $this->desenho?->atributos($chave, $extra) ?? $extra,
+        ];
     }
 
     /** @param list<array{valor: string, texto: string, definicao?: ?string}> $opcoes */
     private function escolha(string $nome, string $chave, array $opcoes): string
     {
-        return Escolha::campo($nome, Text::_($chave), $opcoes, $this->valores[$nome] ?? '', '', $this->erro($nome));
+        $texto = $this->desenho?->texto($nome, $chave) ?? Text::_($chave);
+        $vazio = $this->desenho?->vazio($nome, '') ?? '';
+
+        return Escolha::campo($nome, $texto, $opcoes, $this->valores[$nome] ?? '', $vazio, $this->erro($nome));
     }
 
     private function erro(string $nome): string

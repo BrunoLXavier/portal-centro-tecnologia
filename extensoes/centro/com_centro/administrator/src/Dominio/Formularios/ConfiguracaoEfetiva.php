@@ -13,11 +13,20 @@ final class ConfiguracaoEfetiva
     /** @var array<string, CampoEfetivo> */
     private array $porChave = [];
 
-    /** @param list<array{BlocoDoCatalogo, list<CampoEfetivo>}> $blocos */
-    private function __construct(public readonly Catalogo $catalogo, private readonly array $blocos)
-    {
-        foreach ($blocos as [, $campos]) {
-            foreach ($campos as $campo) {
+    /**
+     * Os campos dos blocos comuns aparecem em blocos(), mas não entram no índice: a chave deles pode repetir a de um
+     * campo do formulário (o nome do Solicitante e o do visitante), e cada um se confere pela configuração própria.
+     *
+     * @param list<array{BlocoDoCatalogo, list<CampoEfetivo>}> $blocos
+     * @param array<string, self> $comuns
+     */
+    private function __construct(
+        public readonly Catalogo $catalogo,
+        private readonly array $blocos,
+        private readonly array $comuns,
+    ) {
+        foreach ($blocos as [$bloco, $campos]) {
+            foreach ($bloco->comum === null ? $campos : [] as $campo) {
                 $this->porChave[$campo->chave()] = $campo;
             }
         }
@@ -38,13 +47,32 @@ final class ConfiguracaoEfetiva
             $blocos[] = [$bloco, $campos];
         }
 
-        return new self($catalogo, $blocos);
+        return new self($catalogo, $blocos, $comuns);
     }
 
     /** @return list<array{BlocoDoCatalogo, list<CampoEfetivo>}> na ordem efetiva, também os campos desligados */
     public function blocos(): array
     {
         return $this->blocos;
+    }
+
+    /** A configuração de um bloco comum que o formulário usa (Solicitante, Visitantes). */
+    public function comum(string $chave): ?self
+    {
+        return $this->comuns[$chave] ?? null;
+    }
+
+    /** @return list<string> os campos que a administração mudou ou desligou, que a configuração passa a conferir */
+    public function ajustados(): array
+    {
+        $chaves = [];
+        foreach ($this->porChave as $chave => $campo) {
+            if ($campo->mudado || !$campo->aparece) {
+                $chaves[] = $chave;
+            }
+        }
+
+        return $chaves;
     }
 
     public function campo(string $chave): ?CampoEfetivo
@@ -63,13 +91,15 @@ final class ConfiguracaoEfetiva
      *
      * @param array<string, mixed> $valores por chave do campo
      * @param array<string, list<int>> $arquivos os tamanhos em bytes, por campo de anexo
+     * @param list<string> $fechados os campos que uma regra do formulário fechou (os dados contábeis sem a
+     *     alimentação que os pede): não são exigidos, como o dependente fechado (RN-117)
      * @return array<string, string> mensagem por chave
      */
-    public function conferir(array $valores, array $arquivos = []): array
+    public function conferir(array $valores, array $arquivos = [], array $fechados = []): array
     {
         $erros = [];
         foreach ($this->porChave as $chave => $campo) {
-            if (!$campo->aparece || !$this->abre($campo, $valores)) {
+            if (!$campo->aparece || in_array($chave, $fechados, true) || !$this->abre($campo, $valores)) {
                 continue;
             }
             $erro = ConferenciaDoCampo::erro($campo, $valores[$chave] ?? null, $arquivos[$chave] ?? []);
@@ -84,9 +114,8 @@ final class ConfiguracaoEfetiva
     /**
      * Tira os valores dos campos desligados, também os enviados por requisição forjada.
      *
-     * @template T of array<string, mixed>
-     * @param T $valores
-     * @return T
+     * @param array<string, mixed> $valores
+     * @return array<string, mixed>
      */
     public function descartarDesligados(array $valores): array
     {

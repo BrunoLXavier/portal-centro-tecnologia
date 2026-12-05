@@ -21,4 +21,4 @@ echo (new BlocoSolicitante(
     array_combine($campos, array_map([$tela, 'valor'], $campos)),
     $this->erros,
     'demandante'
-))->html($this->unidades, $cargos, $this->getDocument()->getWebAssetManager());
+))->html($this->unidades, $cargos, $this->getDocument()->getWebAssetManager(), $this->desenho->comum('solicitante'));

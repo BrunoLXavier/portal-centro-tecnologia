@@ -15,6 +15,9 @@ final readonly class Solicitante
     /** Valor da escolha "Outra" na lista de unidades. */
     public const OUTRA = 'outra';
 
+    /** A chave do bloco comum na configuração dos formulários (ADR 0008). */
+    public const COMUM = 'solicitante';
+
     private const TAMANHO_MAXIMO = 150;
     private const TELEFONE_MAXIMO = 30;
 

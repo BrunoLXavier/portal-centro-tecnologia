@@ -37,14 +37,17 @@ $alimentacoes = array_map(
 );
 ?>
 <h2><?php echo Text::_('COM_CENTRO_PEDIDO_APOIO'); ?></h2>
+<?php echo $this->desenho->campos('apoio', [
+    'sala_id' => function () use ($tela, $marcado, $fichaDaSala, $rotuloDaSala): string {
+        ob_start(); ?>
 <fieldset class="escolha">
-    <legend><?php echo Text::_('COM_CENTRO_PEDIDO_SALA'); ?></legend>
+    <legend><?php echo $this->desenho->rotulo('sala_id', 'COM_CENTRO_PEDIDO_SALA'); ?></legend>
     <label class="escolha__item">
         <input type="radio" name="jform[sala_id]" value=""<?php echo $marcado(''); ?>>
         <span class="escolha__texto escolha__nome"><?php echo Text::_('COM_CENTRO_SEM_PREFERENCIA'); ?></span>
         <span class="escolha__ocupada"></span>
     </label>
-    <?php foreach ($this->salas as $sala) : ?>
+        <?php foreach ($this->salas as $sala) : ?>
         <label class="escolha__item">
             <input type="radio" name="jform[sala_id]" value="<?php echo (int) $sala->id; ?>"
                 <?php echo $marcado((string) $sala->id); ?>>
@@ -52,40 +55,42 @@ $alimentacoes = array_map(
                 <?php echo $fichaDaSala((int) $sala->id); ?></span>
             <span class="escolha__ocupada"></span>
         </label>
-    <?php endforeach; ?>
+        <?php endforeach; ?>
     <p class="escolha__aviso" id="aviso-sala" aria-live="polite"></p>
-    <?php echo $tela->erro('sala_id'); ?>
+        <?php echo $tela->erro('sala_id'); ?>
 </fieldset>
-<?php if ($this->conflitos !== []) : ?>
+        <?php if ($this->conflitos !== []) : ?>
     <div class="alert alert-warning" role="alert">
-        <?php foreach ($this->conflitos as $visita) : ?>
+                <?php foreach ($this->conflitos as $visita) : ?>
             <p class="mb-1"><?php echo $this->escape(Text::sprintf(
                 'COM_CENTRO_PEDIDO_CONFLITO',
                 $visita['sala'],
                 $visita['inicio'],
                 $visita['fim']
             )); ?></p>
-        <?php endforeach; ?>
+                <?php endforeach; ?>
         <p class="mb-2"><?php echo Text::_('COM_CENTRO_PEDIDO_CONFLITO_PODE_ENVIAR'); ?></p>
         <button type="submit" class="btn btn-warning" name="jform[enviar_mesmo_assim]" value="1">
-            <?php echo Text::_('COM_CENTRO_PEDIDO_ENVIAR_MESMO_ASSIM'); ?></button>
+                    <?php echo Text::_('COM_CENTRO_PEDIDO_ENVIAR_MESMO_ASSIM'); ?></button>
     </div>
-<?php endif; ?>
-<?php echo $tela->campo('pessoas') . $tela->simNao('estacionamento', 'COM_CENTRO_PEDIDO_ESTACIONAMENTO', false); ?>
-<div class="centro-pedido__revela" data-revela="estacionamento">
-    <?php echo $tela->campo('placas'); ?>
-    <p class="form-text mt-0"><?php echo Text::_('COM_CENTRO_PEDIDO_PLACAS_DICA'); ?></p>
-</div>
-<?php echo Escolha::campo(
-    'alimentacao_id',
-    Text::_('COM_CENTRO_PEDIDO_ALIMENTACAO'),
-    $alimentacoes,
-    $tela->valor('alimentacao_id'),
-    Text::_('COM_CENTRO_PEDIDO_SEM_ALIMENTACAO'),
-    $tela->erro('alimentacao_id')
-); ?>
-<div class="centro-pedido__revela" data-contabeis="<?php
-    echo $this->escape((string) json_encode($this->alimentacoesComContabeis)); ?>">
-    <?php echo $tela->campo('dados_contabeis'); ?>
-    <p class="form-text mt-0"><?php echo Text::_('COM_CENTRO_PEDIDO_DADOS_CONTABEIS_DICA'); ?></p>
-</div>
+        <?php endif; ?>
+        <?php return (string) ob_get_clean();
+    },
+    'pessoas' => fn (): string => $tela->campo('pessoas'),
+    'estacionamento' => fn (): string => $tela->simNao('estacionamento', 'COM_CENTRO_PEDIDO_ESTACIONAMENTO', false),
+    'placas' => fn (): string => '<div class="centro-pedido__revela" data-revela="estacionamento">'
+        . $tela->campo('placas') . '<p class="form-text mt-0">'
+        . $this->desenho->ajuda('placas', 'COM_CENTRO_PEDIDO_PLACAS_DICA') . '</p></div>',
+    'alimentacao_id' => fn (): string => Escolha::campo(
+        'alimentacao_id',
+        $this->desenho->texto('alimentacao_id', 'COM_CENTRO_PEDIDO_ALIMENTACAO'),
+        $alimentacoes,
+        $tela->valor('alimentacao_id'),
+        $this->desenho->vazio('alimentacao_id', Text::_('COM_CENTRO_PEDIDO_SEM_ALIMENTACAO')),
+        $tela->erro('alimentacao_id')
+    ),
+    'dados_contabeis' => fn (): string => '<div class="centro-pedido__revela" data-contabeis="'
+        . $this->escape((string) json_encode($this->alimentacoesComContabeis)) . '">'
+        . $tela->campo('dados_contabeis') . '<p class="form-text mt-0">'
+        . $this->desenho->ajuda('dados_contabeis', 'COM_CENTRO_PEDIDO_DADOS_CONTABEIS_DICA') . '</p></div>',
+]); ?>

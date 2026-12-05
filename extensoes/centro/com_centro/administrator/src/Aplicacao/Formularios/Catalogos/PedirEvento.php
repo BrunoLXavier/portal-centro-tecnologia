@@ -40,7 +40,7 @@ final class PedirEvento
                 ->comAjuda('COM_CENTRO_EVENTO_DESCRICAO_DICA'),
             Campos::textoLongo('evento_cronograma', 'COM_CENTRO_EVENTO_CRONOGRAMA', true)
                 ->comAjuda('COM_CENTRO_EVENTO_CRONOGRAMA_DICA'),
-            Campos::escolha('publicos', 'COM_CENTRO_EVENTO_PUBLICO'),
+            Campos::escolha('publicos', 'COM_CENTRO_EVENTO_PUBLICO', true),
             Campos::escolha('necessidades', 'COM_CENTRO_EVENTO_NECESSIDADES'),
             Campos::anexo('documentos', 'COM_CENTRO_EVENTO_DOCUMENTOS', $documentos)
                 ->comAjuda('COM_CENTRO_EVENTO_DOCUMENTOS_DICA'),
