@@ -15,7 +15,7 @@ use Joomla\Database\ParameterType;
 /** RF-60 (tela 10 do mockup da fase 5): um pedido administrativo, só leitura; o estado muda pelo controlador. */
 final class AdministrativoModel extends BaseDatabaseModel
 {
-    /** O pedido com os nomes da unidade, do cargo e da plataforma, ou nulo. */
+    /** O pedido com os nomes da unidade, do cargo e da plataforma dos pedidos de antes (RN-134), ou nulo. */
     public function item(int $numero): ?object
     {
         $banco = $this->getDatabase();

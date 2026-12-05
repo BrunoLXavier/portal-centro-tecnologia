@@ -316,6 +316,7 @@ CREATE TABLE IF NOT EXISTS `#__centro_administrativos` (
   `email` VARCHAR(150) NOT NULL,
   `telefone` VARCHAR(30) NULL DEFAULT NULL,
   `plataforma_id` INT UNSIGNED NULL DEFAULT NULL,
+  `coordenacao` VARCHAR(150) NOT NULL DEFAULT '',
   `tipo` VARCHAR(20) NOT NULL,
   `respostas` MEDIUMTEXT NOT NULL,
   `estado` VARCHAR(20) NOT NULL DEFAULT 'recebido',

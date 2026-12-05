@@ -30,6 +30,7 @@ use Firjan\Component\Centro\Administrator\Infra\Administrativo\DadosDeViagemJoom
 use Firjan\Component\Centro\Administrator\Infra\Administrativo\RepositorioDeAdministrativosJoomla;
 use Firjan\Component\Centro\Administrator\Infra\Administrativo\TextosDosTiposJoomla;
 use Firjan\Component\Centro\Administrator\Infra\Cifra\CifraSodium;
+use Firjan\Component\Centro\Administrator\Infra\Predio\RepositorioDoPredioJoomla;
 use Joomla\Database\DatabaseInterface;
 
 \defined('_JEXEC') or die;
@@ -91,7 +92,8 @@ final class ComposicaoDoAdministrativo
             new RepositorioDeAdministrativosJoomla($this->banco),
             new AnexosDoAdministrativoEmDisco($this->banco),
             $this->opcoes,
-            new CifraSodium()
+            new CifraSodium(),
+            new RepositorioDoPredioJoomla($this->banco)
         );
     }
 

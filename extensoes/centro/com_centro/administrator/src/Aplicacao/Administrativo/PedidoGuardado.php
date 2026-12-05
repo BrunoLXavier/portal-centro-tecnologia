@@ -22,7 +22,7 @@ final readonly class PedidoGuardado
      */
     private function __construct(
         public Solicitante $solicitante,
-        public int $plataformaId,
+        public string $coordenacao,
         public TipoAdministrativo $tipo,
         public array $respostas,
         public array $cifrados,
@@ -35,7 +35,7 @@ final readonly class PedidoGuardado
      */
     public static function de(PedidoAdministrativo $pedido, Cifra $cifra): self
     {
-        if ($pedido->erros() !== [] || $pedido->tipo === null || $pedido->plataformaId === null) {
+        if ($pedido->erros() !== [] || $pedido->tipo === null) {
             throw new InvalidArgumentException('Pedido com erros não se grava.');
         }
         $valores = $pedido->respostas->valores;
@@ -45,6 +45,6 @@ final readonly class PedidoGuardado
 
         $sensiveis = $pedido->respostas->sensiveis;
 
-        return new self($pedido->solicitante, $pedido->plataformaId, $pedido->tipo, $valores, $sensiveis);
+        return new self($pedido->solicitante, $pedido->coordenacao, $pedido->tipo, $valores, $sensiveis);
     }
 }

@@ -27,7 +27,8 @@ final class CamposDoCaminho
     /**
      * @param array<string, string> $valores
      * @param array<string, string> $erros com as chaves "caminho.<campo>" e "anexos.<campo>"
-     * @param array<string, list<array{valor: string, texto: string}>> $listas as opções ativas por lista
+     * @param array<string, list<array{valor: string, texto: string, atributos?: string}>> $listas as opções ativas por
+     *     lista; os atributos já escapados vão na opção (os centros de custo levam as unidades, RN-137)
      */
     public function __construct(
         private readonly array $valores,
@@ -120,7 +121,7 @@ final class CamposDoCaminho
             $opcoes[] = ['valor' => 'outro', 'texto' => Text::_('COM_CENTRO_ADM_OUTRO')];
         }
         foreach ($opcoes as $opcao) {
-            $html .= '<option value="' . htmlspecialchars($opcao['valor']) . '"'
+            $html .= '<option value="' . htmlspecialchars($opcao['valor']) . '"' . self::atributosDaOpcao($opcao)
                 . ($opcao['valor'] === $atual ? ' selected' : '') . '>' . htmlspecialchars($opcao['texto'])
                 . '</option>';
         }
@@ -279,5 +280,11 @@ final class CamposDoCaminho
     private function valor(string $nome): string
     {
         return htmlspecialchars($this->valores[$nome] ?? '');
+    }
+
+    /** @param array{atributos?: string} $opcao */
+    private static function atributosDaOpcao(array $opcao): string
+    {
+        return ($opcao['atributos'] ?? '') === '' ? '' : ' ' . $opcao['atributos'];
     }
 }

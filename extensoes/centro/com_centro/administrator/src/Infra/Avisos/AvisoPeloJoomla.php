@@ -217,9 +217,10 @@ final class AvisoPeloJoomla implements AvisoPorEmail
 
     public function pedidoAdministrativo(int $numero, TipoAdministrativo $tipo, bool $corrigido, string $para): void
     {
-        $plataforma = (string) $this->banco->setQuery(
+        // RN-134: a coordenação do envio; nos pedidos de antes, a plataforma.
+        $coordenacao = (string) $this->banco->setQuery(
             $this->banco->getQuery(true)
-                ->select('p.nome')
+                ->select("COALESCE(NULLIF(a.coordenacao, ''), p.nome)")
                 ->from($this->banco->quoteName(RepositorioDeAdministrativosJoomla::TABELA, 'a'))
                 ->join('LEFT', $this->banco->quoteName('#__centro_opcoes', 'p'), 'p.id = a.plataforma_id')
                 ->where('a.id = :id')
@@ -231,12 +232,12 @@ final class AvisoPeloJoomla implements AvisoPorEmail
             $para,
             Text::sprintf($chave . '_ASSUNTO', $numero, $nomeDoTipo),
             Text::_($chave),
-            ['COM_CENTRO_SITE_ADM_TIPO' => $nomeDoTipo, 'COM_CENTRO_SITE_ADM_PLATAFORMA' => $plataforma],
+            ['COM_CENTRO_SITE_ADM_TIPO' => $nomeDoTipo, 'COM_CENTRO_SITE_ADM_COORDENACAO' => $coordenacao],
             'index.php?option=com_centro&view=administrativo&id=' . $numero
         ), ['administrativo', $corrigido ? 'o_que_falta' : 'pedido_novo'], [
             'numero' => (string) $numero,
             'tipo' => $nomeDoTipo,
-            'plataforma' => $plataforma,
+            'coordenacao' => $coordenacao,
         ]));
     }
 

@@ -27,7 +27,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
  */
 final class PedirAdministrativo
 {
-    private const LISTAS = [Lista::Plataformas, Lista::Rubricas, Lista::CentrosCusto, Lista::LocaisEntrega];
+    private const LISTAS = [Lista::Rubricas, Lista::CentrosCusto, Lista::LocaisEntrega];
 
     public function __construct(
         private readonly GuardaDoAdministrativo $guarda,
@@ -52,7 +52,13 @@ final class PedirAdministrativo
         $configuracao = $this->configuracao === null ? null : ($this->configuracao)(Catalogo::CHAVE);
         $campos = self::solicitante($configuracao)->semDesligados($campos);
 
-        return new PedidoAdministrativo($campos, $this->guarda->caminhos, $ativas, $configuracao);
+        $opcoes = new OpcoesDoAdministrativo(
+            $ativas,
+            $this->guarda->predio->coordenacoesPorUnidade(),
+            $this->guarda->predio->centrosDeCusto()
+        );
+
+        return new PedidoAdministrativo($campos, $this->guarda->caminhos, $opcoes, $configuracao);
     }
 
     /** @param array<string, list<DocumentoDoEnvio>> $anexos os escolhidos em cada campo de anexo */

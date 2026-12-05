@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Testes\Centro\Aplicacao\Administrativo;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\OpcoesDoAdministrativo;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\PedidoAdministrativo;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\PedidoGuardado;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\Malote;
@@ -18,7 +19,7 @@ final class PedidoAdministrativoTest extends TestCase
 {
     private const SOLICITANTE = [
         'nome' => 'Pessoa Ficticia', 'unidade_id' => '1', 'cargo_id' => '2', 'email' => 'pessoa@exemplo.invalid',
-        'plataforma_id' => '5',
+        'coordenacao' => 'Coordenacao Exemplo',
     ];
 
     #[TestDox('RN-105, RN-107: pedido de malote completo não tem erros e grava só o caminho do malote')]
@@ -31,11 +32,11 @@ final class PedidoAdministrativoTest extends TestCase
         self::assertArrayNotHasKey('banco', $pedido->respostas->valores);
     }
 
-    #[TestDox('RN-105: sem plataforma da lista e sem tipo, o pedido aponta os dois')]
-    public function testSemPlataformaETipo(): void
+    #[TestDox('RN-105, RN-134: sem coordenação da unidade e sem tipo, o pedido aponta os dois')]
+    public function testSemCoordenacaoETipo(): void
     {
-        $erros = $this->pedido(['plataforma_id' => '99', 'tipo' => 'nao_existe'])->erros();
-        self::assertArrayHasKey('plataforma_id', $erros);
+        $erros = $this->pedido(['coordenacao' => 'Outra coisa', 'tipo' => 'nao_existe'])->erros();
+        self::assertArrayHasKey('coordenacao', $erros);
         self::assertArrayHasKey('tipo', $erros);
     }
 
@@ -68,7 +69,10 @@ final class PedidoAdministrativoTest extends TestCase
     /** @param array<string, mixed> $campos */
     private function pedido(array $campos): PedidoAdministrativo
     {
-        $opcoes = [Lista::Plataformas->value => [5], Lista::Rubricas->value => [7], Lista::CentrosCusto->value => [8]];
+        $opcoes = new OpcoesDoAdministrativo(
+            [Lista::Rubricas->value => [7], Lista::CentrosCusto->value => [8]],
+            [1 => ['Coordenacao Exemplo']]
+        );
 
         return new PedidoAdministrativo(
             $campos + self::SOLICITANTE,
