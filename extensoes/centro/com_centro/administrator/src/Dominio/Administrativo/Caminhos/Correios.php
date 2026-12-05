@@ -29,11 +29,11 @@ final class Correios implements Caminho
         $leitura->simOuNao('com_ar');
         $comSeguro = $leitura->simOuNao('seguro') === true;
         if ($comSeguro) {
-            $leitura->dinheiro('valor_conteudo');
+            $leitura->valor('valor_conteudo');
         }
         Malote::lerEnvio($leitura);
         if ($comSeguro) {
-            $leitura->texto('cep', true, 9);
+            $leitura->cep('cep');
         }
         $leitura->texto('descricao_item', true, 500);
     }

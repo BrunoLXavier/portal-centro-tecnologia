@@ -15,9 +15,9 @@ final class LeituraTest extends TestCase
     public function testDinheiro(): void
     {
         $leitura = new Leitura(['valor' => 'R$ 1.234,56', 'outro' => '920']);
-        self::assertSame('1234.56', $leitura->dinheiro('valor'));
-        self::assertSame('920.00', $leitura->dinheiro('outro'));
-        self::assertSame('', (new Leitura(['valor' => 'mil reais']))->dinheiro('valor'));
+        self::assertSame('1234.56', $leitura->valor('valor'));
+        self::assertSame('920.00', $leitura->valor('outro'));
+        self::assertSame('', (new Leitura(['valor' => 'mil reais']))->valor('valor'));
     }
 
     #[TestDox('RN-108: opção que não está ativa na lista é recusada; "Outro" pede o texto')]
