@@ -25,6 +25,12 @@ $pedido = Route::_('index.php?option=com_centro&view=pedido');
 $evento = Route::_('index.php?option=com_centro&view=evento');
 // RF-40, RN-57: a manutenção vem depois do evento (tela 7 do mockup da fase 2).
 $manutencao = Route::_('index.php?option=com_centro&view=manutencao');
+// RF-40, RN-85: o acesso vem depois da manutenção (tela 8 do mockup da fase 3).
+$acesso = Route::_('index.php?option=com_centro&view=acesso');
+// RN-105 (fase 5): o pedido administrativo vem depois do acesso.
+$administrativo = Route::_('index.php?option=com_centro&view=administrativo');
+// RN-100: corrigir visitantes de um pedido já feito (tela 6 do mockup da fase 4).
+$corrigir = Route::_('index.php?option=com_centro&view=visitantes');
 $pauta = Noticia::linkDeEnviarPauta();
 ?>
 <section class="bloco-participe">
@@ -35,6 +41,11 @@ $pauta = Noticia::linkDeEnviarPauta();
         <a class="btn btn-laranja" href="<?php echo $evento; ?>"><?php echo Text::_('TPL_CENTRO_PEDIR_EVENTO'); ?></a>
         <a class="btn btn-laranja" href="<?php echo $manutencao; ?>">
             <?php echo Text::_('TPL_CENTRO_PEDIR_MANUTENCAO'); ?></a>
+        <a class="btn btn-laranja" href="<?php echo $acesso; ?>"><?php echo Text::_('TPL_CENTRO_PEDIR_ACESSO'); ?></a>
+        <a class="btn btn-laranja" href="<?php echo $administrativo; ?>">
+            <?php echo Text::_('TPL_CENTRO_PEDIDO_ADMINISTRATIVO'); ?></a>
+        <a class="btn btn-outline-primary" href="<?php echo $corrigir; ?>">
+            <?php echo Text::_('TPL_CENTRO_CORRIGIR_VISITANTES'); ?></a>
         <a class="btn btn-primary" href="<?php echo $pauta; ?>"><?php echo Text::_('TPL_CENTRO_PAUTA_ENVIAR'); ?></a>
     </div>
     <?php if ($email !== '') : ?>

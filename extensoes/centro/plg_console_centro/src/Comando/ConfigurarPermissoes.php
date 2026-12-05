@@ -14,14 +14,15 @@ use RuntimeException;
 \defined('_JEXEC') or die;
 
 /**
- * Permissões dos grupos Administração (6.8) e Manutenção (RF-15): no Joomla, o Gerente só administra os
- * componentes que lhe dão "Acessar a interface administrativa"; sem isto, a Administração recebe 403 na agenda de
- * visitas e nos achados. O com_achados recebe as permissões pelo nome, sem o Centro importar o componente
- * (ADR 0005); sem ele, fica de fora.
+ * Permissões dos grupos Administração (6.8), Manutenção (RF-15), Segurança (RF-56) e Recepção (RF-58): no Joomla, o
+ * Gerente só administra os componentes que lhe dão "Acessar a interface administrativa"; sem isto, a Administração
+ * recebe 403 na agenda de visitas e nos achados. O com_achados recebe as permissões pelo nome, sem o Centro importar o
+ * componente (ADR 0005); sem ele, fica de fora.
  */
 trait ConfigurarPermissoes
 {
     private const NIVEL_ESPECIAL = 3;
+    private const GRUPO_PUBLICO = 1;
 
     /** @var array<string, list<string>> */
     private static array $permissoesDaAdministracao = [
@@ -31,6 +32,9 @@ trait ConfigurarPermissoes
             'centro.visitas.gerir',
             'centro.listas.gerir',
             'centro.manutencao.gerir',
+            'centro.acesso.ver',
+            'centro.visitantes.ver',
+            'centro.administrativo.gerir',
         ],
         'com_achados' => ['core.manage', 'achados.gerir'],
     ];
@@ -68,16 +72,39 @@ trait ConfigurarPermissoes
         $manutencao = $this->grupo('Manutenção');
         $this->permitir('root.1', ['core.login.admin'], $manutencao);
         $this->permitir('com_centro', ['core.manage', 'centro.manutencao.gerir'], $manutencao);
-        $this->abrirMolduraDoPainel($manutencao);
+        // RF-56: o grupo Segurança vê só o acesso, e só ele decifra o CPF, abre os arquivos e muda o estado.
+        $seguranca = $this->grupo('Segurança');
+        $this->permitir('root.1', ['core.login.admin'], $seguranca);
+        $this->permitir('com_centro', [
+            'core.manage',
+            'centro.acesso.ver',
+            'centro.acesso.decifrar',
+            'centro.acesso.estado',
+        ], $seguranca);
+        // RF-58: a Recepção vê só os visitantes, com o CPF inteiro, e cadastra avulsos.
+        $recepcao = $this->grupo('Recepção');
+        $this->permitir('root.1', ['core.login.admin'], $recepcao);
+        $this->permitir('com_centro', ['core.manage', 'centro.visitantes.ver'], $recepcao);
+        // RF-61: o Financeiro vê só o administrativo, com os dados sensíveis, e muda o estado.
+        $financeiro = $this->grupo('Financeiro');
+        $this->permitir('root.1', ['core.login.admin'], $financeiro);
+        $this->permitir('com_centro', ['core.manage', 'centro.administrativo.gerir'], $financeiro);
+        $this->abrirMolduraDoPainel([$manutencao, $seguranca, $recepcao, $financeiro]);
+        // RN-95: quem entrou grava cargo e unidade em Minha conta; sem "Editar valor do campo", o Joomla descarta
+        // os campos do perfil em silêncio (seção 15 do AGENTS.md). Vai no Público porque o Gerente, pai da
+        // Administração, não descende de Registrado; visitante não tem perfil para editar.
+        $this->permitir('com_users', ['core.edit.value'], self::GRUPO_PUBLICO);
     }
 
     /**
-     * Menu, título, barra de ferramentas e "Menu do usuário" do painel são do nível Special, que o grupo Manutenção
-     * não tem. Pô-lo no Special abriria também os painéis de entrada (usuários conectados, artigos recentes): estes
-     * quatro módulos passam a um nível próprio, Special mais a Manutenção. Módulo que a administração já mudou de
-     * nível fica como está.
+     * Menu, título, barra de ferramentas e "Menu do usuário" do painel são do nível Special, que as equipes não têm.
+     * Pô-las no Special abriria também os painéis de entrada (usuários conectados, artigos recentes): estes quatro
+     * módulos passam a um nível próprio, Special mais as equipes. Módulo que a administração já mudou de nível fica
+     * como está.
+     *
+     * @param list<int> $equipes
      */
-    private function abrirMolduraDoPainel(int $manutencao): void
+    private function abrirMolduraDoPainel(array $equipes): void
     {
         $especial = $this->modelo('com_users', 'Level')->getTable();
         if (!$especial->load(self::NIVEL_ESPECIAL)) {
@@ -86,7 +113,7 @@ trait ConfigurarPermissoes
         $grupos = array_map('intval', (array) json_decode((string) $especial->get('rules'), true));
         $nivel = $this->garantir($this->modelo('com_users', 'Level'), ['title' => 'Painel do Centro'], [
             'title' => 'Painel do Centro',
-            'rules' => array_values(array_unique([...$grupos, $manutencao])),
+            'rules' => array_values(array_unique([...$grupos, ...$equipes])),
         ]);
         $consulta = $this->banco->getQuery(true)
             ->update($this->banco->quoteName('#__modules'))

@@ -5,8 +5,14 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\Extension;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarAdministracao;
+use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarFinanceiro;
+use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\EnderecosDoFinanceiro;
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarManutencao;
+use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarSeguranca;
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\EnderecosDosAvisos;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\MandarResumoDaRecepcao;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\RepositorioDeVisitantes;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\RepositorioDeVisitas;
 use Firjan\Component\Centro\Administrator\Infra\Avisos\AvisoPeloJoomla;
 use Firjan\Component\Centro\Site\Helper\Formato;
@@ -30,6 +36,32 @@ final class ComposicaoDosAvisos
         return new AvisarAdministracao(self::email(), self::enderecos(), $visitas);
     }
 
+    public static function seguranca(): AvisarSeguranca
+    {
+        return new AvisarSeguranca(self::email(), self::enderecos());
+    }
+
+    /** RN-104: o resumo diário dos visitantes, pelo mesmo correio dos avisos. */
+    public static function recepcao(RepositorioDeVisitantes $visitantes, Relogio $relogio): MandarResumoDaRecepcao
+    {
+        return new MandarResumoDaRecepcao($visitantes, self::email(), self::enderecos(), $relogio);
+    }
+
+    /** RN-112: o e-mail da equipe do tipo, ou o geral do financeiro. */
+    public static function financeiro(): AvisarFinanceiro
+    {
+        $opcoes = ComponentHelper::getParams('com_centro');
+        $porEquipe = [];
+        foreach (['compras', 'pagamentos', 'viagens', 'protocolo'] as $equipe) {
+            $porEquipe[$equipe] = (string) $opcoes->get('email_financeiro_' . $equipe, '');
+        }
+
+        return new AvisarFinanceiro(
+            self::email(),
+            new EnderecosDoFinanceiro((string) $opcoes->get('email_financeiro', ''), $porEquipe)
+        );
+    }
+
     private static function email(): AvisoPeloJoomla
     {
         $container = Factory::getContainer();
@@ -48,7 +80,9 @@ final class ComposicaoDosAvisos
         return new EnderecosDosAvisos(
             (string) $opcoes->get('email_manutencao_predial', ''),
             (string) $opcoes->get('email_manutencao_laboratorio', ''),
-            (string) $opcoes->get('email_administracao', '')
+            (string) $opcoes->get('email_administracao', ''),
+            (string) $opcoes->get('email_seguranca', ''),
+            (string) $opcoes->get('email_recepcao', '')
         );
     }
 }

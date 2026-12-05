@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+    <fields name="fieldparams">
+        <fieldset name="fieldparams">
+            <!-- RN-95: no perfil, a lista termina em "Outra", como no bloco Solicitante (RN-56). -->
+            <field name="outra" type="hidden" default="true"/>
+        </fieldset>
+    </fields>
+</form>

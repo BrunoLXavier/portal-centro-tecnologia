@@ -76,7 +76,7 @@ Da especificação `docs/especificacoes/2026-12-04-configuracao-dos-formularios.
 | RN-33 | A página inicial mostra, com foto, as notícias marcadas "Em destaque" no Joomla e, só em texto, as mais recentes seguintes, na quantidade configurada no módulo Notícias (chamado 31). A Conecta News não aparece na lista da página inicial, só num botão "Conecta News" ao lado de "Todas as notícias", que leva às edições; elas ficam na lista da Conecta News (/conecta-news), aberta também pelo menu, e não mais em "Todas as notícias" (achado 71); notícias de edições já publicadas aparecem nos dois blocos da página inicial como as demais (Bruno, 04/12/2026, no lugar da resposta 2D). | 6.2, 6.3 |
 | RN-34 | Cada edição é um artigo da categoria Conecta News. Sua página abre com a faixa azul, o logo, o banner (a foto do artigo da edição ou, sem ela, a imagem padrão do tema, achado 87) e o mês; depois, as notícias publicadas marcadas com a edição, agrupadas pela "Seção da Conecta News" de cada uma, na ordem da lista, cada seção com o título no mesmo estilo dos blocos da página inicial (achado 70). Nas seções marcadas nas opções do site, a notícia aparece inteira; nas demais, foto, resumo e "Ler a notícia" (chamado 68). | 6.3 |
 | RN-44 | No envio, um campo só de fotos (até 10, a primeira é a capa, achado 86); no painel, a notícia guarda a capa e as "Mais fotos" (cada uma com descrição) e um "Botão" opcional (texto e endereço). Com mais de uma foto, a edição e a página da notícia mostram um carrossel; o botão aparece no fim da notícia, nas duas (chamado 68). | 6.2, 6.3 |
-| RN-45 | O site tem um menu com Agenda, Notícias, Conecta News, Pedir visita, Pedir evento (formulários, fase 1), Pedir manutenção (fase 2) e Enviar notícia: no computador, numa linha logo abaixo da barra, com a página atual marcada; no celular, no botão "Menu" da barra. A lista da Conecta News segue o padrão de "Todas as notícias": filtro por ano, busca no nome da edição e nos títulos das notícias e "Ver mais"; cada edição mostra o banner, o mês e as três primeiras notícias, com a seção (achados 71 e 72). | 6.3, 7.8 |
+| RN-45 | O site tem um menu com Agenda, Notícias, Conecta News, Pedir visita, Pedir evento (formulários, fase 1), Pedir manutenção (fase 2), Pedir acesso (fase 3), Pedido administrativo (fase 5) e Enviar notícia: no computador, numa linha logo abaixo da barra, com a página atual marcada; no celular, no botão "Menu" da barra. A lista da Conecta News segue o padrão de "Todas as notícias": filtro por ano, busca no nome da edição e nos títulos das notícias e "Ver mais"; cada edição mostra o banner, o mês e as três primeiras notícias, com a seção (achados 71 e 72). | 6.3, 7.8 |
 | RN-46 | Rodapé com o ícone do LinkedIn, que abre a página da unidade (endereço nas opções do tema; vazio, some). Os números de "A unidade em números" contam de 0 até o valor, uma vez, quando o bloco aparece. O losango do título de Agenda da semana e de Notícias fica laranja quando a seção tem visita aprovada que entrou nos últimos 7 dias ou notícia publicada nesse prazo, e pulsa três vezes ao abrir a página (achados 75, 76 e 77, respostas 1A 2A 3B 4A). | 6.2, 7.4, 7.7 |
 | RN-47 | Cada sala pode ter área (m²), lugares e endereço, opcionais, na edição da lista Salas. No pedido de visita, abaixo da seleção, a ficha da sala escolhida mostra andar, área e lugares; o endereço só aparece quando preenchido, porque vazio quer dizer que a sala fica no prédio do Parque (achados 78 e 79, respostas 1A 2A 3A). | 6.0, 6.1 |
 | RN-35 | O formulário "Enviar notícia" mostra o prazo configurável (padrão: dia 5). Categoria é opcional ("Não sei; a administração escolhe"), e edição e seção da Conecta News não aparecem: a administração as define ao transformar em notícia (achados 84 e 85). | 6.3 |
@@ -96,10 +96,67 @@ Da especificação `docs/especificacoes/2026-12-04-configuracao-dos-formularios.
 | RN-60 | Estados recebido, em andamento, concluído e não atendido; não atendido exige motivo, que quem pediu lê. Só o grupo Manutenção e a Administração mudam o estado, que pode voltar; os dados do pedido não se editam. | form. fase 2, ADR 0006 |
 | RN-61 | Pedido novo de manutenção avisa por e-mail o endereço do tipo (predial ou laboratório; laboratório vazio usa o predial), com número, prioridade, tipo, unidade, envio e link, sem nome nem descrição. Endereço vazio: sem aviso; falha: o pedido fica e a falha vai para o registro. | form. fase 2, ADR 0006 |
 | RN-62 | Pedido de visita ou de evento feito pelo site avisa o e-mail da administração, com período, sala, unidade, conflito e link, nas regras de vazio e de falha de RN-61. | form. fase 2, ADR 0006 |
-| RN-63 | Minhas solicitações, em Minha área, lista os pedidos de manutenção da própria conta, com número, começo da descrição, tipo, prioridade, envio, estado e o motivo do não atendido. | form. fase 2 |
+| RN-63 | Minhas manutenções e Meus acessos (RN-96), em Minha área, listam os pedidos da própria conta: manutenção com número, começo da descrição, tipo, prioridade, envio, estado e o motivo do não atendido; acesso com número, quem recebe, o que foi pedido, envio, estado e motivo. | form. fase 2, fase 3, achado 92 |
 | RF-14 | Painel Centro › Manutenção: filtros de estado (padrão: abertos), tipo, prioridade, unidade e busca; ordem por prioridade e envio; novos em destaque até abrir; ficha com o Solicitante primeiro e a mudança de estado. | form. fase 2 |
 | RF-15 | Grupo Manutenção, que no painel vê só Manutenção; a Administração vê também. | form. fase 2, ADR 0006 |
 | RF-16 | Opções do Centro, aba "Avisos por e-mail": e-mails da manutenção predial, da manutenção de laboratório e da administração. | form. fase 2 |
+
+## Acesso ao Parque (formulários, fase 3)
+
+| ID | Regra | Seção |
+| --- | --- | --- |
+| RN-85 | Pedir acesso é aberto a todos, com a armadilha e o limite de RN-23: Solicitante, quem vai receber o acesso, acessos e, quando a área restrita pede, biossegurança. | form. fase 3 |
+| RN-86 | "É para mim" (marcado por padrão) usa nome e telefone do Solicitante; desmarcado, pede nome completo e telefone de quem recebe, obrigatórios. CPF opcional, com dígitos verificadores; crachá e tipo de contratação obrigatórios. | form. fase 3 |
+| RN-87 | Hub+ e áreas comuns: várias escolhas, ao menos uma; "Já tenho acesso" exclui as outras do grupo. Área restrita: escolha única, obrigatória. | form. fase 3 |
+| RN-88 | Listas editáveis: Tipos de contratação, Acessos ao Hub+, Acessos às áreas comuns e Áreas restritas, criadas com as opções do Forms; áreas restritas com a marca "Pede biossegurança" (todas menos Nenhum) e opções com a marca "Já tem acesso". | form. fase 3 |
+| RN-89 | Área restrita com a marca abre a biossegurança: data do treinamento e de acordo do gestor e do especialista (até 5 arquivos de 10 MB, PDF ou imagem, fora da pasta pública), obrigatórios. | form. fase 3 |
+| RN-90 | CPF, resumo da busca e arquivos seguem o ADR 0007, com a chave em `CENTRO_CHAVE_CIFRA`; sem chave, a página fica fora do ar e nada é gravado. | form. fase 3, ADR 0007 |
+| RN-91 | Cada pedido de acesso tem número; estados recebido, em andamento, acesso liberado e não atendido, nas regras de RN-60. | form. fase 3, ADR 0006 |
+| RN-92 | Pedido novo de acesso avisa o e-mail da segurança com todos os dados, CPF inclusive, sem os arquivos, nas regras de vazio e de falha de RN-61. | form. fase 3, ADR 0006, ADR 0007 |
+| RN-93 | Prazo, nas opções, para apagar CPF, resumo e arquivos depois de acesso liberado ou não atendido; vazio é nunca. Tarefa diária; o resto do pedido fica. | form. fase 3, ADR 0007 |
+| RF-55 | Painel Centro › Acesso: filtros de estado (padrão: abertos), área restrita e contratação; busca por nome, crachá ou CPF completo; mais novo primeiro, novo em destaque; lista com os 2 últimos dígitos do CPF; ficha completa com a mudança de estado. | form. fase 3 |
+| RF-56 | Grupo Segurança, que no painel vê só Acesso, decifra o CPF e abre os arquivos; a Administração vê lista e ficha com CPF mascarado, sem arquivos e sem mudar o estado. | form. fase 3, ADR 0007 |
+| RF-57 | Opções do Centro: "E-mail da segurança" na aba "Avisos por e-mail" e aba "Pedidos de acesso" com o prazo de RN-93. | form. fase 3 |
+
+## Visitantes (formulários, fase 4)
+
+| ID | Regra | Seção |
+| --- | --- | --- |
+| RN-98 | Visita e evento têm o mesmo bloco Visitantes, depois de "A visita" ou "O evento": nome e e-mail obrigatórios; empresa, cargo, telefone, CPF (dígitos verificadores) e "primeira vez na unidade?" opcionais. A lista pode ficar vazia; com visitantes, a ciência de que os dados servem para liberar a entrada é obrigatória. | form. fase 4 |
+| RN-99 | "Colar lista" aceita uma pessoa por linha, "nome; e-mail", e cria os cartões; linha sem e-mail válido fica marcada para corrigir. | form. fase 4 |
+| RN-100 | Até o fim do pedido, a lista se corrige: com login, em Minhas visitas ou Meus eventos; sem login, em "Corrigir visitantes", com o número do pedido e o código de 8 caracteres da confirmação. O site guarda só o resumo do código; cinco erros bloqueiam por uma hora. Nada mais do pedido muda por ali. | form. fase 4 |
+| RN-101 | O CPF do visitante segue o ADR 0007. Prazo, nas opções, para apagar CPF e telefone dos visitantes, contado do fim do pedido (ou do dia do avulso); vazio é nunca. Tarefa diária. | form. fase 4, ADR 0007 |
+| RN-102 | Painel Centro › Visitantes: os visitantes dos pedidos aprovados que ocupam o dia (hoje por padrão) e os avulsos, em ordem de horário, com horário, nome e e-mail, empresa, CPF, pedido, sala, ponto focal (quem pediu) e primeira vez; dia anterior, hoje, próximo dia, busca por nome ou empresa e "Imprimir", a folha do dia sem o menu do painel. | form. fase 4 |
+| RN-103 | A recepção cadastra no painel quem chega sem pedido: nome, dia e horário e ponto focal (texto) obrigatórios; empresa, e-mail, CPF e primeira vez opcionais. | form. fase 4 |
+| RN-104 | Todo dia, na hora cheia das opções (padrão 7h), o site manda ao e-mail da recepção quantos visitantes o dia tem, em quantos pedidos, e o link da lista, sem nomes. Dia sem visitantes não tem e-mail. | form. fase 4, ADR 0006 |
+| RF-58 | Grupo Recepção, que no painel vê só Visitantes. Recepção e Administração veem a lista inteira, CPF inclusive, e cadastram avulsos. | form. fase 4, ADR 0007 |
+| RF-59 | Opções do Centro: "E-mail da recepção" e "Hora do resumo diário" na aba "Avisos por e-mail"; aba "Visitantes" com o prazo de RN-101. | form. fase 4 |
+
+## Pedido administrativo (formulários, fase 5)
+
+| ID | Regra | Seção |
+| --- | --- | --- |
+| RN-105 | Pedido administrativo: uma página, aberta a todos, com a armadilha e o limite sem login de RN-23; depois do Solicitante (RN-55), a Plataforma, obrigatória, de uma lista editável. O tipo abre só as seções dele. | form. fase 5 |
+| RN-106 | Os nove tipos são fixos; cada um tem um texto breve, mostrado no pedido, que a administração muda em "Tipos de pedido administrativo", aberta da tela de listas, sem criar, apagar nem desativar tipos. | form. fase 5 |
+| RN-107 | As perguntas e os desvios de cada tipo seguem o mapeamento do Forms (`2-administrativo.pdf`); "Entrega e dados contábeis" é um bloco só; dados bancários em três campos (banco, agência e conta). | form. fase 5 |
+| RN-108 | Plataformas, Rubricas, Centros de custo e Locais de entrega se editam na tela de listas e nascem com as opções do Forms (Centros de custo nasce vazia, a preencher pelo financeiro); tipo, CNPJ, tipo de despesa, forma de envio e tipo de documento ficam fixos. | form. fase 5 |
+| RN-109 | Anexos: até 10 arquivos (ou o máximo do campo) de até 10 MB, em PDF, imagem ou Office pelo tipo real, fora da pasta pública; no painel, baixam como "Adm-nº-campo-ordem". | form. fase 5 |
+| RN-110 | Estados recebido, em andamento, aguardando correção, concluído e não atendido; os dois últimos de espera exigem o texto que quem pediu lê. Em aguardando correção, a dona do pedido usa "Enviar o que falta" (anexos e comentário) e o pedido volta a recebido, em destaque. | form. fase 5 |
+| RN-111 | CPF, RG, nascimento, passaporte, CNH, endereço e dados bancários seguem o ADR 0007, cifrados um a um, com prazo de exclusão nas opções, vazio por padrão. Financeiro e Administração veem e mudam tudo. | form. fase 5, ADR 0007 |
+| RN-112 | Pedido novo, e cada "Enviar o que falta", avisa por e-mail a equipe do tipo (compras, pagamentos, viagens, protocolo), ou o e-mail geral do financeiro; sem nome, sem dados sensíveis e sem anexos. Vazio e falha seguem RN-61. | form. fase 5, ADR 0006 |
+| RN-113 | Minha conta tem "Dados para viagem" (nascimento, RG, CPF, passaporte e validade, CNH, endereço), opcionais e cifrados, com "Apagar meus dados para viagem"; o pedido de viagem de quem entrou vem preenchido com eles, mascarados, e grava uma cópia cifrada. | form. fase 5 |
+| RF-60 | Painel Centro › Administrativo: filtros de estado (abertos por padrão), tipo e plataforma, busca por número, nome ou e-mail, novos em destaque; ficha com o Solicitante, as respostas, os anexos e a mudança de estado. | form. fase 5 |
+| RF-61 | Grupo Financeiro, que no painel vê só Administrativo; a Administração vê e muda o mesmo. | form. fase 5 |
+| RF-62 | Opções do Centro, aba "Pedidos administrativos": "E-mail do financeiro" geral, os quatro por equipe e o prazo de RN-111. | form. fase 5 |
+
+## Achados 88 a 92 (04/12/2026)
+
+| ID | Regra | Seção |
+| --- | --- | --- |
+| RN-94 | Agenda completa, sem login: os pedidos e o cartão da agenda da página inicial (RN-17, RN-18), em semana (padrão, anterior e próxima) ou mês (até dois pedidos por dia e "+N"; o dia leva à semana dele), com filtros por texto, dia, sala e unidade. A agenda da página inicial termina com "Ver a agenda completa". | achado 89 |
+| RN-95 | Minha conta tem "Unidade" (lista de "Fale com as nossas equipes" e "Outra" com "Qual unidade?"); com login, ela vem marcada no bloco Solicitante de todos os formulários e pode ser trocada no pedido, sem mudar a conta. | achado 90 |
+| RN-96 | Minha área tem um item por formulário: Minhas visitas (só visitas), Meus eventos, Minhas notícias, Minhas manutenções, Meus acessos, Meus pedidos administrativos (número, tipo, envio, estado e o texto do financeiro), Meus achados e Minha conta; o endereço antigo de Minhas solicitações leva a Minhas manutenções. | achado 92 |
+| RN-97 | O Enviar notícia abre com a faixa de aviso dos outros formulários e, numa segunda faixa, o prazo da Conecta News. | achado 91 |
 
 ## Blocos da unidade (6.4 a 6.7)
 
@@ -109,7 +166,7 @@ Da especificação `docs/especificacoes/2026-12-04-configuracao-dos-formularios.
 | RN-42 | O bloco "Fale com as nossas equipes" (antes "Quem está no prédio", achado 83) vem de duas listas do painel: Unidades (nome, tipo: Instituto SENAI, Centro SESI ou Área; competências; ordem) e Coordenadores (nome, e-mail institucional, ramal, celular, WhatsApp, unidade), com vários coordenadores por unidade (chamados 33 e 56). As unidades são também a lista "Unidade solicitante" do pedido de visita e do envio de notícia (chamados 59 e 65). | 6.5 |
 | RN-43 | Nome, e-mail institucional, celular e WhatsApp (com link para conversa) dos coordenadores aparecem para todos; o ramal, só para quem entrou (chamados 33 e 56). | 6.5 |
 | RN-41 | Retirada com a seção "Projetos da casa" (chamado 34). | 6.6 |
-| RF-40 | Participe: "Pedir visita", "Pedir evento" e "Pedir manutenção" sem login, com o e-mail do setor; "Enviar notícia" também sem login. | 6.7, form. fase 2 |
+| RF-40 | Participe: "Pedir visita", "Pedir evento", "Pedir manutenção", "Pedir acesso", "Pedido administrativo" e "Corrigir visitantes" sem login, com o e-mail do setor; "Enviar notícia" também sem login. | 6.7, form. fase 2, fase 3, fase 4, fase 5 |
 
 ## Contas (6.8)
 
@@ -117,7 +174,7 @@ Da especificação `docs/especificacoes/2026-12-04-configuracao-dos-formularios.
 | --- | --- | --- |
 | RN-50 | Cadastro aberto desligado; contas criadas pela administração, nos grupos Contribuidor ou Administração. | 6.8 |
 | RN-51 | Sem recuperação de senha por e-mail: a administração define senha provisória e exige a troca no próximo acesso. | 6.8 |
-| RN-52 | O site só envia os avisos de pedido novo de RN-61 e RN-62 (ADR 0006). Não envia e-mail a quem pede, a visitantes nem para recuperar senha. | 3, 9, ADR 0006, form. fase 2 |
+| RN-52 | O site só envia os avisos de pedido novo de RN-61, RN-62, RN-92 e RN-112 e o resumo diário à recepção de RN-104 (ADR 0006). Não envia e-mail a quem pede, a visitantes nem para recuperar senha. | 3, 9, ADR 0006, form. fase 2 |
 | RF-50 | Minhas visitas e Minhas notícias, cada uma na sua página (achado 82): visitas pedidas e notícias enviadas logado, com estado e motivo. O endereço antigo "Meus envios" leva a Minhas visitas. | 6.8, 7.8 (8) |
 | RF-51 | Entrar, Esqueci minha senha, Trocar senha provisória e Página não encontrada. | 7.8 (6, 18, 19, 20) |
 | RF-52 | Minha conta no estilo do site: nome, usuário, e-mail e cargo, com "Editar"; sem as configurações técnicas do Joomla (chamado 26). | 7.8 (30) |

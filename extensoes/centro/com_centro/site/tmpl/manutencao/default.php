@@ -41,7 +41,7 @@ $pedemJustificativa = array_values(array_map(
     static fn (Prioridade $prioridade): string => $prioridade->value,
     array_filter(Prioridade::cases(), static fn (Prioridade $prioridade): bool => $prioridade->pedeJustificativa())
 ));
-$solicitante = new BlocoSolicitante($this->dados, $this->erros);
+$solicitante = new BlocoSolicitante($this->dados, $this->erros, 'nome', 'COM_CENTRO_SITE_MANUTENCAO_QUEM_VE');
 $recursos->addInlineScript(<<<'JS'
 // RN-58: "Por que é urgente?" só em Alta e Urgente; fechado, o campo não vai no envio.
 document.addEventListener('DOMContentLoaded', () => {

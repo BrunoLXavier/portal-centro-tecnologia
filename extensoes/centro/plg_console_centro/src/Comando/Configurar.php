@@ -109,11 +109,11 @@ final class Configurar extends AbstractCommand
             ['title' => 'Administração', 'parent_id' => self::GRUPO_GERENTES]
         );
         // RF-15: filho de Registrado, não de Gerente, para não herdar o painel inteiro; entra só na manutenção.
-        $this->garantir(
-            $grupos,
-            ['title' => 'Manutenção'],
-            ['title' => 'Manutenção', 'parent_id' => self::GRUPO_REGISTRADOS]
-        );
+        // RF-56, RF-58 e RF-61: Segurança, Recepção e Financeiro seguem o mesmo desenho.
+        foreach (['Manutenção', 'Segurança', 'Recepção', 'Financeiro'] as $equipe) {
+            $dados = ['title' => $equipe, 'parent_id' => self::GRUPO_REGISTRADOS];
+            $this->garantir($grupos, ['title' => $equipe], $dados);
+        }
         $niveis = $this->modelo('com_users', 'Level');
         $this->garantir($niveis, ['title' => 'Contribuidor'], [
             'title' => 'Contribuidor',

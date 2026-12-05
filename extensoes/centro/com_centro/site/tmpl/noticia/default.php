@@ -55,7 +55,9 @@ $opcional = fn (string $nome, string $chave, string $extra): string => '<div cla
 ?>
 <div class="centro-pedido centro-noticia">
     <h1><?php echo Text::_('COM_CENTRO_NOTICIA_TITULO'); ?></h1>
-    <p><?php echo Text::_('COM_CENTRO_NOTICIA_INTRO'); ?> <?php echo $this->escape($this->prazo); ?></p>
+    <?php // RN-97 (achado 91): a faixa dos outros formulários, com o prazo da Conecta News numa segunda faixa. ?>
+    <p class="centro-pedido__prazo"><?php echo Text::_('COM_CENTRO_NOTICIA_INTRO'); ?></p>
+    <p class="centro-pedido__prazo"><strong><?php echo $this->escape($this->prazo); ?></strong></p>
     <form action="<?php echo Route::_('index.php?option=com_centro&task=noticia.enviar'); ?>" method="post"
         id="centro-noticia" class="form-validate" enctype="multipart/form-data" novalidate>
         <?php echo $solicitante->html($this->unidades, $this->cargos, $recursos); ?>

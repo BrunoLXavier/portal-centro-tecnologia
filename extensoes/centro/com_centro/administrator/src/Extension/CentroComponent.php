@@ -12,6 +12,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\RepositorioDeNotici
 use Firjan\Component\Centro\Administrator\Aplicacao\Predio\ConsultarQuemEstaNoPredio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Predio\RepositorioDoPredio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\AnexosDoPedido;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ConsultarAgendaCompleta;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ConsultarAgendaPublica;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ConsultarSalasOcupadas;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DispensarLembrete;
@@ -215,6 +216,31 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
         );
     }
 
+    /** Formulários, fase 3: pedido, painel e acompanhamento do acesso ao Parque (RN-85 a RN-93). */
+    public function acesso(): ComposicaoDoAcesso
+    {
+        return new ComposicaoDoAcesso(
+            Factory::getContainer()->get(DatabaseInterface::class),
+            $this->limitadorDeEnvios(),
+            $this->relogio
+        );
+    }
+
+    /** Formulários, fase 4: visitantes dos pedidos e lista da recepção (RN-98 a RN-104). */
+    public function visitantes(): ComposicaoDosVisitantes
+    {
+        return new ComposicaoDosVisitantes(Factory::getContainer()->get(DatabaseInterface::class), $this->relogio);
+    }
+
+    /** Formulários, fase 5: pedido administrativo (RN-105 a RN-113). */
+    public function administrativo(): ComposicaoDoAdministrativo
+    {
+        $banco = Factory::getContainer()->get(DatabaseInterface::class);
+        $opcoes = $this->repositorioDeOpcoes();
+
+        return new ComposicaoDoAdministrativo($banco, $this->limitadorDeEnvios(), $this->relogio, $opcoes);
+    }
+
     /** RN-23: lido a cada uso, porque a administração muda o limite nas opções do site. */
     private function limitadorDeEnvios(): LimitadorDeEnvios
     {
@@ -253,6 +279,12 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
     }
 
     /** Dia e hora em que a semana seguinte entra na agenda, lidos a cada uso (tela 22, RN-20). */
+    /** RN-94 (achado 89): a agenda completa, semana ou mês, com filtros. */
+    public function consultarAgendaCompleta(): ConsultarAgendaCompleta
+    {
+        return new ConsultarAgendaCompleta($this->repositorioDeVisitas, $this->relogio);
+    }
+
     public function consultarAgendaPublica(): ConsultarAgendaPublica
     {
         $opcoes = ComponentHelper::getParams('com_centro');

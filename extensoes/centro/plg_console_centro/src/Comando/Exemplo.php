@@ -22,6 +22,8 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  */
 final class Exemplo extends AbstractCommand
 {
+    use ComAcessosDeExemplo;
+    use ComAdministrativosDeExemplo;
     use ComAchadosDeExemplo;
     use ComCoordenadoresDeExemplo;
     use ComFormulariosDeExemplo;
@@ -29,6 +31,7 @@ final class Exemplo extends AbstractCommand
     use ComListasDeOpcoes;
     use ComManutencaoDeExemplo;
     use ComNoticiasDeExemplo;
+    use ComVisitantesDeExemplo;
     use ComVisitasDeExemplo;
 
     public const NOTA_DOS_ARTIGOS = 'exemplo';
@@ -90,17 +93,24 @@ final class Exemplo extends AbstractCommand
         $this->garantirOpcoes(self::OPCOES_FICTICIAS);
         $this->apagarFormulariosDeExemplo();
         $this->apagarManutencoesDeExemplo();
+        $this->apagarAcessosDeExemplo();
+        $this->apagarAdministrativosDeExemplo();
+        $this->apagarVisitantesDeExemplo();
         $apagadas = $this->apagarVisitasDeExemplo();
         $visitas = $this->criarVisitasDeExemplo() + $this->criarFormulariosDeExemplo();
+        $visitantes = $this->criarVisitantesDeExemplo();
         $noticias = $this->criarNoticiasDeExemplo();
         $achados = $this->criarAchadosDeExemplo();
         $coordenadores = $this->criarCoordenadoresDeExemplo();
         $manutencoes = $this->criarManutencoesDeExemplo();
+        $acessos = $this->criarAcessosDeExemplo();
+        $administrativos = $this->criarAdministrativosDeExemplo();
         (new SymfonyStyle($input, $output))->success(
             "Conteúdo fictício apagado: {$artigos} artigo(s), {$usuarios} usuário(s) e {$apagadas} visita(s). "
             . "Listas fictícias garantidas, {$visitas} pedidos criados na semana corrente, uma atividade externa, "
             . "{$noticias} notícias publicadas, duas edições da Conecta News, {$achados} achados, "
-            . "{$coordenadores} coordenadores e {$manutencoes} pedidos de manutenção, com a conta da equipe."
+            . "{$coordenadores} coordenadores, {$manutencoes} pedidos de manutenção, {$acessos} pedidos de acesso, "
+            . "{$visitantes} visitantes e {$administrativos} pedidos administrativos, com as contas das equipes."
         );
 
         return 0;

@@ -21,7 +21,7 @@ use Joomla\Database\ParameterType;
 final class MeusenviosModel extends BaseDatabaseModel
 {
     /** @return list<object> */
-    public function visitas(int $contaId, string $busca, int $limite): array
+    public function visitas(int $contaId, string $busca, int $limite, string $natureza = 'visita'): array
     {
         $banco = $this->getDatabase();
         $origem = OrigemVisita::Site->value;
@@ -29,12 +29,18 @@ final class MeusenviosModel extends BaseDatabaseModel
             ->select(['v.id', 'v.natureza', 'v.evento_nome', 'v.inicio_em', 'v.fim_em', 'v.estado'])
             ->select(['s.nome AS sala', 's.complemento AS andar'])
             ->select([OrganizacoesDaVisita::nomesEmSql($banco, 'v') . ' AS organizacao', 'm.nome AS motivo'])
+            // RN-100: quantos visitantes o pedido tem, para o "Corrigir visitantes" de Minhas visitas e Meus eventos.
+            ->select('(SELECT COUNT(*) FROM ' . $banco->quoteName('#__centro_visitantes', 'x')
+                . ' WHERE x.visita_id = v.id) AS visitantes')
             ->from($banco->quoteName(RepositorioDeVisitasJoomla::TABELA, 'v'))
             ->join('LEFT', $banco->quoteName('#__centro_opcoes', 's'), 's.id = v.sala_id')
             ->join('LEFT', $banco->quoteName('#__centro_opcoes', 'm'), 'm.id = v.motivo_id')
             // A administração também grava "registrado por" no que registra; aqui entra só o que a conta pediu.
             ->where('v.registrado_por = :conta')
             ->where('v.origem = :origem')
+            // RN-96 (achado 92): Minhas visitas e Meus eventos são páginas separadas.
+            ->where('v.natureza = :natureza')
+            ->bind(':natureza', $natureza)
             ->bind(':conta', $contaId, ParameterType::INTEGER)
             ->bind(':origem', $origem)
             ->order(['v.inicio_em DESC', 'v.id DESC']);

@@ -91,7 +91,8 @@ final class PedidoController extends BaseController
         ResultadoDoPedido $resultado
     ): void {
         if ($resultado->foiEnviado()) {
-            $this->irParaAConfirmacao($modelo, $modelo->resumo($pedido, $resultado));
+            $visitantes = $this->guardarVisitantes($resultado->id, $dados, $this->conta($modelo) !== null);
+            $this->irParaAConfirmacao($modelo, $modelo->resumo($pedido, $resultado) + $visitantes);
 
             return;
         }

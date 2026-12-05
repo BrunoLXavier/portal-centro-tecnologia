@@ -60,6 +60,7 @@ $aceitos = implode(',', array_keys(RegraDosDocumentos::TIPOS));
             $tela->erro('iniciativa')
         ); ?>
 
+        <?php include $blocos . 'default_visitantes.php'; ?>
         <?php include $blocos . 'default_apoio.php'; ?>
         <?php include $blocos . 'default_ciencia.php'; ?>
 
@@ -71,6 +72,9 @@ $aceitos = implode(',', array_keys(RegraDosDocumentos::TIPOS));
         </div>
         <?php echo HTMLHelper::_('form.token'); ?>
     </form>
+    <?php // RN-100: quem pediu sem login corrige os visitantes com o número e o código. ?>
+    <p class="small mt-3"><a href="<?php echo Route::_('index.php?option=com_centro&view=visitantes'); ?>">
+        <?php echo Text::_('COM_CENTRO_PEDIDO_CORRIGIR_LINK'); ?></a></p>
     <?php if ($this->emailSetor !== '') : ?>
         <p class="small mt-3">
             <?php echo $this->escape(Text::sprintf('COM_CENTRO_PEDIDO_PREFERE_EMAIL', $this->emailSetor)); ?></p>

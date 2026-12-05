@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Firjan\Plugin\Console\Centro\Comando;
 
+use Joomla\CMS\MVC\Model\AdminModel;
+
 \defined('_JEXEC') or die;
 
 /**
@@ -15,6 +17,7 @@ trait ConfigurarMenus
     private const MENU_DO_SITE = 'mainmenu';
     private const ACESSO_PUBLICO = 1;
     private const ACESSO_REGISTRADOS = 2;
+    private const MINHA_AREA = 'index.php?option=com_centro&view=meusenvios';
 
     /** @var list<array{string, string, string, int}> título, apelido, link e nível de acesso */
     private static array $itensDeMenu = [
@@ -23,6 +26,24 @@ trait ConfigurarMenus
         ['Pedir evento', 'pedir-evento', 'index.php?option=com_centro&view=evento', self::ACESSO_PUBLICO],
         // RN-57: aberto a todos, como a visita.
         ['Pedir manutenção', 'pedir-manutencao', 'index.php?option=com_centro&view=manutencao', self::ACESSO_PUBLICO],
+        // RN-85: aberto a todos, depois da manutenção.
+        ['Pedir acesso', 'pedir-acesso', 'index.php?option=com_centro&view=acesso', self::ACESSO_PUBLICO],
+        // RN-105: aberto a todos, depois do acesso.
+        [
+            'Pedido administrativo',
+            'pedido-administrativo',
+            'index.php?option=com_centro&view=administrativo',
+            self::ACESSO_PUBLICO,
+        ],
+        // RN-94 (achado 89): sai do botão no fim da agenda, não da linha do menu.
+        ['Agenda completa', 'agenda-completa', 'index.php?option=com_centro&view=agendacompleta', self::ACESSO_PUBLICO],
+        // RN-100: aberto a todos, pelo Participe e pelo fim dos pedidos; não entra na linha do menu.
+        [
+            'Corrigir visitantes',
+            'corrigir-visitantes',
+            'index.php?option=com_centro&view=visitantes',
+            self::ACESSO_PUBLICO,
+        ],
         // Só quem entrou vê as próprias visitas e notícias (RF-50).
         ['Minhas visitas', 'minhas-visitas', 'index.php?option=com_centro&view=meusenvios', self::ACESSO_REGISTRADOS],
         [
@@ -31,11 +52,19 @@ trait ConfigurarMenus
             'index.php?option=com_centro&view=meusenvios&layout=noticias',
             self::ACESSO_REGISTRADOS,
         ],
-        // RN-63: os pedidos às equipes, a começar pela manutenção.
+        // RN-96 (achado 92): um item por formulário em Minha área.
+        ['Meus eventos', 'meus-eventos', self::MINHA_AREA . '&layout=eventos', self::ACESSO_REGISTRADOS],
         [
-            'Minhas solicitações',
-            'minhas-solicitacoes',
-            'index.php?option=com_centro&view=meusenvios&layout=solicitacoes',
+            'Minhas manutenções',
+            'minhas-manutencoes',
+            self::MINHA_AREA . '&layout=manutencoes',
+            self::ACESSO_REGISTRADOS,
+        ],
+        ['Meus acessos', 'meus-acessos', self::MINHA_AREA . '&layout=acessos', self::ACESSO_REGISTRADOS],
+        [
+            'Meus pedidos administrativos',
+            'meus-pedidos-administrativos',
+            'index.php?option=com_centro&view=meusadministrativos',
             self::ACESSO_REGISTRADOS,
         ],
     ];
@@ -63,18 +92,20 @@ trait ConfigurarMenus
                 'params' => [],
             ]);
         }
-        $this->criarApelidoDeMeusEnvios($itens);
+        $this->criarApelido($itens, 'Meus envios', 'meus-envios', 'minhas-visitas');
+        // RN-96: o item antigo de Minhas solicitações vira apelido de Minhas manutenções.
+        $this->criarApelido($itens, 'Minhas solicitações', 'minhas-solicitacoes', 'minhas-manutencoes');
     }
 
-    /** Quem guardou o endereço "meus-envios" cai em Minhas visitas. */
-    private function criarApelidoDeMeusEnvios(\Joomla\CMS\MVC\Model\AdminModel $itens): void
+    /** Quem guardou um endereço antigo, como "meus-envios", cai no item que o substituiu. */
+    private function criarApelido(AdminModel $itens, string $titulo, string $alias, string $destino): void
     {
-        $visitas = $itens->getTable();
-        $visitas->load(['menutype' => self::MENU_DO_SITE, 'alias' => 'minhas-visitas', 'client_id' => 0]);
-        $this->garantir($itens, ['menutype' => self::MENU_DO_SITE, 'alias' => 'meus-envios', 'client_id' => 0], [
+        $alvo = $itens->getTable();
+        $alvo->load(['menutype' => self::MENU_DO_SITE, 'alias' => $destino, 'client_id' => 0]);
+        $this->garantir($itens, ['menutype' => self::MENU_DO_SITE, 'alias' => $alias, 'client_id' => 0], [
             'menutype' => self::MENU_DO_SITE,
-            'title' => 'Meus envios',
-            'alias' => 'meus-envios',
+            'title' => $titulo,
+            'alias' => $alias,
             'link' => 'index.php?Itemid=',
             'type' => 'alias',
             'component_id' => 0,
@@ -86,7 +117,7 @@ trait ConfigurarMenus
             'browserNav' => 0,
             'home' => 0,
             'menuordering' => 0,
-            'params' => ['aliasoptions' => (int) $visitas->get('id'), 'alias_redirect' => 1, 'menu_show' => 0],
+            'params' => ['aliasoptions' => (int) $alvo->get('id'), 'alias_redirect' => 1, 'menu_show' => 0],
         ]);
     }
 }

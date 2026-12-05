@@ -34,10 +34,15 @@ $lembretes = $entrou && !$senhaProvisoria && ComponentHelper::isEnabled('com_cen
 if ($lembretes !== []) {
     Factory::getApplication()->getLanguage()->load('com_centro', JPATH_SITE . '/components/com_centro');
 }
+// RN-96 (achado 92): um item por formulário, na ordem do mockup.
 $area = array_filter([
     'TPL_CENTRO_MINHAS_VISITAS' => $envios,
+    'TPL_CENTRO_MEUS_EVENTOS' => Route::_('index.php?option=com_centro&view=meusenvios&layout=eventos'),
     'TPL_CENTRO_MINHAS_PAUTAS' => Route::_('index.php?option=com_centro&view=meusenvios&layout=noticias'),
-    'TPL_CENTRO_MINHAS_SOLICITACOES' => Route::_('index.php?option=com_centro&view=meusenvios&layout=solicitacoes'),
+    'TPL_CENTRO_MINHAS_MANUTENCOES' => Route::_('index.php?option=com_centro&view=meusenvios&layout=manutencoes'),
+    'TPL_CENTRO_MEUS_ACESSOS' => Route::_('index.php?option=com_centro&view=meusenvios&layout=acessos'),
+    // RN-96 (fase 5): os pedidos administrativos, depois dos acessos.
+    'TPL_CENTRO_MEUS_ADMINISTRATIVOS' => Route::_('index.php?option=com_centro&view=meusadministrativos'),
     'TPL_CENTRO_MEUS_ACHADOS' => ComponentHelper::isEnabled('com_achados')
         ? Route::_('index.php?option=com_achados&view=meusachados') : '',
     'TPL_CENTRO_MINHA_CONTA' => Route::_('index.php?option=com_users&view=profile'),
@@ -46,6 +51,7 @@ $area = array_filter([
 $itensDoMenu = ['inicio' => 'TPL_CENTRO_MENU_AGENDA', 'noticias' => 'TPL_CENTRO_MENU_NOTICIAS',
     'conecta-news' => 'TPL_CENTRO_MENU_CONECTA', 'pedir-visita' => 'TPL_CENTRO_MENU_PEDIR_VISITA',
     'pedir-evento' => 'TPL_CENTRO_MENU_PEDIR_EVENTO', 'pedir-manutencao' => 'TPL_CENTRO_MENU_PEDIR_MANUTENCAO',
+    'pedir-acesso' => 'TPL_CENTRO_MENU_PEDIR_ACESSO', 'pedido-administrativo' => 'TPL_CENTRO_MENU_ADMINISTRATIVO',
     'enviar-noticia' => 'TPL_CENTRO_MENU_ENVIAR_NOTICIA'];
 $menuDoSite = Factory::getApplication()->getMenu();
 $ativo = (int) $menuDoSite->getActive()?->id;

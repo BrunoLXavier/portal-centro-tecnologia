@@ -20,9 +20,14 @@ use Joomla\CMS\Router\Route;
 
 $exigeMotivo = ['recusada', 'cancelada'];
 $lista = $this->lista;
+// O fim do pedido é relógio de parede do prédio; o agora também (seção 15 do AGENTS.md).
+$agora = new \DateTimeImmutable(
+    (new \DateTimeImmutable('now', new \DateTimeZone('America/Sao_Paulo')))->format('Y-m-d H:i:s')
+);
+$deEventos = $this->getLayout() === 'eventos';
 ?>
 <div class="centro-meus-envios">
-    <h1 id="visitas"><?php echo Text::_('COM_CENTRO_MINHAS_VISITAS_TITULO'); ?></h1>
+    <h1 id="visitas"><?php echo Text::_($this->titulo); ?></h1>
     <?php // RN-54: "Contar como foi" dos pedidos realizados, acima da lista (tela 8 do mockup dos formulários). ?>
     <?php foreach ($this->lembretes as $lembrete) : ?>
         <?php echo Lembretes::cartao($lembrete); ?>
@@ -33,7 +38,7 @@ $lista = $this->lista;
         Route::_('index.php?option=com_centro&view=meusenvios')
     ); ?>
     <?php if ($this->visitas === []) : ?>
-        <p><?php echo FerramentasDaLista::vazio($lista, 'COM_CENTRO_MEUS_ENVIOS_NENHUMA_VISITA'); ?></p>
+        <p><?php echo FerramentasDaLista::vazio($lista, $this->vazio); ?></p>
     <?php endif; ?>
     <?php foreach ($this->visitas as $visita) : ?>
         <?php $lugar = implode(', ', array_filter([(string) $visita->sala, (string) $visita->andar])); ?>
@@ -50,9 +55,21 @@ $lista = $this->lista;
                 <?php $motivo = Text::sprintf('COM_CENTRO_MEUS_ENVIOS_MOTIVO', (string) $visita->motivo); ?>
                 <div class="small"><?php echo $this->escape($motivo); ?></div>
             <?php endif; ?>
+            <?php // RN-100: até o fim do pedido, quem pediu corrige os visitantes sem código. ?>
+            <?php $aberto = new \DateTimeImmutable((string) $visita->fim_em) > $agora; ?>
+            <?php if ((int) $visita->visitantes > 0 || $aberto) : ?>
+                <?php $corrigir = Route::_('index.php?option=com_centro&view=visitantes&numero=' . $visita->id); ?>
+                <div class="small">
+                    <?php echo Text::plural('COM_CENTRO_MEUS_ENVIOS_VISITANTES', (int) $visita->visitantes); ?>
+                    <?php if ($aberto) : ?>
+                        · <a href="<?php echo $corrigir; ?>"><?php echo Text::_('COM_CENTRO_CORRIGIR_TITULO'); ?></a>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
         </div>
     <?php endforeach; ?>
     <?php echo FerramentasDaLista::verMais($lista); ?>
-    <a class="btn btn-laranja w-100 mt-2" href="<?php echo Route::_('index.php?option=com_centro&view=pedido'); ?>">
-        <?php echo Text::_('COM_CENTRO_PEDIR_VISITA'); ?></a>
+    <a class="btn btn-laranja w-100 mt-2"
+        href="<?php echo Route::_('index.php?option=com_centro&view=' . ($deEventos ? 'evento' : 'pedido')); ?>">
+        <?php echo Text::_($deEventos ? 'COM_CENTRO_EVENTO_TITULO' : 'COM_CENTRO_PEDIR_VISITA'); ?></a>
 </div>

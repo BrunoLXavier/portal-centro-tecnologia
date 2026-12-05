@@ -10,6 +10,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Infra\Listas\DetalhesDaAlimentacao;
 use Firjan\Component\Centro\Administrator\Infra\Listas\DetalhesDaSala;
+use Firjan\Component\Centro\Administrator\Infra\Listas\DetalhesDoAcesso;
 use InvalidArgumentException;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
@@ -54,7 +55,8 @@ final class OpcaoModel extends AdminModel
     }
 
     /**
-     * Os campos que só uma lista tem: a ficha da sala (RN-47) e os dados contábeis da alimentação (RN-28).
+     * Os campos que só uma lista tem: a ficha da sala (RN-47), os dados contábeis da alimentação (RN-28) e as marcas
+     * das listas do acesso (RN-88).
      *
      * @param array<string, mixed> $data
      */
@@ -65,6 +67,12 @@ final class OpcaoModel extends AdminModel
             $this->gravarDetalhesDaSala($id, $data);
         } elseif ($lista === Lista::Alimentacao->value) {
             (new DetalhesDaAlimentacao($this->getDatabase()))->gravar($id, (bool) ($data['pede_contabeis'] ?? false));
+        } elseif (DetalhesDoAcesso::temDetalhes($lista)) {
+            (new DetalhesDoAcesso($this->getDatabase()))->gravar(
+                $id,
+                (bool) ($data['pede_biosseguranca'] ?? false),
+                (bool) ($data['ja_tem_acesso'] ?? false)
+            );
         }
     }
 

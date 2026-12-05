@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Site\Helper\SecaoDadosDeViagem;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
@@ -14,17 +15,19 @@ use Joomla\CMS\Router\Route;
 
 /** @var \Joomla\Component\Users\Site\View\Profile\HtmlView $this */
 
-$cargo = '';
+$valores = [];
 foreach ($this->data->jcfields ?? [] as $campo) {
-    if ($campo->name === 'cargo') {
-        $cargo = trim(strip_tags((string) $campo->value));
-    }
+    $valores[$campo->name] = trim(strip_tags((string) $campo->value));
 }
+$cargo = $valores['cargo'] ?? '';
+// RN-95: a unidade da lista ou, com "Outra", o texto digitado.
+$unidade = ($valores['unidade'] ?? '') !== '' ? $valores['unidade'] : ($valores['unidade-outra'] ?? '');
 $linhas = [
     'TPL_CENTRO_CONTA_NOME' => (string) $this->data->name,
     'TPL_CENTRO_CONTA_USUARIO' => (string) $this->data->username,
     'TPL_CENTRO_CONTA_EMAIL' => (string) $this->data->email,
     'TPL_CENTRO_CONTA_CARGO' => $cargo === '' ? Text::_('TPL_CENTRO_CONTA_SEM_CARGO') : $cargo,
+    'TPL_CENTRO_CONTA_UNIDADE' => $unidade === '' ? Text::_('TPL_CENTRO_CONTA_SEM_UNIDADE') : $unidade,
 ];
 $editar = Route::_('index.php?option=com_users&task=profile.edit&user_id=' . (int) $this->data->id);
 ?>
@@ -39,5 +42,7 @@ $editar = Route::_('index.php?option=com_users&task=profile.edit&user_id=' . (in
     <?php if ($this->getCurrentUser()->id == $this->data->id) : ?>
         <a class="btn btn-primary w-100" href="<?php echo $editar; ?>">
             <?php echo Text::_('TPL_CENTRO_CONTA_EDITAR'); ?></a>
+        <?php // RN-113: "Dados para viagem", só para a dona da conta. ?>
+        <?php echo SecaoDadosDeViagem::html((int) $this->data->id); ?>
     <?php endif; ?>
 </div>
