@@ -6,10 +6,14 @@ namespace Firjan\Component\Centro\Administrator\Infra\Administrativo;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\AdministrativoResumido;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\PedidoGuardado;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\RepositorioDeAdministrativos;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\EstadoAdministrativo;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\MudancaDeEstadoDoAdministrativo;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\TipoAdministrativo;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Database\ParameterType;
 
 \defined('_JEXEC') or die;
 
@@ -61,6 +65,68 @@ final class RepositorioDeAdministrativosJoomla implements RepositorioDeAdministr
             'estado_em' => self::utc($quando),
         ];
         $this->banco->updateObject(self::TABELA, $linha, 'id', true);
+    }
+
+    public function daConta(int $contaId): array
+    {
+        return array_map(self::resumido(...), $this->linhasDaConta($contaId, null));
+    }
+
+    public function daContaPorNumero(int $numero, int $contaId): ?AdministrativoResumido
+    {
+        $linhas = $this->linhasDaConta($contaId, $numero);
+
+        return $linhas === [] ? null : self::resumido($linhas[0]);
+    }
+
+    public function registrarCorrecao(int $numero, string $comentario, DateTimeImmutable $quando): int
+    {
+        $consulta = $this->banco->getQuery(true)
+            ->select('COALESCE(MAX(rodada), 0) + 1')
+            ->from($this->banco->quoteName(self::CORRECOES))
+            ->where('administrativo_id = :id')
+            ->bind(':id', $numero, ParameterType::INTEGER);
+        $rodada = (int) $this->banco->setQuery($consulta)->loadResult();
+        $correcao = (object) [
+            'administrativo_id' => $numero,
+            'rodada' => $rodada,
+            'comentario' => $comentario === '' ? null : $comentario,
+            'criado_em' => self::utc($quando),
+        ];
+        $this->banco->insertObject(self::CORRECOES, $correcao);
+        // RN-110: volta a recebido e em destaque, como novo; o texto do financeiro fica para o histórico.
+        $pedido = (object) ['id' => $numero, 'estado' => 'recebido', 'aberto_em' => null];
+        $pedido->estado_em = self::utc($quando);
+        $this->banco->updateObject(self::TABELA, $pedido, 'id', true);
+
+        return $rodada;
+    }
+
+    /** @return list<object> */
+    private function linhasDaConta(int $contaId, ?int $numero): array
+    {
+        $consulta = $this->banco->getQuery(true)
+            ->select(['id', 'tipo', 'criado_em', 'estado', 'texto_financeiro'])
+            ->from($this->banco->quoteName(self::TABELA))
+            ->where('conta_id = :conta')
+            ->bind(':conta', $contaId, ParameterType::INTEGER)
+            ->order(['criado_em DESC', 'id DESC']);
+        if ($numero !== null) {
+            $consulta->where('id = :id')->bind(':id', $numero, ParameterType::INTEGER);
+        }
+
+        return array_values($this->banco->setQuery($consulta)->loadObjectList());
+    }
+
+    private static function resumido(object $linha): AdministrativoResumido
+    {
+        return new AdministrativoResumido(
+            (int) $linha->id,
+            TipoAdministrativo::from((string) $linha->tipo),
+            new DateTimeImmutable((string) $linha->criado_em, new DateTimeZone('UTC')),
+            EstadoAdministrativo::from((string) $linha->estado),
+            $linha->texto_financeiro === null ? null : (string) $linha->texto_financeiro,
+        );
     }
 
     private static function utc(DateTimeImmutable $quando): string

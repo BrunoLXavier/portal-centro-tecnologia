@@ -49,7 +49,7 @@ Data: 2026-12-04 · Especificação: `docs/especificacoes/2026-12-04-formularios
 ## Andamento
 
 - [x] Especificação e plano aprovados
-- [ ] 5a implementada e conferida
+- [x] 5a implementada e conferida
 - [ ] 5b implementada e conferida
 - [ ] 5c implementada e conferida
 - [ ] Verificado pelo Bruno

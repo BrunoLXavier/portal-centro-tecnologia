@@ -27,7 +27,7 @@ final class DisplayController extends BaseController
     public function display($cachable = false, $urlparams = []): static
     {
         $vista = $this->input->getCmd('view', $this->default_view);
-        if ($vista === 'meusenvios' && $this->app->getIdentity()->guest) {
+        if (in_array($vista, ['meusenvios', 'meusadministrativos'], true) && $this->app->getIdentity()->guest) {
             $volta = base64_encode(Uri::getInstance()->toString());
             $this->setRedirect(
                 Route::_('index.php?option=com_users&view=login&return=' . $volta, false),
@@ -36,7 +36,7 @@ final class DisplayController extends BaseController
 
             return $this;
         }
-        if (in_array($vista, ['pedido', 'noticia', 'manutencao'], true)) {
+        if (in_array($vista, ['pedido', 'noticia', 'manutencao', 'administrativo'], true)) {
             $this->garantirCookieDoNavegador();
         }
 

@@ -9,6 +9,8 @@ use DateTimeImmutable;
 use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\PedidoDeAcesso;
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisoPorEmail;
 use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\TipoAdministrativo;
+use Firjan\Component\Centro\Administrator\Infra\Administrativo\RepositorioDeAdministrativosJoomla;
 use Firjan\Component\Centro\Administrator\Infra\Manutencao\RepositorioDeManutencaoJoomla;
 use Firjan\Component\Centro\Administrator\Infra\Predio\RepositorioDoPredioJoomla;
 use Joomla\CMS\Date\Date;
@@ -197,6 +199,27 @@ final class AvisoPeloJoomla implements AvisoPorEmail
             [],
             'index.php?option=com_centro&view=visitantesdodia&dia=' . $dia->format('Y-m-d'),
             'COM_CENTRO_SITE_AVISO_RECEPCAO_ABRIR'
+        ));
+    }
+
+    public function pedidoAdministrativo(int $numero, TipoAdministrativo $tipo, bool $corrigido, string $para): void
+    {
+        $plataforma = (string) $this->banco->setQuery(
+            $this->banco->getQuery(true)
+                ->select('p.nome')
+                ->from($this->banco->quoteName(RepositorioDeAdministrativosJoomla::TABELA, 'a'))
+                ->join('LEFT', $this->banco->quoteName('#__centro_opcoes', 'p'), 'p.id = a.plataforma_id')
+                ->where('a.id = :id')
+                ->bind(':id', $numero, ParameterType::INTEGER)
+        )->loadResult();
+        $nomeDoTipo = Text::_('COM_CENTRO_ADM_TIPO_' . strtoupper($tipo->value));
+        $chave = $corrigido ? 'COM_CENTRO_SITE_AVISO_ADM_CORRIGIDO' : 'COM_CENTRO_SITE_AVISO_ADM_NOVO';
+        $this->enviar(new MensagemDoAviso(
+            $para,
+            Text::sprintf($chave . '_ASSUNTO', $numero, $nomeDoTipo),
+            Text::_($chave),
+            ['COM_CENTRO_SITE_ADM_TIPO' => $nomeDoTipo, 'COM_CENTRO_SITE_ADM_PLATAFORMA' => $plataforma],
+            'index.php?option=com_centro&view=administrativo&id=' . $numero
         ));
     }
 
