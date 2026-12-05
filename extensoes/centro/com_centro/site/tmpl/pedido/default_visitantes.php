@@ -71,8 +71,10 @@ $cartao = function (string $indice, array $valores) use ($erro, $texto, $desenho
         . Text::_('COM_CENTRO_VISITANTE_REMOVER') . '</button></fieldset>';
 };
 ?>
-<h2><?php echo Text::_('COM_CENTRO_VISITANTES'); ?></h2>
-<p class="form-text"><?php echo Text::_('COM_CENTRO_VISITANTES_DICA'); ?></p>
+<h2><?php echo $desenho === null ? Text::_('COM_CENTRO_VISITANTES')
+    : $desenho->tituloDoBloco('visitantes', Text::_('COM_CENTRO_VISITANTES')); ?></h2>
+<?php echo $desenho?->introducaoDoBloco('visitantes'); ?><p class="form-text"><?php
+    echo Text::_('COM_CENTRO_VISITANTES_DICA'); ?></p>
 <div data-visitantes data-proximo="<?php echo count($this->visitantes); ?>">
     <?php foreach ($this->visitantes as $indice => $valores) : ?>
         <?php echo $cartao((string) $indice, $valores); ?>

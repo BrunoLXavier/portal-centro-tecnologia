@@ -31,8 +31,8 @@ Data: 2026-12-05 · Especificação: `docs/especificacoes/2026-12-05-textos-conf
 ## Andamento
 
 - [x] Mockup aprovado (05/12/2026)
-- [ ] Especificação e plano aprovados
-- [ ] Implementado e conferido pelos checks
+- [x] Especificação e plano aprovados (05/12/2026)
+- [ ] Implementado e conferido pelos checks (tarefas 1 a 6 nos PRs 100 a 105)
 - [ ] Verificado pelo Bruno
 - [ ] Testes automatizados
 - [ ] Merge

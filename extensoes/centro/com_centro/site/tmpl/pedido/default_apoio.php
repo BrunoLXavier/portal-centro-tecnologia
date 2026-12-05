@@ -36,8 +36,8 @@ $alimentacoes = array_map(
     $this->alimentacoes
 );
 ?>
-<h2><?php echo Text::_('COM_CENTRO_PEDIDO_APOIO'); ?></h2>
-<?php echo $this->desenho->campos('apoio', [
+<h2><?php echo $this->desenho->tituloDoBloco('apoio', Text::_('COM_CENTRO_PEDIDO_APOIO')); ?></h2>
+<?php echo $this->desenho->introducaoDoBloco('apoio') . $this->desenho->campos('apoio', [
     'sala_id' => function () use ($tela, $marcado, $fichaDaSala, $rotuloDaSala): string {
         ob_start(); ?>
 <fieldset class="escolha">

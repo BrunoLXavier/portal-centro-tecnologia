@@ -28,6 +28,10 @@ final class Visitantes
                 Campos::texto('cpf', 'COM_CENTRO_VISITANTE_CPF', 14),
                 Campos::simNao('primeira_vez', 'COM_CENTRO_VISITANTE_PRIMEIRA_VEZ'),
             ]),
-        ]);
+        ], null, Textos::doEmail(
+            'resumo_do_dia',
+            ['COM_CENTRO_SITE_AVISO_RECEPCAO_ASSUNTO', ['dia', 'visitantes']],
+            ['COM_CENTRO_SITE_AVISO_RECEPCAO_TEXTO', ['visitantes', 'pedidos', 'link', 'dia']]
+        ));
     }
 }

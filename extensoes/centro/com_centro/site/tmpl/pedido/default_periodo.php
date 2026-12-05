@@ -10,8 +10,8 @@ use Joomla\CMS\Language\Text;
 
 /** @var \Firjan\Component\Centro\Site\View\Pedido\HtmlView $this */
 ?>
-<h2><?php echo Text::_('COM_CENTRO_PEDIDO_QUANDO'); ?></h2>
-<div class="row">
+<h2><?php echo $this->desenho->tituloDoBloco('quando', Text::_('COM_CENTRO_PEDIDO_QUANDO')); ?></h2>
+<?php echo $this->desenho->introducaoDoBloco('quando'); ?><div class="row">
     <?php echo $this->desenho->campos('quando', [
         'inicio_em' => fn (): string => '<div class="col-sm-6">' . $this->tela->campo('inicio_em') . '</div>',
         'fim_em' => fn (): string => '<div class="col-sm-6">' . $this->tela->campo('fim_em') . '</div>',
