@@ -9,6 +9,9 @@ declare(strict_types=1);
 /** @var \Firjan\Component\Centro\Site\View\Administrativo\HtmlView $this */
 
 $campos = $this->campos->para('malote');
-echo $campos->texto('remetente', 'COM_CENTRO_ADM_REMETENTE', true, 'maxlength="255"')
-    . $campos->texto('destinatario', 'COM_CENTRO_ADM_DESTINATARIO', true, 'maxlength="255"')
-    . $campos->area('descricao_item', 'COM_CENTRO_ADM_DESCRICAO_ITEM');
+echo $campos->ordem([
+    'remetente' => fn (): string => $campos->texto('remetente', 'COM_CENTRO_ADM_REMETENTE', true, 'maxlength="255"'),
+    'destinatario' => fn (): string
+        => $campos->texto('destinatario', 'COM_CENTRO_ADM_DESTINATARIO', true, 'maxlength="255"'),
+    'descricao_item' => fn (): string => $campos->area('descricao_item', 'COM_CENTRO_ADM_DESCRICAO_ITEM'),
+]);

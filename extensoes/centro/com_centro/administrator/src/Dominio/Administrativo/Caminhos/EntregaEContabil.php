@@ -14,15 +14,27 @@ use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
  */
 final class EntregaEContabil
 {
+    /** O bloco do formulário, configurado uma vez para todos os tipos que o usam (RN-116). */
+    public const BLOCO = 'entrega';
+
     private const OBSERVACOES_MAXIMO = 2000;
 
     public static function ler(Leitura $leitura): void
     {
+        $tipo = $leitura->noBloco(self::BLOCO);
         $leitura->opcao('local_entrega', Lista::LocaisEntrega, true);
-        self::lerContabil($leitura);
+        self::contabil($leitura);
+        $leitura->noBloco($tipo);
     }
 
     public static function lerContabil(Leitura $leitura): void
+    {
+        $tipo = $leitura->noBloco(self::BLOCO);
+        self::contabil($leitura);
+        $leitura->noBloco($tipo);
+    }
+
+    private static function contabil(Leitura $leitura): void
     {
         $leitura->opcao('centro_custo', Lista::CentrosCusto);
         $leitura->texto('item_contabil', true, 100);

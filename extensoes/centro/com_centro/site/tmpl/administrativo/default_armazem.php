@@ -9,4 +9,5 @@ declare(strict_types=1);
 /** @var \Firjan\Component\Centro\Site\View\Administrativo\HtmlView $this */
 
 $campos = $this->campos->para('armazem');
+$item = [];
 include __DIR__ . '/default_item.php';

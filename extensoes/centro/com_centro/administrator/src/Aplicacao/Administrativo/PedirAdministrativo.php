@@ -5,6 +5,10 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Administrativo;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarFinanceiro;
+use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\AjusteDoEnvio;
+use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\Catalogos\PedidoAdministrativo as Catalogo;
+use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\Catalogos\Solicitante as BlocoSolicitante;
+use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\ConsultarConfiguracao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Conta;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DocumentoDoEnvio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\LimitadorDeEnvios;
@@ -12,11 +16,13 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ResultadoDoPedido;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\CampoDeAnexo;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\RegraDosAnexos;
+use Firjan\Component\Centro\Administrator\Dominio\Formularios\ConfiguracaoEfetiva;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 
 /**
  * "Pedido administrativo" (RN-105 a RN-109): aberto a todos, com a armadilha e o limite sem login de RN-23; grava o
- * pedido como "recebido", com os sensíveis cifrados e os anexos de cada campo aberto pelo caminho.
+ * pedido como "recebido", com os sensíveis cifrados e os anexos de cada campo aberto pelo caminho. Segue a
+ * configuração do formulário (RN-114, RN-120): o caminho lê só o que aparece, com os limites ajustados.
  */
 final class PedirAdministrativo
 {
@@ -27,6 +33,7 @@ final class PedirAdministrativo
         private readonly LimitadorDeEnvios $limitador,
         private readonly Relogio $relogio,
         private readonly AvisarFinanceiro $aviso,
+        private readonly ?ConsultarConfiguracao $configuracao = null,
     ) {
     }
 
@@ -41,7 +48,10 @@ final class PedirAdministrativo
             );
         }
 
-        return new PedidoAdministrativo($campos, $this->guarda->caminhos, $ativas);
+        $configuracao = $this->configuracao === null ? null : ($this->configuracao)(Catalogo::CHAVE);
+        $campos = self::solicitante($configuracao)->semDesligados($campos);
+
+        return new PedidoAdministrativo($campos, $this->guarda->caminhos, $ativas, $configuracao);
     }
 
     /** @param array<string, list<DocumentoDoEnvio>> $anexos os escolhidos em cada campo de anexo */
@@ -60,6 +70,7 @@ final class PedirAdministrativo
             return ResultadoDoPedido::bloqueado();
         }
         $erros = $pedido->erros() + $this->errosDosAnexos($pedido, $anexos);
+        $erros = $this->solicitanteAjustado()->erros($erros, $pedido->campos);
         if ($pedido->respostas->sensiveis !== [] && !$this->guarda->cifra->disponivel()) {
             $erros['tipo'] = 'Este tipo de pedido está fora do ar no momento. Fale com o financeiro.';
         }
@@ -112,9 +123,9 @@ final class PedirAdministrativo
         }
         foreach ($documentos as $documento) {
             $recusa = match (true) {
-                $documento->grandeDemais() => 'passa de 10 MB',
+                $documento->grandeDemais() => RegraDosAnexos::passaDe($campo->bytes),
                 $documento->falhou() => 'não chegou inteiro; tente de novo',
-                default => RegraDosAnexos::recusa($documento->tipoReal(), $documento->bytes()),
+                default => RegraDosAnexos::recusa($documento->tipoReal(), $documento->bytes(), $campo->bytes),
             };
             if ($recusa !== null) {
                 return "O arquivo {$documento->nomeOriginal()} {$recusa}. Escolha os arquivos de novo.";
@@ -122,6 +133,20 @@ final class PedirAdministrativo
         }
 
         return null;
+    }
+
+    /**
+     * Os campos do caminho se conferem pela Leitura; aqui só o Solicitante, que tem configuração própria e cujos
+     * campos ficam fora de jform[caminho].
+     */
+    private function solicitanteAjustado(): AjusteDoEnvio
+    {
+        return self::solicitante($this->configuracao === null ? null : ($this->configuracao)(Catalogo::CHAVE));
+    }
+
+    private static function solicitante(?ConfiguracaoEfetiva $configuracao): AjusteDoEnvio
+    {
+        return new AjusteDoEnvio($configuracao?->comum(BlocoSolicitante::CHAVE));
     }
 
     /**

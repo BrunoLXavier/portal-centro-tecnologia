@@ -75,6 +75,20 @@ final class ConfiguracaoEfetiva
         return $chaves;
     }
 
+    /** O campo de um bloco: no pedido administrativo, as chaves se repetem entre os tipos (observações). */
+    public function campoDoBloco(string $bloco, string $chave): ?CampoEfetivo
+    {
+        foreach ($this->blocos as [$doCatalogo, $campos]) {
+            foreach ($doCatalogo->chave === $bloco ? $campos : [] as $campo) {
+                if ($campo->chave() === $chave) {
+                    return $campo;
+                }
+            }
+        }
+
+        return null;
+    }
+
     public function campo(string $chave): ?CampoEfetivo
     {
         return $this->porChave[$chave] ?? null;

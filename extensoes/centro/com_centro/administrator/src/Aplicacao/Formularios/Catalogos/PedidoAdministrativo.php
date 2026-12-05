@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Formularios\Catalogos;
 
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\EntregaEContabil;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\RegraDosAnexos;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\TipoAdministrativo;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\BlocoDoCatalogo;
@@ -19,7 +20,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Formularios\Limites;
 final class PedidoAdministrativo
 {
     public const CHAVE = 'administrativo';
-    public const ENTREGA = 'entrega';
+    public const ENTREGA = EntregaEContabil::BLOCO;
     public const TRAVA = 'COM_CENTRO_FORMULARIOS_TRAVA_ADMINISTRATIVO';
 
     public static function catalogo(): Catalogo

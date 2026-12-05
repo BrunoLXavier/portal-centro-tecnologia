@@ -106,9 +106,10 @@ $firjan = $campos->escolha('tipo_documento', 'COM_CENTRO_ADM_TIPO_DOCUMENTO', [
         $campos->area('problema_descricao', 'COM_CENTRO_ADM_PROBLEMA_DESCRICAO')
     )
     . $campos->contabil(false);
-echo $campos->escolha('cnpj', 'COM_CENTRO_ADM_CNPJ', [
+// Tudo depende do CNPJ: os campos seguem a configuração um a um, na ordem deste leiaute.
+echo $campos->ordem(['cnpj' => fn (): string => $campos->escolha('cnpj', 'COM_CENTRO_ADM_CNPJ', [
     'firjan_senai' => 'COM_CENTRO_ADM_CNPJ_FIRJAN_SENAI',
     'senai_cetiqt' => 'COM_CENTRO_ADM_CNPJ_SENAI_CETIQT',
 ])
     . $campos->revela('cnpj', 'senai_cetiqt', $cetiqt)
-    . $campos->revela('cnpj', 'firjan_senai', $firjan);
+    . $campos->revela('cnpj', 'firjan_senai', $firjan)]);

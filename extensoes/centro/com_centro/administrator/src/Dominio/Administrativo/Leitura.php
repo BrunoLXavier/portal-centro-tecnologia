@@ -4,12 +4,17 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Dominio\Administrativo;
 
+use Firjan\Component\Centro\Administrator\Dominio\Formularios\CampoEfetivo;
+use Firjan\Component\Centro\Administrator\Dominio\Formularios\ConfiguracaoEfetiva;
+use Firjan\Component\Centro\Administrator\Dominio\Formularios\Limites;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Pessoas\Cpf;
 
 /**
  * Lê as respostas de um caminho do formulário (RN-107): cada chamada confere um campo, guarda o valor limpo ou o
  * erro, e marca os sensíveis (RN-111). As opções das listas editáveis chegam prontas, para o domínio não ir ao banco.
+ * Com a configuração do formulário (RN-114, RN-118), o campo desligado não se lê, nem forjado, e obrigatório e
+ * limites ajustados valem no lugar dos de hoje; o bloco é o do tipo, ou "Entrega e dados contábeis".
  */
 final class Leitura
 {
@@ -33,16 +38,35 @@ final class Leitura
     /** @var list<?string> os sensíveis que o caminho perguntou, com resposta ou não: não voltam pela sessão */
     private array $naoVoltam = [];
 
+    private string $bloco = '';
+
     /**
      * @param array<string, mixed> $entrada os campos do formulário
      * @param array<string, list<int>> $opcoes os ids ativos por lista (valor de Lista)
      */
-    public function __construct(private readonly array $entrada, private readonly array $opcoes = [])
+    public function __construct(
+        private readonly array $entrada,
+        private readonly array $opcoes = [],
+        private readonly ?ConfiguracaoEfetiva $configuracao = null,
+    ) {
+    }
+
+    /** Passa a ler os campos do bloco; devolve o bloco de antes, para voltar a ele. */
+    public function noBloco(string $bloco): string
     {
+        $anterior = $this->bloco;
+        $this->bloco = $bloco;
+
+        return $anterior;
     }
 
     public function texto(string $nome, bool $obrigatorio = true, int $maximo = 255, bool $sensivel = false): string
     {
+        if (!$this->aparece($nome)) {
+            return '';
+        }
+        $maximo = $this->limites($nome)->caracteres ?? $maximo;
+        $obrigatorio = $this->obrigatorio($nome, $obrigatorio);
         $this->naoVoltam[] = $sensivel ? $nome : null;
         $valor = $this->bruto($nome);
         if (mb_strlen($valor) > $maximo) {
@@ -55,17 +79,24 @@ final class Leitura
     /** CPF obrigatório e sensível, com os dígitos verificadores conferidos (RN-86, RN-111). */
     public function cpf(string $nome): string
     {
+        if (!$this->aparece($nome)) {
+            return '';
+        }
         $this->naoVoltam[] = $nome;
         $valor = $this->bruto($nome);
         if ($valor !== '' && Cpf::deTexto($valor) === null) {
             return $this->erro($nome, 'Confira o CPF: os dígitos não batem.');
         }
 
-        return $this->guardar($nome, $valor, true, true);
+        return $this->guardar($nome, $valor, $this->obrigatorio($nome, true), true);
     }
 
     public function data(string $nome, bool $obrigatorio = true, bool $sensivel = false): string
     {
+        if (!$this->aparece($nome)) {
+            return '';
+        }
+        $obrigatorio = $this->obrigatorio($nome, $obrigatorio);
         $this->naoVoltam[] = $sensivel ? $nome : null;
         $valor = $this->bruto($nome);
         $data = \DateTimeImmutable::createFromFormat('!Y-m-d', $valor);
@@ -79,6 +110,10 @@ final class Leitura
     /** @param list<string> $opcoes as escolhas fixas do caminho (RN-108) */
     public function escolha(string $nome, array $opcoes, bool $obrigatorio = true): string
     {
+        if (!$this->aparece($nome)) {
+            return '';
+        }
+        $obrigatorio = $this->obrigatorio($nome, $obrigatorio);
         $valor = $this->bruto($nome);
         if ($valor !== '' && !in_array($valor, $opcoes, true)) {
             return $this->erro($nome, 'Escolha uma das opções.');
@@ -97,6 +132,9 @@ final class Leitura
     /** Uma opção de lista editável; com $comOutro, "outro" pede o texto em "{nome}_outro". */
     public function opcao(string $nome, Lista $lista, bool $comOutro = false): string
     {
+        if (!$this->aparece($nome)) {
+            return '';
+        }
         $valor = $this->bruto($nome);
         if ($comOutro && $valor === self::OUTRO) {
             $this->valores[$nome] = self::OUTRO;
@@ -108,12 +146,16 @@ final class Leitura
             return $this->erro($nome, 'Escolha uma das opções da lista.');
         }
 
-        return $this->guardar($nome, $valor, true, false);
+        return $this->guardar($nome, $valor, $this->obrigatorio($nome, true), false);
     }
 
     /** Valor em reais, como "R$ 1.234,56" ou "1234.56"; guardado com ponto e duas casas (foco da revisão 5). */
     public function dinheiro(string $nome, bool $obrigatorio = true): string
     {
+        if (!$this->aparece($nome)) {
+            return '';
+        }
+        $obrigatorio = $this->obrigatorio($nome, $obrigatorio);
         $valor = $this->bruto($nome);
         $limpo = preg_replace('/[^\d,.]/', '', $valor) ?? '';
         $numero = str_contains($limpo, ',') ? str_replace(['.', ','], ['', '.'], $limpo) : $limpo;
@@ -128,7 +170,17 @@ final class Leitura
 
     public function anexo(string $nome, int $maximo = CampoDeAnexo::MAXIMO_PADRAO, bool $obrigatorio = true): void
     {
-        $this->anexos[] = new CampoDeAnexo($nome, $maximo, $obrigatorio);
+        if (!$this->aparece($nome)) {
+            return;
+        }
+        $limites = $this->limites($nome);
+        $megabytes = $limites?->megabytes;
+        $this->anexos[] = new CampoDeAnexo(
+            $nome,
+            $limites->arquivos ?? $maximo,
+            $this->obrigatorio($nome, $obrigatorio),
+            $megabytes === null ? RegraDosAnexos::MAXIMO_DE_BYTES : $megabytes * RegraDosAnexos::MEGABYTE
+        );
     }
 
     public function respostas(): Respostas
@@ -140,6 +192,34 @@ final class Leitura
             $this->anexos,
             array_values(array_filter($this->naoVoltam, 'is_string'))
         );
+    }
+
+    private function efetivo(string $nome): ?CampoEfetivo
+    {
+        return $this->configuracao?->campoDoBloco($this->bloco, $nome);
+    }
+
+    private function aparece(string $nome): bool
+    {
+        return $this->efetivo($nome)->aparece ?? true;
+    }
+
+    /** O obrigatório de hoje, a não ser que a administração o tenha mudado em relação ao catálogo. */
+    private function obrigatorio(string $nome, bool $deHoje): bool
+    {
+        $efetivo = $this->efetivo($nome);
+
+        return $efetivo === null || $efetivo->obrigatorio === $efetivo->catalogo->obrigatorio
+            ? $deHoje
+            : $efetivo->obrigatorio;
+    }
+
+    /** Os limites do campo ajustado; sem ajuste, nulo, e valem os de hoje. */
+    private function limites(string $nome): ?Limites
+    {
+        $efetivo = $this->efetivo($nome);
+
+        return $efetivo !== null && $efetivo->mudado ? $efetivo->limites : null;
     }
 
     private function bruto(string $nome): string

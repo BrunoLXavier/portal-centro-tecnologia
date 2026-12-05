@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\Helper;
 
+use Closure;
+use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\Catalogos\PedidoAdministrativo;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\CampoDeAnexo;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\RegraDosAnexos;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Joomla\CMS\Language\Text;
 
@@ -13,9 +16,14 @@ use Joomla\CMS\Language\Text;
 /**
  * Os campos de um caminho do pedido administrativo (RN-107), com o nome jform[caminho][...], o valor que voltou e o
  * erro de cada um. Os ids levam o tipo, porque caminhos diferentes repetem campos (código do produto, de acordo).
+ * Com o desenho, o campo segue a configuração do bloco do tipo (RN-114, RN-117): sem ajuste, o HTML é o de hoje.
  */
 final class CamposDoCaminho
 {
+    private string $tipo = '';
+
+    private ?DesenhoDoFormulario $doBloco = null;
+
     /**
      * @param array<string, string> $valores
      * @param array<string, string> $erros com as chaves "caminho.<campo>" e "anexos.<campo>"
@@ -25,38 +33,61 @@ final class CamposDoCaminho
         private readonly array $valores,
         private readonly array $erros,
         private readonly array $listas,
-        private readonly string $tipo = '',
+        private readonly ?DesenhoDoFormulario $desenho = null,
     ) {
     }
 
     public function para(string $tipo): self
     {
-        return new self($this->valores, $this->erros, $this->listas, $tipo);
+        return $this->doBloco($tipo, $tipo);
+    }
+
+    /**
+     * Os trechos dos campos do tipo na ordem da configuração; o campo que depende de outro vai dentro do trecho dele.
+     *
+     * @param array<string, Closure(): string> $trechos por chave do campo
+     */
+    public function ordem(array $trechos): string
+    {
+        return $this->doBloco === null
+            ? implode('', array_map(static fn (Closure $trecho): string => $trecho(), $trechos))
+            : (string) $this->desenho?->campos($this->tipo, $trechos);
     }
 
     public function texto(string $nome, string $rotulo, bool $obrigatorio = true, string $extra = ''): string
     {
+        if (!$this->aparece($nome)) {
+            return '';
+        }
+        $obrigatorio = $this->obrigatorio($nome, $obrigatorio);
         $entrada = '<input class="' . $this->classe($nome) . '" id="' . $this->id($nome) . '" name="'
-            . $this->nome($nome) . '" value="' . $this->valor($nome) . '"' . ($obrigatorio ? ' required' : '')
-            . ($extra === '' ? '' : ' ' . $extra) . '>';
+            . $this->nome($nome) . '" value="' . $this->valor($nome) . '"'
+            . $this->atributos($nome, ($obrigatorio ? 'required ' : '') . $extra) . '>';
 
-        return $this->grupo($nome, $this->rotulo($rotulo, $obrigatorio), $entrada);
+        return $this->grupo($nome, $this->rotulo($nome, $rotulo, $obrigatorio), $entrada);
     }
 
     public function area(string $nome, string $rotulo, bool $obrigatorio = true, string $dica = ''): string
     {
+        if (!$this->aparece($nome)) {
+            return '';
+        }
+        $obrigatorio = $this->obrigatorio($nome, $obrigatorio);
         $entrada = '<textarea class="' . $this->classe($nome) . '" id="' . $this->id($nome) . '" name="'
-            . $this->nome($nome) . '" rows="3"' . ($obrigatorio ? ' required' : '') . '>'
-            . $this->valor($nome) . '</textarea>';
+            . $this->nome($nome) . '"' . $this->atributos($nome, 'rows="3"' . ($obrigatorio ? ' required' : ''))
+            . '>' . $this->valor($nome) . '</textarea>';
 
-        return $this->grupo($nome, $this->rotulo($rotulo, $obrigatorio), $entrada, $dica);
+        return $this->grupo($nome, $this->rotulo($nome, $rotulo, $obrigatorio), $entrada, $dica);
     }
 
     /** @param array<int|string, string> $opcoes chave de idioma por valor */
     public function escolha(string $nome, string $rotulo, array $opcoes, bool $obrigatorio = true): string
     {
-        $html = '<fieldset class="control-group"><legend class="fs-6">' . Text::_($rotulo)
-            . ($obrigatorio ? ' *' : '') . '</legend>';
+        if (!$this->aparece($nome)) {
+            return '';
+        }
+        $html = '<fieldset class="control-group"><legend class="fs-6">'
+            . $this->rotulo($nome, $rotulo, $this->obrigatorio($nome, $obrigatorio)) . '</legend>';
         foreach ($opcoes as $valor => $chave) {
             $id = $this->id($nome) . '_' . $valor;
             $marcado = ($this->valores[$nome] ?? '') === (string) $valor ? ' checked' : '';
@@ -76,10 +107,14 @@ final class CamposDoCaminho
     /** Uma lista editável (RN-108); com "Outro", o texto aparece só quando ele é escolhido. */
     public function opcao(string $nome, string $rotulo, Lista $lista, bool $comOutro = false): string
     {
+        if (!$this->aparece($nome)) {
+            return '';
+        }
+        $obrigatorio = $this->obrigatorio($nome, true);
         $atual = $this->valores[$nome] ?? '';
         $html = '<select class="form-select' . (isset($this->erros['caminho.' . $nome]) ? ' is-invalid' : '')
-            . '" id="' . $this->id($nome) . '" name="' . $this->nome($nome) . '" required><option value="">'
-            . Text::_('COM_CENTRO_ESCOLHA') . '</option>';
+            . '" id="' . $this->id($nome) . '" name="' . $this->nome($nome) . '"' . ($obrigatorio ? ' required' : '')
+            . '><option value="">' . Text::_('COM_CENTRO_ESCOLHA') . '</option>';
         $opcoes = $this->listas[$lista->value] ?? [];
         if ($comOutro) {
             $opcoes[] = ['valor' => 'outro', 'texto' => Text::_('COM_CENTRO_ADM_OUTRO')];
@@ -89,7 +124,7 @@ final class CamposDoCaminho
                 . ($opcao['valor'] === $atual ? ' selected' : '') . '>' . htmlspecialchars($opcao['texto'])
                 . '</option>';
         }
-        $html = $this->grupo($nome, $this->rotulo($rotulo, true), $html . '</select>');
+        $html = $this->grupo($nome, $this->rotulo($nome, $rotulo, $obrigatorio), $html . '</select>');
         if (!$comOutro) {
             return $html;
         }
@@ -97,38 +132,57 @@ final class CamposDoCaminho
         return $html . $this->revela($nome, 'outro', $this->texto($nome . '_outro', 'COM_CENTRO_ADM_QUAL', true));
     }
 
+    /** O anexo com o número de arquivos, o tamanho e o obrigatório da configuração (RN-118). */
     public function anexo(CampoDeAnexo $campo, string $rotulo, string $dica = ''): string
     {
+        if (!$this->aparece($campo->nome)) {
+            return '';
+        }
         $erro = $this->erros['anexos.' . $campo->nome] ?? '';
         $id = $this->id('anexo_' . $campo->nome);
-        $limite = Text::sprintf('COM_CENTRO_ADM_ANEXO_DICA', $campo->maximo);
-        $texto = ($dica === '' ? '' : Text::_($dica) . ' ') . $limite;
+        $obrigatorio = $this->obrigatorio($campo->nome, $campo->obrigatorio);
+        $ajuda = $this->ajuda($campo->nome, $dica);
 
-        return '<div class="control-group"><label for="' . $id . '">' . Text::_($rotulo)
-            . ($campo->obrigatorio ? ' *' : '') . '</label><input type="file" multiple class="form-control'
-            . ($erro === '' ? '' : ' is-invalid') . '" id="' . $id . '" name="jform[anexos][' . $campo->nome
-            . '][]" aria-describedby="' . $id . '-dica"' . ($campo->obrigatorio ? ' required' : '')
-            . '><div class="form-text" id="' . $id . '-dica">' . $texto . '</div>'
+        return '<div class="control-group"><label for="' . $id . '">'
+            . $this->rotulo($campo->nome, $rotulo, $obrigatorio) . '</label><input type="file" multiple'
+            . ' class="form-control' . ($erro === '' ? '' : ' is-invalid') . '" id="' . $id . '" name="jform[anexos]['
+            . $campo->nome . '][]" aria-describedby="' . $id . '-dica"' . ($obrigatorio ? ' required' : '')
+            . '><div class="form-text" id="' . $id . '-dica">' . ($ajuda === '' ? '' : $ajuda . ' ')
+            . $this->limiteDoAnexo($campo) . '</div>'
             . ($erro === '' ? '' : '<div class="invalid-feedback d-block">' . htmlspecialchars($erro) . '</div>')
             . '</div>';
     }
 
+    /** O dado que a conta já tem (RN-113): aparece mascarado e não se digita. */
+    public function daConta(string $nome, string $rotulo, string $mascarado): string
+    {
+        return $this->aparece($nome) ? '<div class="control-group"><span class="form-label d-block">'
+            . ($this->doBloco?->rotulo($nome, $rotulo) ?? Text::_($rotulo)) . '</span>'
+            . htmlspecialchars($mascarado, ENT_COMPAT, 'UTF-8') . '</div>' : '';
+    }
 
     /**
      * RN-107: "Entrega e dados contábeis"; sem a entrega, o fecho do Forms que pagamentos, prestação de contas e
-     * viagens usam (Forms 81eff).
+     * viagens usam (Forms 81eff). O bloco é configurado uma vez e vale em todos os tipos (RN-116).
      */
     public function contabil(bool $comEntrega): string
     {
-        $entrega = $comEntrega
-            ? $this->opcao('local_entrega', 'COM_CENTRO_ADM_LOCAL_ENTREGA', Lista::LocaisEntrega, true) : '';
+        $campos = $this->doBloco(PedidoAdministrativo::ENTREGA, $this->tipo);
+        $trechos = [
+            'local_entrega' => fn (): string => $comEntrega
+                ? $campos->opcao('local_entrega', 'COM_CENTRO_ADM_LOCAL_ENTREGA', Lista::LocaisEntrega, true) : '',
+            'centro_custo' => fn (): string
+                => $campos->opcao('centro_custo', 'COM_CENTRO_ADM_CENTRO_CUSTO', Lista::CentrosCusto),
+            'item_contabil' => fn (): string
+                => $campos->texto('item_contabil', 'COM_CENTRO_ADM_ITEM_CONTABIL', true, 'maxlength="100"'),
+            'classe_valor' => fn (): string
+                => $campos->texto('classe_valor', 'COM_CENTRO_ADM_CLASSE_VALOR', true, 'maxlength="100"'),
+            'observacoes' => fn (): string => $campos->area('observacoes', 'COM_CENTRO_ADM_OBSERVACOES', false),
+        ];
 
         return '<h3>' . Text::_($comEntrega ? 'COM_CENTRO_ADM_ENTREGA_E_CONTABIL' : 'COM_CENTRO_ADM_CONTABIL') . '</h3>'
-            . $entrega
-            . $this->opcao('centro_custo', 'COM_CENTRO_ADM_CENTRO_CUSTO', Lista::CentrosCusto)
-            . $this->texto('item_contabil', 'COM_CENTRO_ADM_ITEM_CONTABIL', true, 'maxlength="100"')
-            . $this->texto('classe_valor', 'COM_CENTRO_ADM_CLASSE_VALOR', true, 'maxlength="100"')
-            . $this->area('observacoes', 'COM_CENTRO_ADM_OBSERVACOES', false);
+            . ($this->desenho === null ? $campos->ordem($trechos)
+                : $this->desenho->campos(PedidoAdministrativo::ENTREGA, $trechos));
     }
 
     /** O desvio interno do caminho: o bloco aparece só quando o campo tem um dos valores (separados por |). */
@@ -138,18 +192,63 @@ final class CamposDoCaminho
             . '</div>';
     }
 
+    /** Os campos de outro bloco da configuração, com os ids do tipo. */
+    private function doBloco(string $bloco, string $tipo): self
+    {
+        $outro = clone $this;
+        $outro->tipo = $tipo;
+        $outro->doBloco = $this->desenho?->bloco($bloco);
+
+        return $outro;
+    }
+
+    private function limiteDoAnexo(CampoDeAnexo $campo): string
+    {
+        $limites = $this->doBloco?->limitesAjustados($campo->nome);
+        $arquivos = $limites->arquivos ?? $campo->maximo;
+        $megabytes = $limites->megabytes ?? intdiv($campo->bytes, RegraDosAnexos::MEGABYTE);
+
+        return $megabytes * RegraDosAnexos::MEGABYTE === RegraDosAnexos::MAXIMO_DE_BYTES
+            ? Text::sprintf('COM_CENTRO_ADM_ANEXO_DICA', $arquivos)
+            : Text::sprintf('COM_CENTRO_ADM_ANEXO_DICA_TAMANHO', $arquivos, $megabytes);
+    }
+
     /** @param string $dica chave de idioma da linha de ajuda; vazia, sem ajuda */
     private function grupo(string $nome, string $rotulo, string $entrada, string $dica = ''): string
     {
-        $texto = $dica === '' ? '' : '<div class="form-text">' . Text::_($dica) . '</div>';
+        $ajuda = $this->ajuda($nome, $dica);
+        $texto = $ajuda === '' ? '' : '<div class="form-text">' . $ajuda . '</div>';
 
         return '<div class="control-group"><label for="' . $this->id($nome) . '">' . $rotulo . '</label>' . $entrada
             . $texto . $this->erro($nome) . '</div>';
     }
 
-    private function rotulo(string $rotulo, bool $obrigatorio): string
+    private function aparece(string $nome): bool
     {
-        return Text::_($rotulo) . ($obrigatorio ? ' *' : '');
+        return $this->doBloco?->aparece($nome) ?? true;
+    }
+
+    private function obrigatorio(string $nome, bool $deHoje): bool
+    {
+        return $this->doBloco?->obrigatorio($nome, $deHoje) ?? $deHoje;
+    }
+
+    /** Os atributos de hoje, com os limites e o obrigatório ajustados; com espaço antes, se houver algum. */
+    private function atributos(string $nome, string $deHoje): string
+    {
+        $atributos = trim($this->doBloco?->atributos($nome, trim($deHoje)) ?? trim($deHoje));
+
+        return $atributos === '' ? '' : ' ' . $atributos;
+    }
+
+    private function rotulo(string $nome, string $rotulo, bool $obrigatorio): string
+    {
+        return ($this->doBloco?->rotulo($nome, $rotulo) ?? Text::_($rotulo)) . ($obrigatorio ? ' *' : '');
+    }
+
+    private function ajuda(string $nome, string $dica): string
+    {
+        return $this->doBloco?->ajuda($nome, $dica) ?? Text::_($dica);
     }
 
     private function erro(string $nome): string

@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\View\Administrativo;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\Catalogos\PedidoAdministrativo as Catalogo;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\TipoAdministrativo;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Site\Helper\CamposDoCaminho;
+use Firjan\Component\Centro\Site\Helper\DesenhoDoFormulario;
 use Firjan\Component\Centro\Site\Helper\Unidades;
 use Firjan\Component\Centro\Site\Model\AdministrativoModel;
 use Joomla\CMS\Component\ComponentHelper;
@@ -47,6 +49,8 @@ final class HtmlView extends BaseHtmlView
     public array $textos = [];
 
     public ?CamposDoCaminho $campos = null;
+
+    public DesenhoDoFormulario $desenho;
 
     /** @var array<string, string> os "Dados para viagem" da conta, mascarados (RN-113) */
     public array $viajante = [];
@@ -99,7 +103,8 @@ final class HtmlView extends BaseHtmlView
         foreach ([Lista::Rubricas, Lista::CentrosCusto, Lista::LocaisEntrega] as $lista) {
             $listas[$lista->value] = $paraEscolha($lista);
         }
-        $this->campos = new CamposDoCaminho($caminho, $this->erros, $listas);
+        $this->desenho = DesenhoDoFormulario::de(Catalogo::CHAVE);
+        $this->campos = new CamposDoCaminho($caminho, $this->erros, $listas, $this->desenho);
         $usuario = Factory::getApplication()->getIdentity();
         $daConta = $usuario === null || $usuario->guest ? null
             : $administrativo->dadosDeViagem()->ler((int) $usuario->id);

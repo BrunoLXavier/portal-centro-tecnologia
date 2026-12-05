@@ -9,5 +9,5 @@ declare(strict_types=1);
 /** @var \Firjan\Component\Centro\Site\View\Administrativo\HtmlView $this */
 
 $campos = $this->campos->para('compra_direta');
-echo $campos->area('link_referencia', 'COM_CENTRO_ADM_LINK_REFERENCIA');
+$item = ['link_referencia' => fn (): string => $campos->area('link_referencia', 'COM_CENTRO_ADM_LINK_REFERENCIA')];
 include __DIR__ . '/default_item.php';

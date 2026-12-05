@@ -25,6 +25,8 @@ $erro = fn (string $nome): string => isset($this->erros[$nome])
 $solicitante = new BlocoSolicitante($this->dados, $this->erros, 'nome', 'COM_CENTRO_SITE_ADM_QUEM_VE');
 $plataforma = $this->dados['plataforma_id'] ?? '';
 $tipoAtual = $this->dados['tipo'] ?? '';
+$desenho = $this->desenho->bloco('o_pedido');
+$ajudaDaPlataforma = $desenho->ajuda('plataforma_id', '');
 include __DIR__ . '/default_script.php';
 ?>
 <div class="centro-pedido centro-administrativo">
@@ -32,9 +34,15 @@ include __DIR__ . '/default_script.php';
     <p class="centro-pedido__prazo"><?php echo Text::_('COM_CENTRO_SITE_ADM_PARA_QUE'); ?></p>
     <form action="<?php echo Route::_('index.php?option=com_centro&task=administrativo.enviar'); ?>" method="post"
         id="centro-administrativo" class="form-validate" enctype="multipart/form-data" novalidate>
-        <?php echo $solicitante->html($this->unidades, $this->cargos, $recursos); ?>
+        <?php echo $solicitante->html(
+            $this->unidades,
+            $this->cargos,
+            $recursos,
+            $this->desenho->comum('solicitante')
+        ); ?>
         <div class="control-group">
-            <label for="jform_plataforma_id"><?php echo Text::_('COM_CENTRO_SITE_ADM_PLATAFORMA'); ?> *</label>
+            <label for="jform_plataforma_id"><?php
+                echo $desenho->rotulo('plataforma_id', 'COM_CENTRO_SITE_ADM_PLATAFORMA'); ?> *</label>
             <select class="form-select<?php echo isset($this->erros['plataforma_id']) ? ' is-invalid' : ''; ?>"
                 id="jform_plataforma_id" name="jform[plataforma_id]" required>
                 <option value=""><?php echo Text::_('COM_CENTRO_ESCOLHA'); ?></option>
@@ -43,12 +51,15 @@ include __DIR__ . '/default_script.php';
                         ? ' selected' : ''; ?>><?php echo $this->escape($opcao['texto']); ?></option>
                 <?php endforeach; ?>
             </select>
+            <?php if ($ajudaDaPlataforma !== '') : ?>
+                <div class="form-text"><?php echo $ajudaDaPlataforma; ?></div>
+            <?php endif; ?>
             <?php echo $erro('plataforma_id'); ?>
         </div>
 
         <h2><?php echo Text::_('COM_CENTRO_SITE_ADM_O_PEDIDO'); ?></h2>
         <fieldset class="control-group">
-            <legend class="fs-6"><?php echo Text::_('COM_CENTRO_SITE_ADM_TIPO'); ?> *</legend>
+            <legend class="fs-6"><?php echo $desenho->rotulo('tipo', 'COM_CENTRO_SITE_ADM_TIPO'); ?> *</legend>
             <?php foreach ($this->tipos as $tipo) : ?>
                 <?php $id = 'jform_tipo_' . $tipo->value; ?>
                 <div class="form-check">
