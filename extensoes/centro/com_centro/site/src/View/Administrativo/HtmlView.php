@@ -89,7 +89,8 @@ final class HtmlView extends BaseHtmlView
         $this->textos = $administrativo->textos()->todos();
         $opcoes = CentroComponent::instancia()->repositorioDeOpcoes();
         $paraEscolha = static fn (Lista $lista): array => array_map(
-            static fn (Opcao $opcao): array => ['valor' => (string) $opcao->id, 'texto' => $opcao->nome],
+            static fn (Opcao $opcao): array
+                => ['valor' => (string) $opcao->id, 'texto' => $opcao->nome, 'definicao' => $opcao->complemento],
             $opcoes->ativas($lista)
         );
         $this->cargos = array_map(

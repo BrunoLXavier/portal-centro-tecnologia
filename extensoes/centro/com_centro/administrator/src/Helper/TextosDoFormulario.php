@@ -27,6 +27,14 @@ final class TextosDoFormulario
         return $campo->rotuloDigitado ?? Text::_($campo->catalogo->rotulo);
     }
 
+    /** RN-146: a ajuda padrão do campo, já traduzida; vazia quando o idioma não tem a chave. */
+    public static function ajudaPadrao(CampoDoCatalogo $campo): string
+    {
+        $chave = $campo->chaveDaAjuda();
+
+        return Factory::getApplication()->getLanguage()->hasKey($chave) ? Text::_($chave) : '';
+    }
+
     /** O limite como a tela mostra; sem valor próprio (texto longo), vale o teto do campo. */
     public static function limite(CampoDoCatalogo $campo, Limites $limites): string
     {
@@ -78,7 +86,7 @@ final class TextosDoFormulario
             'padrao' => $catalogo->padrao->valores(),
             'teto' => self::teto($catalogo, $servidor)->valores(),
             'rotulo' => Text::_($catalogo->rotulo),
-            'ajuda' => $catalogo->ajuda === null ? '' : Text::_($catalogo->ajuda),
+            'ajuda' => self::ajudaPadrao($catalogo),
             'obrigatorio' => $catalogo->obrigatorio,
             'travado' => $catalogo->travado(),
         ];

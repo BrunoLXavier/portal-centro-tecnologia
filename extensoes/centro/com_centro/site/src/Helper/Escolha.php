@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\Helper;
 
+use Joomla\CMS\Application\CMSWebApplicationInterface;
+use Joomla\CMS\Document\HtmlDocument;
+use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 
 \defined('_JEXEC') or die;
@@ -72,7 +75,13 @@ final class Escolha
         return $html . $erro . '</fieldset>';
     }
 
-    /** @param list<array{valor: string, texto: string, definicao?: ?string, atributos?: string}> $opcoes */
+    /**
+     * RN-146 (chamado 103): a seleção mostra a descrição da opção na lista da busca (Choices.js, com
+     * data-label-description) e, depois de escolher, abaixo do campo (descricaoAbaixo). A lista que o script da página
+     * filtra (opções com atributos, como os centros de custo por unidade, RN-134) fica na seleção comum.
+     *
+     * @param list<array{valor: string, texto: string, definicao?: ?string, atributos?: string}> $opcoes
+     */
     private static function selecao(
         string $nome,
         string $id,
@@ -83,16 +92,59 @@ final class Escolha
         string $erro,
     ): string {
         $primeira = $vazio === '' ? Text::_('COM_CENTRO_SELECIONE') : $vazio;
-        $html = '<div class="control-group"><label for="' . $id . '">' . $legenda . '</label><select class="form-select'
-            . ($erro === '' ? '' : ' is-invalid') . '" id="' . $id . '" name="jform[' . $nome . ']"'
-            . ($vazio === '' ? ' required' : '') . '><option value="">' . htmlspecialchars($primeira) . '</option>';
+        $comBusca = array_filter($opcoes, static fn (array $opcao): bool => ($opcao['atributos'] ?? '') !== '') === [];
+        $html = '<select class="form-select' . ($erro === '' ? '' : ' is-invalid') . '" id="' . $id
+            . '" name="jform[' . $nome . ']"' . ($vazio === '' ? ' required' : '')
+            . '><option value="">' . htmlspecialchars($primeira) . '</option>';
         foreach ($opcoes as $opcao) {
+            $descricao = trim((string) ($opcao['definicao'] ?? ''));
             $html .= '<option value="' . htmlspecialchars($opcao['valor']) . '"' . self::atributos($opcao)
+                . ($descricao === '' ? '' : ' data-label-description="' . htmlspecialchars($descricao) . '"')
                 . ($opcao['valor'] === $selecionado ? ' selected' : '') . '>' . htmlspecialchars($opcao['texto'])
                 . '</option>';
         }
+        $html .= '</select>';
+        if ($comBusca) {
+            self::usarBusca();
+            $html = '<joomla-field-fancy-select search-placeholder="'
+                . htmlspecialchars(Text::_('COM_CENTRO_ESCOLHA_BUSCA')) . '">' . $html . '</joomla-field-fancy-select>';
+        }
 
-        return $html . '</select>' . $erro . '</div>';
+        return '<div class="control-group"><label for="' . $id . '">' . $legenda . '</label>' . $html
+            . self::descricaoAbaixo($id, $opcoes) . $erro . '</div>';
+    }
+
+    /**
+     * RN-146: a linha que o formulario-site.js preenche com a descrição da opção escolhida. As descrições vão num
+     * JSON à parte, porque o Choices.js refaz as opções da seleção. Sem nenhuma descrição, nada.
+     *
+     * @param list<array{valor: string, texto: string, definicao?: ?string}> $opcoes
+     */
+    public static function descricaoAbaixo(string $id, array $opcoes): string
+    {
+        $descricoes = [];
+        foreach ($opcoes as $opcao) {
+            $descricao = trim((string) ($opcao['definicao'] ?? ''));
+            if ($descricao !== '') {
+                $descricoes[$opcao['valor']] = $descricao;
+            }
+        }
+
+        return $descricoes === [] ? '' : '<div class="escolha__descricao form-text" data-descricao-de="' . $id
+            . '" data-descricoes="' . htmlspecialchars((string) json_encode($descricoes, JSON_UNESCAPED_UNICODE))
+            . '" hidden></div>';
+    }
+
+    private static function usarBusca(): void
+    {
+        $aplicacao = Factory::getApplication();
+        $documento = $aplicacao instanceof CMSWebApplicationInterface ? $aplicacao->getDocument() : null;
+        if (!$documento instanceof HtmlDocument) {
+            return;
+        }
+        Text::script('JGLOBAL_SELECT_NO_RESULTS_MATCH');
+        Text::script('JGLOBAL_SELECT_PRESS_TO_SELECT');
+        $documento->getWebAssetManager()->usePreset('choicesjs')->useScript('webcomponent.field-fancy-select');
     }
 
     /** @param array{atributos?: string} $opcao */

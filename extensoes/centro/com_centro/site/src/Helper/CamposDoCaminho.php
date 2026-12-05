@@ -27,8 +27,9 @@ final class CamposDoCaminho
     /**
      * @param array<string, string> $valores
      * @param array<string, string> $erros com as chaves "caminho.<campo>" e "anexos.<campo>"
-     * @param array<string, list<array{valor: string, texto: string, atributos?: string}>> $listas as opções ativas por
-     *     lista; os atributos já escapados vão na opção (os centros de custo levam as unidades, RN-137)
+     * @param array<string, list<array{valor: string, texto: string, definicao?: ?string, atributos?: string}>> $listas
+     *     as opções ativas por lista; os atributos já escapados vão na opção (os centros de custo levam as unidades,
+     *     RN-137); a descrição aparece abaixo da seleção (RN-146)
      */
     public function __construct(
         private readonly array $valores,
@@ -97,7 +98,11 @@ final class CamposDoCaminho
                 . ' class="escolha__texto">' . Text::_($chave) . '</span></label>';
         }
 
-        return $html . $this->erro($nome) . '</fieldset>';
+        // RN-146: a ajuda padrão do campo, como nos outros tipos.
+        $ajuda = $this->ajuda($nome, '');
+
+        return $html . ($ajuda === '' ? '' : '<div class="form-text">' . $ajuda . '</div>') . $this->erro($nome)
+            . '</fieldset>';
     }
 
     public function simOuNao(string $nome, string $rotulo): string
@@ -125,7 +130,8 @@ final class CamposDoCaminho
                 . ($opcao['valor'] === $atual ? ' selected' : '') . '>' . htmlspecialchars($opcao['texto'])
                 . '</option>';
         }
-        $html = $this->grupo($nome, $this->rotulo($nome, $rotulo, $obrigatorio), $html . '</select>');
+        $html .= '</select>' . Escolha::descricaoAbaixo($this->id($nome), $opcoes);
+        $html = $this->grupo($nome, $this->rotulo($nome, $rotulo, $obrigatorio), $html);
         if (!$comOutro) {
             return $html;
         }

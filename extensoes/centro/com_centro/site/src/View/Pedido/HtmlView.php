@@ -86,7 +86,7 @@ class HtmlView extends BaseHtmlView
     /**
      * RN-137: os centros de custo ativos, com as unidades ligadas a cada um em data-unidades; vazia, o campo é texto.
      *
-     * @var list<array{valor: string, texto: string, atributos: string}>
+     * @var list<array{valor: string, texto: string, definicao: ?string, atributos: string}>
      */
     public array $centrosDeCusto = [];
 
@@ -170,6 +170,7 @@ class HtmlView extends BaseHtmlView
             static fn (Opcao $opcao): array => [
                 'valor' => (string) $opcao->id,
                 'texto' => $opcao->nome,
+                'definicao' => $opcao->complemento,
                 'atributos' => 'data-unidades="' . implode(' ', $ligados[(int) $opcao->id]['unidades'] ?? []) . '"',
             ],
             CentroComponent::instancia()->repositorioDeOpcoes()->ativas(Lista::CentrosCusto)

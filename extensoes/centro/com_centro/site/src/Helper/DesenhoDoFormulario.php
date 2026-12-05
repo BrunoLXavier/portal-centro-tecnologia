@@ -11,6 +11,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Formularios\Limites;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\TextoSimples;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\TipoDeCampo;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
+use Firjan\Component\Centro\Administrator\Helper\TextosDoFormulario;
 use Joomla\CMS\Language\Text;
 use RuntimeException;
 
@@ -190,9 +191,15 @@ final class DesenhoDoFormulario
     public function ajuda(string $campo, string $chave): string
     {
         self::$ajudasDesenhadas[$campo] = true;
-        $digitada = $this->campo($campo)?->ajudaDigitada;
+        $efetivo = $this->campo($campo);
+        if ($efetivo?->ajudaDigitada !== null) {
+            return htmlspecialchars($efetivo->ajudaDigitada, ENT_QUOTES, 'UTF-8');
+        }
 
-        return $digitada === null ? Text::_($chave) : htmlspecialchars($digitada, ENT_QUOTES, 'UTF-8');
+        // RN-146: sem chave do leiaute, a ajuda padrão do catálogo.
+        return $chave !== '' || $efetivo === null
+            ? Text::_($chave)
+            : TextosDoFormulario::ajudaPadrao($efetivo->catalogo);
     }
 
     /**
@@ -222,11 +229,18 @@ final class DesenhoDoFormulario
     {
         unset(self::$ajudasDesenhadas[$campo->chave()]);
         $html = $trecho();
-        if ($html === '' || $campo->ajudaDigitada === null || isset(self::$ajudasDesenhadas[$campo->chave()])) {
+        if ($html === '' || isset(self::$ajudasDesenhadas[$campo->chave()])) {
+            return $html;
+        }
+        // RN-146: sem texto digitado, a ajuda padrão do catálogo, se o leiaute não desenhou uma linha de ajuda.
+        $texto = $campo->ajudaDigitada === null
+            ? (str_contains($html, 'class="form-text') ? '' : TextosDoFormulario::ajudaPadrao($campo->catalogo))
+            : htmlspecialchars($campo->ajudaDigitada, ENT_QUOTES, 'UTF-8');
+        if ($texto === '') {
             return $html;
         }
 
-        $ajuda = '<div class="form-text">' . htmlspecialchars($campo->ajudaDigitada, ENT_QUOTES, 'UTF-8') . '</div>';
+        $ajuda = '<div class="form-text">' . $texto . '</div>';
         // Campo que só aparece com outra resposta: a ajuda vai dentro do invólucro, para sumir junto com o campo.
         $condicional = str_starts_with($html, '<div class="centro-pedido__revela"') && str_ends_with($html, '</div>');
 
