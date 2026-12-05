@@ -54,26 +54,42 @@ trait ConfigurarTema
     /** Depois de entrar, o contribuidor cai em "Minhas visitas" (RF-50, achado 82). */
     private function criarItemEntrar(): void
     {
-        $itens = $this->modelo('com_menus', 'Item');
-        $meusEnvios = $itens->getTable();
+        $meusEnvios = $this->modelo('com_menus', 'Item')->getTable();
         $meusEnvios->load(['menutype' => self::MENU_DO_SITE, 'alias' => 'minhas-visitas', 'client_id' => 0]);
-        $link = 'index.php?option=com_users&view=login';
+        $this->criarItemDeConta('Entrar', 'entrar', 'login', [
+            'login_redirect_menuitem' => (int) $meusEnvios->get('id'),
+            'logout_redirect_menuitem' => '',
+        ]);
+        // Achado 108: sem item próprio, "Minha conta" e "Editar minha conta" herdavam o título do Início.
+        $this->criarItemDeConta('Minha conta', 'minha-conta', 'profile', ['menu_show' => 0], self::ACESSO_REGISTRADOS);
+    }
+
+    /** @param array<string, mixed> $parametros */
+    private function criarItemDeConta(
+        string $titulo,
+        string $alias,
+        string $tela,
+        array $parametros,
+        int $acesso = self::ACESSO_PUBLICO
+    ): void {
+        $itens = $this->modelo('com_menus', 'Item');
+        $link = 'index.php?option=com_users&view=' . $tela;
         $this->garantir($itens, ['menutype' => self::MENU_DO_SITE, 'link' => $link, 'client_id' => 0], [
             'menutype' => self::MENU_DO_SITE,
-            'title' => 'Entrar',
-            'alias' => 'entrar',
+            'title' => $titulo,
+            'alias' => $alias,
             'link' => $link,
             'type' => 'component',
             'component_id' => (int) $this->extensao(['type' => 'component', 'element' => 'com_users'])->extension_id,
             'published' => 1,
             'parent_id' => 1,
-            'access' => self::ACESSO_PUBLICO,
+            'access' => $acesso,
             'language' => '*',
             'client_id' => 0,
             'browserNav' => 0,
             'home' => 0,
             'menuordering' => 0,
-            'params' => ['login_redirect_menuitem' => (int) $meusEnvios->get('id'), 'logout_redirect_menuitem' => ''],
+            'params' => $parametros,
         ]);
     }
 }

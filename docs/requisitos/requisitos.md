@@ -210,7 +210,7 @@ Da especificação `docs/especificacoes/2026-12-05-melhoria-dos-formularios.md`.
 | RN-52 | O site só envia os avisos de pedido novo de RN-61, RN-62, RN-92 e RN-112 e o resumo diário à recepção de RN-104 (ADR 0006). Não envia e-mail a quem pede, a visitantes nem para recuperar senha. | 3, 9, ADR 0006, form. fase 2 |
 | RF-50 | Minhas visitas e Minhas notícias, cada uma na sua página (achado 82): visitas pedidas e notícias enviadas logado, com estado e motivo. O endereço antigo "Meus envios" leva a Minhas visitas. | 6.8, 7.8 (8) |
 | RF-51 | Entrar, Esqueci minha senha, Trocar senha provisória e Página não encontrada. | 7.8 (6, 18, 19, 20) |
-| RF-52 | Minha conta no estilo do site: nome, usuário, e-mail e cargo, com "Editar"; sem as configurações técnicas do Joomla (chamado 26). | 7.8 (30) |
+| RF-52 | Minha conta no estilo do site: nome, usuário, e-mail e cargo, com "Editar"; sem as configurações técnicas do Joomla (chamado 26). Minha conta e a edição têm item de menu próprio, oculto da barra, e o título da página é "Minha conta" (achado 108, desde a 1.23.2). | 7.8 (30) |
 | RF-54 | Favicon do site e do painel nas opções dos temas; entrada do painel sem "Precisa de ajuda?" e com o título "Acesso ao Administrador" (pedido do Bruno, 04/12/2026). | 7.8 |
 | RF-53 | Listas do site (Meus achados, Minhas visitas, Minhas notícias, Todas as notícias) têm busca por texto no servidor e "Ver mais", de 10 em 10 (chamados 28 e 38). | 7.8 (2, 8, 14) |
 

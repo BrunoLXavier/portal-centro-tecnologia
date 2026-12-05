@@ -251,6 +251,7 @@ Ao fim de cada mudança, registre aqui uma linha com o aprendizado durável (com
 - Menu do site e Pedidos (RN-126, RN-127): a barra mostra só Início, Notícias, Conecta News e Pedidos; os cartões da página Pedidos e do Participe saem de `Site\Helper\CartoesDosPedidos`, com título e descrição do texto `descricao_cartao` de cada catálogo (`Textos::daPagina`).
 - Coordenações (pacote 1.23.1): cadastro próprio em `#__centro_coordenacoes` (com a unidade) e `#__centro_coordenacoes_gestores`; os centros de custo se ligam à unidade ou à coordenação (`coordenacao_id` em `#__centro_centros_custo_ligacoes`). O Pedido administrativo escolhe pelo id e guarda id e nome; o painel mostra o nome atual por `COALESCE(k.nome, a.coordenacao, p.nome)`. A `Table` da coordenação força `store(true)`: sem isso, tirar a unidade não grava o `NULL`.
 - CSS ou JS novo que não aparece depois de instalar: a versão dos arquivos de mídia (o `?xxxx` da URL) fica em `administrator/cache/_media_version`, e o `extension:install` pelo terminal não renova a entrada que o site lê. O `atualizar.ps1` apaga essa pasta depois de instalar.
+- Tela do `com_users` sem item de menu (por exemplo, `view=profile&layout=edit`) usa o Início como item ativo e herda o título dele: o `centro:configurar` cria itens próprios, ocultos da barra com `menu_show = 0` (`ConfigurarTema::criarItemDeConta`, achado 108).
 
 ## 16. Nunca
 
