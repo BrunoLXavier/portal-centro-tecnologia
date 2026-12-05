@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Site\Helper\SecaoDadosDeViagem;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
@@ -41,5 +42,7 @@ $editar = Route::_('index.php?option=com_users&task=profile.edit&user_id=' . (in
     <?php if ($this->getCurrentUser()->id == $this->data->id) : ?>
         <a class="btn btn-primary w-100" href="<?php echo $editar; ?>">
             <?php echo Text::_('TPL_CENTRO_CONTA_EDITAR'); ?></a>
+        <?php // RN-113: "Dados para viagem", só para a dona da conta. ?>
+        <?php echo SecaoDadosDeViagem::html((int) $this->data->id); ?>
     <?php endif; ?>
 </div>
