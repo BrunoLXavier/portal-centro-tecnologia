@@ -79,14 +79,14 @@ final class NomesDaFicha
      * As linhas da ficha com o nome atual, sem as de campo desligado que o pedido não preencheu.
      *
      * @param array<string, array{string, string}> $linhas por campo: chave de idioma e valor já em HTML
-     * @return array<string, string> valor por rótulo em HTML
+     * @return list<array{string, string}> rótulo e valor em HTML (dois campos podem ter o mesmo nome)
      */
     public function linhas(array $linhas): array
     {
         $ficha = [];
         foreach ($linhas as $campo => [$chave, $valor]) {
             if ($valor !== '' || $this->aparece($campo)) {
-                $ficha[$this->rotulo($campo, $chave)] = $valor;
+                $ficha[] = [$this->rotulo($campo, $chave), $valor];
             }
         }
 

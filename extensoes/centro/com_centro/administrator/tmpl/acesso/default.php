@@ -66,7 +66,7 @@ $acao = Route::_('index.php?option=com_centro&id=' . (int) $item->id);
 <div class="card mb-3">
     <div class="card-body">
         <dl class="row mb-0">
-            <?php foreach ($linhas as $rotulo => $valor) : ?>
+            <?php foreach ($linhas as [$rotulo, $valor]) : ?>
                 <dt class="col-sm-3"><?php echo $rotulo; ?></dt>
                 <dd class="col-sm-9"><?php echo $valor === '' ? '—' : $valor; ?></dd>
             <?php endforeach; ?>
