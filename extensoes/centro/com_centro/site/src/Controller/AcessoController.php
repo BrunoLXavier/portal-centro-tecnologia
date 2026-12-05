@@ -55,7 +55,8 @@ final class AcessoController extends BaseController
             Text::_($resultado->foiBloqueado() ? 'COM_CENTRO_PEDIDO_BLOQUEADO' : 'COM_CENTRO_PEDIDO_REVISE'),
             $resultado->foiBloqueado() ? 'warning' : 'error'
         );
-        unset($dados[PedidoDeAcesso::ARMADILHA]);
+        // ADR 0007: o CPF não volta pela sessão; a pessoa digita de novo.
+        unset($dados[PedidoDeAcesso::ARMADILHA], $dados['cpf']);
         $erros = $resultado->erros;
         $escolheu = array_filter($documentos, static fn (DocumentoEnviado $documento): bool => $documento->enviada());
         if ($escolheu !== [] && !isset($erros['de_acordo'])) {

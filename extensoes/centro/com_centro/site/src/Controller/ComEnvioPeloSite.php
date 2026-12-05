@@ -73,6 +73,10 @@ trait ComEnvioPeloSite
     private function voltarAoFormulario(PedidoModel $modelo, array $dados, array $retorno): void
     {
         unset($dados[PedidoDeVisita::ARMADILHA], $dados['enviar_mesmo_assim']);
+        // ADR 0007: o CPF dos visitantes não volta pela sessão; a pessoa digita de novo.
+        foreach (array_keys((array) ($dados['visitantes'] ?? [])) as $cartao) {
+            unset($dados['visitantes'][$cartao]['cpf']);
+        }
         $this->aplicacao()->setUserState($modelo::ESTADO_FORMULARIO, ['dados' => $dados] + $retorno);
         if ($retorno['erros'] !== []) {
             $this->app->enqueueMessage(Text::_('COM_CENTRO_PEDIDO_REVISE'), 'error');
