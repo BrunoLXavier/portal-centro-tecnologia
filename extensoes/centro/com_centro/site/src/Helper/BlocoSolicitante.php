@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Site\Helper;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
+use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\WebAsset\WebAssetManager;
 
@@ -13,11 +14,14 @@ use Joomla\CMS\WebAsset\WebAssetManager;
 /**
  * O bloco "Solicitante", que abre todos os formulários do site (RN-55): nome, unidade solicitante (com "Outra",
  * RN-56), cargo, e-mail e telefone, nessa ordem. Pedir visita, Pedir evento, Enviar notícia e Pedir manutenção
- * desenham o mesmo bloco.
+ * desenham o mesmo bloco. Com login e perfil completo, o script mostra só a linha-resumo com "Corrigir" (RN-130).
  */
 final class BlocoSolicitante
 {
     private ?DesenhoDoFormulario $desenho = null;
+
+    /** RN-130: com erro num destes, os campos ficam abertos. */
+    private const DO_RESUMO = ['nome', 'unidade_id', 'unidade_nome', 'cargo_id', 'email', 'telefone'];
 
     /**
      * @param array<string, string> $valores valor de cada campo, sem escapar
@@ -69,9 +73,43 @@ final class BlocoSolicitante
         $cabecalho = $desenho === null ? '<h2>' . $titulo . '</h2>'
             : $desenho->cabecalhoDoBloco(Solicitante::COMUM, $titulo);
 
-        return $cabecalho
-            . $campos
+        $resumo = $this->resumo($unidades, $cargos);
+
+        return $cabecalho . $resumo
+            . ($resumo === '' ? $campos : '<div data-solicitante-campos>' . $campos . '</div>')
             . '<p class="small">' . Text::_($this->quemVe) . '</p>';
+    }
+
+    /**
+     * RN-130: a linha-resumo, só com login, com nome, unidade, cargo e e-mail preenchidos e sem erro neles. Vai
+     * escondida; o script a mostra e esconde os campos, que continuam no envio. Sem script, nada muda.
+     *
+     * @param list<array{valor: string, texto: string, definicao?: ?string}> $unidades com "Outra"
+     * @param list<array{valor: string, texto: string, definicao?: ?string}> $cargos
+     */
+    private function resumo(array $unidades, array $cargos): string
+    {
+        $usuario = Factory::getApplication()->getIdentity();
+        $valor = fn (string $chave): string => trim($this->valores[$this->nome($chave)] ?? '');
+        $textoDe = static fn (array $opcoes, string $valor): string
+            => (string) (array_column($opcoes, 'texto', 'valor')[$valor] ?? '');
+        $unidade = $valor('unidade_id') === Solicitante::OUTRA ? $valor('unidade_nome')
+            : $textoDe($unidades, $valor('unidade_id'));
+        $cargo = $textoDe($cargos, $valor('cargo_id'));
+        $comErro = array_intersect(array_map($this->nome(...), self::DO_RESUMO), array_keys($this->erros)) !== [];
+        $faltaTelefone = $valor('telefone') === '' && ($this->desenho?->obrigatorio('telefone', false) ?? false);
+        $falta = in_array('', [$valor('nome'), $unidade, $cargo, $valor('email')], true) || $faltaTelefone;
+        if ($usuario === null || $usuario->guest || $comErro || $falta) {
+            return '';
+        }
+        $detalhes = implode(' · ', array_filter([$cargo, $valor('email'), $valor('telefone')]));
+
+        return '<div class="solicitante-resumo" data-solicitante-resumo hidden><div class="solicitante-resumo__linha">'
+            . '<div><b>' . htmlspecialchars($valor('nome')) . '</b>, ' . htmlspecialchars($unidade)
+            . '<span>' . htmlspecialchars($detalhes) . '</span></div>'
+            . '<button type="button" class="btn btn-link" data-corrigir-solicitante>'
+            . Text::_('COM_CENTRO_SITE_SOLICITANTE_CORRIGIR') . '</button></div>'
+            . '<p class="form-text mb-0">' . Text::_('COM_CENTRO_SITE_SOLICITANTE_DA_CONTA') . '</p></div>';
     }
 
     /** O nome do campo no formulário: o nome de quem pede é "demandante" na visita e no evento. */
@@ -145,6 +183,21 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     campos.forEach((campo) => campo.addEventListener('change', mostrar));
     mostrar();
+});
+// RN-130: com o resumo, os campos se escondem (e vão no envio); Corrigir os abre de novo.
+document.addEventListener('DOMContentLoaded', () => {
+    const resumo = document.querySelector('[data-solicitante-resumo]');
+    const campos = document.querySelector('[data-solicitante-campos]');
+    if (!resumo || !campos) {
+        return;
+    }
+    resumo.hidden = false;
+    campos.hidden = true;
+    resumo.querySelector('[data-corrigir-solicitante]').addEventListener('click', () => {
+        resumo.hidden = true;
+        campos.hidden = false;
+        campos.querySelector('input, select')?.focus();
+    });
 });
 JS);
     }
