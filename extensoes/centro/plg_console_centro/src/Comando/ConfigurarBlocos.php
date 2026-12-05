@@ -31,6 +31,7 @@ trait ConfigurarBlocos
         $this->criarArtigosFixos();
         $this->garantirUnidadesIniciais();
         $this->criarModulosDosBlocos();
+        $this->levarBlocosParaInicial();
     }
 
     /**
@@ -103,6 +104,9 @@ trait ConfigurarBlocos
         array $parametros,
         ?string $conteudo = null
     ): void {
+        if ($this->jaNaInicial($modulo, (string) ($parametros['layout'] ?? ''))) {
+            return;
+        }
         $modulos = $this->modelo('com_modules', 'Module');
         $chave = ['module' => $modulo, 'position' => $posicao];
         $existe = $modulos->getTable()->load($chave);

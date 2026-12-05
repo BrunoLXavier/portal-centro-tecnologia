@@ -25,7 +25,8 @@ if ($bloco === null) {
     return;
 }
 ?>
-<section class="bloco <?php echo $bloco['classe']; ?>" id="<?php echo htmlspecialchars($bloco['ancora']); ?>">
+<section class="<?php echo trim('bloco ' . $bloco['classe']); ?>"
+    id="<?php echo htmlspecialchars($bloco['ancora']); ?>">
     <h2<?php echo $bloco['novidade'] ? ' data-novidade' : ''; ?>><?php echo htmlspecialchars($bloco['titulo']); ?></h2>
     <?php if ($bloco['nota'] !== '') : ?>
         <p class="bloco-frase"><?php echo htmlspecialchars($bloco['nota']); ?></p>
