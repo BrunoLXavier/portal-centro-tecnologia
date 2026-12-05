@@ -25,6 +25,7 @@ final class Router extends RouterView
         $this->registerView(new RouterViewConfiguration('noticia'));
         $this->registerView(new RouterViewConfiguration('manutencao'));
         $this->registerView(new RouterViewConfiguration('acesso'));
+        $this->registerView(new RouterViewConfiguration('administrativo'));
         $this->registerView(new RouterViewConfiguration('agendacompleta'));
         $this->registerView(new RouterViewConfiguration('visitantes'));
         $this->registerView(new RouterViewConfiguration('meusenvios'));

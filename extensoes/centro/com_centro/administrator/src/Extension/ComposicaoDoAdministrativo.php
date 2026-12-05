@@ -4,26 +4,66 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Extension;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\GuardaDoAdministrativo;
+use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\PedirAdministrativo;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\TextosDosTipos;
+use Firjan\Component\Centro\Administrator\Aplicacao\Listas\RepositorioDeOpcoes;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\LimitadorDeEnvios;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\AberturaDeSc;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\Armazem;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\CadastroDeProduto;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\CompraDireta;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\Correios;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\Malote;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\RegistroDeCaminhos;
+use Firjan\Component\Centro\Administrator\Infra\Administrativo\AnexosDoAdministrativoEmDisco;
+use Firjan\Component\Centro\Administrator\Infra\Administrativo\RepositorioDeAdministrativosJoomla;
 use Firjan\Component\Centro\Administrator\Infra\Administrativo\TextosDosTiposJoomla;
+use Firjan\Component\Centro\Administrator\Infra\Cifra\CifraSodium;
 use Joomla\Database\DatabaseInterface;
 
 \defined('_JEXEC') or die;
 
 /**
  * Os casos de uso do pedido administrativo (formulários, fase 5), ligados aos adaptadores; sai de CentroComponent.
- * Os caminhos registrados aqui são os tipos que o site já atende (RN-107).
+ * Os caminhos registrados aqui são os tipos que o site já atende (RN-107): a entrega 5a.
  */
 final class ComposicaoDoAdministrativo
 {
-    public function __construct(private readonly DatabaseInterface $banco)
+    public function __construct(
+        private readonly DatabaseInterface $banco,
+        private readonly LimitadorDeEnvios $limitador,
+        private readonly Relogio $relogio,
+        private readonly RepositorioDeOpcoes $opcoes,
+    ) {
+    }
+
+    public function pedir(): PedirAdministrativo
     {
+        return new PedirAdministrativo($this->guarda(), $this->limitador, $this->relogio, $this->caminhos());
+    }
+
+    public function guarda(): GuardaDoAdministrativo
+    {
+        return new GuardaDoAdministrativo(
+            new RepositorioDeAdministrativosJoomla($this->banco),
+            new AnexosDoAdministrativoEmDisco($this->banco),
+            $this->opcoes,
+            new CifraSodium()
+        );
     }
 
     public function caminhos(): RegistroDeCaminhos
     {
-        return new RegistroDeCaminhos();
+        return new RegistroDeCaminhos(
+            new AberturaDeSc(),
+            new CadastroDeProduto(),
+            new Armazem(),
+            new CompraDireta(),
+            new Correios(),
+            new Malote()
+        );
     }
 
     public function textos(): TextosDosTipos

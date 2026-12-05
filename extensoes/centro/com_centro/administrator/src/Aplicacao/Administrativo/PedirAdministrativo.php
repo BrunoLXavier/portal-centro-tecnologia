@@ -1,0 +1,134 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Firjan\Component\Centro\Administrator\Aplicacao\Administrativo;
+
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Conta;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DocumentoDoEnvio;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\LimitadorDeEnvios;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ResultadoDoPedido;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\CampoDeAnexo;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\RegistroDeCaminhos;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\RegraDosAnexos;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
+
+/**
+ * "Pedido administrativo" (RN-105 a RN-109): aberto a todos, com a armadilha e o limite sem login de RN-23; grava o
+ * pedido como "recebido", com os sensíveis cifrados e os anexos de cada campo aberto pelo caminho.
+ */
+final class PedirAdministrativo
+{
+    private const LISTAS = [Lista::Plataformas, Lista::Rubricas, Lista::CentrosCusto, Lista::LocaisEntrega];
+
+    public function __construct(
+        private readonly GuardaDoAdministrativo $guarda,
+        private readonly LimitadorDeEnvios $limitador,
+        private readonly Relogio $relogio,
+        private readonly RegistroDeCaminhos $caminhos,
+    ) {
+    }
+
+    /** @param array<string, mixed> $campos os campos do formulário */
+    public function lerPedido(array $campos): PedidoAdministrativo
+    {
+        $ativas = [];
+        foreach (self::LISTAS as $lista) {
+            $ativas[$lista->value] = array_map(
+                static fn ($opcao): int => (int) $opcao->id,
+                $this->guarda->opcoes->ativas($lista)
+            );
+        }
+
+        return new PedidoAdministrativo($campos, $this->caminhos, $ativas);
+    }
+
+    /** @param array<string, list<DocumentoDoEnvio>> $anexos os escolhidos em cada campo de anexo */
+    public function executar(
+        PedidoAdministrativo $pedido,
+        array $anexos,
+        ?Conta $conta,
+        string $chaveDoEnvio
+    ): ResultadoDoPedido {
+        // O robô recebe a mesma confirmação de quem enviou, para não aprender a desviar (RN-23).
+        if ($pedido->caiuNaArmadilha) {
+            return ResultadoDoPedido::enviado(null, []);
+        }
+        $agora = $this->relogio->agora();
+        if ($conta === null && !$this->limitador->permite($chaveDoEnvio, $agora)) {
+            return ResultadoDoPedido::bloqueado();
+        }
+        $erros = $pedido->erros() + $this->errosDosAnexos($pedido, $anexos);
+        if ($pedido->respostas->sensiveis !== [] && !$this->guarda->cifra->disponivel()) {
+            $erros['tipo'] = 'Este tipo de pedido está fora do ar no momento. Fale com o financeiro.';
+        }
+        if ($erros !== []) {
+            return ResultadoDoPedido::invalido($erros);
+        }
+        $guardado = PedidoGuardado::de($pedido, $this->guarda->cifra);
+        $numero = $this->guarda->repositorio->registrar($guardado, $conta?->id, $agora);
+        foreach ($pedido->respostas->anexos as $campo) {
+            foreach (self::escolhidos($anexos, $campo) as $documento) {
+                $this->guarda->arquivos->guardar($numero, $campo->nome, 0, $documento);
+            }
+        }
+        if ($conta === null) {
+            $this->limitador->registrar($chaveDoEnvio, $agora);
+        }
+
+        return ResultadoDoPedido::enviado($numero, []);
+    }
+
+    /**
+     * @param array<string, list<DocumentoDoEnvio>> $anexos
+     * @return array<string, string> erros como "anexos.<campo>"
+     */
+    private function errosDosAnexos(PedidoAdministrativo $pedido, array $anexos): array
+    {
+        $erros = [];
+        foreach ($pedido->respostas->anexos as $campo) {
+            $erro = self::erroDoCampo($campo, self::escolhidos($anexos, $campo));
+            if ($erro !== null) {
+                $erros['anexos.' . $campo->nome] = $erro;
+            }
+        }
+
+        return $erros;
+    }
+
+    /** @param list<DocumentoDoEnvio> $documentos */
+    public static function erroDoCampo(CampoDeAnexo $campo, array $documentos): ?string
+    {
+        if ($documentos === []) {
+            return $campo->obrigatorio ? 'Anexe os arquivos pedidos.' : null;
+        }
+        if (count($documentos) > $campo->maximo) {
+            return "Envie no máximo {$campo->maximo} arquivos.";
+        }
+        foreach ($documentos as $documento) {
+            $recusa = match (true) {
+                $documento->grandeDemais() => 'passa de 10 MB',
+                $documento->falhou() => 'não chegou inteiro; tente de novo',
+                default => RegraDosAnexos::recusa($documento->tipoReal(), $documento->bytes()),
+            };
+            if ($recusa !== null) {
+                return "O arquivo {$documento->nomeOriginal()} {$recusa}. Escolha os arquivos de novo.";
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * @param array<string, list<DocumentoDoEnvio>> $anexos
+     * @return list<DocumentoDoEnvio>
+     */
+    private static function escolhidos(array $anexos, CampoDeAnexo $campo): array
+    {
+        return array_values(array_filter(
+            $anexos[$campo->nome] ?? [],
+            static fn (DocumentoDoEnvio $documento): bool => $documento->enviada()
+        ));
+    }
+}
