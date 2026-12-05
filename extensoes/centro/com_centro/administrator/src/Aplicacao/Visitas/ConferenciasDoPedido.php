@@ -7,6 +7,7 @@ namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 use DateTimeImmutable;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\AjusteDoEnvio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
+use Firjan\Component\Centro\Administrator\Dominio\Formatos\Placa;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\Limites;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
 use InvalidArgumentException;
@@ -61,7 +62,8 @@ final class ConferenciasDoPedido
     }
 
     /**
-     * RN-28: pessoas previstas sempre; placas só com estacionamento; dados contábeis só com a alimentação que pede.
+     * RN-28: pessoas previstas sempre; placas só com estacionamento, cada linha começando por uma (RN-136); dados
+     * contábeis só com a alimentação que pede.
      *
      * @param array<string, string> $erros
      */
@@ -73,6 +75,8 @@ final class ConferenciasDoPedido
         }
         if ($apoio->estacionamento === true && $apoio->placas === '') {
             $erros['placas'] = 'Informe a placa e o modelo de cada carro, um por linha.';
+        } elseif ($apoio->estacionamento === true && Placa::linhas($apoio->placas) === null) {
+            $erros['placas'] = Placa::MENSAGEM;
         }
         if ($this->opcoes->pedeContabeis($apoio->alimentacaoId) && $apoio->dadosContabeis === '') {
             $erros['dados_contabeis'] = 'Informe os dados contábeis para esta alimentação.';

@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Dominio\Administrativo;
 
+use Firjan\Component\Centro\Administrator\Dominio\Formatos\Cep;
+use Firjan\Component\Centro\Administrator\Dominio\Formatos\Telefone;
+use Firjan\Component\Centro\Administrator\Dominio\Formatos\ValorEmReais;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\CampoEfetivo;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\ConfiguracaoEfetiva;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\Limites;
@@ -149,23 +152,27 @@ final class Leitura
         return $this->guardar($nome, $valor, $this->obrigatorio($nome, true), false);
     }
 
-    /** Valor em reais, como "R$ 1.234,56" ou "1234.56"; guardado com ponto e duas casas (foco da revisão 5). */
-    public function dinheiro(string $nome, bool $obrigatorio = true): string
+    /** Telefone brasileiro com DDD ou internacional com "+" (RN-136), guardado no formato. */
+    public function telefone(string $nome, bool $obrigatorio = true): string
     {
-        if (!$this->aparece($nome)) {
-            return '';
-        }
-        $obrigatorio = $this->obrigatorio($nome, $obrigatorio);
-        $valor = $this->bruto($nome);
-        $limpo = preg_replace('/[^\d,.]/', '', $valor) ?? '';
-        $numero = str_contains($limpo, ',') ? str_replace(['.', ','], ['', '.'], $limpo) : $limpo;
-        if ($valor !== '' && !is_numeric($numero)) {
-            return $this->erro($nome, 'Informe o valor em reais, como 1.234,56.');
-        }
+        $ler = static fn (string $valor): ?string => Telefone::deTexto($valor)?->formatado();
 
-        $normalizado = $valor === '' ? '' : number_format((float) $numero, 2, '.', '');
+        return $this->noFormato($nome, $obrigatorio, $ler, Telefone::MENSAGEM);
+    }
 
-        return $this->guardar($nome, $normalizado, $obrigatorio, false);
+    public function cep(string $nome, bool $obrigatorio = true): string
+    {
+        $ler = static fn (string $valor): ?string => Cep::deTexto($valor)?->formatado();
+
+        return $this->noFormato($nome, $obrigatorio, $ler, Cep::MENSAGEM);
+    }
+
+    /** Valor em reais maior que zero (RN-136), guardado com ponto e duas casas, como antes. */
+    public function valor(string $nome, bool $obrigatorio = true): string
+    {
+        $ler = static fn (string $valor): ?string => ValorEmReais::deTexto($valor)?->decimal();
+
+        return $this->noFormato($nome, $obrigatorio, $ler, ValorEmReais::MENSAGEM);
     }
 
     public function anexo(string $nome, int $maximo = CampoDeAnexo::MAXIMO_PADRAO, bool $obrigatorio = true): void
@@ -220,6 +227,23 @@ final class Leitura
         $efetivo = $this->efetivo($nome);
 
         return $efetivo !== null && $efetivo->mudado ? $efetivo->limites : null;
+    }
+
+    /** @param \Closure(string): ?string $ler o valor no formato guardado, ou null fora do formato */
+    private function noFormato(string $nome, bool $obrigatorio, \Closure $ler, string $mensagem): string
+    {
+        if (!$this->aparece($nome)) {
+            return '';
+        }
+        $valor = $this->bruto($nome);
+        if ($valor !== '') {
+            $valor = $ler($valor);
+            if ($valor === null) {
+                return $this->erro($nome, $mensagem);
+            }
+        }
+
+        return $this->guardar($nome, $valor, $this->obrigatorio($nome, $obrigatorio), false);
     }
 
     private function bruto(string $nome): string

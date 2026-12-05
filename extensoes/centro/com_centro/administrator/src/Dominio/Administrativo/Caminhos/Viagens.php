@@ -53,7 +53,7 @@ final class Viagens implements Caminho
         if ($leitura->simOuNao('seguro_viagem') === true) {
             $leitura->texto('passaporte', true, 30, true);
             $leitura->data('passaporte_validade', true, true);
-            $leitura->texto('telefone_contato', true, 30);
+            $leitura->telefone('telefone_contato');
             $leitura->texto('endereco', true, 500, true);
         }
     }
