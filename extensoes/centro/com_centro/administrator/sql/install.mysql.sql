@@ -123,7 +123,6 @@ CREATE TABLE IF NOT EXISTS `#__centro_coordenadores` (
   `unidade_id` INT UNSIGNED NOT NULL,
   `nome` VARCHAR(150) NOT NULL,
   `email` VARCHAR(150) NOT NULL,
-  `coordenacao` VARCHAR(150) NOT NULL DEFAULT '',
   `ramal` VARCHAR(20) NOT NULL DEFAULT '',
   `celular` VARCHAR(20) NOT NULL DEFAULT '',
   `whatsapp` VARCHAR(20) NOT NULL DEFAULT '',
@@ -132,15 +131,32 @@ CREATE TABLE IF NOT EXISTS `#__centro_coordenadores` (
   KEY `idx_unidade` (`unidade_id`, `ordem`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
 
--- Centros de custo ligados a unidades e gestores (RN-135, RF-68): unidade ou gestor, nunca os dois.
+-- Coordenações (RN-140, RF-70): cada uma de uma unidade, com gestores (um ou mais) e centros de custo.
+CREATE TABLE IF NOT EXISTS `#__centro_coordenacoes` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `unidade_id` INT UNSIGNED NULL DEFAULT NULL,
+  `nome` VARCHAR(150) NOT NULL,
+  `ordem` INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `idx_unidade_ordem` (`unidade_id`, `ordem`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `#__centro_coordenacoes_gestores` (
+  `coordenacao_id` INT UNSIGNED NOT NULL,
+  `coordenador_id` INT UNSIGNED NOT NULL,
+  PRIMARY KEY (`coordenacao_id`, `coordenador_id`),
+  KEY `idx_coordenador` (`coordenador_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
+
+-- Centros de custo ligados a unidades e coordenações (RN-135): unidade ou coordenação, nunca as duas.
 CREATE TABLE IF NOT EXISTS `#__centro_centros_custo_ligacoes` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `opcao_id` INT UNSIGNED NOT NULL,
   `unidade_id` INT UNSIGNED NULL DEFAULT NULL,
-  `coordenador_id` INT UNSIGNED NULL DEFAULT NULL,
+  `coordenacao_id` INT UNSIGNED NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `idx_unidade` (`unidade_id`),
-  KEY `idx_coordenador` (`coordenador_id`)
+  KEY `idx_coordenacao` (`coordenacao_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
 
 -- Notícias enviadas pelo site (RN-30, RN-37 a RN-39): ficam aqui até a administração transformar ou descartar.
@@ -321,6 +337,7 @@ CREATE TABLE IF NOT EXISTS `#__centro_administrativos` (
   `telefone` VARCHAR(30) NULL DEFAULT NULL,
   `plataforma_id` INT UNSIGNED NULL DEFAULT NULL,
   `coordenacao` VARCHAR(150) NOT NULL DEFAULT '',
+  `coordenacao_id` INT UNSIGNED NULL DEFAULT NULL,
   `tipo` VARCHAR(20) NOT NULL,
   `respostas` MEDIUMTEXT NOT NULL,
   `estado` VARCHAR(20) NOT NULL DEFAULT 'recebido',

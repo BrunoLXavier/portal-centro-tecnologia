@@ -19,7 +19,7 @@ final class PedidoAdministrativoTest extends TestCase
 {
     private const SOLICITANTE = [
         'nome' => 'Pessoa Ficticia', 'unidade_id' => '1', 'cargo_id' => '2', 'email' => 'pessoa@exemplo.invalid',
-        'coordenacao' => 'Coordenacao Exemplo',
+        'coordenacao' => '5',
     ];
 
     #[TestDox('RN-105, RN-107: pedido de malote completo não tem erros e grava só o caminho do malote')]
@@ -35,7 +35,7 @@ final class PedidoAdministrativoTest extends TestCase
     #[TestDox('RN-105, RN-134: sem coordenação da unidade e sem tipo, o pedido aponta os dois')]
     public function testSemCoordenacaoETipo(): void
     {
-        $erros = $this->pedido(['coordenacao' => 'Outra coisa', 'tipo' => 'nao_existe'])->erros();
+        $erros = $this->pedido(['coordenacao' => '99', 'tipo' => 'nao_existe'])->erros();
         self::assertArrayHasKey('coordenacao', $erros);
         self::assertArrayHasKey('tipo', $erros);
     }
@@ -71,7 +71,7 @@ final class PedidoAdministrativoTest extends TestCase
     {
         $opcoes = new OpcoesDoAdministrativo(
             [Lista::Rubricas->value => [7], Lista::CentrosCusto->value => [8]],
-            [1 => ['Coordenacao Exemplo']]
+            [1 => [5 => 'Coordenacao Exemplo']]
         );
 
         return new PedidoAdministrativo(

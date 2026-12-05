@@ -27,6 +27,8 @@ final readonly class PedidoAdministrativo
     public Solicitante $solicitante;
     /** RN-134: o nome como estava no envio; '' quando a unidade não tem coordenação cadastrada. */
     public string $coordenacao;
+    /** RN-134: a referência da coordenação escolhida; null sem coordenação. */
+    public ?int $coordenacaoId;
     public bool $coordenacaoValida;
     public ?TipoAdministrativo $tipo;
     public Respostas $respostas;
@@ -43,14 +45,15 @@ final readonly class PedidoAdministrativo
         $this->caiuNaArmadilha = CamposDoFormulario::texto($campos, self::ARMADILHA) !== '';
         $this->solicitante = new Solicitante($campos);
         $validas = $opcoes->coordenacoesDa($this->solicitante->unidadeId);
-        $escolhida = CamposDoFormulario::texto($campos, 'coordenacao');
-        $this->coordenacaoValida = $validas === [] || in_array($escolhida, $validas, true);
-        $this->coordenacao = $validas !== [] && $this->coordenacaoValida ? $escolhida : '';
+        $escolhida = (int) CamposDoFormulario::texto($campos, 'coordenacao');
+        $this->coordenacaoValida = $validas === [] || isset($validas[$escolhida]);
+        $this->coordenacaoId = $validas !== [] && $this->coordenacaoValida ? $escolhida : null;
+        $this->coordenacao = $this->coordenacaoId === null ? '' : $validas[$this->coordenacaoId];
         $tipo = TipoAdministrativo::tryFrom(CamposDoFormulario::texto($campos, 'tipo'));
         $caminho = $tipo === null ? null : $caminhos->caminho($tipo);
         $this->tipo = $caminho === null ? null : $tipo;
         $entrada = is_array($campos['caminho'] ?? null) ? $campos['caminho'] : [];
-        $ids = $opcoes->idsPara($this->solicitante->unidadeId, $this->coordenacao);
+        $ids = $opcoes->idsPara($this->solicitante->unidadeId, $this->coordenacaoId);
         $leitura = new Leitura($entrada, $ids, $configuracao);
         $leitura->noBloco($this->tipo === null ? '' : $this->tipo->value);
         $caminho?->ler($leitura);

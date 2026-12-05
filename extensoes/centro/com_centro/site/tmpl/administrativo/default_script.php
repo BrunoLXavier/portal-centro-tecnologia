@@ -52,8 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const opcoes = [...lista.options].filter((opcao) => opcao.value !== '');
             // RN-137, como no servidor (OpcoesDoAdministrativo::idsPara): os da coordenação; sem nenhum, os da unidade.
             const todas = unidade === '' || unidade === 'outra';
-            const daCoordenacao = (opcao) => JSON.parse(opcao.dataset.coordenacoes || '[]')
-                .some(([doGestor, nome]) => nome === coordenacao && (todas || String(doGestor) === unidade));
+            const daCoordenacao = (opcao) => (opcao.dataset.coordenacoes || '').split(' ').includes(coordenacao);
             const daUnidade = (opcao) => !todas && (opcao.dataset.unidades || '').split(' ').includes(unidade);
             const pelaCoordenacao = coordenacao !== '' ? opcoes.filter(daCoordenacao) : [];
             const ligadas = pelaCoordenacao.length > 0 ? pelaCoordenacao : opcoes.filter(daUnidade);

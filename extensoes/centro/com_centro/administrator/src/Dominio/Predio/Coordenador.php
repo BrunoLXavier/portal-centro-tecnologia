@@ -14,6 +14,7 @@ final readonly class Coordenador
         public string $ramal,
         public string $celular = '',
         public string $whatsapp = '',
+        public int $id = 0,
     ) {
     }
 
@@ -21,7 +22,7 @@ final readonly class Coordenador
     public function paraQuem(bool $entrou): self
     {
         return $entrou ? $this
-            : new self($this->unidadeId, $this->nome, $this->email, '', $this->celular, $this->whatsapp);
+            : new self($this->unidadeId, $this->nome, $this->email, '', $this->celular, $this->whatsapp, $this->id);
     }
 
     /** Endereço da conversa no WhatsApp: só dígitos, com o 55 do Brasil quando o número vem sem ele. */

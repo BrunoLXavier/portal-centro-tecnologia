@@ -4,22 +4,19 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Model;
 
-use Firjan\Component\Centro\Administrator\Aplicacao\Predio\RepositorioDoPredio;
+use Firjan\Component\Centro\Administrator\Infra\Predio\RepositorioDoPredioJoomla;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\MVC\Model\AdminModel;
 use Joomla\CMS\Table\Table;
+use Joomla\Database\ParameterType;
 
 \defined('_JEXEC') or die;
 
 /** Formulário de um coordenador (tela 27, RN-42): nome, unidade, e-mail institucional e ramal. */
 final class CoordenadorModel extends AdminModel
 {
-    use ComCentrosDeCusto;
-
-    private const DONO = RepositorioDoPredio::GESTOR;
-
     /** @param array<string, mixed> $data */
     public function getForm($data = [], $loadData = true): Form
     {
@@ -39,7 +36,15 @@ final class CoordenadorModel extends AdminModel
         if (!parent::delete($pks)) {
             return false;
         }
-        array_map(fn ($pk) => $this->apagarCentrosDeCusto((int) $pk), (array) $pks);
+        // O gestor apagado sai também das coordenações (RN-140).
+        $banco = $this->getDatabase();
+        foreach ((array) $pks as $pk) {
+            $id = (int) $pk;
+            $banco->setQuery($banco->getQuery(true)
+                ->delete($banco->quoteName(RepositorioDoPredioJoomla::GESTORES_DAS_COORDENACOES))
+                ->where('coordenador_id = :id')
+                ->bind(':id', $id, ParameterType::INTEGER))->execute();
+        }
 
         return true;
     }

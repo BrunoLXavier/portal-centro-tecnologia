@@ -10,8 +10,8 @@ use Firjan\Component\Centro\Administrator\Infra\Predio\RepositorioDoPredioJoomla
 \defined('_JEXEC') or die;
 
 /**
- * RF-68: o campo "Centros de custo" (vários) da unidade e do gestor, que fica fora da tabela, nas ligações. Quem usa
- * diz o dono pela constante DONO.
+ * RN-135: o campo "Centros de custo" (vários) da unidade e da coordenação, que fica fora da tabela, nas ligações.
+ * Quem usa diz o dono pela constante DONO.
  */
 trait ComCentrosDeCusto
 {
@@ -40,7 +40,7 @@ trait ComCentrosDeCusto
         return true;
     }
 
-    /** Sem a unidade ou o gestor, as ligações dele também saem. */
+    /** Sem a unidade ou a coordenação, as ligações dela também saem. */
     private function apagarCentrosDeCusto(int $id): void
     {
         $this->predio()->salvarCentrosDeCusto(self::DONO, $id, []);

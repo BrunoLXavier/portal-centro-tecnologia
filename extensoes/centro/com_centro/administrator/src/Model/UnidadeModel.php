@@ -45,9 +45,23 @@ final class UnidadeModel extends AdminModel
         if ($pks === [] || !parent::delete($pks)) {
             return false;
         }
-        array_map(fn ($pk) => $this->apagarCentrosDeCusto((int) $pk), (array) $pks);
+        foreach ((array) $pks as $pk) {
+            $this->apagarCentrosDeCusto((int) $pk);
+            $this->soltarCoordenacoes((int) $pk);
+        }
 
         return true;
+    }
+
+    /** RN-140: as coordenações da unidade apagada ficam sem unidade, em destaque na tela de coordenações. */
+    private function soltarCoordenacoes(int $unidade): void
+    {
+        $banco = $this->getDatabase();
+        $banco->setQuery($banco->getQuery(true)
+            ->update($banco->quoteName(RepositorioDoPredioJoomla::COORDENACOES))
+            ->set('unidade_id = NULL')
+            ->where('unidade_id = :unidade')
+            ->bind(':unidade', $unidade, ParameterType::INTEGER))->execute();
     }
 
     /** @param array<string, mixed> $options */

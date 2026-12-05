@@ -123,34 +123,28 @@ final class HtmlView extends BaseHtmlView
     }
 
     /**
-     * Uma escolha por coordenação, com as unidades dos gestores dela em data-unidades, para o script filtrar.
+     * Uma escolha por coordenação (o valor é o id, RN-134), com a unidade dela em data-unidades, para o script filtrar.
      *
-     * @param array<int, list<string>> $porUnidade
+     * @param array<int, array<int, string>> $porUnidade
      * @return list<array{valor: string, texto: string, atributos: string}>
      */
     private static function coordenacoes(array $porUnidade): array
     {
-        $unidades = [];
-        foreach ($porUnidade as $unidade => $nomes) {
-            foreach ($nomes as $nome) {
-                $unidades[$nome][] = $unidade;
+        $escolhas = [];
+        foreach ($porUnidade as $unidade => $coordenacoes) {
+            foreach ($coordenacoes as $id => $nome) {
+                $atributos = 'data-unidades="' . $unidade . '"';
+                $escolhas[] = ['valor' => (string) $id, 'texto' => $nome, 'atributos' => $atributos];
             }
         }
 
-        return array_map(
-            static fn (string $nome): array => [
-                'valor' => $nome,
-                'texto' => $nome,
-                'atributos' => 'data-unidades="' . implode(' ', $unidades[$nome]) . '"',
-            ],
-            array_map('strval', array_keys($unidades))
-        );
+        return $escolhas;
     }
 
     /**
-     * RN-137: as unidades e as coordenações ligadas ao centro de custo, para o script mostrar só os de quem pede.
+     * RN-137: as unidades e as coordenações (ids) ligadas ao centro de custo, para o script mostrar só os de quem pede.
      *
-     * @param ?array{unidades: list<int>, coordenacoes: list<array{int, string}>} $ligacoes
+     * @param ?array{unidades: list<int>, coordenacoes: list<int>} $ligacoes
      */
     private static function ligacoes(?array $ligacoes): string
     {
@@ -159,6 +153,6 @@ final class HtmlView extends BaseHtmlView
         }
 
         return 'data-unidades="' . implode(' ', $ligacoes['unidades']) . '" data-coordenacoes="'
-            . htmlspecialchars((string) json_encode($ligacoes['coordenacoes'], JSON_UNESCAPED_UNICODE)) . '"';
+            . implode(' ', $ligacoes['coordenacoes']) . '"';
     }
 }

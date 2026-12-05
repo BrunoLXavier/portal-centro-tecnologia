@@ -49,9 +49,16 @@ Dois ramos empilhados no `melhoria-12-revisao` (PR 123), um PR em rascunho cada,
 - As colunas apagadas (`coordenacao` do gestor e `coordenador_id` das ligações) estão vazias no 8081. Para voltar à 1.23.0, use o backup feito antes de instalar.
 - Pedido administrativo gravado na 1.23.0 com coordenação: no 8081 não há nenhum, porque os gestores estavam sem coordenação.
 
+## Como foi feito
+
+- As duas tarefas foram num ramo só (`melhoria-13-coordenacoes`) e num PR só: a tarefa 2 muda o contrato da coordenação (nome para id) que a tarefa 1 cria, e as duas só funcionam juntas.
+- O `centro:exemplo` não mudou: ele não grava a coordenação do gestor nem os centros de custo. As coordenações fictícias da 8083 vêm da própria atualização.
+- O filtro do painel lista o nome atual pela referência (`COALESCE` com o nome gravado e a plataforma dos pedidos antigos), em vez de ids.
+- A atualização apaga as ligações de centros de custo a gestores, que ficariam sem dono (no 8081, o cadastro estava vazio).
+
 ## Andamento
 
 - [x] Especificação e plano aprovados (05/12/2026)
-- [ ] Implementado e conferido pelos checks
+- [x] Implementado e conferido pelos checks e na 8083 (05/12/2026)
 - [ ] Verificado pelo Bruno
 - [ ] Merge

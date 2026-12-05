@@ -20,6 +20,9 @@ $editar = 'index.php?option=com_centro&task=coordenador.edit&id=';
         <li class="nav-item"><a class="nav-link"
             href="<?php echo Route::_('index.php?option=com_centro&view=unidades'); ?>">
             <?php echo Text::_('COM_CENTRO_UNIDADES'); ?></a></li>
+        <li class="nav-item"><a class="nav-link"
+            href="<?php echo Route::_('index.php?option=com_centro&view=coordenacoes'); ?>">
+            <?php echo Text::_('COM_CENTRO_COORDENACOES'); ?></a></li>
         <li class="nav-item"><a class="nav-link active" aria-current="page"
             href="<?php echo Route::_('index.php?option=com_centro&view=coordenadores'); ?>">
             <?php echo Text::_('COM_CENTRO_COORDENADORES'); ?></a></li>
@@ -34,8 +37,7 @@ $editar = 'index.php?option=com_centro&task=coordenador.edit&id=';
                     <td class="w-1 text-center"><?php echo HTMLHelper::_('grid.checkall'); ?></td>
                     <th scope="col"><?php echo Text::_('COM_CENTRO_COORDENADOR_NOME'); ?></th>
                     <th scope="col"><?php echo Text::_('COM_CENTRO_COORDENADOR_UNIDADE'); ?></th>
-                    <th scope="col"><?php echo Text::_('COM_CENTRO_COORDENADOR_COORDENACAO'); ?></th>
-                    <th scope="col"><?php echo Text::_('COM_CENTRO_CENTROS_CUSTO'); ?></th>
+                    <th scope="col"><?php echo Text::_('COM_CENTRO_COORDENACOES'); ?></th>
                     <th scope="col"><?php echo Text::_('COM_CENTRO_COORDENADOR_EMAIL'); ?></th>
                     <th scope="col" class="w-10"><?php echo Text::_('COM_CENTRO_COORDENADOR_RAMAL'); ?></th>
                 </tr>
@@ -52,8 +54,7 @@ $editar = 'index.php?option=com_centro&task=coordenador.edit&id=';
                                 <?php echo $this->escape($coordenador->nome); ?></a>
                         </th>
                         <td><?php echo $this->escape((string) $coordenador->unidade); ?></td>
-                        <td><?php echo $this->escape((string) $coordenador->coordenacao); ?></td>
-                        <td><?php echo $this->escape((string) $coordenador->centros_custo); ?></td>
+                        <td><?php echo $this->escape((string) $coordenador->coordenacoes); ?></td>
                         <td><?php echo $this->escape($coordenador->email); ?></td>
                         <td><?php echo $this->escape($coordenador->ramal); ?></td>
                     </tr>
