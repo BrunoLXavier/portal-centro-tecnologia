@@ -41,9 +41,14 @@ $acao = Route::_('index.php?option=com_centro&id=' . (int) $item->id);
             <dt class="col-sm-3"><?php echo Text::_('COM_CENTRO_SOLICITANTE'); ?></dt>
             <dd class="col-sm-9"><?php echo $this->escape($solicitante); ?><br>
                 <?php echo $this->escape($contato) . " ({$conta})"; ?></dd>
-            <dt class="col-sm-3"><?php echo $this->nomes->bloco('o_pedido')
-                ->rotulo('plataforma_id', 'COM_CENTRO_ADMINISTRATIVO_PLATAFORMA'); ?></dt>
-            <dd class="col-sm-9"><?php echo $this->escape((string) $item->plataforma); ?></dd>
+            <?php if ((string) $item->coordenacao !== '') : ?>
+                <dt class="col-sm-3"><?php echo $this->nomes->bloco('o_pedido')
+                    ->rotulo('coordenacao', 'COM_CENTRO_ADMINISTRATIVO_COORDENACAO'); ?></dt>
+                <dd class="col-sm-9"><?php echo $this->escape((string) $item->coordenacao); ?></dd>
+            <?php elseif ($item->plataforma !== null) : ?>
+                <dt class="col-sm-3"><?php echo Text::_('COM_CENTRO_ADMINISTRATIVO_PLATAFORMA'); ?></dt>
+                <dd class="col-sm-9"><?php echo $this->escape((string) $item->plataforma); ?></dd>
+            <?php endif; ?>
             <?php foreach ($this->respostas as [$rotulo, $valor]) : ?>
                 <dt class="col-sm-3"><?php echo $rotulo; ?></dt>
                 <dd class="col-sm-9" style="white-space:pre-line"><?php echo $this->escape($valor); ?></dd>

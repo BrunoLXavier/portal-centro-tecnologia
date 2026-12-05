@@ -11,12 +11,12 @@ use Firjan\Component\Centro\Administrator\Dominio\Administrativo\RegistroDeCamin
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Respostas;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\TipoAdministrativo;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\ConfiguracaoEfetiva;
-use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 
 /**
- * O pedido administrativo enviado pelo site (RN-105): Solicitante, Plataforma e o tipo, que abre o caminho. As
- * respostas do caminho chegam em jform[caminho][...], para não se misturar com os campos do Solicitante, e só o
- * caminho do tipo escolhido é lido (foco da revisão 1), no bloco do tipo na configuração do formulário (RN-114).
+ * O pedido administrativo enviado pelo site (RN-105): Solicitante, Coordenação (RN-134) e o tipo, que abre o
+ * caminho. As respostas do caminho chegam em jform[caminho][...], para não se misturar com os campos do
+ * Solicitante, e só o caminho do tipo escolhido é lido (foco da revisão 1), no bloco do tipo na configuração do
+ * formulário (RN-114). O Centro de custo aceita só os ligados à coordenação ou à unidade, quando há (RN-137).
  */
 final readonly class PedidoAdministrativo
 {
@@ -25,30 +25,33 @@ final readonly class PedidoAdministrativo
 
     public bool $caiuNaArmadilha;
     public Solicitante $solicitante;
-    public ?int $plataformaId;
+    /** RN-134: o nome como estava no envio; '' quando a unidade não tem coordenação cadastrada. */
+    public string $coordenacao;
+    public bool $coordenacaoValida;
     public ?TipoAdministrativo $tipo;
     public Respostas $respostas;
 
     /**
      * @param array<string, mixed> $campos os campos do formulário
-     * @param array<string, list<int>> $opcoes os ids ativos por lista
      */
     public function __construct(
         public array $campos,
         RegistroDeCaminhos $caminhos,
-        array $opcoes,
+        OpcoesDoAdministrativo $opcoes,
         ?ConfiguracaoEfetiva $configuracao = null,
     ) {
         $this->caiuNaArmadilha = CamposDoFormulario::texto($campos, self::ARMADILHA) !== '';
         $this->solicitante = new Solicitante($campos);
-        $plataforma = CamposDoFormulario::id($campos, 'plataforma_id');
-        $valida = in_array($plataforma, $opcoes[Lista::Plataformas->value] ?? [], true);
-        $this->plataformaId = $valida ? $plataforma : null;
+        $validas = $opcoes->coordenacoesDa($this->solicitante->unidadeId);
+        $escolhida = CamposDoFormulario::texto($campos, 'coordenacao');
+        $this->coordenacaoValida = $validas === [] || in_array($escolhida, $validas, true);
+        $this->coordenacao = $validas !== [] && $this->coordenacaoValida ? $escolhida : '';
         $tipo = TipoAdministrativo::tryFrom(CamposDoFormulario::texto($campos, 'tipo'));
         $caminho = $tipo === null ? null : $caminhos->caminho($tipo);
         $this->tipo = $caminho === null ? null : $tipo;
         $entrada = is_array($campos['caminho'] ?? null) ? $campos['caminho'] : [];
-        $leitura = new Leitura($entrada, $opcoes, $configuracao);
+        $ids = $opcoes->idsPara($this->solicitante->unidadeId, $this->coordenacao);
+        $leitura = new Leitura($entrada, $ids, $configuracao);
         $leitura->noBloco($this->tipo === null ? '' : $this->tipo->value);
         $caminho?->ler($leitura);
         $this->respostas = $leitura->respostas();
@@ -58,8 +61,8 @@ final readonly class PedidoAdministrativo
     public function erros(): array
     {
         $erros = $this->solicitante->erros();
-        if ($this->plataformaId === null) {
-            $erros['plataforma_id'] = 'Escolha a plataforma na lista.';
+        if (!$this->coordenacaoValida) {
+            $erros['coordenacao'] = 'Escolha a coordenação na lista.';
         }
         if ($this->tipo === null) {
             $erros['tipo'] = 'Escolha o tipo de solicitação.';

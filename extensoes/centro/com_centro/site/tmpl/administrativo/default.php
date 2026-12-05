@@ -1,7 +1,7 @@
 <?php
 
 /**
- * "Pedido administrativo" (telas 1 a 4 do mockup da fase 5): o Solicitante (RN-55) com a Plataforma (RN-105), o tipo
+ * "Pedido administrativo" (telas 1 a 4 do mockup da fase 5): o Solicitante (RN-55) com a Coordenação (RN-134), o tipo
  * com o texto breve (RN-106) e o caminho de cada tipo (RN-107), em default_<tipo>.php. Só o caminho escolhido fica
  * ativo; os outros vão desligados e não entram no envio.
  */
@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\PedidoAdministrativo;
 use Firjan\Component\Centro\Site\Helper\BlocoSolicitante;
+use Firjan\Component\Centro\Site\Helper\Escolha;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -23,10 +24,17 @@ $recursos = $this->getDocument()->getWebAssetManager()->useScript('form.validate
 $erro = fn (string $nome): string => isset($this->erros[$nome])
     ? '<div class="invalid-feedback d-block">' . $this->escape($this->erros[$nome]) . '</div>' : '';
 $solicitante = new BlocoSolicitante($this->dados, $this->erros, 'nome', 'COM_CENTRO_SITE_ADM_QUEM_VE');
-$plataforma = $this->dados['plataforma_id'] ?? '';
 $tipoAtual = $this->dados['tipo'] ?? '';
 $desenho = $this->desenho->bloco('o_pedido');
-$ajudaDaPlataforma = $desenho->ajuda('plataforma_id', '');
+$ajudaDaCoordenacao = $desenho->ajuda('coordenacao', '');
+$coordenacao = Escolha::campo(
+    'coordenacao',
+    $desenho->texto('coordenacao', 'COM_CENTRO_SITE_ADM_COORDENACAO'),
+    $this->coordenacoes,
+    $this->dados['coordenacao'] ?? '',
+    '',
+    $erro('coordenacao')
+);
 include __DIR__ . '/default_script.php';
 ?>
 <div class="centro-pedido centro-administrativo">
@@ -44,22 +52,13 @@ include __DIR__ . '/default_script.php';
             $recursos,
             $this->desenho->comum('solicitante')
         ); ?>
-        <div class="control-group">
-            <label for="jform_plataforma_id"><?php
-                echo $desenho->rotulo('plataforma_id', 'COM_CENTRO_SITE_ADM_PLATAFORMA'); ?> *</label>
-            <select class="form-select<?php echo isset($this->erros['plataforma_id']) ? ' is-invalid' : ''; ?>"
-                id="jform_plataforma_id" name="jform[plataforma_id]" required>
-                <option value=""><?php echo Text::_('COM_CENTRO_ESCOLHA'); ?></option>
-                <?php foreach ($this->plataformas as $opcao) : ?>
-                    <option value="<?php echo $opcao['valor']; ?>"<?php echo $opcao['valor'] === $plataforma
-                        ? ' selected' : ''; ?>><?php echo $this->escape($opcao['texto']); ?></option>
-                <?php endforeach; ?>
-            </select>
-            <?php if ($ajudaDaPlataforma !== '') : ?>
-                <div class="form-text"><?php echo $ajudaDaPlataforma; ?></div>
-            <?php endif; ?>
-            <?php echo $erro('plataforma_id'); ?>
-        </div>
+        <?php if ($this->coordenacoes !== []) : ?>
+            <div data-coordenacoes><?php echo $coordenacao; ?>
+                <?php if ($ajudaDaCoordenacao !== '') : ?>
+                    <div class="form-text"><?php echo $ajudaDaCoordenacao; ?></div>
+                <?php endif; ?>
+            </div>
+        <?php endif; ?>
 
         <h2><?php echo $this->desenho->tituloDoBloco('o_pedido', Text::_('COM_CENTRO_SITE_ADM_O_PEDIDO')); ?></h2>
         <?php echo $this->desenho->introducaoDoBloco('o_pedido'); ?><fieldset class="control-group">
