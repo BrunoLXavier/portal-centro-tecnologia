@@ -36,6 +36,7 @@ $editar = 'index.php?option=com_centro&task=coordenador.edit&id=';
                 <tr>
                     <td class="w-1 text-center"><?php echo HTMLHelper::_('grid.checkall'); ?></td>
                     <th scope="col"><?php echo Text::_('COM_CENTRO_COORDENADOR_NOME'); ?></th>
+                    <th scope="col"><?php echo Text::_('COM_CENTRO_COORDENADOR_CARGO'); ?></th>
                     <th scope="col"><?php echo Text::_('COM_CENTRO_COORDENADOR_UNIDADE'); ?></th>
                     <th scope="col"><?php echo Text::_('COM_CENTRO_COORDENACOES'); ?></th>
                     <th scope="col"><?php echo Text::_('COM_CENTRO_COORDENADOR_EMAIL'); ?></th>
@@ -54,6 +55,8 @@ $editar = 'index.php?option=com_centro&task=coordenador.edit&id=';
                             <a href="<?php echo Route::_($editar . (int) $coordenador->id); ?>">
                                 <?php echo $this->escape($coordenador->nome); ?></a>
                         </th>
+                        <?php $cargo = 'COM_CENTRO_COORDENADOR_CARGO_' . strtoupper($coordenador->cargo); ?>
+                        <td><?php echo Text::_($cargo); ?></td>
                         <td><?php echo $this->escape((string) $coordenador->unidade); ?></td>
                         <td><?php echo $this->escape((string) $coordenador->coordenacoes); ?></td>
                         <td><?php echo $this->escape($coordenador->email); ?></td>

@@ -127,6 +127,7 @@ CREATE TABLE IF NOT EXISTS `#__centro_coordenadores` (
   `celular` VARCHAR(20) NOT NULL DEFAULT '',
   `whatsapp` VARCHAR(20) NOT NULL DEFAULT '',
   `destaque` TINYINT NOT NULL DEFAULT 0,
+  `cargo` VARCHAR(20) NOT NULL DEFAULT 'Coordenador',
   `ordem` INT NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`),
   KEY `idx_unidade` (`unidade_id`, `ordem`)

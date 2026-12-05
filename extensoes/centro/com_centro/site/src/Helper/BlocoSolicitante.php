@@ -24,7 +24,7 @@ final class BlocoSolicitante
     private const DO_RESUMO = ['nome', 'unidade_id', 'unidade_nome', 'cargo_id', 'email', 'telefone'];
 
     /**
-     * @param array<string, string> $valores valor de cada campo, sem escapar
+     * @param array<string, string> $valores valor de cada campo, sem escapar; coordenacao_nome entra no resumo
      * @param array<string, string> $erros mensagem por nome de campo
      * @param string $campoDoNome "demandante" na visita e no evento, "nome" nos demais
      * @param string $quemVe a chave do aviso de quem vê os dados, que muda com a equipe que atende
@@ -108,6 +108,8 @@ final class BlocoSolicitante
             return '';
         }
         $detalhes = implode(' · ', array_filter([$cargo, $valor('email'), $valor('telefone')]));
+        // RN-144: no Pedido administrativo, a coordenação da conta vem depois da unidade.
+        $unidade = implode(', ', array_filter([$unidade, trim($this->valores['coordenacao_nome'] ?? '')]));
 
         return '<div class="solicitante-resumo" data-solicitante-resumo hidden><div class="solicitante-resumo__linha">'
             . '<div><b>' . htmlspecialchars($valor('nome')) . '</b>, ' . htmlspecialchars($unidade)

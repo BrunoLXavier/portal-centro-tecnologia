@@ -6,6 +6,7 @@ namespace Firjan\Component\Centro\Administrator\Infra\Predio;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Predio\RepositorioDoPredio;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
+use Firjan\Component\Centro\Administrator\Dominio\Predio\CargoDeGestor;
 use Firjan\Component\Centro\Administrator\Dominio\Predio\CentrosDeCusto;
 use Firjan\Component\Centro\Administrator\Dominio\Predio\Coordenacao;
 use Firjan\Component\Centro\Administrator\Dominio\Predio\Coordenador;
@@ -59,7 +60,7 @@ final class RepositorioDoPredioJoomla implements RepositorioDoPredio
     public function coordenadores(): array
     {
         $consulta = $this->banco->getQuery(true)
-            ->select(['id', 'unidade_id', 'nome', 'email', 'ramal', 'celular', 'whatsapp', 'destaque'])
+            ->select(['id', 'unidade_id', 'nome', 'email', 'ramal', 'celular', 'whatsapp', 'destaque', 'cargo'])
             ->from($this->banco->quoteName(self::COORDENADORES))
             ->order(['ordem ASC', 'nome ASC']);
 
@@ -72,7 +73,8 @@ final class RepositorioDoPredioJoomla implements RepositorioDoPredio
                 (string) $linha->celular,
                 (string) $linha->whatsapp,
                 (int) $linha->id,
-                (bool) $linha->destaque
+                (bool) $linha->destaque,
+                CargoDeGestor::tryFrom((string) $linha->cargo) ?? CargoDeGestor::Coordenador
             ),
             $this->banco->setQuery($consulta)->loadObjectList()
         ));

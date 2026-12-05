@@ -7,6 +7,7 @@ namespace Firjan\Component\Centro\Administrator\Field;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\PedidoDeVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
+use Firjan\Component\Centro\Administrator\Dominio\Predio\CargoDeGestor;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Field\ListField;
@@ -18,7 +19,8 @@ use Joomla\CMS\Language\Text;
 /**
  * Seleção de uma lista de opções: <field type="listacentro" lista="Salas"/>. Mostra as ativas e,
  * no registro que já guarda uma opção desativada, mantém essa opção à vista (RN-03). Com
- * naoestanalista="true", nas listas que aceitam, termina com "Não está na lista" (RN-04).
+ * naoestanalista="true", nas listas que aceitam, termina com "Não está na lista" (RN-04). Com semgestores="true"
+ * (cargo do perfil), deixa de fora Coordenador e Gerente (RN-145).
  */
 final class ListacentroField extends ListField
 {
@@ -35,6 +37,13 @@ final class ListacentroField extends ListField
         $repositorio = CentroComponent::instancia()->repositorioDeOpcoes();
         $opcoes = $repositorio->ativas($lista);
         $opcoes = [...$opcoes, ...$this->opcoesGravadasInativas($lista)];
+        // RN-145: no perfil, Coordenador e Gerente vêm da ficha do gestor; a lista não os oferece.
+        if ((string) $this->element['semgestores'] === 'true') {
+            $opcoes = array_values(array_filter(
+                $opcoes,
+                static fn (Opcao $opcao): bool => !CargoDeGestor::reservado($opcao->nome)
+            ));
+        }
         // O campo também aparece em formulários de outros componentes, como o perfil do usuário.
         Factory::getApplication()->getLanguage()->load('com_centro', JPATH_ADMINISTRATOR . '/components/com_centro');
         $html = array_map(

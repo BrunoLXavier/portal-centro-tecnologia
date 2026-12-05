@@ -243,13 +243,10 @@ class PedidoModel extends FormModel
         ] + Perfil::unidade((int) $usuario->id) + Perfil::telefone((int) $usuario->id);
     }
 
-    /** O nome do cargo do perfil, para saber se a conta é de gerente (chamado 22). */
+    /** O cargo que vale para a conta, para saber se é de gerente (chamado 22): Gerente só pela ficha (RN-145). */
     public function nomeDoCargo(int $usuarioId): ?string
     {
-        $id = (int) Perfil::cargo($usuarioId);
-        $opcao = $id > 0 ? CentroComponent::instancia()->repositorioDeOpcoes()->opcao($id) : null;
-
-        return $opcao?->nome;
+        return Perfil::cargoNaConta($usuarioId)->cargo;
     }
 
     private function nomeOuTexto(int $opcaoId, string $texto): string
