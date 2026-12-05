@@ -16,6 +16,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ResultadoDoPedido;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\CampoDeAnexo;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\RegraDosAnexos;
+use Firjan\Component\Centro\Administrator\Dominio\Formatos\ConferenciaDeDatas;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\ConfiguracaoEfetiva;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 
@@ -69,7 +70,7 @@ final class PedirAdministrativo
         if ($conta === null && !$this->limitador->permite($chaveDoEnvio, $agora)) {
             return ResultadoDoPedido::bloqueado();
         }
-        $erros = $pedido->erros() + $this->errosDosAnexos($pedido, $anexos);
+        $erros = $pedido->erros() + $this->errosDosAnexos($pedido, $anexos) + self::errosDasDatas($pedido, $agora);
         $erros = $this->solicitanteAjustado()->erros($erros, $pedido->campos);
         if ($pedido->respostas->sensiveis !== [] && !$this->guarda->cifra->disponivel()) {
             $erros['tipo'] = 'Este tipo de pedido está fora do ar no momento. Fale com o financeiro.';
@@ -159,5 +160,20 @@ final class PedirAdministrativo
             $anexos[$campo->nome] ?? [],
             static fn (DocumentoDoEnvio $documento): bool => $documento->enviada()
         ));
+    }
+
+    /**
+     * RN-138: as datas que não podem ser (a viagem), com os nomes dos campos do caminho.
+     *
+     * @return array<string, string>
+     */
+    private static function errosDasDatas(PedidoAdministrativo $pedido, \DateTimeImmutable $agora): array
+    {
+        $erros = ConferenciaDeDatas::erros($pedido->respostas->valores, $agora);
+
+        return array_combine(
+            array_map(static fn (string $campo): string => 'caminho.' . $campo, array_keys($erros)),
+            $erros
+        );
     }
 }

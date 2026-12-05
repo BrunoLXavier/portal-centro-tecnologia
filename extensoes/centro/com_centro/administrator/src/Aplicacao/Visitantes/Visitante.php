@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitantes;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\CamposDoFormulario;
+use Firjan\Component\Centro\Administrator\Dominio\Formatos\Telefone;
 use Firjan\Component\Centro\Administrator\Dominio\Pessoas\Cpf;
 
 /**
@@ -14,7 +16,6 @@ use Firjan\Component\Centro\Administrator\Dominio\Pessoas\Cpf;
 final readonly class Visitante
 {
     private const TAMANHO_MAXIMO = 150;
-    private const TELEFONE_MAXIMO = 30;
 
     public function __construct(
         public ?int $id,
@@ -39,7 +40,7 @@ final readonly class Visitante
             CamposDoFormulario::texto($campos, 'email'),
             CamposDoFormulario::texto($campos, 'empresa'),
             CamposDoFormulario::texto($campos, 'cargo'),
-            CamposDoFormulario::texto($campos, 'telefone'),
+            Solicitante::telefone(CamposDoFormulario::texto($campos, 'telefone')),
             CamposDoFormulario::texto($campos, 'cpf'),
             $primeira === '' ? null : $primeira === '1',
         );
@@ -64,8 +65,8 @@ final readonly class Visitante
         if (mb_strlen($this->empresa) > self::TAMANHO_MAXIMO || mb_strlen($this->cargo) > self::TAMANHO_MAXIMO) {
             $erros['empresa'] = 'Use até 150 caracteres em empresa e cargo.';
         }
-        if (mb_strlen($this->telefone) > self::TELEFONE_MAXIMO) {
-            $erros['telefone'] = 'Use até 30 caracteres.';
+        if (Solicitante::telefoneInvalido($this->telefone)) {
+            $erros['telefone'] = Telefone::MENSAGEM;
         }
         if ($this->cpfDigitado !== '' && $this->cpf() === null) {
             $erros['cpf'] = 'Confira o CPF: os dígitos não batem. Ou deixe o campo vazio.';

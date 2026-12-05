@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Pedidos;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\CamposDoFormulario;
+use Firjan\Component\Centro\Administrator\Dominio\Formatos\Telefone;
 
 /**
  * O bloco "Solicitante", igual em todos os formulários do site (RN-55): nome, unidade solicitante, cargo e e-mail,
@@ -19,7 +20,6 @@ final readonly class Solicitante
     public const COMUM = 'solicitante';
 
     private const TAMANHO_MAXIMO = 150;
-    private const TELEFONE_MAXIMO = 30;
 
     public string $nome;
     public ?int $unidadeId;
@@ -41,7 +41,19 @@ final readonly class Solicitante
         $this->unidadeNome = $outra ? CamposDoFormulario::texto($campos, 'unidade_nome') : null;
         $this->cargoId = CamposDoFormulario::id($campos, 'cargo_id');
         $this->email = CamposDoFormulario::texto($campos, 'email');
-        $this->telefone = CamposDoFormulario::texto($campos, 'telefone');
+        $this->telefone = self::telefone(CamposDoFormulario::texto($campos, 'telefone'));
+    }
+
+    /** RN-136: no formato, quando se lê; senão, como veio, para a conferência recusar. */
+    public static function telefone(string $digitado): string
+    {
+        return Telefone::deTexto($digitado)?->formatado() ?? $digitado;
+    }
+
+    /** RN-136: vazio passa (o telefone é opcional), fora do formato não. */
+    public static function telefoneInvalido(string $telefone): bool
+    {
+        return $telefone !== '' && Telefone::deTexto($telefone) === null;
     }
 
     /** @return array<string, string> mensagem por nome de campo */
@@ -65,8 +77,8 @@ final readonly class Solicitante
         if (mb_strlen($email) > self::TAMANHO_MAXIMO || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
             $erros['email'] = 'Informe um e-mail válido, como nome@exemplo.invalid.';
         }
-        if (mb_strlen($this->telefone) > self::TELEFONE_MAXIMO) {
-            $erros['telefone'] = 'Use até 30 caracteres.';
+        if (self::telefoneInvalido($this->telefone)) {
+            $erros['telefone'] = Telefone::MENSAGEM;
         }
 
         return $erros;

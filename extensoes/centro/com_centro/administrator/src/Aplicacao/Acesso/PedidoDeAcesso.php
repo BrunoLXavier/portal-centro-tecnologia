@@ -8,6 +8,7 @@ use DateTimeImmutable;
 use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\CamposDoFormulario;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DadosDaVisita;
+use Firjan\Component\Centro\Administrator\Dominio\Formatos\Telefone;
 use Firjan\Component\Centro\Administrator\Dominio\Pessoas\Cpf;
 
 /**
@@ -20,7 +21,6 @@ final readonly class PedidoDeAcesso
     public const ARMADILHA = 'site_web';
 
     private const TAMANHO_MAXIMO = 150;
-    private const TELEFONE_MAXIMO = 30;
     private const CRACHA_MAXIMO = 30;
 
     public Solicitante $solicitante;
@@ -52,7 +52,7 @@ final readonly class PedidoDeAcesso
             : CamposDoFormulario::texto($campos, 'recebe_nome');
         $this->recebeTelefone = $this->paraMim
             ? $this->solicitante->telefone
-            : CamposDoFormulario::texto($campos, 'recebe_telefone');
+            : Solicitante::telefone(CamposDoFormulario::texto($campos, 'recebe_telefone'));
         $this->cpfDigitado = CamposDoFormulario::texto($campos, 'cpf');
         $this->cpf = $this->cpfDigitado === '' ? null : Cpf::deTexto($this->cpfDigitado);
         $this->cracha = CamposDoFormulario::texto($campos, 'cracha');
@@ -92,8 +92,10 @@ final readonly class PedidoDeAcesso
             $erros['recebe_nome'] = 'Escreva o nome completo de quem vai receber o acesso.';
         }
         $telefone = $this->paraMim ? 'telefone' : 'recebe_telefone';
-        if ($this->recebeTelefone === '' || mb_strlen($this->recebeTelefone) > self::TELEFONE_MAXIMO) {
+        if ($this->recebeTelefone === '') {
             $erros[$telefone] = 'Informe um telefone; a segurança liga para combinar a biometria.';
+        } elseif (Solicitante::telefoneInvalido($this->recebeTelefone)) {
+            $erros[$telefone] = Telefone::MENSAGEM;
         }
         if ($this->cpfDigitado !== '' && $this->cpf === null) {
             $erros['cpf'] = 'Confira o CPF: os dígitos não batem. Ou deixe o campo vazio.';
