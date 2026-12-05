@@ -17,6 +17,7 @@ final class HtmlView extends PedidoHtmlView
 {
     protected const VIEW = 'evento';
     protected const TITULO = 'COM_CENTRO_EVENTO_TITULO';
+    public const PRAZO = 'COM_CENTRO_EVENTO_PRAZO';
     protected const ESTADO_ENVIADO = EventoModel::ESTADO_ENVIADO;
 
     /** @var list<Opcao> públicos do evento ativos (RN-27) */

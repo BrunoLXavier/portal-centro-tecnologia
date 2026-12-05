@@ -35,6 +35,19 @@ $coordenacao = Escolha::campo(
     '',
     $erro('coordenacao')
 );
+// RN-128 (achado 94): o tipo sempre em cartões, cada um com o texto breve da tela dos tipos (RN-106).
+$tipos = Escolha::emCartoes(
+    'tipo',
+    $desenho->texto('tipo', 'COM_CENTRO_SITE_ADM_TIPO'),
+    array_map(fn ($tipo): array => [
+        'valor' => $tipo->value,
+        'texto' => Text::_('COM_CENTRO_ADM_TIPO_' . strtoupper($tipo->value)),
+        'definicao' => $this->textos[$tipo->value] ?? '',
+    ], $this->tipos),
+    $tipoAtual,
+    '',
+    $erro('tipo')
+);
 include __DIR__ . '/default_script.php';
 ?>
 <div class="centro-pedido centro-administrativo">
@@ -61,22 +74,7 @@ include __DIR__ . '/default_script.php';
         <?php endif; ?>
 
         <h2><?php echo $this->desenho->tituloDoBloco('o_pedido', Text::_('COM_CENTRO_SITE_ADM_O_PEDIDO')); ?></h2>
-        <?php echo $this->desenho->introducaoDoBloco('o_pedido'); ?><fieldset class="control-group">
-            <legend class="fs-6"><?php echo $desenho->rotulo('tipo', 'COM_CENTRO_SITE_ADM_TIPO'); ?> *</legend>
-            <?php foreach ($this->tipos as $tipo) : ?>
-                <?php $id = 'jform_tipo_' . $tipo->value; ?>
-                <div class="form-check">
-                    <input class="form-check-input" type="radio" name="jform[tipo]" id="<?php echo $id; ?>"
-                        value="<?php echo $tipo->value; ?>"<?php echo $tipoAtual === $tipo->value ? ' checked' : ''; ?>
-                        aria-describedby="<?php echo $id; ?>-texto" required>
-                    <label class="form-check-label" for="<?php echo $id; ?>">
-                        <?php echo Text::_('COM_CENTRO_ADM_TIPO_' . strtoupper($tipo->value)); ?></label>
-                    <div class="form-text" id="<?php echo $id; ?>-texto">
-                        <?php echo $this->escape($this->textos[$tipo->value] ?? ''); ?></div>
-                </div>
-            <?php endforeach; ?>
-            <?php echo $erro('tipo'); ?>
-        </fieldset>
+        <?php echo $this->desenho->introducaoDoBloco('o_pedido') . $tipos; ?>
 
         <?php foreach ($this->tipos as $tipo) : ?>
             <?php
