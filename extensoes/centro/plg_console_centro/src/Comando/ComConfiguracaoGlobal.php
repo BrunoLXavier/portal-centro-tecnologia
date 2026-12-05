@@ -32,7 +32,7 @@ trait ComConfiguracaoGlobal
         }
         // O JConfig vem do configuration.php do site, fora do que o phpstan lê; por isso o nome da classe em variável.
         $classe = 'JConfig';
-        $atual = (new Registry(new $classe()))->toArray();
+        $atual = (new Registry(new $classe()))->toArray(); // @phpstan-ignore class.notFound
         // A mensagem não repete os valores: a senha do SMTP nunca vai para a saída nem para log.
         if (!$modelo->save([...$atual, ...$opcoes])) {
             throw new RuntimeException('Falha ao gravar a configuração global.');
