@@ -1,0 +1,120 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Firjan\Component\Centro\Site\Helper;
+
+use DateTimeImmutable;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ItemDaAgenda;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\VisitaPublica;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\NaturezaPedido;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\PedacoDoDia;
+use Joomla\CMS\Language\Text;
+
+\defined('_JEXEC') or die;
+
+/**
+ * O cartão de um pedido na agenda (chamado 66, RN-17, RN-20), igual na página inicial e na agenda completa
+ * (RN-94): abre ali mesmo e só mostra dados de VisitaPublica, nada de quem pediu (RN-18).
+ */
+final class CartaoDaAgenda
+{
+    public static function html(ItemDaAgenda $item, PedacoDoDia $pedaco, string $hoje): string
+    {
+        $visita = $item->visita;
+        $realizada = $item->realizada ? ' centro-agenda__realizada' : '';
+        $marca = self::marcaDosDias($visita, $pedaco);
+        $resumo = '<div class="fw-medium">' . self::e($visita->titulo()) . '</div>'
+            . (self::onde($visita) === '' ? '' : '<div class="small">' . self::e(self::onde($visita)) . '</div>')
+            . ($marca === '' ? '' : '<span class="centro-agenda__dias">' . self::e($marca) . '</span>')
+            . ($item->realizada ? '<div class="small">' . Text::_('COM_CENTRO_ESTADO_REALIZADA') . '</div>' : '')
+            . ($item->conflitoAs === null ? '' : '<div class="small mt-1 centro-agenda__conflito">'
+                . self::e(Text::sprintf('COM_CENTRO_AGENDA_CONFLITO', Formato::hora($item->conflitoAs))) . '</div>');
+
+        return '<details class="card card-body mb-2 centro-agenda__visita' . $realizada . '">'
+            . '<summary class="d-flex gap-3"><div class="centro-agenda__hora fs-5">'
+            . implode('<br>', array_map(self::e(...), self::colunaDaHora($pedaco, $hoje))) . '</div><div>'
+            . $resumo . '</div></summary>' . self::detalhes($visita) . '</details>';
+    }
+
+    /** RN-17: o evento mostra "Evento" ao lado da sala. */
+    public static function onde(VisitaPublica $visita): string
+    {
+        return implode(', ', array_filter([
+            $visita->natureza === NaturezaPedido::Evento ? Text::_('COM_CENTRO_AGENDA_EVENTO') : null,
+            $visita->sala,
+        ]));
+    }
+
+    private static function detalhes(VisitaPublica $visita): string
+    {
+        $periodo = Formato::periodo($visita->intervalo->inicio, $visita->intervalo->fim);
+
+        return '<dl class="centro-agenda__detalhes">'
+            . self::linha('COM_CENTRO_AGENDA_HORARIO', [$periodo])
+            . self::linha('COM_CENTRO_AGENDA_ORGANIZACOES', $visita->organizacoes)
+            . self::linha('COM_CENTRO_AGENDA_TIPO', [$visita->tipo])
+            . self::linha('COM_CENTRO_AGENDA_OBJETIVO', [$visita->objetivo])
+            . self::linha('COM_CENTRO_AGENDA_INTERESSE', [$visita->areaDeInteresse])
+            . self::linha('COM_CENTRO_AGENDA_LABORATORIOS', $visita->laboratorios)
+            . self::linha('COM_CENTRO_AGENDA_PUBLICO', $visita->publicos)
+            . self::linha('COM_CENTRO_AGENDA_UNIDADE', [$visita->unidade]) . '</dl>';
+    }
+
+    /** @param list<string> $valores */
+    private static function linha(string $rotulo, array $valores): string
+    {
+        $valores = array_values(array_filter($valores, static fn (string $valor): bool => $valor !== ''));
+
+        return $valores === [] ? ''
+            : '<dt>' . Text::_($rotulo) . '</dt><dd>' . implode('<br>', array_map(self::e(...), $valores)) . '</dd>';
+    }
+
+    /**
+     * RN-20: coluna da esquerda. Pedido de um dia: início e fim hoje, ou dia e início; de vários dias: dia e início,
+     * "dia todo" ou "até 12h".
+     *
+     * @return list<string>
+     */
+    private static function colunaDaHora(PedacoDoDia $pedaco, string $hoje): array
+    {
+        $dia = $pedaco->dia->format('Y-m-d');
+        if ($pedaco->totalDeDias === 1) {
+            return $dia === $hoje ? [self::hora($pedaco->inicio), self::hora($pedaco->fim)]
+                : [Formato::diaCurto($dia), self::hora($pedaco->inicio)];
+        }
+        $segunda = match (true) {
+            $pedaco->ehPrimeiro() => self::hora($pedaco->inicio),
+            $pedaco->ehUltimo() => Text::sprintf('COM_CENTRO_AGENDA_ATE', self::hora($pedaco->fim)),
+            default => Text::_('COM_CENTRO_AGENDA_DIA_TODO'),
+        };
+
+        return [Formato::diaCurto($dia), $segunda];
+    }
+
+    private static function marcaDosDias(VisitaPublica $visita, PedacoDoDia $pedaco): string
+    {
+        $fim = $visita->intervalo->fim;
+
+        return match (true) {
+            $pedaco->totalDeDias === 1 => '',
+            $pedaco->ehPrimeiro() => Text::sprintf(
+                'COM_CENTRO_AGENDA_DIAS',
+                $pedaco->totalDeDias,
+                mb_strtolower(Formato::diaCurto($fim->format('Y-m-d'))),
+                self::hora($fim)
+            ),
+            default => Text::sprintf('COM_CENTRO_AGENDA_ENESIMO_DIA', $pedaco->numero, $pedaco->totalDeDias),
+        };
+    }
+
+    private static function hora(DateTimeImmutable $instante): string
+    {
+        return Formato::hora($instante->format('H:i'));
+    }
+
+    private static function e(string $texto): string
+    {
+        return htmlspecialchars($texto, ENT_QUOTES, 'UTF-8');
+    }
+}

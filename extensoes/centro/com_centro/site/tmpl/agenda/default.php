@@ -9,11 +9,11 @@ declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ItemDaAgenda;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\VisitaPublica;
-use Firjan\Component\Centro\Administrator\Dominio\Visitas\NaturezaPedido;
-use Firjan\Component\Centro\Administrator\Dominio\Visitas\PedacoDoDia;
+use Firjan\Component\Centro\Site\Helper\CartaoDaAgenda;
 use Firjan\Component\Centro\Site\Helper\Formato;
 use Firjan\Component\Centro\Site\Helper\Novidades;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Router\Route;
 
 \defined('_JEXEC') or die;
 
@@ -31,43 +31,7 @@ $ate = static fn (VisitaPublica $visita, string $dia): string => Text::sprintf(
     'COM_CENTRO_AGENDA_ATE',
     ($diaDe($visita->intervalo->fim) === $dia ? '' : $diaCurtoDoFim($visita) . ' ') . $hora($visita->intervalo->fim)
 );
-$linha = fn (string $rotulo, string $valor): string => $valor === '' ? ''
-    : '<dt>' . Text::_($rotulo) . '</dt><dd>' . $this->escape($valor) . '</dd>';
-$linhas = fn (string $rotulo, array $valores): string => $valores === [] ? ''
-    : '<dt>' . Text::_($rotulo) . '</dt><dd>' . implode('<br>', array_map($this->escape(...), $valores)) . '</dd>';
-// RN-17: o evento mostra "Evento" ao lado da sala.
-$onde = static fn (VisitaPublica $visita): string => implode(', ', array_filter([
-    $visita->natureza === NaturezaPedido::Evento ? Text::_('COM_CENTRO_AGENDA_EVENTO') : null,
-    $visita->sala,
-]));
-// RN-20: coluna da esquerda. Pedido de um dia: início e fim hoje, ou dia e início; de vários dias: dia e início,
-// "dia todo" ou "até 12h".
-$colunaDaHora = static function (PedacoDoDia $pedaco) use ($hoje, $hora): array {
-    $dia = $pedaco->dia->format('Y-m-d');
-    if ($pedaco->totalDeDias === 1) {
-        return $dia === $hoje ? [$hora($pedaco->inicio), $hora($pedaco->fim)]
-            : [Formato::diaCurto($dia), $hora($pedaco->inicio)];
-    }
-    $segunda = match (true) {
-        $pedaco->ehPrimeiro() => $hora($pedaco->inicio),
-        $pedaco->ehUltimo() => Text::sprintf('COM_CENTRO_AGENDA_ATE', $hora($pedaco->fim)),
-        default => Text::_('COM_CENTRO_AGENDA_DIA_TODO'),
-    };
-
-    return [Formato::diaCurto($dia), $segunda];
-};
-$marcaDosDias = static fn (VisitaPublica $visita, PedacoDoDia $pedaco): string => match (true) {
-    $pedaco->totalDeDias === 1 => '',
-    $pedaco->ehPrimeiro() => Text::sprintf(
-        'COM_CENTRO_AGENDA_DIAS',
-        $pedaco->totalDeDias,
-        $diaCurtoDoFim($visita),
-        $hora($visita->intervalo->fim)
-    ),
-    default => Text::sprintf('COM_CENTRO_AGENDA_ENESIMO_DIA', $pedaco->numero, $pedaco->totalDeDias),
-};
-$periodo = static fn (VisitaPublica $visita): string
-    => Formato::periodo($visita->intervalo->inicio, $visita->intervalo->fim);
+$onde = CartaoDaAgenda::onde(...);
 ?>
 <div class="centro-agenda" id="agenda">
     <h1 class="visually-hidden"><?php echo Text::_('COM_CENTRO_AGENDA_TITULO'); ?></h1>
@@ -120,41 +84,10 @@ $periodo = static fn (VisitaPublica $visita): string
         <?php if ($pedaco === null) {
             continue;
         } ?>
-        <?php $realizada = $item->realizada ? ' centro-agenda__realizada' : ''; ?>
-        <?php $marca = $marcaDosDias($visita, $pedaco); ?>
-        <?php // Chamado 66: o cartão se abre ali mesmo; só dados de VisitaPublica, nada de quem pediu (RN-18). ?>
-        <details class="card card-body mb-2 centro-agenda__visita<?php echo $realizada; ?>">
-            <summary class="d-flex gap-3">
-            <div class="centro-agenda__hora fs-5">
-                <?php echo implode('<br>', array_map($this->escape(...), $colunaDaHora($pedaco))); ?>
-            </div>
-            <div>
-                <div class="fw-medium"><?php echo $this->escape($visita->titulo()); ?></div>
-                <?php if ($onde($visita) !== '') : ?>
-                    <div class="small"><?php echo $this->escape($onde($visita)); ?></div>
-                <?php endif; ?>
-                <?php if ($marca !== '') : ?>
-                    <span class="centro-agenda__dias"><?php echo $this->escape($marca); ?></span>
-                <?php endif; ?>
-                <?php if ($item->realizada) : ?>
-                    <div class="small"><?php echo Text::_('COM_CENTRO_ESTADO_REALIZADA'); ?></div>
-                <?php endif; ?>
-                <?php if ($item->conflitoAs !== null) : ?>
-                    <?php $conflito = Text::sprintf('COM_CENTRO_AGENDA_CONFLITO', Formato::hora($item->conflitoAs)); ?>
-                    <div class="small mt-1 centro-agenda__conflito"><?php echo $this->escape($conflito); ?></div>
-                <?php endif; ?>
-            </div>
-            </summary>
-            <dl class="centro-agenda__detalhes">
-                <?php echo $linha('COM_CENTRO_AGENDA_HORARIO', $periodo($visita))
-                    . $linhas('COM_CENTRO_AGENDA_ORGANIZACOES', $visita->organizacoes)
-                    . $linha('COM_CENTRO_AGENDA_TIPO', $visita->tipo)
-                    . $linha('COM_CENTRO_AGENDA_OBJETIVO', $visita->objetivo)
-                    . $linha('COM_CENTRO_AGENDA_INTERESSE', $visita->areaDeInteresse)
-                    . $linhas('COM_CENTRO_AGENDA_LABORATORIOS', $visita->laboratorios)
-                    . $linhas('COM_CENTRO_AGENDA_PUBLICO', $visita->publicos)
-                    . $linha('COM_CENTRO_AGENDA_UNIDADE', $visita->unidade); ?>
-            </dl>
-        </details>
+        <?php echo CartaoDaAgenda::html($item, $pedaco, $hoje); ?>
     <?php endforeach; ?>
+    <?php // RN-94 (achado 89): o botão no fim da agenda leva à agenda completa. ?>
+    <a class="btn btn-outline-primary w-100 mt-1 centro-agenda__completa"
+        href="<?php echo Route::_('index.php?option=com_centro&view=agendacompleta'); ?>">
+        <?php echo Text::_('COM_CENTRO_AGENDA_VER_COMPLETA'); ?></a>
 </div>

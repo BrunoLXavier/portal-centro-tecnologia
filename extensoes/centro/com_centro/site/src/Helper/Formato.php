@@ -22,6 +22,29 @@ final class Formato
             . mb_strtolower($dia->format('F', false, true));
     }
 
+    /** "Dezembro de 2026", no título da visão de mês da agenda completa (RN-94). */
+    public static function mesEAno(\DateTimeImmutable $dia): string
+    {
+        $data = new Date($dia->format('Y-m-d') . ' 12:00:00', 'UTC');
+
+        return $data->format('F', false, true) . ' de ' . $data->format('Y', false, false);
+    }
+
+    /** "7 a 13 de dezembro" ou "30 de novembro a 6 de dezembro", no título da visão de semana (RN-94). */
+    public static function intervaloDeDias(?string $primeiro, ?string $ultimo): string
+    {
+        if ($primeiro === null || $ultimo === null) {
+            return '';
+        }
+        $inicio = new Date($primeiro . ' 12:00:00', 'UTC');
+        $fim = new Date($ultimo . ' 12:00:00', 'UTC');
+        $mesDoFim = mb_strtolower($fim->format('F', false, true));
+        $mesDoInicio = mb_strtolower($inicio->format('F', false, true));
+
+        return $inicio->format('j', false, false) . ($mesDoInicio === $mesDoFim ? '' : ' de ' . $mesDoInicio)
+            . ' a ' . $fim->format('j', false, false) . ' de ' . $mesDoFim;
+    }
+
     /** "Sex", para os dias que não são hoje na agenda da semana. */
     public static function diaCurto(string $data): string
     {

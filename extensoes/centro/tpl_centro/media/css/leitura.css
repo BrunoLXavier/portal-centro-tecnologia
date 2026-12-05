@@ -33,7 +33,8 @@
 /* No celular, com Menu, Relatar achado e Minha área, o logo basta como marca. */
 @media (max-width:479px){.barra__nome{display:none}}
 .barra__navegacao{display:none;border-top:1px solid #1d2a4d}
-.barra__links{max-width:720px;margin:0 auto;padding:0 16px;display:flex;gap:20px;overflow-x:auto}
+/* Com o Pedir acesso, 8 itens cabem nos 720 px com 12 px entre eles; se a lista crescer, quebra em linha (fase 3). */
+.barra__links{max-width:720px;margin:0 auto;padding:0 16px;display:flex;flex-wrap:wrap;gap:0 12px}
 .barra__nav-item{font-size:14px;color:#cfd9e6;text-decoration:none;padding:8px 0;white-space:nowrap}
 .barra__nav-item:hover{color:#fff}
 .barra__nav-item[aria-current="page"]{color:#fff;box-shadow:inset 0 -2px 0 var(--laranja)}
@@ -78,6 +79,9 @@
 .centro-agenda__realizada,.centro-agenda__realizada .small{color:var(--texto-secundario)}
 .centro-agenda>.card:first-of-type{border-color:var(--azul)}
 .centro-agenda{scroll-margin-top:calc(var(--altura-barra,52px) + 12px)}
+/* O Bootstrap põe display:flex no .card; num <details>, a captura dos achados desenhava o cartão aberto por cima
+   do que vem depois (achado 89). Em bloco, o navegador e a captura medem igual. */
+.centro-agenda__visita{display:block}
 .centro-agenda__visita>summary{list-style:none;cursor:pointer}
 .centro-agenda__visita>summary::-webkit-details-marker{display:none}
 .centro-agenda__visita>summary::after{content:"";flex:none;width:8px;height:8px;margin:6px 4px 0 auto;
@@ -160,3 +164,22 @@
   border:1px solid rgba(255,255,255,.6);color:#fff}
 .rodape__rede:hover{background:rgba(255,255,255,.15)}
 .numero__valor{font-variant-numeric:tabular-nums}
+
+/* Agenda completa (RN-94, achado 89): abas, filtros, navegação e grade do mês. */
+.centro-agenda-completa__abas{display:flex;margin:4px 0 12px}
+.centro-agenda-completa__abas a{border:1px solid var(--azul);padding:5px 14px;font-size:14px;text-decoration:none}
+.centro-agenda-completa__abas a[aria-current="page"]{background:var(--azul);color:#fff}
+.centro-agenda-completa__filtros{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.centro-agenda-completa__filtros .btn{grid-column:1/-1}
+.centro-agenda-completa__navegacao{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:8px 0 12px}
+.centro-agenda-completa__dia{border-top:1px solid var(--borda);padding-top:8px;margin-bottom:8px}
+.centro-agenda-completa__dia.is-hoje>h3{color:var(--azul)}
+.centro-agenda-completa__mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.centro-agenda-completa__cabeca{text-align:center;font-size:12px;color:var(--texto-secundario)}
+.centro-agenda-completa__celula{display:block;min-height:64px;background:#fff;border:1px solid var(--borda);padding:3px;
+  font-size:12px;color:inherit;text-decoration:none;overflow:hidden}
+.centro-agenda-completa__celula b{font-family:"Barlow Condensed",sans-serif;font-weight:500}
+.centro-agenda-completa__celula.is-fora{color:var(--texto-secundario);background:transparent}
+.centro-agenda-completa__celula.is-hoje{border-color:var(--azul);box-shadow:inset 0 0 0 1px var(--azul)}
+.centro-agenda-completa__pedido{display:block;margin-top:2px;padding:1px 3px;background:#e9edfb;color:#24358f;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

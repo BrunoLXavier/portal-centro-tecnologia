@@ -81,7 +81,7 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | RN-60 | Estados recebido, em andamento, concluído e não atendido; não atendido exige motivo, que quem pediu lê. Só o grupo Manutenção e a Administração mudam o estado, que pode voltar; os dados do pedido não se editam. | form. fase 2, ADR 0006 |
 | RN-61 | Pedido novo de manutenção avisa por e-mail o endereço do tipo (predial ou laboratório; laboratório vazio usa o predial), com número, prioridade, tipo, unidade, envio e link, sem nome nem descrição. Endereço vazio: sem aviso; falha: o pedido fica e a falha vai para o registro. | form. fase 2, ADR 0006 |
 | RN-62 | Pedido de visita ou de evento feito pelo site avisa o e-mail da administração, com período, sala, unidade, conflito e link, nas regras de vazio e de falha de RN-61. | form. fase 2, ADR 0006 |
-| RN-63 | Minhas solicitações, em Minha área, lista os pedidos de manutenção da própria conta, com número, começo da descrição, tipo, prioridade, envio, estado e o motivo do não atendido, e os de acesso, com número, quem recebe, o que foi pedido, envio, estado e motivo. | form. fase 2, fase 3 |
+| RN-63 | Minhas manutenções e Meus acessos (RN-96), em Minha área, listam os pedidos da própria conta: manutenção com número, começo da descrição, tipo, prioridade, envio, estado e o motivo do não atendido; acesso com número, quem recebe, o que foi pedido, envio, estado e motivo. | form. fase 2, fase 3, achado 92 |
 | RF-14 | Painel Centro › Manutenção: filtros de estado (padrão: abertos), tipo, prioridade, unidade e busca; ordem por prioridade e envio; novos em destaque até abrir; ficha com o Solicitante primeiro e a mudança de estado. | form. fase 2 |
 | RF-15 | Grupo Manutenção, que no painel vê só Manutenção; a Administração vê também. | form. fase 2, ADR 0006 |
 | RF-16 | Opções do Centro, aba "Avisos por e-mail": e-mails da manutenção predial, da manutenção de laboratório e da administração. | form. fase 2 |
@@ -103,6 +103,16 @@ Regras com ID, extraídas da especificação aprovada `docs/especificacoes/2026-
 | RF-55 | Painel Centro › Acesso: filtros de estado (padrão: abertos), área restrita e contratação; busca por nome, crachá ou CPF completo; mais novo primeiro, novo em destaque; lista com os 2 últimos dígitos do CPF; ficha completa com a mudança de estado. | form. fase 3 |
 | RF-56 | Grupo Segurança, que no painel vê só Acesso, decifra o CPF e abre os arquivos; a Administração vê lista e ficha com CPF mascarado, sem arquivos e sem mudar o estado. | form. fase 3, ADR 0007 |
 | RF-57 | Opções do Centro: "E-mail da segurança" na aba "Avisos por e-mail" e aba "Pedidos de acesso" com o prazo de RN-93. | form. fase 3 |
+
+
+## Achados 88 a 92 (04/12/2026)
+
+| ID | Regra | Seção |
+| --- | --- | --- |
+| RN-94 | Agenda completa, sem login: os pedidos e o cartão da agenda da página inicial (RN-17, RN-18), em semana (padrão, anterior e próxima) ou mês (até dois pedidos por dia e "+N"; o dia leva à semana dele), com filtros por texto, dia, sala e unidade. A agenda da página inicial termina com "Ver a agenda completa". | achado 89 |
+| RN-95 | Minha conta tem "Unidade" (lista de "Fale com as nossas equipes" e "Outra" com "Qual unidade?"); com login, ela vem marcada no bloco Solicitante de todos os formulários e pode ser trocada no pedido, sem mudar a conta. | achado 90 |
+| RN-96 | Minha área tem um item por formulário: Minhas visitas (só visitas), Meus eventos, Minhas notícias, Minhas manutenções, Meus acessos, Meus achados e Minha conta; o endereço antigo de Minhas solicitações leva a Minhas manutenções. | achado 92 |
+| RN-97 | O Enviar notícia abre com a faixa de aviso dos outros formulários e, numa segunda faixa, o prazo da Conecta News. | achado 91 |
 
 ## Blocos da unidade (6.4 a 6.7)
 

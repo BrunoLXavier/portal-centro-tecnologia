@@ -22,7 +22,7 @@ $exigeMotivo = ['recusada', 'cancelada'];
 $lista = $this->lista;
 ?>
 <div class="centro-meus-envios">
-    <h1 id="visitas"><?php echo Text::_('COM_CENTRO_MINHAS_VISITAS_TITULO'); ?></h1>
+    <h1 id="visitas"><?php echo Text::_($this->titulo); ?></h1>
     <?php // RN-54: "Contar como foi" dos pedidos realizados, acima da lista (tela 8 do mockup dos formulários). ?>
     <?php foreach ($this->lembretes as $lembrete) : ?>
         <?php echo Lembretes::cartao($lembrete); ?>
@@ -33,7 +33,7 @@ $lista = $this->lista;
         Route::_('index.php?option=com_centro&view=meusenvios')
     ); ?>
     <?php if ($this->visitas === []) : ?>
-        <p><?php echo FerramentasDaLista::vazio($lista, 'COM_CENTRO_MEUS_ENVIOS_NENHUMA_VISITA'); ?></p>
+        <p><?php echo FerramentasDaLista::vazio($lista, $this->vazio); ?></p>
     <?php endif; ?>
     <?php foreach ($this->visitas as $visita) : ?>
         <?php $lugar = implode(', ', array_filter([(string) $visita->sala, (string) $visita->andar])); ?>

@@ -171,7 +171,7 @@ class PedidoModel extends FormModel
             'demandante' => $usuario->name,
             'email' => $usuario->email,
             'cargo_id' => Perfil::cargo((int) $usuario->id),
-        ];
+        ] + Perfil::unidade((int) $usuario->id);
     }
 
     /** O nome do cargo do perfil, para saber se a conta é de gerente (chamado 22). */

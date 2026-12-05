@@ -39,7 +39,12 @@ $campo = fn (string $nome, string $chave, string $extra, string $dica = ''): str
     . $valor($nome) . '" ' . $extra . ($dica === '' ? '' : ' aria-describedby="' . $nome . '-dica"') . '>'
     . ($dica === '' ? '' : '<div class="form-text" id="' . $nome . '-dica">' . Text::_($dica) . '</div>')
     . $erro($nome) . '</div>';
-$solicitante = new BlocoSolicitante(array_filter($this->dados, 'is_string'), $this->erros);
+$solicitante = new BlocoSolicitante(
+    array_filter($this->dados, 'is_string'),
+    $this->erros,
+    'nome',
+    'COM_CENTRO_SITE_ACESSO_QUEM_VE'
+);
 $paraMim = $texto('para_mim') === '1';
 $recursos->addInlineScript(<<<'JS'
 // RN-86: "É para mim" esconde os campos de quem recebe; escondidos, eles não vão no envio.

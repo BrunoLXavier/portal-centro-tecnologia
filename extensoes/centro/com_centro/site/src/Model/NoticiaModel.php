@@ -71,7 +71,8 @@ final class NoticiaModel extends BaseDatabaseModel
             'nome' => $usuario->name,
             'email' => $usuario->email,
             'cargo_id' => Perfil::cargo((int) $usuario->id),
-        ] + ($entrada->getCmd('sobre') === NoticiaEnviada::SOBRE_PEDIDO && $visita > 0
+        ] + Perfil::unidade((int) $usuario->id)
+            + ($entrada->getCmd('sobre') === NoticiaEnviada::SOBRE_PEDIDO && $visita > 0
             ? ['sobre' => NoticiaEnviada::SOBRE_PEDIDO, 'visita_id' => (string) $visita] : []);
     }
 
