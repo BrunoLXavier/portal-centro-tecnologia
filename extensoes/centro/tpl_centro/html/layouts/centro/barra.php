@@ -4,8 +4,8 @@
  * Barra superior escura (especificação, 7.8; achados 9 e 10, mockup 2026-12-04-barra-e-logos): logo das opções do
  * tema, "Relatar achado" e "Minha área" (Minhas visitas, Minhas pautas, Meus achados, Minha conta, Sair) para quem
  * entrou; só "Entrar" para quem não entrou, porque o logo já leva ao início (chamado 37). Com senha provisória,
- * só "Sair" (tela 19). Menu do site (RN-45, achado 72): no computador, numa linha abaixo da barra; no celular,
- * no botão "Menu".
+ * só "Sair" (tela 19). Menu do site (RN-45, achado 72; RN-126): Agenda, Notícias, Conecta News e Pedidos; no
+ * computador, numa linha abaixo da barra; no celular, no botão "Menu".
  */
 
 declare(strict_types=1);
@@ -47,12 +47,9 @@ $area = array_filter([
         ? Route::_('index.php?option=com_achados&view=meusachados') : '',
     'TPL_CENTRO_MINHA_CONTA' => Route::_('index.php?option=com_users&view=profile'),
 ]);
-// Os itens do menu principal pelo alias, na ordem do mockup 2026-12-04-achados-70-a-73.
+// Os itens do menu principal pelo alias (RN-126, achado 96): os formulários ficam na página Pedidos.
 $itensDoMenu = ['inicio' => 'TPL_CENTRO_MENU_AGENDA', 'noticias' => 'TPL_CENTRO_MENU_NOTICIAS',
-    'conecta-news' => 'TPL_CENTRO_MENU_CONECTA', 'pedir-visita' => 'TPL_CENTRO_MENU_PEDIR_VISITA',
-    'pedir-evento' => 'TPL_CENTRO_MENU_PEDIR_EVENTO', 'pedir-manutencao' => 'TPL_CENTRO_MENU_PEDIR_MANUTENCAO',
-    'pedir-acesso' => 'TPL_CENTRO_MENU_PEDIR_ACESSO', 'pedido-administrativo' => 'TPL_CENTRO_MENU_ADMINISTRATIVO',
-    'enviar-noticia' => 'TPL_CENTRO_MENU_ENVIAR_NOTICIA'];
+    'conecta-news' => 'TPL_CENTRO_MENU_CONECTA', 'pedidos' => 'TPL_CENTRO_MENU_PEDIDOS'];
 $menuDoSite = Factory::getApplication()->getMenu();
 $ativo = (int) $menuDoSite->getActive()?->id;
 $menu = [];

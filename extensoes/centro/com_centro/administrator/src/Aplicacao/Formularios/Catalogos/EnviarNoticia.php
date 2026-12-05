@@ -44,7 +44,7 @@ final class EnviarNoticia
             ]),
         ], 'index.php?option=com_centro&view=noticia', [
             ...Textos::daPagina(
-                ['COM_CENTRO_NOTICIA_TITULO', 'COM_CENTRO_NOTICIA_INTRO'],
+                ['COM_CENTRO_NOTICIA_TITULO', 'COM_CENTRO_NOTICIA_INTRO', 'COM_CENTRO_CARTAO_NOTICIA'],
                 ['COM_CENTRO_NOTICIA_ENVIADA_TITULO', 'COM_CENTRO_NOTICIA_ENVIADA_RESPOSTA', ['email']]
             ),
         ]);

@@ -114,8 +114,15 @@
 .numeros{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .leitura .card.numero{margin:0}
 .numero__valor{font-family:"Barlow Condensed",sans-serif;font-weight:500;font-size:34px;line-height:1}
-.participe__botoes{display:flex;gap:8px}
-.participe__botoes .btn{flex:1}
+/* RN-126 e RN-127 (achados 96 e 98): um cartão por formulário, na página Pedidos e no Participe; 3, 2 e 1 colunas. */
+.pedidos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pedidos__cartao{background:#fff;border:1px solid var(--borda);padding:14px 14px 12px;display:flex;flex-direction:column;
+  gap:4px;min-height:112px;text-decoration:none;color:var(--texto);overflow-wrap:anywhere}
+.pedidos__cartao b{font-family:"Chakra Petch",sans-serif;font-weight:500;font-size:17px;color:var(--azul)}
+.pedidos__cartao span{font-size:14px;color:var(--texto-secundario);line-height:1.35}
+.pedidos__cartao:hover,.pedidos__cartao:focus-visible{border-color:var(--azul);box-shadow:inset 3px 0 0 var(--azul)}
+@media (max-width:991.98px){.pedidos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:575.98px){.pedidos{grid-template-columns:1fr}}
 .rodape p{margin:0}
 
 /* Chamado 17: campo de data do tamanho de uma data, com o botão do calendário ao lado. */

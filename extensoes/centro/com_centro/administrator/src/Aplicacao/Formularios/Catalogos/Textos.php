@@ -12,9 +12,11 @@ final class Textos
     private const NOME = 'COM_CENTRO_FORMULARIOS_TEXTO_';
 
     /**
-     * Título e introdução da página e título e texto da confirmação, que todo formulário do site tem.
+     * Título e introdução da página, título e texto da confirmação e a descrição no cartão da página Pedidos
+     * (RN-126), que todo formulário do site tem.
      *
-     * @param array{0: string, 1: ?string} $pagina título e introdução (nula: a página não tinha)
+     * @param array{0: string, 1: ?string, 2: string} $pagina título, introdução (nula: a página não tinha) e a
+     *     descrição no cartão
      * @param array{0: string, 1: string, 2?: list<string>} $confirmacao título, texto e marcadores do texto
      * @return list<TextoDoCatalogo>
      */
@@ -22,6 +24,7 @@ final class Textos
     {
         return [
             new TextoDoCatalogo('titulo', self::NOME . 'TITULO', $pagina[0]),
+            new TextoDoCatalogo('descricao_cartao', self::NOME . 'DESCRICAO_CARTAO', $pagina[2]),
             new TextoDoCatalogo('introducao', self::NOME . 'INTRODUCAO', $pagina[1], [], false, true),
             new TextoDoCatalogo('confirmacao_titulo', self::NOME . 'CONFIRMACAO_TITULO', $confirmacao[0]),
             new TextoDoCatalogo(

@@ -28,7 +28,7 @@ final class PedirAcesso
             self::biosseguranca(),
         ], 'index.php?option=com_centro&view=acesso', [
             ...Textos::daPagina(
-                ['COM_CENTRO_SITE_ACESSO_TITULO', 'COM_CENTRO_SITE_ACESSO_PARA_QUE'],
+                ['COM_CENTRO_SITE_ACESSO_TITULO', 'COM_CENTRO_SITE_ACESSO_PARA_QUE', 'COM_CENTRO_CARTAO_ACESSO'],
                 ['COM_CENTRO_SITE_MANUTENCAO_ENVIADO_TITULO', 'COM_CENTRO_SITE_ACESSO_AVISADA']
             ),
             ...Textos::doEmail(
