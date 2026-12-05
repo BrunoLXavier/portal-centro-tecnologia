@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mockup: chamados 99 a 108</title><!-- Conteúdo fictício (exemplo.invalid). --><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500&family=Barlow:wght@400;500;600&display=swap"><style>
+:root{--azul:#2b3fa6;--laranja:#f28c28;--laranja-texto:#a3500a;--noite:#0a1430;--texto:#0d1a2b;--sec:#55657a;--borda:#d3dbe6;--fundo:#eef2f7;--erro:#9b2d1c}
+*{box-sizing:border-box}
+body{margin:0;background:#e3e8ef;font-family:Barlow,Arial,sans-serif;color:var(--texto)}
+.nota{max-width:780px;margin:22px auto 4px;font-size:14px;color:#3b4a5e;line-height:1.5;padding:0 12px}
+.nota h1{font-family:'Chakra Petch';font-weight:500;font-size:25px;color:var(--texto);margin:0 0 6px}
+.nota ol{margin:6px 0 0;padding-left:20px}
+.capd{width:min(1080px,96vw);margin:30px auto 0;font-weight:600;font-size:15px}
+.capd small{display:block;font-weight:400;color:#3b4a5e;font-size:13px;margin-top:2px;max-width:780px;line-height:1.45}
+.tela{width:min(1080px,96vw);margin:10px auto;border:1px solid #c3ccd8;background:var(--fundo)}
+/* barra do site */
+.barra{background:var(--noite);color:#fff;display:flex;align-items:center;gap:22px;padding:0 22px;height:56px}
+.logo{font-family:'Chakra Petch';font-size:17px;white-space:nowrap}
+.menu{display:flex;gap:20px;font-size:15px;flex:1}
+.menu span{padding:17px 0;white-space:nowrap}
+.menu .on{box-shadow:inset 0 -3px 0 var(--laranja)}
+.minha{font-size:14px;border:1px solid #4a5a80;padding:6px 10px;white-space:nowrap}
+.antes{background:#fff;border:1px dashed #c3ccd8;margin:8px 22px;padding:8px 12px;font-size:13px;color:var(--sec)}
+.antes s{color:#8a97a8}
+.pg{padding:22px 26px 30px;max-width:900px}
+.pg h1{font-family:'Chakra Petch';font-weight:500;font-size:27px;margin:0 0 4px}
+.pg .lead{color:var(--sec);margin:0 0 18px;font-size:15px}
+/* cartões de pedido */
+.pedidos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ped{background:#fff;border:1px solid var(--borda);padding:14px 14px 12px;display:flex;flex-direction:column;gap:4px;min-height:112px}
+.ped b{font-family:'Chakra Petch';font-weight:500;font-size:17px;color:var(--azul)}
+.ped span{font-size:14px;color:var(--sec);line-height:1.35;flex:1}
+.ped em{font-style:normal;font-size:13px;color:var(--laranja-texto)}
+.ped:hover{border-color:var(--azul);box-shadow:inset 3px 0 0 var(--azul)}
+.participe{background:#fff;border:1px solid var(--borda);padding:18px}
+.participe h2{font-family:'Chakra Petch';font-weight:500;font-size:21px;margin:0 0 4px}
+.participe p{margin:0 0 12px;color:var(--sec);font-size:14px}
+.participe .pedidos .ped{min-height:84px;background:var(--fundo)}
+/* formulário */
+.form{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 26px 30px}
+.indice{position:sticky;top:0;align-self:start;font-size:14px}
+.indice b{display:block;font-weight:600;margin-bottom:8px}
+.indice ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--borda)}
+.indice li{padding:6px 0 6px 12px;color:var(--sec);display:flex;gap:8px}
+.indice li i{font-style:normal;width:18px;color:var(--sec)}
+.indice li.ok{color:var(--texto)}.indice li.ok i{color:#2f6b3b}
+.indice li.ag{color:var(--texto);font-weight:600;border-left:2px solid var(--azul);margin-left:-2px}
+.indice li.err{color:var(--erro)}.indice li.err i{color:var(--erro)}
+.bloco{background:#fff;border:1px solid var(--borda);padding:16px 18px;margin:0 0 12px}
+.bloco h2{font-family:'Chakra Petch';font-weight:500;font-size:19px;margin:0 0 10px;display:flex;align-items:baseline;gap:10px}
+.bloco h2 small{font-family:Barlow;font-size:13px;color:var(--sec);font-weight:400}
+.lb{font-size:14px;font-weight:500;margin:12px 0 4px;display:block}
+.in{border:1px solid #b9c5d4;background:#fff;padding:8px 10px;font-size:15px;min-height:38px;color:var(--texto)}
+.in.vazio{color:#8a97a8}
+.in.mal{border-color:var(--erro);box-shadow:inset 3px 0 0 var(--erro)}
+.aj{font-size:13px;color:var(--sec);margin-top:3px;line-height:1.35}
+.msg-erro{font-size:13px;color:var(--erro);margin-top:4px}
+.msg-aviso{font-size:13px;color:var(--laranja-texto);margin-top:4px;background:#fff6e5;border-left:3px solid var(--laranja);padding:5px 8px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.tres{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:0 14px}
+.resumo{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--fundo);border:1px solid var(--borda);padding:10px 12px;font-size:15px}
+.resumo div span{display:block;font-size:13px;color:var(--sec)}
+.lk{color:var(--azul);text-decoration:underline;font-size:14px;white-space:nowrap}
+.esc{display:grid;gap:6px}
+.esc.lado{grid-template-columns:1fr 1fr}
+.it{display:flex;gap:10px;border:1px solid var(--borda);background:#fff;padding:9px 11px;font-size:15px;align-items:flex-start}
+.it .r{width:16px;height:16px;border:1.5px solid #6b7a90;border-radius:50%;flex:none;margin-top:3px}
+.it .q{border-radius:2px}
+.it.on{border-color:var(--azul);box-shadow:inset 3px 0 0 var(--azul)}
+.it.on .r{border:5px solid var(--azul)}
+.it.on .q{border:0;background:var(--azul);position:relative}
+.it.on .q::after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.it small{display:block;font-size:13px;color:var(--sec);line-height:1.35}
+.sel{border:1px solid #b9c5d4;background:#fff;padding:8px 10px;font-size:15px;display:flex;justify-content:space-between}
+.sel::after{content:"▾";color:var(--sec)}
+.ciencia{border:1px solid var(--laranja);background:#fff6e5;padding:12px 14px}
+.ciencia ul{margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.5}
+.ciencia .it{background:#fff;border-color:var(--laranja)}
+.ciencia .it.on{border-color:var(--azul)}
+.acoes{display:flex;gap:10px;align-items:center;margin-top:6px}
+.btn{background:var(--azul);color:#fff;padding:10px 18px;font-size:15px;font-weight:500;border:1px solid var(--azul)}
+.btn.sec{background:#fff;color:var(--azul)}
+.btn.lar{background:var(--laranja);border-color:var(--laranja);color:#1a0d00}
+.padrao{display:inline-block;font-size:12px;color:var(--laranja-texto);margin-left:6px;font-weight:400}
+.rev dl{display:grid;grid-template-columns:210px 1fr;gap:6px 14px;margin:0;font-size:15px}
+.rev dt{color:var(--sec)}.rev dd{margin:0}
+.rev h2{justify-content:space-between}
+/* painel */
+.painel{background:#fff;font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:14px;color:#1c2430}
+.ptop{background:#132f53;color:#fff;padding:10px 18px}
+.play{display:flex;min-height:250px}
+.side{width:190px;flex:none;background:#1c3d66;color:#dbe4ef;padding:12px 0;font-size:13px}
+.side div{padding:8px 18px}.side .on{background:#2a5185;color:#fff;font-weight:600}
+.pmain{flex:1;padding:16px 20px;background:#f4f6f9;min-width:0}
+.pmain h1{font-size:19px;margin:0 0 10px;font-weight:600}
+.abas{display:flex;gap:0;margin-bottom:10px;border-bottom:1px solid #c9d1dc}
+.abas span{padding:7px 14px;font-size:13px}.abas .on{border:1px solid #c9d1dc;border-bottom-color:#f4f6f9;background:#f4f6f9;margin-bottom:-1px;font-weight:600}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d6dde6;font-size:13px}
+th{background:#eef2f7;text-align:left;padding:8px 10px;font-weight:600;border-bottom:1px solid #d6dde6}
+td{padding:8px 10px;border-bottom:1px solid #e5eaf0}
+.novo{box-shadow:inset 3px 0 0 var(--laranja);background:#fffaf2}
+.pform{display:grid;grid-template-columns:190px 1fr;gap:10px 14px;background:#fff;border:1px solid #d6dde6;padding:14px;max-width:640px;align-items:center}
+.pform label{color:#3b4a5e;font-size:13px}
+.pinp{border:1px solid #b9c5d4;padding:6px 9px;border-radius:3px;font-size:13px;background:#fff}
+.pform .novo{padding:6px 9px}
+/* celular */
+.par{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin:10px auto}
+.cell{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cap{font-size:14px;max-width:300px;text-align:center;line-height:1.4}
+.ph{width:300px;height:580px;border:7px solid #03080f;border-radius:24px;overflow:hidden;background:var(--fundo)}
+.ph .barra{height:48px;padding:0 12px;gap:10px}
+.ph .barra .logo{font-size:14px;flex:1}
+.ph .pg{padding:14px}
+.ph .pg h1{font-size:21px}
+.ph .bloco{padding:12px}
+.ph .pedidos{grid-template-columns:1fr}
+.ph .ped{min-height:0}
+.passo{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--borda);padding:8px 10px;font-size:14px;margin-bottom:10px}
+.passo b{font-weight:600}
+@media (max-width:760px){.form{grid-template-columns:1fr}.indice{display:none}.pedidos{grid-template-columns:1fr}.duas,.tres,.esc.lado{grid-template-columns:1fr}.menu{display:none}.side{display:none}.rev dl{grid-template-columns:1fr}}
+.semu{color:var(--erro);font-weight:600}
+.tira{text-decoration:line-through;color:#8a97a8}
+.equipes{display:grid;gap:10px}
+.uni{background:#fff;border:1px solid var(--borda);padding:14px 16px}
+.uni b.nome{font-weight:600;font-size:16px;display:block}
+.uni .comp{font-size:13px;color:var(--sec);margin-bottom:8px}
+.coord{border-left:3px solid var(--azul);padding:4px 0 4px 10px;margin:8px 0}
+.coord .t{font-family:'Chakra Petch';font-weight:500;color:var(--azul);font-size:15px}
+.pessoa{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;padding:3px 0}
+.pessoa span{color:var(--sec)}
+.home{display:grid;gap:12px}
+.hb{background:#fff;border:1px solid var(--borda);padding:16px 18px}
+.hb h2{font-family:'Chakra Petch';font-weight:500;font-size:22px;margin:0 0 2px;color:var(--azul)}
+.hb .lead{margin:0 0 10px}
+.mini{font-size:14px;padding:4px 0;border-top:1px solid #eef2f7}
+.nums{font-size:14px;color:var(--sec)}.nums b{font-family:'Chakra Petch';font-size:26px;color:var(--texto);margin:0 4px 0 14px;font-weight:500}.nums b:first-child{margin-left:0}
+.est{font-style:normal;color:#8a97a8;font-size:17px;cursor:pointer}.est.on{color:var(--laranja)}
+.filtros{display:flex;gap:10px;align-items:center}
+.uni.fav{border-color:var(--laranja);box-shadow:inset 3px 0 0 var(--laranja)}
+.vazio-msg{font-size:14px;color:var(--sec);margin-top:12px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{background:#e6eaf8;color:var(--azul);padding:2px 8px;font-size:14px}
+.drop{border:1px solid #b9c5d4;border-top:0;background:#fff;font-size:15px}
+.opt{padding:7px 10px}.opt.ag{background:#e6eaf8}
+.btn-p{display:inline-block;border:1px solid #b9c5d4;background:#fff;padding:2px 8px;font-size:12px;margin-left:6px;border-radius:3px}
+.fixo{background:#eef2f7;color:var(--sec)}
+.desc{font-size:14px;background:var(--fundo);border-left:3px solid var(--azul);padding:6px 10px;margin-top:6px}
+.anexos{display:grid;gap:6px}
+.ax{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--borda);padding:9px 11px;font-size:15px}
+.ax b{font-weight:500}.ax.ok{border-color:#2f6b3b;box-shadow:inset 3px 0 0 #2f6b3b}
+.axd{display:block;font-size:13px;color:var(--sec);font-weight:400}.dc{font-size:13px;color:var(--sec);margin:0 0 5px;line-height:1.35}.opt small{display:block;font-size:13px;color:var(--sec)}.up{border:1px solid var(--azul);color:var(--azul);padding:4px 10px;font-size:14px}.ok-t{color:#2f6b3b;font-size:14px}
+.mmenu div{padding:12px 4px;border-bottom:1px solid var(--borda);font-size:16px}.mmenu .on{color:var(--azul);font-weight:600}
+</style></head>
+<body>
+<div class="nota">
+<h1>Chamados 99 a 108</h1>
+Com as respostas de 05/12/2026 (1A 2A ajustada 3A 4B 5A 6A 7A 8A 9A 10C 11A 12A; a Conecta News sai do menu). Nomes, e-mails e códigos são fictícios.
+<ol>
+<li><b>Menu e página inicial (100):</b> o menu fica Agenda, Notícias, Unidade, Contatos e Pedidos, e os blocos da inicial ganham os mesmos nomes, na mesma ordem. A Conecta News segue pelo botão ao lado de "Todas as notícias".</li>
+<li><b>Contatos (99):</b> página com busca e filtros por unidade e coordenação. A administração marca no painel os contatos em destaque; eles aparecem na frente, sem marca visual, na página e no bloco Contatos da inicial. O usuário não marca nada.</li>
+<li><b>Organizações (101):</b> a lista ganha busca por digitação (3A). O campo das que não estão na lista continua; no painel, cada sugestão mostra as organizações parecidas para associar (4B).</li>
+<li><b>Perfil (102 e 108):</b> Coordenação no perfil, filtrada pela unidade (5A). Coordenador e Gerente saem da escolha: vêm da ficha do gestor, reconhecido pelo e-mail da conta (11A).</li>
+<li><b>Formulários (103 a 106):</b> a descrição da opção aparece também nas listas longas (6A); um campo para cada anexo (7A); Local de entrega com o nome do local (8A, já gravado pelo painel); Item contábil e Classe de valor viram listas com busca e "Outro" (9A).</li>
+<li><b>Painel (107):</b> item de menu Cadastros com as listas de opções e as telas de unidades, coordenações, gestores e tipos administrativos (10C).</li>
+</ol>
+</div>
+
+<div class="capd">1. Página inicial com o menu novo (chamado 100)
+<small>Cada item do menu leva a um bloco ou página: Agenda e Unidade descem até o bloco na inicial; Notícias, Contatos e Pedidos abrem a página própria e também têm o bloco na inicial. Os títulos dos blocos passam a ser os nomes do menu: "A unidade em números" vira "Unidade", "Fale com as nossas equipes" vira "Contatos" e "Participe" vira "Pedidos" (a frase de cada bloco explica o resto).</small></div>
+<div class="tela">
+<div class="barra"><span class="logo">Centro de Tecnologia</span><nav class="menu"><span class="on">Agenda</span><span>Notícias</span><span>Unidade</span><span>Contatos</span><span>Pedidos</span></nav><span class="minha">Minha área ▾</span></div>
+<div class="antes">Hoje: <s>Agenda · Notícias · Conecta News · Pedidos</s>; blocos <s>A unidade em números</s>, <s>Fale com as nossas equipes</s>, <s>Participe</s>.</div>
+<div class="pg" style="max-width:none">
+<div class="home">
+<section class="hb"><h2>Agenda</h2><p class="lead">Visitas e eventos desta semana no prédio.</p><div class="mini">Seg 08/12 · 10h · Visita técnica: Empresa Exemplo S.A.</div><div class="mini">Qua 10/12 · 14h · Evento: Seminário de materiais</div></section>
+<section class="hb"><h2>Notícias</h2><p class="lead">O que está acontecendo nas equipes.</p><div class="acoes"><span class="btn sec">Todas as notícias</span><span class="btn sec">Conecta News</span></div></section>
+<section class="hb"><h2>Unidade</h2><p class="lead">O Centro de Tecnologia em números.</p><div class="nums"><b>5</b> institutos e centros <b>11</b> coordenações <b>40</b> laboratórios</div></section>
+<section class="hb"><h2>Contatos</h2><p class="lead">Quem procurar em cada unidade e coordenação.</p>
+<div class="pessoa"><b>Ana Exemplo</b> <span>Coordenação de Materiais · ana@exemplo.invalid</span></div>
+<div class="pessoa"><b>Rui Teste</b> <span>Escritório de Projetos · rui@exemplo.invalid</span></div>
+<div class="acoes"><span class="btn">Todos os contatos</span></div></section>
+<section class="hb"><h2>Pedidos</h2><p class="lead">Peça uma visita, um evento, manutenção, acesso ou apoio administrativo.</p><div class="acoes"><span class="btn">Ver os pedidos</span></div></section>
+</div></div></div>
+
+<div class="capd">2. Página Contatos (chamado 99)
+<small>Busca por nome, e-mail, unidade ou coordenação, enquanto digita. Filtros por unidade e coordenação (a coordenação acompanha a unidade escolhida). Os contatos que a administração marcou em destaque vêm na frente, sem marca visual: a unidade e a coordenação deles sobem para o topo, e dentro da coordenação a pessoa em destaque vem primeiro. O bloco Contatos da inicial mostra só os em destaque.</small></div>
+<div class="tela">
+<div class="barra"><span class="logo">Centro de Tecnologia</span><nav class="menu"><span>Agenda</span><span>Notícias</span><span>Unidade</span><span class="on">Contatos</span><span>Pedidos</span></nav><span class="minha">Minha área ▾</span></div>
+<div class="pg" style="max-width:none">
+<h1>Contatos</h1><p class="lead">Quem procurar em cada unidade e coordenação do prédio.</p>
+<div class="filtros"><div class="in" style="flex:2">🔍 materiais</div><div class="sel" style="flex:1">Todas as unidades</div><div class="sel" style="flex:1">Todas as coordenações</div><span class="lk">Limpar</span></div>
+<p class="aj" style="margin:8px 0 14px">3 contatos encontrados para "materiais".</p>
+<div class="equipes">
+<div class="uni"><b class="nome">Instituto de Exemplo</b><div class="comp">Materiais avançados e ensaios</div>
+<div class="coord"><div class="t">Coordenação de Materiais</div>
+<div class="pessoa"><b>Ana Exemplo</b> <span>Coordenadora · ana@exemplo.invalid · ramal 1234</span></div>
+<div class="pessoa"><b>Caio Fictício</b> <span>Gerente · caio@exemplo.invalid · ramal 1240</span></div></div></div>
+<div class="uni"><b class="nome">Centro de Teste</b><div class="comp">Ensaios de materiais para a indústria</div>
+<div class="coord"><div class="t">Laboratório de Materiais</div>
+<div class="pessoa"><b>Lia Modelo</b> <span>Coordenadora · lia@exemplo.invalid · ramal 2201</span></div></div></div>
+</div>
+<div class="vazio-msg">Nada encontrado? Tente outra palavra ou <span class="lk">limpe os filtros</span>.</div>
+</div></div>
+
+<div class="capd">3. Organizações visitantes com busca (chamado 101, 3A)
+<small>A seleção do Joomla com busca: digite parte do nome e escolha; as escolhidas viram etiquetas com ×. O campo "Organizações que não estão na lista" continua igual e cada linha vira sugestão para a administração (RN-04).</small></div>
+<div class="tela"><div class="form" style="grid-template-columns:1fr;max-width:760px">
+<div class="bloco"><h2>3. A visita <small>3 de 6</small></h2>
+<label class="lb">Organizações visitantes *</label><div class="dc">Empresas, universidades ou órgãos que vêm ao prédio. Digite parte do nome para buscar e escolha quantas forem.</div>
+<div class="in tags"><span class="tag">Empresa Exemplo S.A. ×</span><span class="tag">Universidade Fictícia ×</span> <span style="color:#8a97a8">ind|</span></div>
+<div class="drop"><div class="opt ag">Indústria Modelo Ltda.<small>Fabricante de embalagens, cliente do Instituto de Exemplo</small></div><div class="opt">Instituto Teste de Pesquisa<small>Parceiro em projetos de P&amp;D</small></div><div class="opt">Exemplo Indústria Química<small>Indústria química do Rio de Janeiro</small></div></div>
+<label class="lb">Organizações que não estão na lista</label><div class="dc">Uma por linha, com o nome completo. A administração confere e inclui na lista para os próximos pedidos.</div>
+<div class="in" style="min-height:62px">Startup Inventada</div>
+<label class="lb">Objetivo da visita *</label><div class="dc">O que a visita pretende. Escolha o que mais se aproxima.</div>
+<div class="esc lado"><div class="it on"><span class="r"></span><div>Prospecção<small>Conhecer o prédio e abrir conversa sobre um projeto novo.</small></div></div><div class="it"><span class="r"></span><div>Acompanhamento de projeto<small>Reunião ou entrega de um projeto que já está em andamento.</small></div></div><div class="it"><span class="r"></span><div>Institucional<small>Visita de autoridades, conselho ou imprensa.</small></div></div><div class="it"><span class="r"></span><div>Ensino<small>Turma de escola ou universidade conhecendo os laboratórios.</small></div></div></div>
+</div></div></div>
+
+<div class="capd">4. Painel: sugestões com organizações parecidas (chamado 101, 4B)
+<small>Na tela de sugestões, cada sugestão pendente mostra as opções da lista com nome parecido (sem acento, maiúsculas, "S.A.", "Ltda." e pequenos erros). "Associar" liga a sugestão à opção existente em um clique; "Criar opção" e "Descartar" continuam como hoje.</small></div>
+<div class="tela painel"><div class="ptop">Painel · Centro</div><div class="play"><div class="side"><div>Agenda de visitas</div><div class="on">Cadastros</div><div>Achados</div></div>
+<div class="pmain"><h1>Sugestões pendentes</h1>
+<table><tr><th>Sugestão</th><th>Lista</th><th>Parecidas na lista</th><th>Ações</th></tr>
+<tr><td>EMPRESA EXEMPLO SA</td><td>Organizações visitantes</td><td><b>Empresa Exemplo S.A.</b> <span class="btn-p">Associar</span></td><td><span class="btn-p">Criar opção</span> <span class="btn-p">Descartar</span></td></tr>
+<tr><td>Universidade Ficticia do Rio</td><td>Organizações visitantes</td><td><b>Universidade Fictícia</b> <span class="btn-p">Associar</span></td><td><span class="btn-p">Criar opção</span> <span class="btn-p">Descartar</span></td></tr>
+<tr><td>9179999</td><td>Centros de custo</td><td style="color:#55657a">Nenhuma parecida</td><td><span class="btn-p">Criar opção</span> <span class="btn-p">Descartar</span></td></tr>
+<tr><td>Startup Inventada</td><td>Organizações visitantes</td><td style="color:#55657a">Nenhuma parecida</td><td><span class="btn-p">Criar opção</span> <span class="btn-p">Descartar</span></td></tr>
+</table></div></div></div>
+
+<div class="capd">5. Editar minha conta: coordenação e cargo (chamados 102 e 108)
+<small>Coordenação nova, filtrada pela unidade, e usada nos pedidos. Cargo: a lista não tem mais Coordenador nem Gerente. Quem está na tela de Gestores com o mesmo e-mail da conta vê o cargo e a coordenação de lá, só para leitura (segunda coluna).</small></div>
+<div class="tela"><div class="pg" style="max-width:none"><div class="duas" style="gap:0 28px">
+<div class="bloco"><h2>Editar minha conta <small>pessoa comum</small></h2>
+<label class="lb">Unidade</label><div class="dc">O instituto, centro ou área onde você trabalha no prédio.</div><div class="sel">Instituto de Exemplo</div>
+<label class="lb">Coordenação</label><div class="dc">A coordenação da sua equipe, dentro da unidade. Vem preenchida nos pedidos.</div><div class="sel">Coordenação de Materiais</div>
+<label class="lb">Cargo</label><div class="dc">Seu cargo na unidade. Coordenador e Gerente são definidos pela administração.</div><div class="sel">Pesquisador</div>
+</div>
+<div class="bloco"><h2>Editar minha conta <small>gestor</small></h2>
+<label class="lb">Unidade</label><div class="sel">Instituto de Exemplo</div>
+<label class="lb">Coordenação</label><div class="in fixo">Coordenação de Materiais</div>
+<label class="lb">Cargo</label><div class="in fixo">Coordenadora</div><div class="aj">Definidos pela administração na tela de Gestores. Para mudar, fale com a administração.</div>
+</div></div></div></div>
+
+<div class="capd">6. Gestor no painel: cargo e destaque (chamados 108 e 99)
+<small>A ficha do gestor ganha Cargo (Coordenador ou Gerente) e "Em destaque" (chamado 99), que põe o contato na frente na página Contatos e no bloco da inicial. O site reconhece a pessoa pelo e-mail da conta igual ao e-mail do gestor. Gerente continua podendo pedir sala ocupada (RN-15).</small></div>
+<div class="tela painel"><div class="ptop">Painel · Centro</div><div class="play"><div class="side"><div class="on">Cadastros</div><div>Achados</div></div>
+<div class="pmain"><h1>Gestor: Ana Exemplo</h1>
+<div class="pform"><label>Nome</label><div class="pinp">Ana Exemplo</div><label>E-mail institucional</label><div class="pinp">ana@exemplo.invalid</div><label>Cargo</label><div class="pinp novo">Coordenador ▾</div><label>Em destaque</label><div class="pinp novo">Sim: aparece primeiro em Contatos e no bloco da inicial</div><label>Unidade</label><div class="pinp">Instituto de Exemplo</div><label>Conta no site</label><div class="pinp" style="color:#2f6b3b">Encontrada pelo e-mail</div></div>
+</div></div></div>
+
+<div class="capd">7. Descrição em todos os campos e opções (chamado 103, 6A)
+<small>Todo campo de todo formulário ganha uma descrição sucinta logo abaixo do nome (a ajuda da configuração do formulário, ADR 0008), e toda opção ganha a sua (o complemento da opção, nas Listas de opções). Nos cartões, a descrição fica dentro do cartão; nas listas longas, aparece na busca e, depois de escolher, abaixo do campo. As telas 3, 5, 8 e 9 seguem o mesmo padrão. Eu escrevo as descrições de todas as listas para você aprovar antes de gravar pelo painel.</small></div>
+<div class="tela"><div class="form" style="grid-template-columns:1fr;max-width:760px"><div class="bloco"><h2>3. Abertura de SC</h2>
+<label class="lb">Rubrica *</label><div class="dc">A categoria de despesa do projeto que paga a compra. Na dúvida, veja o plano de trabalho do projeto.</div>
+<div class="sel">Material de consumo</div>
+<div class="drop"><div class="opt ag">Material de consumo<small>Itens que se gastam no uso, como reagentes, peças pequenas e material de escritório.</small></div><div class="opt">Material permanente<small>Equipamentos e móveis que duram mais de dois anos e entram no patrimônio.</small></div><div class="opt">Serviços de terceiros<small>Trabalho contratado de empresa: calibração, manutenção, consultoria.</small></div><div class="opt" style="color:var(--sec)">… mais 11, com busca</div></div>
+<div class="desc">Escolhida: itens que se gastam no uso, como reagentes, peças pequenas e material de escritório.</div>
+<label class="lb">Urgência *</label><div class="dc">Quando o item precisa chegar. Urgente pede justificativa.</div>
+<div class="esc lado"><div class="it on"><span class="r"></span><div>Normal<small>Segue o prazo padrão de compras, cerca de 30 dias.</small></div></div><div class="it"><span class="r"></span><div>Urgente<small>Sem o item o projeto para. Explique no campo seguinte.</small></div></div></div>
+</div></div></div>
+
+<div class="capd">8. Um campo para cada anexo (chamado 104, 7A)
+<small>Cada documento tem o próprio campo, com nome e uma descrição sucinta, os dois mantidos pela administração no painel. O que é obrigatório é configurado no painel, na configuração do formulário (ADR 0008). "Outros anexos" fica opcional. Vale para os outros formulários com anexos (evento, acesso e os tipos do administrativo). Na ficha do painel, cada arquivo aparece com o nome do documento, e "Enviar o que falta" lista só os que faltam.</small></div>
+<div class="tela"><div class="form" style="grid-template-columns:1fr;max-width:760px"><div class="bloco"><h2>Anexos</h2>
+<div class="anexos">
+<div class="ax"><div><b>Contrato do projeto *</b><small class="axd">Contrato assinado com o cliente ou o termo de cooperação.</small></div><span class="up">Escolher arquivo</span></div>
+<div class="ax ok"><div><b>Ficha do produto *</b><small class="axd">Especificação técnica do item: modelo, medidas e quantidade.</small></div><span class="ok-t">ficha.pdf ✓</span></div>
+<div class="ax"><div><b>Termo de referência (TR) *</b><small class="axd">Documento que descreve o que comprar e as condições de entrega.</small></div><span class="up">Escolher arquivo</span></div>
+<div class="ax"><div><b>Justificativa técnica *</b><small class="axd">Por que o item é necessário para o projeto.</small></div><span class="up">Escolher arquivo</span></div>
+<div class="ax"><div><b>Declaração de atesto de saldo e riscos *</b><small class="axd">Assinada pelo coordenador: há saldo no projeto e os riscos foram avaliados.</small></div><span class="up">Escolher arquivo</span></div>
+<div class="ax"><div><b>Justificativa de preço *</b><small class="axd">Três orçamentos ou a explicação de por que não há.</small></div><span class="up">Escolher arquivo</span></div>
+<div class="ax"><div><b>Outros anexos</b><small class="axd">Qualquer outro documento que ajude a análise.</small></div><span class="up">Escolher arquivos</span></div>
+</div><div class="aj">PDF, imagem ou planilha, até 10 MB cada.</div></div></div></div>
+
+<div class="capd">9. Entrega e dados contábeis (chamados 105 e 106, 8A e 9A)
+<small>Local de entrega com o nome do local e o endereço embaixo (dado já trocado pelo painel). Item contábil e Classe de valor viram listas com busca, mantidas no painel. Centro de custo, Item contábil e Classe de valor têm "Outro", que abre um texto; o código digitado vira sugestão de inclusão para a administração, como as organizações (RN-04). Um campo abaixo do outro, sem colunas.</small></div>
+<div class="tela"><div class="form" style="grid-template-columns:1fr;max-width:760px"><div class="bloco"><h2>Entrega e dados contábeis</h2>
+<label class="lb">Local de entrega *</label><div class="dc">Onde o fornecedor entrega o material.</div>
+<div class="esc"><div class="it on"><span class="r"></span><div>Parque Tecnológico<small>Rua Fernando de Souza Barros, 120, Cidade Universitária</small></div></div><div class="it"><span class="r"></span><div>Outro<small>Digite o endereço completo.</small></div></div></div>
+<label class="lb">Centro de custo *</label><div class="dc">O código de 7 dígitos que recebe a despesa. Digite para buscar; se não estiver na lista, escolha "Outro" e digite o código: ele vai para a administração como sugestão de inclusão.</div><div class="sel">Outro</div><div class="in" style="margin-top:6px">9179999</div>
+<label class="lb">Item contábil *</label><div class="dc">O projeto ou a ação no sistema contábil. Digite para buscar ou escolha "Outro".</div><div class="sel">1.2.03 Material<small style="display:block;font-size:13px;color:var(--sec)"></small></div><div class="desc">Escolhido: compras de material para projetos de P&amp;D.</div>
+<label class="lb">Classe de valor *</label><div class="dc">A classificação da despesa no orçamento. Digite para buscar ou escolha "Outro".</div><div class="sel">Outro</div><div class="in" style="margin-top:6px">CV-9999</div>
+</div></div></div>
+
+<div class="capd">10. Painel: menu Cadastros (chamados 106 e 107, 10C)
+<small>Um item Cadastros reúne as listas de opções (agora com Itens contábeis e Classes de valor) e as telas próprias de Unidades, Coordenações, Gestores e Tipos administrativos, que guardam campos que a lista comum não tem. Os endereços das telas não mudam.</small></div>
+<div class="tela painel"><div class="ptop">Painel · Centro</div><div class="play"><div class="side"><div>Agenda de visitas</div><div>Pedidos</div><div class="on">Cadastros</div><div style="padding-left:30px">Listas de opções</div><div style="padding-left:30px">Unidades</div><div style="padding-left:30px">Coordenações</div><div style="padding-left:30px">Gestores</div><div style="padding-left:30px">Tipos administrativos</div><div style="padding-left:30px">Sugestões pendentes</div><div>Achados</div></div>
+<div class="pmain"><h1>Listas de opções</h1>
+<table><tr><th>Lista</th><th>Opções ativas</th></tr><tr><td>Centros de custo</td><td>12</td></tr><tr class="novo"><td>Itens contábeis (nova)</td><td>0</td></tr><tr class="novo"><td>Classes de valor (nova)</td><td>0</td></tr><tr><td>Locais de entrega</td><td>2</td></tr><tr><td>Organizações visitantes</td><td>86</td></tr><tr><td>Rubricas</td><td>14</td></tr></table>
+</div></div></div>
+
+<div class="capd">11. No celular: menu e Contatos</div>
+<div class="par">
+<div class="cell"><div class="ph"><div class="barra"><span class="logo">Centro de Tecnologia</span><span class="minha">Menu</span></div><div class="pg"><div class="mmenu"><div>Agenda</div><div>Notícias</div><div>Unidade</div><div class="on">Contatos</div><div>Pedidos</div></div></div></div><div class="cap">O botão Menu abre os cinco itens.</div></div>
+<div class="cell"><div class="ph"><div class="barra"><span class="logo">Centro de Tecnologia</span><span class="minha">Menu</span></div><div class="pg"><h1>Contatos</h1><div class="in">🔍 Buscar</div><div class="sel" style="margin-top:6px">Todas as unidades</div><div class="uni" style="margin-top:10px"><b class="nome">Instituto de Exemplo</b><div class="pessoa"><b>Ana Exemplo</b> <span>Coordenação de Materiais</span></div><div class="pessoa"><b>Caio Fictício</b> <span>Coordenação de Materiais</span></div></div></div></div><div class="cap">Filtros um abaixo do outro; contatos em destaque na frente.</div></div>
+</div>
+<div style="height:40px"></div>
+</body></html>
