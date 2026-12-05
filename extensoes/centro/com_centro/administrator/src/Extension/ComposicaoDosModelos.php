@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Firjan\Component\Centro\Administrator\Extension;
+
+use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\ConversorDePdf;
+use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\PreenchedorDeModelo;
+use Firjan\Component\Centro\Administrator\Infra\Modelos\ConversorGotenberg;
+use Firjan\Component\Centro\Administrator\Infra\Modelos\PreenchedorPhpWord;
+use Joomla\CMS\Cache\CacheControllerFactoryInterface;
+use Joomla\CMS\Factory;
+use Joomla\Http\HttpFactory;
+
+\defined('_JEXEC') or die;
+
+/** Os modelos de documentos (RN-152 a RN-160, ADR 0011), ligados aos adaptadores; sai de CentroComponent. */
+final class ComposicaoDosModelos
+{
+    public function preenchedor(): PreenchedorDeModelo
+    {
+        return new PreenchedorPhpWord();
+    }
+
+    /** RN-159: a saúde do conversor fica guardada um minuto, mesmo com o cache do site desligado. */
+    public function conversor(): ConversorDePdf
+    {
+        $cache = Factory::getContainer()->get(CacheControllerFactoryInterface::class)->createCacheController(
+            'output',
+            ['defaultgroup' => 'com_centro_conversor', 'lifetime' => 1, 'caching' => true]
+        );
+
+        return new ConversorGotenberg(
+            (string) (getenv(ConversorGotenberg::VARIAVEL) ?: ''),
+            (new HttpFactory())->getHttp(),
+            $cache
+        );
+    }
+}

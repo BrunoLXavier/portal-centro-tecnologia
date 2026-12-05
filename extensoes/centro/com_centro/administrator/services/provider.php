@@ -24,6 +24,11 @@ use Joomla\DI\ServiceProviderInterface;
 
 \defined('_JEXEC') or die;
 
+// Bibliotecas de execução do componente (PHPWord, ADR 0011), postas no pacote pelo empacotamento.
+if (is_file(__DIR__ . '/../vendor/autoload.php')) {
+    require_once __DIR__ . '/../vendor/autoload.php';
+}
+
 /** Composição do com_centro: cada tarefa liga aqui as portas aos adaptadores que criar. */
 return new class () implements ServiceProviderInterface {
     public function register(Container $container): void

@@ -1,0 +1,19 @@
+{
+    "name": "firjan/com-centro",
+    "description": "Bibliotecas de execução do com_centro, empacotadas em administrator/vendor (ADR 0011).",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.4",
+        "phpoffice/phpword": "^1.4"
+    },
+    "config": {
+        "platform": {
+            "php": "8.4.0",
+            "ext-gd": "8.4.0"
+        },
+        "platform-check": false,
+        "sort-packages": true,
+        "vendor-dir": "administrator/vendor"
+    }
+}

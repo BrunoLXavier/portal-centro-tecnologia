@@ -30,6 +30,8 @@ nano .env.producao
 - `CENTRO_SMTP_USUARIO`, `CENTRO_SMTP_SENHA` e `CENTRO_EMAIL_REMETENTE`: a conta do Microsoft 365 (decisão 8D; trocar por uma conta de serviço depois, ver seção 8).
 - `CENTRO_CHAVE_CIFRA`: a do gerenciador de senhas do Bruno. Sem a mesma chave, CPF e dados bancários copiados ficam ilegíveis.
 
+- `CENTRO_CONVERSOR_URL`: deixe sem a linha; vale o serviço `conversor` do Compose (Gotenberg, RF-75, ADR 0011), que sobe junto, sem porta publicada, e precisa de uns 300 MB de memória a mais. Vazia (`CENTRO_CONVERSOR_URL=`), "Preencher no site" fica fora do ar e os modelos só se baixam (RN-159).
+
 As senhas o Bruno digita na VM; nunca entram em conversa, log ou commit.
 
 ## 4. Levar o 8081 para a VM

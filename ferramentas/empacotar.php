@@ -56,6 +56,60 @@ function zipar(string $pasta, string $destino, string $versao): void
     $zip->close();
 }
 
+/** Copia a pasta para uma temporária, para o composer pôr o vendor sem tocar no repositório. */
+function copiarPasta(string $origem, string $destino): void
+{
+    mkdir($destino, 0777, true);
+    $itens = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($origem, FilesystemIterator::SKIP_DOTS),
+        RecursiveIteratorIterator::SELF_FIRST
+    );
+    foreach ($itens as $item) {
+        $alvo = $destino . '/' . substr($item->getPathname(), strlen($origem) + 1);
+        $item->isDir() ? mkdir($alvo, 0777, true) : copy($item->getPathname(), $alvo);
+    }
+}
+
+function apagarPasta(string $pasta): void
+{
+    $itens = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($pasta, FilesystemIterator::SKIP_DOTS),
+        RecursiveIteratorIterator::CHILD_FIRST
+    );
+    foreach ($itens as $item) {
+        $item->isDir() ? rmdir($item->getPathname()) : unlink($item->getPathname());
+    }
+    rmdir($pasta);
+}
+
+/**
+ * Extensão com composer.json leva as bibliotecas de execução (ADR 0011): o vendor sai do composer.lock, sem as de
+ * desenvolvimento, na pasta que o composer.json diz; composer.json e composer.lock ficam fora do zip.
+ */
+function ziparExtensao(string $extensao, string $destino, string $versao): void
+{
+    if (!is_file($extensao . '/composer.json')) {
+        zipar($extensao, $destino, $versao);
+        return;
+    }
+    $copia = sys_get_temp_dir() . '/empacotar-' . bin2hex(random_bytes(4)) . '/' . basename($extensao);
+    copiarPasta($extensao, $copia);
+    $comando = 'composer install --no-dev --classmap-authoritative --no-interaction --no-progress --working-dir='
+        . escapeshellarg($copia);
+    passthru($comando, $saida);
+    if ($saida !== 0) {
+        throw new RuntimeException("O composer install falhou em {$extensao}; o pacote não foi gerado.");
+    }
+    unlink($copia . '/composer.json');
+    unlink($copia . '/composer.lock');
+    // Só o código vai ao site: com --prefer-source (ou sem as exclusões do dist), viriam também o .git e os testes.
+    foreach (glob($copia . '/*/vendor/*/*/{.git,.github,tests,samples,docs}', GLOB_BRACE | GLOB_ONLYDIR) ?: [] as $sobra) {
+        apagarPasta($sobra);
+    }
+    zipar($copia, $destino, $versao);
+    apagarPasta(dirname($copia));
+}
+
 function empacotar(string $pastaPacote, string $manifesto): string
 {
     $versao = versaoDoPacote($pastaPacote);
@@ -65,7 +119,7 @@ function empacotar(string $pastaPacote, string $manifesto): string
         copy($arquivoDoPacote, $temporaria . '/' . basename($arquivoDoPacote));
     }
     foreach (glob($pastaPacote . '/*', GLOB_ONLYDIR) ?: [] as $extensao) {
-        zipar($extensao, $temporaria . '/' . basename($extensao) . '.zip', $versao);
+        ziparExtensao($extensao, $temporaria . '/' . basename($extensao) . '.zip', $versao);
     }
     $destino = SAIDA . '/' . basename($manifesto, '.xml') . '.zip';
     zipar($temporaria, $destino, $versao);

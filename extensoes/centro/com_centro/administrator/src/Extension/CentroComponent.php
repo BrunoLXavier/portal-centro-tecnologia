@@ -258,6 +258,12 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
         return new ComposicaoDosFormularios(Factory::getContainer()->get(DatabaseInterface::class));
     }
 
+    /** Modelos de documentos e PDF gerado no site (RN-152 a RN-160, ADR 0011). */
+    public function modelos(): ComposicaoDosModelos
+    {
+        return new ComposicaoDosModelos();
+    }
+
     /** RN-23: lido a cada uso, porque a administração muda o limite nas opções do site. */
     private function limitadorDeEnvios(): LimitadorDeEnvios
     {
