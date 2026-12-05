@@ -31,4 +31,12 @@ interface RepositorioDeAdministrativos
      * @return int a rodada da correção
      */
     public function registrarCorrecao(int $numero, string $comentario, DateTimeImmutable $quando): int;
+
+    /**
+     * RN-111: tira os campos cifrados das respostas dos pedidos concluídos ou não atendidos antes do limite, e anota
+     * quais foram apagados.
+     *
+     * @return int quantos pedidos mudaram
+     */
+    public function apagarSensiveis(DateTimeImmutable $limite, DateTimeImmutable $quando): int;
 }

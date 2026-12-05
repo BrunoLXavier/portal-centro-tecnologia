@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Extension;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\ApagarSensiveisVencidos;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\ConsultarMeusAdministrativos;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\EnviarOQueFalta;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\GuardaDoAdministrativo;
@@ -20,6 +21,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\Compra
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\Correios;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\Malote;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\Pagamentos;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\Caminhos\PrestacaoDeContas;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\RegistroDeCaminhos;
 use Firjan\Component\Centro\Administrator\Infra\Administrativo\AnexosDoAdministrativoEmDisco;
 use Firjan\Component\Centro\Administrator\Infra\Administrativo\RepositorioDeAdministrativosJoomla;
@@ -63,6 +65,11 @@ final class ComposicaoDoAdministrativo
         return new EnviarOQueFalta($this->guarda(), $this->relogio, ComposicaoDosAvisos::financeiro());
     }
 
+    public function apagarSensiveis(): ApagarSensiveisVencidos
+    {
+        return new ApagarSensiveisVencidos(new RepositorioDeAdministrativosJoomla($this->banco), $this->relogio);
+    }
+
     public function mudarEstado(): MudarEstadoDoAdministrativo
     {
         return new MudarEstadoDoAdministrativo(new RepositorioDeAdministrativosJoomla($this->banco), $this->relogio);
@@ -88,7 +95,8 @@ final class ComposicaoDoAdministrativo
             new CompraDireta(),
             new Correios(),
             new Malote(),
-            new Pagamentos()
+            new Pagamentos(),
+            new PrestacaoDeContas()
         );
     }
 

@@ -32,6 +32,9 @@ final class Realizadas extends CMSPlugin implements SubscriberInterface
     public const ROTINA_RESUMO_DA_RECEPCAO = 'centro.visitantes.resumo';
     public const ROTINA_DADOS_DE_VISITANTES = 'centro.visitantes.apagar';
 
+    /** RN-111: o prazo de exclusão dos dados sensíveis do pedido administrativo, uma vez por dia. */
+    public const ROTINA_DADOS_ADMINISTRATIVOS = 'centro.administrativos.apagar';
+
     /** @var array<string, array<string, string>> */
     // Lidos pelo TaskPluginTrait: a rotina é achada no mapa e o método chamado pelo nome.
     protected const TASKS_MAP = [
@@ -50,6 +53,10 @@ final class Realizadas extends CMSPlugin implements SubscriberInterface
         self::ROTINA_DADOS_DE_VISITANTES => [
             'langConstPrefix' => 'PLG_TASK_CENTRO_DADOS_DE_VISITANTES',
             'method' => 'apagarDadosDeVisitantes',
+        ],
+        self::ROTINA_DADOS_ADMINISTRATIVOS => [
+            'langConstPrefix' => 'PLG_TASK_CENTRO_DADOS_ADMINISTRATIVOS',
+            'method' => 'apagarDadosAdministrativos',
         ],
     ];
 
@@ -112,6 +119,18 @@ final class Realizadas extends CMSPlugin implements SubscriberInterface
         $this->logTask($prazo > 0
             ? "{$quantos} visitante(s) tiveram CPF e telefone apagados (prazo de {$prazo} dias)."
             : 'Sem prazo de exclusão dos visitantes nas opções: nada apagado.');
+
+        return Status::OK;
+    }
+
+    protected function apagarDadosAdministrativos(ExecuteTaskEvent $evento): int
+    {
+        $prazo = (int) ComponentHelper::getParams('com_centro')->get('administrativo_apagar_dias', 0);
+        $rotina = CentroComponent::instancia()->administrativo()->apagarSensiveis();
+        $quantos = $rotina->executar($prazo > 0 ? $prazo : null);
+        $this->logTask($prazo > 0
+            ? "{$quantos} pedido(s) administrativo(s) tiveram os dados sensíveis apagados (prazo de {$prazo} dias)."
+            : 'Sem prazo de exclusão dos pedidos administrativos nas opções: nada apagado.');
 
         return Status::OK;
     }

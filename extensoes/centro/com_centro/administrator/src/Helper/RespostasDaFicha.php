@@ -63,6 +63,10 @@ final class RespostasDaFicha
             $rotulo = Text::_('COM_CENTRO_ADM_' . strtoupper((string) $campo));
             $linhas[] = [$rotulo, $this->legivel((string) $campo, $texto)];
         }
+        // RN-111: o que o prazo de exclusão apagou continua na ficha, só com o aviso.
+        foreach ((array) ($respostas['apagados'] ?? []) as $campo) {
+            $linhas[] = [Text::_('COM_CENTRO_ADM_' . strtoupper((string) $campo)), Text::_('COM_CENTRO_ADM_APAGADO')];
+        }
 
         return $linhas;
     }

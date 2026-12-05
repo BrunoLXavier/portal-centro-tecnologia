@@ -102,6 +102,36 @@ final class RepositorioDeAdministrativosJoomla implements RepositorioDeAdministr
         return $rodada;
     }
 
+    public function apagarSensiveis(DateTimeImmutable $limite, DateTimeImmutable $quando): int
+    {
+        $antesDe = self::utc($limite);
+        $consulta = $this->banco->getQuery(true)
+            ->select(['id', 'respostas'])
+            ->from($this->banco->quoteName(self::TABELA))
+            ->whereIn('estado', ['concluido', 'nao_atendido'], ParameterType::STRING)
+            ->where('estado_em < :limite AND dados_apagados_em IS NULL')
+            ->bind(':limite', $antesDe);
+        $quantos = 0;
+        foreach ($this->banco->setQuery($consulta)->loadObjectList() as $linha) {
+            $respostas = json_decode((string) $linha->respostas, true);
+            $cifrados = is_array($respostas['cifrados'] ?? null) ? $respostas['cifrados'] : [];
+            $valores = is_array($respostas['valores'] ?? null) ? $respostas['valores'] : [];
+            foreach ($cifrados as $campo) {
+                unset($valores[$campo]);
+            }
+            $novo = ['valores' => $valores, 'cifrados' => [], 'apagados' => $cifrados];
+            $mudanca = (object) [
+                'id' => (int) $linha->id,
+                'respostas' => json_encode($novo, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
+                'dados_apagados_em' => self::utc($quando),
+            ];
+            $this->banco->updateObject(self::TABELA, $mudanca, 'id');
+            $quantos += $cifrados === [] ? 0 : 1;
+        }
+
+        return $quantos;
+    }
+
     /** @return list<object> */
     private function linhasDaConta(int $contaId, ?int $numero): array
     {

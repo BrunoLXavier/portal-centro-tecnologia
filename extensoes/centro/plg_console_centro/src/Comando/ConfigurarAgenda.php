@@ -14,6 +14,7 @@ trait ConfigurarAgenda
     private const ROTINA_DADOS_DE_ACESSO = 'centro.acessos.apagar';
     private const ROTINA_RESUMO_DA_RECEPCAO = 'centro.visitantes.resumo';
     private const ROTINA_DADOS_DE_VISITANTES = 'centro.visitantes.apagar';
+    private const ROTINA_DADOS_ADMINISTRATIVOS = 'centro.administrativos.apagar';
 
     /** O item inicial que a instalação cria passa a abrir a agenda; não sobra um "Home" solto no menu. */
     private function definirAgendaComoInicial(): void
@@ -72,7 +73,7 @@ trait ConfigurarAgenda
         $this->criarTarefasDosVisitantes();
     }
 
-    /** RN-104: de hora em hora, e só a da hora das opções manda; RN-101: uma vez por dia, como RN-93. */
+    /** RN-104: de hora em hora, e só a da hora das opções manda; RN-101 e RN-111: uma vez por dia, como RN-93. */
     private function criarTarefasDosVisitantes(): void
     {
         $tarefas = [
@@ -80,6 +81,12 @@ trait ConfigurarAgenda
             [
                 self::ROTINA_DADOS_DE_VISITANTES,
                 'Apagar CPF e telefone vencidos dos visitantes',
+                'interval-days',
+                '03:00',
+            ],
+            [
+                self::ROTINA_DADOS_ADMINISTRATIVOS,
+                'Apagar dados sensíveis vencidos dos pedidos administrativos',
                 'interval-days',
                 '03:00',
             ],
