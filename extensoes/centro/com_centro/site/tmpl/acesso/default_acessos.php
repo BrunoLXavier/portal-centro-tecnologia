@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
 JS);
 $titulo = function (): string {
     static $feito = false;
-    $html = $feito ? '' : '<h2>' . Text::_('COM_CENTRO_SITE_ACESSO_ACESSOS') . '</h2>';
+    $html = $feito ? '' : $desenho->cabecalhoDoBloco('acessos', Text::_('COM_CENTRO_SITE_ACESSO_ACESSOS'));
     $feito = true;
 
     return $html;

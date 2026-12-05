@@ -4,6 +4,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Site\Helper\TextoConfigurado;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
@@ -11,6 +12,8 @@ use Joomla\CMS\Uri\Uri;
 \defined('_JEXEC') or die;
 
 /** @var \Firjan\Component\Centro\Site\View\Noticia\HtmlView $this */
+
+$textos = TextoConfigurado::de('noticia');
 
 $resumo = $this->resumo;
 $texto = fn (string $chave): string => $this->escape((string) ($resumo[$chave] ?? ''));
@@ -22,8 +25,13 @@ $linhas = array_filter([
 ]);
 ?>
 <div class="centro-pedido-enviado centro-noticia-enviada">
-    <h1><?php echo Text::_('COM_CENTRO_NOTICIA_ENVIADA_TITULO'); ?></h1>
-    <p><?php echo Text::sprintf('COM_CENTRO_NOTICIA_ENVIADA_RESPOSTA', $texto('email')); ?></p>
+    <h1><?php echo $textos->linha('confirmacao_titulo', Text::_('COM_CENTRO_NOTICIA_ENVIADA_TITULO')); ?></h1>
+    <p><?php echo $textos->corpo(
+        'confirmacao_texto',
+        Text::sprintf('COM_CENTRO_NOTICIA_ENVIADA_RESPOSTA', $texto('email')),
+        '',
+        ['email' => (string) ($resumo['email'] ?? '')]
+    ); ?></p>
     <h2><?php echo Text::_('COM_CENTRO_NOTICIA_ENVIADA_RESUMO'); ?></h2>
     <dl class="card card-body centro-conta__dados">
         <?php foreach ($linhas as $rotulo => $valor) : ?>

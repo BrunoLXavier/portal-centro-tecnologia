@@ -64,7 +64,13 @@ final class BlocoSolicitante
         $campos = $desenho === null ? implode('', array_map(static fn ($trecho): string => $trecho(), $trechos))
             : $desenho->campos(Solicitante::COMUM, $trechos);
 
-        return '<h2>' . Text::_('COM_CENTRO_SITE_SOLICITANTE') . '</h2>' . $campos
+        $titulo = Text::_('COM_CENTRO_SITE_SOLICITANTE');
+
+        $cabecalho = $desenho === null ? '<h2>' . $titulo . '</h2>'
+            : $desenho->cabecalhoDoBloco(Solicitante::COMUM, $titulo);
+
+        return $cabecalho
+            . $campos
             . '<p class="small">' . Text::_($this->quemVe) . '</p>';
     }
 

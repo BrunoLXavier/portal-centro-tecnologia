@@ -64,9 +64,13 @@ $botao = function (): string {
 };
 ?>
 <div class="centro-pedido centro-noticia">
-    <h1><?php echo Text::_('COM_CENTRO_NOTICIA_TITULO'); ?></h1>
+    <h1><?php echo $this->desenho->textos()->linha('titulo', Text::_('COM_CENTRO_NOTICIA_TITULO')); ?></h1>
     <?php // RN-97 (achado 91): a faixa dos outros formulários, com o prazo da Conecta News numa segunda faixa. ?>
-    <p class="centro-pedido__prazo"><?php echo Text::_('COM_CENTRO_NOTICIA_INTRO'); ?></p>
+    <p class="centro-pedido__prazo"><?php echo $this->desenho->textos()->corpo(
+        'introducao',
+        Text::_('COM_CENTRO_NOTICIA_INTRO'),
+        'centro-pedido__prazo'
+    ); ?></p>
     <p class="centro-pedido__prazo"><strong><?php echo $this->escape($this->prazo); ?></strong></p>
     <form action="<?php echo Route::_('index.php?option=com_centro&task=noticia.enviar'); ?>" method="post"
         id="centro-noticia" class="form-validate" enctype="multipart/form-data" novalidate>
@@ -77,7 +81,10 @@ $botao = function (): string {
                 $recursos,
                 $desenho->comum('solicitante')
             ),
-            'a_noticia' => fn (): string => '<h2>' . Text::_('COM_CENTRO_NOTICIA_A_NOTICIA') . '</h2>'
+            'a_noticia' => fn (): string => $desenho->cabecalhoDoBloco(
+                'a_noticia',
+                Text::_('COM_CENTRO_NOTICIA_A_NOTICIA')
+            )
                 . $desenho->campos('a_noticia', [
                     'sobre' => fn (): string => $this->loadTemplate('sobre'),
                     'titulo' => fn (): string
