@@ -93,6 +93,6 @@ O Bruno marca cada um durante a sessão ou logo depois:
 
 1. Apagar as contas de teste; restaurar a cópia do banco se a sessão gravou algo que não deve ficar (os pedidos de teste, por exemplo).
 2. O Claude lê os achados, corrige os defeitos em PR e leva função nova como questionário e mockup, como nos achados anteriores.
-3. Registrar o resultado dos critérios no PR da tarefa 13 e decidir a PEN-008 com o que a administração disse sobre textos e e-mails.
+3. Registrar o resultado dos critérios no PR da tarefa 13 e levar à PEN-008 (textos e e-mails configuráveis) o que a administração disser sobre os textos.
 
 Os passos 1 e 2 da tarefa 13 (instalação do zero e site sem internet) rodam num segundo projeto do Compose, na porta 8083, com volumes próprios, nunca com `down -v` no projeto do 8081.
