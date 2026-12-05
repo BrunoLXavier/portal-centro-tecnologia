@@ -12,7 +12,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Formularios\Limites;
 
 /**
  * Grava a configuração de um formulário (RF-63): com qualquer erro, nada é gravado (foco 2 do plano). O que ficou igual
- * ao padrão não vira linha, para que "sem ajuste" continue sendo o site de hoje (RN-114).
+ * ao padrão não vira linha nem é conferido, para que "sem ajuste" continue sendo o site de hoje (RN-114).
  */
 final class SalvarConfiguracao
 {
@@ -33,14 +33,14 @@ final class SalvarConfiguracao
         if ($catalogo === null) {
             return ['' => 'Formulário desconhecido.'];
         }
-        $erros = ConferenciaDosAjustes::erros($catalogo, $ajustes, $this->teto->ler());
-        if ($erros !== []) {
-            return $erros;
-        }
         $mudados = array_values(array_filter(array_map(
             static fn (Ajuste $ajuste) => self::semOPadrao($catalogo, $ajuste),
             $ajustes
         )));
+        $erros = ConferenciaDosAjustes::erros($catalogo, $mudados, $this->teto->ler());
+        if ($erros !== []) {
+            return $erros;
+        }
         $this->ajustes->substituir($formulario, $mudados);
 
         return [];
