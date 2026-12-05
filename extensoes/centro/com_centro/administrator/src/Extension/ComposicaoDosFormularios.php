@@ -32,7 +32,7 @@ final class ComposicaoDosFormularios
 
     public function salvar(): SalvarConfiguracao
     {
-        return new SalvarConfiguracao($this->registro(), $this->ajustes(), $this->teto());
+        return new SalvarConfiguracao($this->registro(), $this->ajustes(), $this->teto(), $this->textos());
     }
 
     public function registro(): RegistroDeCatalogos

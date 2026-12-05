@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\View\Formularios;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\RegistroDeCatalogos;
+use Firjan\Component\Centro\Administrator\Dominio\Formularios\Ajuste;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\Catalogo;
+use Firjan\Component\Centro\Administrator\Dominio\Formularios\TextoAjustado;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Helper\TextosDoFormulario;
 use Joomla\CMS\Factory;
@@ -30,14 +32,19 @@ final class HtmlView extends BaseHtmlView
         $composicao = CentroComponent::instancia()->formularios();
         $registro = $composicao->registro();
         $ajustes = $composicao->ajustes();
+        $textos = $composicao->textos();
         foreach ($registro->todos() as $catalogo) {
             $comum = RegistroDeCatalogos::ehComum($catalogo->chave);
             $linha = [
                 'chave' => $catalogo->chave,
                 'titulo' => Text::_($catalogo->titulo),
                 'campos' => self::campos($catalogo),
-                'mudados' => count($ajustes->doFormulario($catalogo->chave)),
-                'ultima' => TextosDoFormulario::ultimaMudanca($ajustes->ultimaMudanca($catalogo->chave)),
+                'mudados' => count($ajustes->doFormulario($catalogo->chave))
+                    + count($textos->doFormulario($catalogo->chave)),
+                'ultima' => TextosDoFormulario::ultimaMudanca(self::maisRecente(
+                    $ajustes->ultimaMudanca($catalogo->chave),
+                    $textos->ultimaMudanca($catalogo->chave)
+                )),
                 'nota' => $comum ? TextosDoFormulario::ondeSeUsa($catalogo->chave, $registro) : self::nota($catalogo),
             ];
             if ($comum) {
@@ -48,6 +55,16 @@ final class HtmlView extends BaseHtmlView
         }
         ToolbarHelper::title(Text::_('COM_CENTRO_FORMULARIOS'));
         parent::display($tpl);
+    }
+
+    /** Quem mudou por último, nos campos ou nos textos (RF-67). */
+    private static function maisRecente(?Ajuste $ajuste, ?TextoAjustado $texto): Ajuste|TextoAjustado|null
+    {
+        if ($ajuste === null || $texto === null) {
+            return $ajuste ?? $texto;
+        }
+
+        return $texto->alteradoEm > $ajuste->alteradoEm ? $texto : $ajuste;
     }
 
     /** Os campos do próprio formulário, sem os dos blocos comuns, que têm linha própria. */
