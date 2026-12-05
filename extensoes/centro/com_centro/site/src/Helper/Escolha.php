@@ -17,7 +17,8 @@ final class Escolha
     public const LIMITE_EM_LINHAS = 8;
 
     /**
-     * @param list<array{valor: string, texto: string, definicao?: ?string}> $opcoes texto e definição sem escapar
+     * @param list<array{valor: string, texto: string, definicao?: ?string, atributos?: string}> $opcoes texto e
+     *     definição sem escapar; atributos já escapados, no cartão ou na opção (como data-unidades, RN-134)
      * @param string $vazio rótulo da opção vazia; '' quando o campo é obrigatório
      */
     public static function campo(
@@ -42,7 +43,8 @@ final class Escolha
             $valor = htmlspecialchars($opcao['valor']);
             $definicao = ($opcao['definicao'] ?? null) === null || $opcao['definicao'] === '' ? ''
                 : '<small class="escolha__definicao">' . htmlspecialchars((string) $opcao['definicao']) . '</small>';
-            $html .= '<label class="escolha__item"><input type="radio" name="jform[' . $nome . ']" value="' . $valor
+            $html .= '<label class="escolha__item"' . self::atributos($opcao) . '><input type="radio" name="jform['
+                . $nome . ']" value="' . $valor
                 . '"' . ($obrigatorio ? ' required' : '') . ($opcao['valor'] === $selecionado ? ' checked' : '')
                 . '><span class="escolha__texto">' . htmlspecialchars($opcao['texto']) . $definicao . '</span></label>';
         }
@@ -50,7 +52,7 @@ final class Escolha
         return $html . $erro . '</fieldset>';
     }
 
-    /** @param list<array{valor: string, texto: string, definicao?: ?string}> $opcoes */
+    /** @param list<array{valor: string, texto: string, definicao?: ?string, atributos?: string}> $opcoes */
     private static function selecao(
         string $nome,
         string $id,
@@ -65,11 +67,17 @@ final class Escolha
             . ($erro === '' ? '' : ' is-invalid') . '" id="' . $id . '" name="jform[' . $nome . ']"'
             . ($vazio === '' ? ' required' : '') . '><option value="">' . htmlspecialchars($primeira) . '</option>';
         foreach ($opcoes as $opcao) {
-            $html .= '<option value="' . htmlspecialchars($opcao['valor']) . '"'
+            $html .= '<option value="' . htmlspecialchars($opcao['valor']) . '"' . self::atributos($opcao)
                 . ($opcao['valor'] === $selecionado ? ' selected' : '') . '>' . htmlspecialchars($opcao['texto'])
                 . '</option>';
         }
 
         return $html . '</select>' . $erro . '</div>';
+    }
+
+    /** @param array{atributos?: string} $opcao */
+    private static function atributos(array $opcao): string
+    {
+        return ($opcao['atributos'] ?? '') === '' ? '' : ' ' . $opcao['atributos'];
     }
 }

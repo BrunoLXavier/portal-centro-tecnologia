@@ -23,7 +23,24 @@ final class AdministrativosModel extends ListModel
     public const ABERTOS = 'abertos';
     public const TODOS = 'todos';
 
-    /** @return array{estado: string, tipo: string, plataforma: int, busca: string} */
+    /** RN-134: a coordenação do envio; nos pedidos de antes, o nome da plataforma. */
+    public const COORDENACAO = "COALESCE(NULLIF(a.coordenacao, ''), p.nome)";
+
+    /** @return list<string> as coordenações (e plataformas antigas) que aparecem nos pedidos, para o filtro */
+    public function coordenacoes(): array
+    {
+        $banco = $this->getDatabase();
+        $consulta = $banco->getQuery(true)
+            ->select('DISTINCT ' . self::COORDENACAO)
+            ->from($banco->quoteName(RepositorioDeAdministrativosJoomla::TABELA, 'a'))
+            ->join('LEFT', $banco->quoteName('#__centro_opcoes', 'p'), 'p.id = a.plataforma_id')
+            ->where(self::COORDENACAO . ' IS NOT NULL')
+            ->order('1 ASC');
+
+        return array_values(array_map('strval', $banco->setQuery($consulta)->loadColumn()));
+    }
+
+    /** @return array{estado: string, tipo: string, coordenacao: string, busca: string} */
     public function filtros(): array
     {
         $entrada = Factory::getApplication()->getInput();
@@ -34,7 +51,7 @@ final class AdministrativosModel extends ListModel
         return [
             'estado' => $valido ? $estado : self::ABERTOS,
             'tipo' => TipoAdministrativo::tryFrom($tipo) === null ? '' : $tipo,
-            'plataforma' => max(0, $entrada->getInt('plataforma', 0)),
+            'coordenacao' => trim($entrada->getString('coordenacao', '')),
             'busca' => trim($entrada->getString('busca', '')),
         ];
     }
@@ -44,7 +61,8 @@ final class AdministrativosModel extends ListModel
         $banco = $this->getDatabase();
         $filtros = $this->filtros();
         $consulta = $banco->getQuery(true)
-            ->select(['a.id', 'a.nome', 'a.tipo', 'a.estado', 'a.criado_em', 'a.aberto_em', 'p.nome AS plataforma'])
+            ->select(['a.id', 'a.nome', 'a.tipo', 'a.estado', 'a.criado_em', 'a.aberto_em'])
+            ->select(self::COORDENACAO . ' AS coordenacao')
             ->from($banco->quoteName(RepositorioDeAdministrativosJoomla::TABELA, 'a'))
             ->join('LEFT', $banco->quoteName('#__centro_opcoes', 'p'), 'p.id = a.plataforma_id')
             ->order(['a.criado_em DESC', 'a.id DESC']);
@@ -64,9 +82,8 @@ final class AdministrativosModel extends ListModel
         if ($filtros['tipo'] !== '') {
             $consulta->where('a.tipo = :tipo')->bind(':tipo', $filtros['tipo']);
         }
-        if ($filtros['plataforma'] > 0) {
-            $consulta->where('a.plataforma_id = :plataforma')
-                ->bind(':plataforma', $filtros['plataforma'], ParameterType::INTEGER);
+        if ($filtros['coordenacao'] !== '') {
+            $consulta->where(self::COORDENACAO . ' = :coordenacao')->bind(':coordenacao', $filtros['coordenacao']);
         }
         if ($filtros['busca'] !== '') {
             $termo = '%' . $filtros['busca'] . '%';

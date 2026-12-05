@@ -34,6 +34,17 @@ enum Lista: string
     case CentrosCusto = 'CentrosCusto';
     case LocaisEntrega = 'LocaisEntrega';
 
+    /**
+     * As listas da tela de listas. Plataformas saiu (RN-134): a coordenação vem dos gestores; a lista fica só para
+     * ler os pedidos administrativos de antes.
+     *
+     * @return list<self>
+     */
+    public static function naTelaDeListas(): array
+    {
+        return array_values(array_filter(self::cases(), static fn (self $lista): bool => $lista !== self::Plataformas));
+    }
+
     /** RN-04: só onde a lista não prevê tudo o formulário oferece "Não está na lista". */
     public function aceitaNaoEstaNaLista(): bool
     {

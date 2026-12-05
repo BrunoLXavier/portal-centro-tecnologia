@@ -35,4 +35,24 @@ final readonly class CentrosDeCusto
 
         return $ids;
     }
+
+    /**
+     * Para o navegador aplicar a mesma regra: as unidades e as coordenações de cada opção ligada.
+     *
+     * @return array<int, array{unidades: list<int>, coordenacoes: list<string>}>
+     */
+    public function porOpcao(): array
+    {
+        $porOpcao = [];
+        foreach ($this->ligacoes as $ligacao) {
+            $da = $porOpcao[$ligacao->opcaoId] ?? ['unidades' => [], 'coordenacoes' => []];
+            $da['unidades'] = array_values(array_unique([...$da['unidades'], $ligacao->unidadeId]));
+            if ($ligacao->doGestor && $ligacao->coordenacao !== '') {
+                $da['coordenacoes'] = array_values(array_unique([...$da['coordenacoes'], $ligacao->coordenacao]));
+            }
+            $porOpcao[$ligacao->opcaoId] = $da;
+        }
+
+        return $porOpcao;
+    }
 }

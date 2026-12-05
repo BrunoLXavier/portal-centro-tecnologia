@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\View\Administrativos;
 
-use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
-use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
-use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Model\AdministrativosModel;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
@@ -21,11 +18,11 @@ final class HtmlView extends BaseHtmlView
     /** @var list<object> */
     public array $itens = [];
 
-    /** @var array{estado: string, tipo: string, plataforma: int, busca: string} */
+    /** @var array{estado: string, tipo: string, coordenacao: string, busca: string} */
     public array $filtros;
 
-    /** @var list<Opcao> */
-    public array $plataformas = [];
+    /** @var list<string> */
+    public array $coordenacoes = [];
 
     public ?Pagination $paginas = null;
 
@@ -39,7 +36,7 @@ final class HtmlView extends BaseHtmlView
         $itens = $modelo->getItems();
         $this->itens = is_array($itens) ? array_values($itens) : [];
         $this->paginas = $modelo->getPagination();
-        $this->plataformas = CentroComponent::instancia()->repositorioDeOpcoes()->todas(Lista::Plataformas);
+        $this->coordenacoes = $modelo->coordenacoes();
         ToolbarHelper::title(Text::_('COM_CENTRO_ADMINISTRATIVOS'));
         parent::display($tpl);
     }

@@ -28,7 +28,7 @@ $editar = 'index.php?option=com_centro&task=opcao.edit&id=';
 <form action="<?php echo Route::_('index.php?option=com_centro&view=opcoes'); ?>" method="post"
     name="adminForm" id="adminForm">
     <ul class="nav nav-tabs mb-3" role="tablist" aria-label="<?php echo Text::_('COM_CENTRO_ESCOLHA_A_LISTA'); ?>">
-        <?php foreach (Lista::cases() as $lista) : ?>
+        <?php foreach (Lista::naTelaDeListas() as $lista) : ?>
             <li class="nav-item">
                 <a class="nav-link<?php echo $lista === $this->lista ? ' active' : ''; ?>"
                     <?php echo $lista === $this->lista ? 'aria-current="page"' : ''; ?>

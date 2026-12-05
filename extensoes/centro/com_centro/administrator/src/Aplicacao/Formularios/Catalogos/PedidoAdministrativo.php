@@ -29,7 +29,7 @@ final class PedidoAdministrativo
         return new Catalogo(self::CHAVE, 'COM_CENTRO_SITE_ADM_TITULO', [
             BlocosDoPedido::solicitante(),
             new BlocoDoCatalogo('o_pedido', 'COM_CENTRO_SITE_ADM_O_PEDIDO', [
-                Campos::escolha('plataforma_id', 'COM_CENTRO_SITE_ADM_PLATAFORMA', true)->comTrava(self::TRAVA),
+                Campos::escolha('coordenacao', 'COM_CENTRO_SITE_ADM_COORDENACAO', true)->comTrava(self::TRAVA),
                 Campos::escolha('tipo', 'COM_CENTRO_SITE_ADM_TIPO', true)->comTrava(self::TRAVA),
             ]),
             self::tipo(TipoAdministrativo::AberturaSc, [
@@ -83,12 +83,12 @@ final class PedidoAdministrativo
             ...Textos::doEmail(
                 'pedido_novo',
                 ['COM_CENTRO_SITE_AVISO_ADM_NOVO_ASSUNTO', ['numero', 'tipo']],
-                ['COM_CENTRO_SITE_AVISO_ADM_NOVO_TEXTO', ['numero', 'tipo', 'link', 'plataforma']]
+                ['COM_CENTRO_SITE_AVISO_ADM_NOVO_TEXTO', ['numero', 'tipo', 'link', 'coordenacao']]
             ),
             ...Textos::doEmail(
                 'o_que_falta',
                 ['COM_CENTRO_SITE_AVISO_ADM_CORRIGIDO_ASSUNTO', ['numero', 'tipo']],
-                ['COM_CENTRO_SITE_AVISO_ADM_CORRIGIDO_TEXTO', ['numero', 'tipo', 'link', 'plataforma']]
+                ['COM_CENTRO_SITE_AVISO_ADM_CORRIGIDO_TEXTO', ['numero', 'tipo', 'link', 'coordenacao']]
             ),
         ];
     }

@@ -41,7 +41,7 @@ final class RepositorioDeAdministrativosJoomla implements RepositorioDeAdministr
             'cargo_id' => $solicitante->cargoId,
             'email' => $solicitante->email,
             'telefone' => $solicitante->telefone === '' ? null : $solicitante->telefone,
-            'plataforma_id' => $pedido->plataformaId,
+            'coordenacao' => $pedido->coordenacao,
             'tipo' => $pedido->tipo->value,
             'respostas' => json_encode(
                 ['valores' => $pedido->respostas, 'cifrados' => $pedido->cifrados],

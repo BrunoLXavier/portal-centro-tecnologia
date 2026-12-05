@@ -22,12 +22,12 @@ use RuntimeException;
 \defined('_JEXEC') or die;
 
 /**
- * "Pedido administrativo" (telas 1 a 4 do mockup da fase 5): Solicitante, Plataforma, o tipo com o texto breve e o
- * caminho de cada tipo; e a confirmação com o número.
+ * "Pedido administrativo" (telas 1 a 4 do mockup da fase 5): Solicitante, Coordenação (RN-134), o tipo com o texto
+ * breve e o caminho de cada tipo; e a confirmação com o número.
  */
 final class HtmlView extends BaseHtmlView
 {
-    /** @var array<string, string> os campos do Solicitante, da Plataforma e do tipo */
+    /** @var array<string, string> os campos do Solicitante, da Coordenação e do tipo */
     public array $dados = [];
 
     /** @var array<string, string> mensagem por nome de campo */
@@ -39,8 +39,8 @@ final class HtmlView extends BaseHtmlView
     /** @var list<array{valor: string, texto: string}> */
     public array $unidades = [];
 
-    /** @var list<array{valor: string, texto: string}> */
-    public array $plataformas = [];
+    /** @var list<array{valor: string, texto: string, atributos: string}> com as unidades de cada uma (RN-134) */
+    public array $coordenacoes = [];
 
     /** @var list<TipoAdministrativo> os tipos que o site já atende, na ordem do Forms */
     public array $tipos = [];
@@ -98,11 +98,17 @@ final class HtmlView extends BaseHtmlView
             $opcoes->ativas(Lista::Cargos)
         );
         $this->unidades = Unidades::paraEscolha();
-        $this->plataformas = $paraEscolha(Lista::Plataformas);
+        $this->coordenacoes = self::coordenacoes($administrativo->guarda()->predio->coordenacoesPorUnidade());
         $listas = [];
         foreach ([Lista::Rubricas, Lista::CentrosCusto, Lista::LocaisEntrega] as $lista) {
             $listas[$lista->value] = $paraEscolha($lista);
         }
+        $ligados = $administrativo->guarda()->predio->centrosDeCusto()->porOpcao();
+        $listas[Lista::CentrosCusto->value] = array_map(
+            static fn (array $opcao): array
+                => $opcao + ['atributos' => self::ligacoes($ligados[(int) $opcao['valor']] ?? null)],
+            $listas[Lista::CentrosCusto->value]
+        );
         $this->desenho = DesenhoDoFormulario::de(Catalogo::CHAVE);
         $this->campos = new CamposDoCaminho($caminho, $this->erros, $listas, $this->desenho);
         $usuario = Factory::getApplication()->getIdentity();
@@ -114,5 +120,45 @@ final class HtmlView extends BaseHtmlView
                 ? implode('/', array_reverse(explode('-', $valor)))
                 : str_repeat('•', max(0, mb_strlen($valor) - 3)) . mb_substr($valor, -3);
         }
+    }
+
+    /**
+     * Uma escolha por coordenação, com as unidades dos gestores dela em data-unidades, para o script filtrar.
+     *
+     * @param array<int, list<string>> $porUnidade
+     * @return list<array{valor: string, texto: string, atributos: string}>
+     */
+    private static function coordenacoes(array $porUnidade): array
+    {
+        $unidades = [];
+        foreach ($porUnidade as $unidade => $nomes) {
+            foreach ($nomes as $nome) {
+                $unidades[$nome][] = $unidade;
+            }
+        }
+
+        return array_map(
+            static fn (string $nome): array => [
+                'valor' => $nome,
+                'texto' => $nome,
+                'atributos' => 'data-unidades="' . implode(' ', $unidades[$nome]) . '"',
+            ],
+            array_map('strval', array_keys($unidades))
+        );
+    }
+
+    /**
+     * RN-137: as unidades e as coordenações ligadas ao centro de custo, para o script mostrar só os de quem pede.
+     *
+     * @param ?array{unidades: list<int>, coordenacoes: list<string>} $ligacoes
+     */
+    private static function ligacoes(?array $ligacoes): string
+    {
+        if ($ligacoes === null) {
+            return '';
+        }
+
+        return 'data-unidades="' . implode(' ', $ligacoes['unidades']) . '" data-coordenacoes="'
+            . htmlspecialchars((string) json_encode($ligacoes['coordenacoes'], JSON_UNESCAPED_UNICODE)) . '"';
     }
 }

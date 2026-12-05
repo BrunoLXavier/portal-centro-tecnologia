@@ -27,9 +27,9 @@ $tipos = ['' => Text::_('COM_CENTRO_ADMINISTRATIVO_TODOS_TIPOS')];
 foreach (TipoAdministrativo::cases() as $caso) {
     $tipos[$caso->value] = $tipo($caso->value);
 }
-$plataformas = ['' => Text::_('COM_CENTRO_ADMINISTRATIVO_TODAS_PLATAFORMAS')];
-foreach ($this->plataformas as $opcao) {
-    $plataformas[(string) $opcao->id] = $opcao->nome;
+$coordenacoes = ['' => Text::_('COM_CENTRO_ADMINISTRATIVO_TODAS_COORDENACOES')];
+foreach ($this->coordenacoes as $coordenacao) {
+    $coordenacoes[$coordenacao] = $coordenacao;
 }
 $selecao = function (string $nome, string $rotulo, array $opcoes, string $atual): string {
     $html = '<label class="visually-hidden" for="filtro-' . $nome . '">' . Text::_($rotulo) . '</label>'
@@ -50,10 +50,10 @@ $selecao = function (string $nome, string $rotulo, array $opcoes, string $atual)
     <?php echo $selecao('estado', 'COM_CENTRO_MANUTENCAO_ESTADO', $estados, $filtros['estado'])
         . $selecao('tipo', 'COM_CENTRO_ADM_TIPO', $tipos, $filtros['tipo'])
         . $selecao(
-            'plataforma',
-            'COM_CENTRO_ADMINISTRATIVO_PLATAFORMA',
-            $plataformas,
-            (string) ($filtros['plataforma'] ?: '')
+            'coordenacao',
+            'COM_CENTRO_ADMINISTRATIVO_COORDENACAO',
+            $coordenacoes,
+            $filtros['coordenacao']
         ); ?>
     <label class="visually-hidden" for="filtro-busca"><?php echo Text::_('COM_CENTRO_ADMINISTRATIVO_BUSCAR'); ?></label>
     <input type="search" id="filtro-busca" name="busca" class="form-control w-auto" autocomplete="off"
@@ -87,7 +87,7 @@ $selecao = function (string $nome, string $rotulo, array $opcoes, string $atual)
                         <a href="<?php echo Route::_('index.php?option=com_centro&view=administrativo&id='
                             . (int) $item->id); ?>"><?php echo $tipo((string) $item->tipo); ?></a></th>
                     <td><?php echo $this->escape((string) $item->nome); ?></td>
-                    <td><?php echo $this->escape((string) $item->plataforma); ?></td>
+                    <td><?php echo $this->escape((string) $item->coordenacao); ?></td>
                     <td><?php echo $estado((string) $item->estado); ?></td>
                 </tr>
             <?php endforeach; ?>
