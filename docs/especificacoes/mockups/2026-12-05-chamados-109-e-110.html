@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mockup: chamados 109 e 110</title><!-- Conteúdo fictício (exemplo.invalid). --><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500&family=Barlow:wght@400;500;600&display=swap"><style>
+:root{--azul:#2b3fa6;--laranja:#f28c28;--laranja-texto:#a3500a;--noite:#0a1430;--texto:#0d1a2b;--sec:#55657a;--borda:#d3dbe6;--fundo:#eef2f7;--erro:#9b2d1c}
+*{box-sizing:border-box}
+body{margin:0;background:#e3e8ef;font-family:Barlow,Arial,sans-serif;color:var(--texto)}
+.nota{max-width:780px;margin:22px auto 4px;font-size:14px;color:#3b4a5e;line-height:1.5;padding:0 12px}
+.nota h1{font-family:'Chakra Petch';font-weight:500;font-size:25px;color:var(--texto);margin:0 0 6px}
+.nota ol{margin:6px 0 0;padding-left:20px}
+.capd{width:min(1080px,96vw);margin:30px auto 0;font-weight:600;font-size:15px}
+.capd small{display:block;font-weight:400;color:#3b4a5e;font-size:13px;margin-top:2px;max-width:780px;line-height:1.45}
+.tela{width:min(1080px,96vw);margin:10px auto;border:1px solid #c3ccd8;background:var(--fundo)}
+/* barra do site */
+.barra{background:var(--noite);color:#fff;display:flex;align-items:center;gap:22px;padding:0 22px;height:56px}
+.logo{font-family:'Chakra Petch';font-size:17px;white-space:nowrap}
+.menu{display:flex;gap:20px;font-size:15px;flex:1}
+.menu span{padding:17px 0;white-space:nowrap}
+.menu .on{box-shadow:inset 0 -3px 0 var(--laranja)}
+.minha{font-size:14px;border:1px solid #4a5a80;padding:6px 10px;white-space:nowrap}
+.antes{background:#fff;border:1px dashed #c3ccd8;margin:8px 22px;padding:8px 12px;font-size:13px;color:var(--sec)}
+.antes s{color:#8a97a8}
+.pg{padding:22px 26px 30px;max-width:900px}
+.pg h1{font-family:'Chakra Petch';font-weight:500;font-size:27px;margin:0 0 4px}
+.pg .lead{color:var(--sec);margin:0 0 18px;font-size:15px}
+/* cartões de pedido */
+.pedidos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ped{background:#fff;border:1px solid var(--borda);padding:14px 14px 12px;display:flex;flex-direction:column;gap:4px;min-height:112px}
+.ped b{font-family:'Chakra Petch';font-weight:500;font-size:17px;color:var(--azul)}
+.ped span{font-size:14px;color:var(--sec);line-height:1.35;flex:1}
+.ped em{font-style:normal;font-size:13px;color:var(--laranja-texto)}
+.ped:hover{border-color:var(--azul);box-shadow:inset 3px 0 0 var(--azul)}
+.participe{background:#fff;border:1px solid var(--borda);padding:18px}
+.participe h2{font-family:'Chakra Petch';font-weight:500;font-size:21px;margin:0 0 4px}
+.participe p{margin:0 0 12px;color:var(--sec);font-size:14px}
+.participe .pedidos .ped{min-height:84px;background:var(--fundo)}
+/* formulário */
+.form{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 26px 30px}
+.indice{position:sticky;top:0;align-self:start;font-size:14px}
+.indice b{display:block;font-weight:600;margin-bottom:8px}
+.indice ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--borda)}
+.indice li{padding:6px 0 6px 12px;color:var(--sec);display:flex;gap:8px}
+.indice li i{font-style:normal;width:18px;color:var(--sec)}
+.indice li.ok{color:var(--texto)}.indice li.ok i{color:#2f6b3b}
+.indice li.ag{color:var(--texto);font-weight:600;border-left:2px solid var(--azul);margin-left:-2px}
+.indice li.err{color:var(--erro)}.indice li.err i{color:var(--erro)}
+.bloco{background:#fff;border:1px solid var(--borda);padding:16px 18px;margin:0 0 12px}
+.bloco h2{font-family:'Chakra Petch';font-weight:500;font-size:19px;margin:0 0 10px;display:flex;align-items:baseline;gap:10px}
+.bloco h2 small{font-family:Barlow;font-size:13px;color:var(--sec);font-weight:400}
+.lb{font-size:14px;font-weight:500;margin:12px 0 4px;display:block}
+.in{border:1px solid #b9c5d4;background:#fff;padding:8px 10px;font-size:15px;min-height:38px;color:var(--texto)}
+.in.vazio{color:#8a97a8}
+.in.mal{border-color:var(--erro);box-shadow:inset 3px 0 0 var(--erro)}
+.aj{font-size:13px;color:var(--sec);margin-top:3px;line-height:1.35}
+.msg-erro{font-size:13px;color:var(--erro);margin-top:4px}
+.msg-aviso{font-size:13px;color:var(--laranja-texto);margin-top:4px;background:#fff6e5;border-left:3px solid var(--laranja);padding:5px 8px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.tres{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:0 14px}
+.resumo{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--fundo);border:1px solid var(--borda);padding:10px 12px;font-size:15px}
+.resumo div span{display:block;font-size:13px;color:var(--sec)}
+.lk{color:var(--azul);text-decoration:underline;font-size:14px;white-space:nowrap}
+.esc{display:grid;gap:6px}
+.esc.lado{grid-template-columns:1fr 1fr}
+.it{display:flex;gap:10px;border:1px solid var(--borda);background:#fff;padding:9px 11px;font-size:15px;align-items:flex-start}
+.it .r{width:16px;height:16px;border:1.5px solid #6b7a90;border-radius:50%;flex:none;margin-top:3px}
+.it .q{border-radius:2px}
+.it.on{border-color:var(--azul);box-shadow:inset 3px 0 0 var(--azul)}
+.it.on .r{border:5px solid var(--azul)}
+.it.on .q{border:0;background:var(--azul);position:relative}
+.it.on .q::after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.it small{display:block;font-size:13px;color:var(--sec);line-height:1.35}
+.sel{border:1px solid #b9c5d4;background:#fff;padding:8px 10px;font-size:15px;display:flex;justify-content:space-between}
+.sel::after{content:"▾";color:var(--sec)}
+.ciencia{border:1px solid var(--laranja);background:#fff6e5;padding:12px 14px}
+.ciencia ul{margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.5}
+.ciencia .it{background:#fff;border-color:var(--laranja)}
+.ciencia .it.on{border-color:var(--azul)}
+.acoes{display:flex;gap:10px;align-items:center;margin-top:6px}
+.btn{background:var(--azul);color:#fff;padding:10px 18px;font-size:15px;font-weight:500;border:1px solid var(--azul)}
+.btn.sec{background:#fff;color:var(--azul)}
+.btn.lar{background:var(--laranja);border-color:var(--laranja);color:#1a0d00}
+.padrao{display:inline-block;font-size:12px;color:var(--laranja-texto);margin-left:6px;font-weight:400}
+.rev dl{display:grid;grid-template-columns:210px 1fr;gap:6px 14px;margin:0;font-size:15px}
+.rev dt{color:var(--sec)}.rev dd{margin:0}
+.rev h2{justify-content:space-between}
+/* painel */
+.painel{background:#fff;font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:14px;color:#1c2430}
+.ptop{background:#132f53;color:#fff;padding:10px 18px}
+.play{display:flex;min-height:250px}
+.side{width:190px;flex:none;background:#1c3d66;color:#dbe4ef;padding:12px 0;font-size:13px}
+.side div{padding:8px 18px}.side .on{background:#2a5185;color:#fff;font-weight:600}
+.pmain{flex:1;padding:16px 20px;background:#f4f6f9;min-width:0}
+.pmain h1{font-size:19px;margin:0 0 10px;font-weight:600}
+.abas{display:flex;gap:0;margin-bottom:10px;border-bottom:1px solid #c9d1dc}
+.abas span{padding:7px 14px;font-size:13px}.abas .on{border:1px solid #c9d1dc;border-bottom-color:#f4f6f9;background:#f4f6f9;margin-bottom:-1px;font-weight:600}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d6dde6;font-size:13px}
+th{background:#eef2f7;text-align:left;padding:8px 10px;font-weight:600;border-bottom:1px solid #d6dde6}
+td{padding:8px 10px;border-bottom:1px solid #e5eaf0}
+.novo{box-shadow:inset 3px 0 0 var(--laranja);background:#fffaf2}
+.pform{display:grid;grid-template-columns:190px 1fr;gap:10px 14px;background:#fff;border:1px solid #d6dde6;padding:14px;max-width:640px;align-items:center}
+.pform label{color:#3b4a5e;font-size:13px}
+.pinp{border:1px solid #b9c5d4;padding:6px 9px;border-radius:3px;font-size:13px;background:#fff}
+.pform .novo{padding:6px 9px}
+/* celular */
+.par{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin:10px auto}
+.cell{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cap{font-size:14px;max-width:300px;text-align:center;line-height:1.4}
+.ph{width:300px;height:580px;border:7px solid #03080f;border-radius:24px;overflow:hidden;background:var(--fundo)}
+.ph .barra{height:48px;padding:0 12px;gap:10px}
+.ph .barra .logo{font-size:14px;flex:1}
+.ph .pg{padding:14px}
+.ph .pg h1{font-size:21px}
+.ph .bloco{padding:12px}
+.ph .pedidos{grid-template-columns:1fr}
+.ph .ped{min-height:0}
+.passo{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--borda);padding:8px 10px;font-size:14px;margin-bottom:10px}
+.passo b{font-weight:600}
+@media (max-width:760px){.form{grid-template-columns:1fr}.indice{display:none}.pedidos{grid-template-columns:1fr}.duas,.tres,.esc.lado{grid-template-columns:1fr}.menu{display:none}.side{display:none}.rev dl{grid-template-columns:1fr}}
+.semu{color:var(--erro);font-weight:600}
+.tira{text-decoration:line-through;color:#8a97a8}
+.equipes{display:grid;gap:10px}
+.uni{background:#fff;border:1px solid var(--borda);padding:14px 16px}
+.uni b.nome{font-weight:600;font-size:16px;display:block}
+.uni .comp{font-size:13px;color:var(--sec);margin-bottom:8px}
+.coord{border-left:3px solid var(--azul);padding:4px 0 4px 10px;margin:8px 0}
+.coord .t{font-family:'Chakra Petch';font-weight:500;color:var(--azul);font-size:15px}
+.pessoa{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;padding:3px 0}
+.pessoa span{color:var(--sec)}
+.home{display:grid;gap:12px}
+.hb{background:#fff;border:1px solid var(--borda);padding:16px 18px}
+.hb h2{font-family:'Chakra Petch';font-weight:500;font-size:22px;margin:0 0 2px;color:var(--azul)}
+.hb .lead{margin:0 0 10px}
+.mini{font-size:14px;padding:4px 0;border-top:1px solid #eef2f7}
+.nums{font-size:14px;color:var(--sec)}.nums b{font-family:'Chakra Petch';font-size:26px;color:var(--texto);margin:0 4px 0 14px;font-weight:500}.nums b:first-child{margin-left:0}
+.est{font-style:normal;color:#8a97a8;font-size:17px;cursor:pointer}.est.on{color:var(--laranja)}
+.filtros{display:flex;gap:10px;align-items:center}
+.uni.fav{border-color:var(--laranja);box-shadow:inset 3px 0 0 var(--laranja)}
+.vazio-msg{font-size:14px;color:var(--sec);margin-top:12px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{background:#e6eaf8;color:var(--azul);padding:2px 8px;font-size:14px}
+.drop{border:1px solid #b9c5d4;border-top:0;background:#fff;font-size:15px}
+.opt{padding:7px 10px}.opt.ag{background:#e6eaf8}
+.btn-p{display:inline-block;border:1px solid #b9c5d4;background:#fff;padding:2px 8px;font-size:12px;margin-left:6px;border-radius:3px}
+.fixo{background:#eef2f7;color:var(--sec)}
+.desc{font-size:14px;background:var(--fundo);border-left:3px solid var(--azul);padding:6px 10px;margin-top:6px}
+.anexos{display:grid;gap:6px}
+.ax{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--borda);padding:9px 11px;font-size:15px}
+.ax b{font-weight:500}.ax.ok{border-color:#2f6b3b;box-shadow:inset 3px 0 0 #2f6b3b}
+.axd{display:block;font-size:13px;color:var(--sec);font-weight:400}.dc{font-size:13px;color:var(--sec);margin:0 0 5px;line-height:1.35}.opt small{display:block;font-size:13px;color:var(--sec)}.up{border:1px solid var(--azul);color:var(--azul);padding:4px 10px;font-size:14px}.ok-t{color:#2f6b3b;font-size:14px}
+.mmenu div{padding:12px 4px;border-bottom:1px solid var(--borda);font-size:16px}.mmenu .on{color:var(--azul);font-weight:600}
+.ord{color:#8a97a8;cursor:grab;width:22px;text-align:center;font-size:15px}
+.pub{color:#2f6b3b;font-weight:600}.des{color:#9b2d1c;font-weight:600}
+.cin td{color:#8a97a8}
+.filtro{display:flex;gap:8px;align-items:center;margin:0 0 10px;font-size:13px}
+.chip{border:1px solid #b9c5d4;background:#fff;padding:4px 9px;border-radius:3px}
+.mov{background:#fff6e5;box-shadow:inset 3px 0 0 var(--laranja)}
+.dica{font-size:12px;color:#55657a}
+.ancora{font-size:12px;color:var(--laranja-texto);font-family:system-ui;margin-left:8px;font-weight:400}
+.sub{font-family:'Chakra Petch';font-weight:500;font-size:17px;margin:10px 0 6px}
+</style></head><body>
+<div class="nota">
+<h1>Chamados 109 e 110: página inicial montada por módulos</h1>
+Com as respostas de 05/12/2026 (1A e 2A). Nomes e números são fictícios.
+<ol>
+<li><b>Uma posição só (110):</b> todos os blocos da página inicial ficam na posição <i>inicio</i>, e a ordem é a coluna de ordenação do Gerenciador de módulos (arrastar). As posições noticias, numeros, predio e participe saem do tema.</li>
+<li><b>Agenda como módulo (109):</b> novo tipo de módulo "Centro - Agenda", com a opção do que mostrar (hoje ou a semana). Os dois blocos de agenda viram dois módulos, que se movem, se despublicam e se configuram como os outros.</li>
+<li><b>Título e frase de cada bloco:</b> o título do bloco é o título do módulo; a frase abaixo dele é o campo Nota do módulo. Os dois se mudam no painel, sem arquivo de idioma.</li>
+<li><b>Menu acompanha os módulos (2A):</b> cada módulo da posição <i>inicio</i> com "Mostrar título" ligado vira um item do menu, na mesma ordem, com o título do módulo. Módulo despublicado sai da página e do menu. Módulo com título oculto (Agenda da semana, lista de Notícias) continua o bloco de cima e não entra no menu.</li>
+</ol>
+</div>
+
+<div class="capd">1. Gerenciador de módulos, filtrado pela posição inicio (chamados 109 e 110)
+<small>A administração arrasta pela alça para mudar a ordem. Neste exemplo, Contatos subiu para logo depois da Agenda e Unidade foi despublicada. O endereço de cada bloco (a âncora do menu) sai do título: "Contatos" vira #contatos.</small></div>
+<div class="tela painel"><div class="ptop">Painel · Módulos (Site)</div><div class="play"><div class="side"><div>Conteúdo</div><div class="on">Módulos do site</div><div>Menus</div><div>Centro</div></div>
+<div class="pmain"><h1>Módulos (Site)</h1>
+<div class="filtro"><span class="chip">Posição: inicio ✕</span><span class="chip">Situação: todas</span><span class="dica">Ordenar por: Ordenação crescente</span></div>
+<table><thead><tr><th></th><th>Situação</th><th>Título</th><th>Tipo</th><th>Mostrar título</th><th>No menu do site</th></tr></thead><tbody>
+<tr><td class="ord">⋮⋮</td><td class="pub">Publicado</td><td><b>Agenda</b><div class="dica">Nota: O que acontece no prédio hoje e nos próximos dias.</div></td><td>Centro - Agenda (hoje)</td><td>Sim</td><td>Agenda <span class="ancora">#agenda</span></td></tr>
+<tr><td class="ord">⋮⋮</td><td class="pub">Publicado</td><td><b>Agenda da semana</b></td><td>Centro - Agenda (semana)</td><td>Não</td><td class="dica">continua o bloco Agenda</td></tr>
+<tr class="mov"><td class="ord">⋮⋮</td><td class="pub">Publicado</td><td><b>Contatos</b><div class="dica">Nota: Quem procurar em cada equipe do prédio.</div></td><td>Personalizado (leiaute Contatos)</td><td>Sim</td><td>Contatos <span class="ancora">#contatos</span></td></tr>
+<tr><td class="ord">⋮⋮</td><td class="pub">Publicado</td><td><b>Notícias</b><div class="dica">Nota: O que a unidade fez e vai fazer.</div></td><td>Artigos (leiaute Destaques)</td><td>Sim</td><td>Notícias <span class="ancora">#noticias</span></td></tr>
+<tr><td class="ord">⋮⋮</td><td class="pub">Publicado</td><td><b>Notícias (lista)</b></td><td>Artigos (leiaute Notícias)</td><td>Não</td><td class="dica">continua o bloco Notícias</td></tr>
+<tr class="cin"><td class="ord">⋮⋮</td><td class="des">Despublicado</td><td><b>Unidade</b></td><td>Artigos (leiaute Números)</td><td>Sim</td><td>fora da página e do menu</td></tr>
+<tr><td class="ord">⋮⋮</td><td class="pub">Publicado</td><td><b>Pedidos</b><div class="dica">Nota: Peça uma visita, um evento, manutenção, acesso ou apoio administrativo.</div></td><td>Personalizado (leiaute Pedidos)</td><td>Sim</td><td>Pedidos <span class="ancora">#pedidos</span></td></tr>
+</tbody></table>
+<p class="dica" style="margin-top:8px">As colunas "Mostrar título" e "No menu do site" estão aqui só para explicar o mockup: no painel real aparecem a ordem, a situação, o título com a nota, o tipo e as páginas, como hoje.</p>
+</div></div></div>
+
+<div class="capd">2. Editar o módulo "Agenda" (chamado 109)
+<small>O tipo "Centro - Agenda" tem as opções da agenda. A atualização do pacote cria os dois módulos de agenda e passa os módulos de hoje para a posição inicio, na ordem atual (Agenda, Notícias, Unidade, Contatos, Pedidos), com os títulos e as frases de hoje. Depois disso, a atualização não mexe mais em ordem, título nem nota.</small></div>
+<div class="tela painel"><div class="ptop">Painel · Módulos: Centro - Agenda</div><div class="play"><div class="side"><div class="on">Módulos do site</div></div>
+<div class="pmain"><h1>Módulo: Agenda</h1>
+<div class="abas"><span class="on">Módulo</span><span>Atribuir menu</span><span>Avançado</span><span>Permissões</span></div>
+<div class="pform">
+<label>Título</label><div class="pinp">Agenda</div>
+<label>Mostrar título</label><div class="pinp">Sim <span class="dica">· vira item do menu do site</span></div>
+<label>Posição</label><div class="pinp">inicio</div>
+<label>Nota (frase do bloco)</label><div class="pinp">O que acontece no prédio hoje e nos próximos dias.</div>
+<label>O que mostrar</label><div class="pinp novo">Hoje: agora e a seguir</div>
+<label></label><div class="dica">Outra opção: Semana (os próximos dias, em cartões que abrem).</div>
+<label>Dias à frente</label><div class="pinp novo">7 <span class="dica">· só na opção Semana</span></div>
+<label>Botão "Ver a agenda completa"</label><div class="pinp novo">Não <span class="dica">· o módulo da semana vem com Sim</span></div>
+</div></div></div></div>
+
+<div class="capd">3. Página inicial com a ordem do exemplo (chamados 110 e 113)
+<small>O menu segue a ordem dos módulos e não mostra Unidade, que foi despublicada. Cada item desce até o bloco (PR 139). Nas outras páginas, o menu leva à inicial, já no bloco.</small></div>
+<div class="tela">
+<div class="barra"><span class="logo">Centro de Tecnologia</span><div class="menu"><span class="on">Agenda</span><span>Contatos</span><span>Notícias</span><span>Pedidos</span></div><span class="minha">Minha área ▾</span></div>
+<div class="pg home">
+<div class="hb" id="agenda"><h2>Agenda</h2><p class="lead">O que acontece no prédio hoje e nos próximos dias.</p>
+<div class="mini">Sábado, 5 de dezembro: nenhuma visita agora nem marcada para hoje.</div>
+<div class="sub">Agenda da semana</div>
+<div class="mini">Seg 8h · Organização Exemplo, Sala do Conselho</div><div class="mini">Ter 15h · Empresa Fictícia, Inovateca</div>
+<div style="margin-top:8px"><span class="btn sec">Ver a agenda completa</span></div></div>
+<div class="hb" id="contatos"><h2>Contatos</h2><p class="lead">Quem procurar em cada equipe do prédio.</p>
+<div class="mini">Equipe Exemplo · Pessoa Fictícia, Coordenadora</div>
+<div style="margin-top:8px"><span class="btn sec">Todos os contatos</span></div></div>
+<div class="hb" id="noticias"><h2>Notícias</h2><p class="lead">O que a unidade fez e vai fazer.</p>
+<div class="mini">Notícia em destaque de exemplo</div><div class="mini">Outra notícia de exemplo</div>
+<div style="margin-top:8px"><span class="btn sec">Todas as notícias</span> <span class="btn sec">Conecta News</span></div></div>
+<div class="hb" id="pedidos"><h2>Pedidos</h2><p class="lead">Peça uma visita, um evento, manutenção, acesso ou apoio administrativo.</p>
+<div class="pedidos"><div class="ped"><b>Pedir visita</b><span>Receber um grupo no prédio.</span></div><div class="ped"><b>Pedir evento</b><span>Workshop, seminário ou encontro.</span></div><div class="ped"><b>Pedir manutenção</b><span>Conserto ou instalação.</span></div></div></div>
+</div></div>
+<p class="nota" style="margin-bottom:40px">Fica igual: o palco do topo, o rodapé, o visual de cada bloco e as páginas Notícias, Contatos e Pedidos. Sem módulo publicado na posição inicio, a página mostra só o palco e o rodapé.</p>
+</body></html>
