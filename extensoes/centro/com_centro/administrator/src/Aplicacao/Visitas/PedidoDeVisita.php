@@ -75,7 +75,7 @@ final readonly class PedidoDeVisita
         ?int $tipoSolicitacao,
         ?Conta $conta,
         ?string $cienteEm,
-        bool $centroPelaLista
+        ?bool $centroPelaLista
     ): DadosDaVisita {
         return new DadosDaVisita([
             'inicio_em' => $this->inicioEm,

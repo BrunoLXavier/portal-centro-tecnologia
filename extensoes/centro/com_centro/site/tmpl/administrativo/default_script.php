@@ -50,10 +50,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const filtrarCentros = (unidade, coordenacao) => {
         formulario.querySelectorAll('select[name="jform[caminho][centro_custo]"]').forEach((lista) => {
             const opcoes = [...lista.options].filter((opcao) => opcao.value !== '');
-            const ligada = (opcao) => (coordenacao !== ''
-                ? JSON.parse(opcao.dataset.coordenacoes || '[]').includes(coordenacao)
-                : unidade !== 'outra' && (opcao.dataset.unidades || '').split(' ').includes(unidade));
-            const ligadas = opcoes.filter(ligada);
+            // RN-137, como no servidor (OpcoesDoAdministrativo::idsPara): os da coordenação; sem nenhum, os da unidade.
+            const todas = unidade === '' || unidade === 'outra';
+            const daCoordenacao = (opcao) => JSON.parse(opcao.dataset.coordenacoes || '[]')
+                .some(([doGestor, nome]) => nome === coordenacao && (todas || String(doGestor) === unidade));
+            const daUnidade = (opcao) => !todas && (opcao.dataset.unidades || '').split(' ').includes(unidade);
+            const pelaCoordenacao = coordenacao !== '' ? opcoes.filter(daCoordenacao) : [];
+            const ligadas = pelaCoordenacao.length > 0 ? pelaCoordenacao : opcoes.filter(daUnidade);
             const mostradas = ligadas.length > 0 ? ligadas : opcoes;
             opcoes.forEach((opcao) => {
                 const mostra = mostradas.includes(opcao);

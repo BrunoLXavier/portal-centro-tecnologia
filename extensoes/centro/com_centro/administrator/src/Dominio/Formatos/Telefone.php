@@ -21,6 +21,8 @@ final readonly class Telefone
     {
         $texto = trim($texto);
         if (str_starts_with($texto, '+')) {
+            // Um espaço entre os grupos: com até 15 dígitos, o texto guardado cabe nos 30 caracteres da coluna.
+            $texto = preg_replace(['/^\+ +/', '/ {2,}/'], ['+', ' '], $texto) ?? $texto;
             $digitos = preg_replace('/\D/', '', $texto) ?? '';
             $soDigitosEEspacos = preg_match('/^\+[\d ]+$/', $texto) === 1;
 

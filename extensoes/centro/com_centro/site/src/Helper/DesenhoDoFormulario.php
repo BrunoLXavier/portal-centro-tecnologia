@@ -226,8 +226,11 @@ final class DesenhoDoFormulario
             return $html;
         }
 
-        return $html . '<div class="form-text">' . htmlspecialchars($campo->ajudaDigitada, ENT_QUOTES, 'UTF-8')
-            . '</div>';
+        $ajuda = '<div class="form-text">' . htmlspecialchars($campo->ajudaDigitada, ENT_QUOTES, 'UTF-8') . '</div>';
+        // Campo que só aparece com outra resposta: a ajuda vai dentro do invólucro, para sumir junto com o campo.
+        $condicional = str_starts_with($html, '<div class="centro-pedido__revela"') && str_ends_with($html, '</div>');
+
+        return $condicional ? substr($html, 0, -6) . $ajuda . '</div>' : $html . $ajuda;
     }
 
     private function obrigatorioMudado(?CampoEfetivo $efetivo): ?bool

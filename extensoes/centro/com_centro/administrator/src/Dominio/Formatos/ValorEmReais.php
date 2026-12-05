@@ -19,8 +19,9 @@ final readonly class ValorEmReais
     public static function deTexto(string $texto): ?self
     {
         $limpo = trim(preg_replace('/^R\$\s*/i', '', trim($texto)) ?? '');
-        $comMilhares = preg_match('/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/', $limpo) === 1;
-        if (!$comMilhares && preg_match('/^\d+(,\d{1,2})?$/', $limpo) !== 1) {
+        // Até 12 dígitos nos reais: o valor em centavos cabe no inteiro do PHP.
+        $comMilhares = preg_match('/^\d{1,3}(\.\d{3}){1,3}(,\d{1,2})?$/', $limpo) === 1;
+        if (!$comMilhares && preg_match('/^\d{1,12}(,\d{1,2})?$/', $limpo) !== 1) {
             return null;
         }
         [$reais, $fracao] = array_pad(explode(',', str_replace('.', '', $limpo)), 2, '');
