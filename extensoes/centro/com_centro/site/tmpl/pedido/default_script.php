@@ -7,12 +7,14 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Site\Helper\FormularioDoSite;
 use Joomla\CMS\Language\Text;
 
 \defined('_JEXEC') or die;
 
 /** @var \Joomla\CMS\MVC\View\HtmlView $this */
 
+FormularioDoSite::usar($this->getDocument()->getWebAssetManager());
 $this->getDocument()->getWebAssetManager()->useScript('form.validate')->addInlineScript(<<<'JS'
 // RN-26 e RN-28: "Qual projeto?" e "Placa e modelo" só com Sim; fechado, o bloco não vai no envio.
 document.addEventListener('DOMContentLoaded', () => {

@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\PedidoDeAcesso;
 use Firjan\Component\Centro\Site\Helper\BlocoSolicitante;
+use Firjan\Component\Centro\Site\Helper\FormularioDoSite;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -28,6 +29,7 @@ if (!$this->disponivel) : ?>
 endif;
 
 $recursos = $this->getDocument()->getWebAssetManager()->useScript('form.validate');
+FormularioDoSite::usar($recursos);
 $texto = fn (string $nome): string => is_string($this->dados[$nome] ?? null) ? $this->dados[$nome] : '';
 $valor = fn (string $nome): string => $this->escape($texto($nome));
 $erro = fn (string $nome): string => isset($this->erros[$nome])
@@ -85,7 +87,7 @@ JS);
         'centro-pedido__prazo'
     ); ?></p>
     <form action="<?php echo Route::_('index.php?option=com_centro&task=acesso.enviar'); ?>" method="post"
-        id="centro-acesso" class="form-validate" enctype="multipart/form-data" novalidate>
+        id="centro-acesso" class="form-validate" enctype="multipart/form-data" novalidate data-indice>
         <?php echo $desenho->blocos([
             'solicitante' => fn (): string => $solicitante->html(
                 $this->unidades,
