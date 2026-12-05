@@ -1,7 +1,8 @@
 /**
- * Formulários do site: blocos numerados e índice (RN-132). Os blocos são os títulos h2 (e legend.h2) do formulário
- * marcado com data-indice, na ordem da página; os campos de cada bloco são os que vêm depois do título e antes do
- * próximo. Sem JavaScript, nada muda.
+ * Formulários do site: blocos numerados e índice (RN-132). Os blocos são os títulos h2 (e legend.h2) do formulário,
+ * na ordem da página; os campos de cada bloco são os que vêm depois do título e antes do próximo. O formulário com
+ * data-indice ganha números e índice; o resumo antes de enviar (formulario-resumo.js) usa os mesmos blocos.
+ * Sem JavaScript, nada muda.
  */
 (() => {
   'use strict';
@@ -28,6 +29,45 @@
     return campo.checkValidity() && (campo.type === 'radio' || preenchido(campo));
   };
 
+  const TITULOS = 'h2, legend.h2';
+  const titulos = (form) => [...form.querySelectorAll(TITULOS)].filter((t) => !t.closest('[hidden]'));
+
+  const doBloco = (blocos, no) => {
+    for (let i = blocos.length - 1; i >= 0; i -= 1) {
+      if (blocos[i].compareDocumentPosition(no) & Node.DOCUMENT_POSITION_FOLLOWING) {
+        return i;
+      }
+    }
+    return -1;
+  };
+
+  // Campos que vão no envio (:disabled pega também os de um fieldset desligado); dos ocultos, só os das listas
+  // montadas na tela (as organizações escolhidas).
+  const campos = (form) => [...form.elements].filter((c) => c.name && !c.matches(':disabled')
+    && !['submit', 'button'].includes(c.type) && (c.type !== 'hidden' || c.closest('li'))
+    && !c.closest('[aria-hidden="true"]'));
+
+  const porBloco = (form, blocos) => {
+    const grupos = blocos.map(() => []);
+    campos(form).forEach((c) => {
+      const i = doBloco(blocos, c);
+      if (i >= 0) {
+        grupos[i].push(c);
+      }
+    });
+    return grupos;
+  };
+
+  const marcar = (form) => form.querySelectorAll(TITULOS).forEach((t, i) => {
+    if (!t.dataset.nome) {
+      t.dataset.nome = t.textContent.trim();
+      t.id = t.id || 'bloco-' + (i + 1);
+      t.classList.add('bloco-titulo');
+    }
+  });
+
+  window.CentroFormulario = { texto, titulos, porBloco, doBloco, marcar };
+
   const iniciar = (form) => {
     const nav = document.createElement('nav');
     nav.className = 'indice';
@@ -47,40 +87,19 @@
     const mexidos = new Set();
     let ultimo = '';
 
-    const titulos = () => [...form.querySelectorAll('h2, legend.h2')].filter((t) => !t.closest('[hidden]'));
-    form.querySelectorAll('h2, legend.h2').forEach((t, i) => {
-      t.dataset.nome = t.textContent.trim();
-      t.id = t.id || 'bloco-' + (i + 1);
-      t.classList.add('bloco-titulo');
+    marcar(form);
+    form.querySelectorAll(TITULOS).forEach((t) => {
       t.insertAdjacentHTML('afterbegin', '<span class="bloco-titulo__ordem"></span>');
       t.insertAdjacentHTML('beforeend', ' <small class="bloco-titulo__numero"></small>');
     });
 
-    const doBloco = (blocos, no) => {
-      for (let i = blocos.length - 1; i >= 0; i -= 1) {
-        if (blocos[i].compareDocumentPosition(no) & Node.DOCUMENT_POSITION_FOLLOWING) {
-          return i;
-        }
-      }
-      return -1;
-    };
-
-    const campos = () => [...form.elements].filter((c) => c.name && !c.disabled
-      && !['hidden', 'submit', 'button'].includes(c.type) && !c.closest('[aria-hidden="true"]'));
-
     // Completo só depois de a pessoa mexer no bloco ou passar dele: valores que já vêm marcados não contam sozinhos.
     const situacoes = (blocos, agora) => {
-      const todos = campos();
-      const porBloco = blocos.map(() => []);
-      todos.forEach((c) => {
-        const i = doBloco(blocos, c);
-        if (i >= 0) {
-          porBloco[i].push(c);
-        }
-      });
+      const grupos = porBloco(form, blocos);
+      const todos = grupos.flat();
       const doServidor = new Set([...form.querySelectorAll('.invalid-feedback.d-block')]
         .map((e) => doBloco(blocos, e)).filter((i) => i >= 0 && !mexidos.has(i)));
-      return porBloco.map((lista, i) => {
+      return grupos.map((lista, i) => {
         if (doServidor.has(i) || lista.some((c) => c.getAttribute('aria-invalid') === 'true')) {
           return 'err';
         }
@@ -101,7 +120,7 @@
     };
 
     const atualizar = () => {
-      const blocos = titulos();
+      const blocos = titulos(form);
       const agora = atual(blocos);
       const estados = situacoes(blocos, agora);
       blocos.forEach((t, i) => {
@@ -120,8 +139,8 @@
         ultimo = itens;
         lista.innerHTML = itens;
         const t = blocos[agora];
-        passo.firstElementChild.innerHTML = t ? '<b>' + de(agora + 1, blocos.length) + '</b> · ' + escapar(t.dataset.nome)
-          : '';
+        passo.firstElementChild.innerHTML = t
+          ? '<b>' + de(agora + 1, blocos.length) + '</b> · ' + escapar(t.dataset.nome) : '';
       }
     };
 
@@ -136,7 +155,7 @@
       }
     };
     const mexeu = (evento) => {
-      mexidos.add(doBloco(titulos(), evento.target));
+      mexidos.add(doBloco(titulos(form), evento.target));
       agendar();
     };
 

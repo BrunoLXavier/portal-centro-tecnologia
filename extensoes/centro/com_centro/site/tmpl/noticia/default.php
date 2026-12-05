@@ -12,6 +12,7 @@ declare(strict_types=1);
 use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\NoticiaEnviada;
 use Firjan\Component\Centro\Site\Helper\BlocoSolicitante;
 use Firjan\Component\Centro\Site\Helper\Escolha;
+use Firjan\Component\Centro\Site\Helper\FormularioDoSite;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -22,6 +23,7 @@ use Joomla\CMS\Uri\Uri;
 /** @var \Firjan\Component\Centro\Site\View\Noticia\HtmlView $this */
 
 $recursos = $this->getDocument()->getWebAssetManager()->useScript('form.validate');
+FormularioDoSite::usar($recursos);
 $valor = fn (string $nome): string => $this->escape((string) ($this->dados[$nome] ?? ''));
 $erro = fn (string $nome): string => isset($this->erros[$nome])
     ? '<div class="invalid-feedback d-block" id="erro-' . $nome . '">' . $this->escape($this->erros[$nome]) . '</div>'
@@ -73,7 +75,8 @@ $botao = function (): string {
     ); ?></p>
     <p class="centro-pedido__prazo"><strong><?php echo $this->escape($this->prazo); ?></strong></p>
     <form action="<?php echo Route::_('index.php?option=com_centro&task=noticia.enviar'); ?>" method="post"
-        id="centro-noticia" class="form-validate" enctype="multipart/form-data" novalidate>
+        id="centro-noticia" class="form-validate" enctype="multipart/form-data" novalidate
+        data-resumo>
         <?php echo $desenho->blocos([
             'solicitante' => fn (): string => $solicitante->html(
                 $this->unidades,

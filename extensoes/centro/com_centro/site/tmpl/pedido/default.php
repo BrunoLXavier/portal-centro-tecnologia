@@ -25,7 +25,7 @@ $textos = $this->desenho->textos();
     <h1><?php echo $textos->linha('titulo', Text::_('COM_CENTRO_PEDIDO_TITULO')); ?></h1>
     <?php echo $textos->introducao(); ?>
     <form action="<?php echo Route::_('index.php?option=com_centro&task=pedido.enviar'); ?>" method="post"
-        id="centro-pedido" class="form-validate" novalidate data-indice
+        id="centro-pedido" class="form-validate" novalidate data-indice data-resumo
         data-gerente="<?php echo $this->ehGerente ? '1' : '0'; ?>"
         data-ocupacao="<?php echo Uri::base(); ?>index.php?option=com_centro&amp;task=pedido.ocupacao">
         <?php echo $this->desenho->blocos([

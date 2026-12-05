@@ -87,7 +87,7 @@ JS);
         'centro-pedido__prazo'
     ); ?></p>
     <form action="<?php echo Route::_('index.php?option=com_centro&task=acesso.enviar'); ?>" method="post"
-        id="centro-acesso" class="form-validate" enctype="multipart/form-data" novalidate data-indice>
+        id="centro-acesso" class="form-validate" enctype="multipart/form-data" novalidate data-indice data-resumo>
         <?php echo $desenho->blocos([
             'solicitante' => fn (): string => $solicitante->html(
                 $this->unidades,
