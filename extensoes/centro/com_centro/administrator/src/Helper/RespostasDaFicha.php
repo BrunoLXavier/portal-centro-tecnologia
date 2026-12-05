@@ -24,9 +24,23 @@ final class RespostasDaFicha
     private const ESCOLHAS = [
         'tipo_cadastro' => 'COM_CENTRO_ADM_CADASTRO_',
         'forma_envio' => 'COM_CENTRO_ADM_ENVIO_',
+        'cnpj' => 'COM_CENTRO_ADM_CNPJ_',
+        'tipo_pagamento' => 'COM_CENTRO_ADM_PAGAMENTO_',
+        'tipo_documento' => 'COM_CENTRO_ADM_DOCUMENTO_',
+        'controlados' => 'COM_CENTRO_ADM_CONTROLADOS_',
+        'forma_pagamento' => 'COM_CENTRO_ADM_FORMA_',
+        'tipo_despesa' => 'COM_CENTRO_ADM_DESPESA_',
     ];
 
-    private const SIM_OU_NAO = ['com_ar', 'seguro'];
+    private const SIM_OU_NAO = [
+        'com_ar',
+        'seguro',
+        'contabeis_no_documento',
+        'problema_fornecedor',
+        'houve_adiantamento',
+    ];
+
+    private const DATAS = ['vencimento'];
 
     private const DINHEIRO = ['valor_conteudo'];
 
@@ -64,6 +78,7 @@ final class RespostasDaFicha
             isset(self::ESCOLHAS[$campo]) => Text::_(self::ESCOLHAS[$campo] . strtoupper($valor)),
             in_array($campo, self::SIM_OU_NAO, true) => Text::_($valor === '1' ? 'COM_CENTRO_SIM' : 'COM_CENTRO_NAO'),
             in_array($campo, self::DINHEIRO, true) => 'R$ ' . number_format((float) $valor, 2, ',', '.'),
+            in_array($campo, self::DATAS, true) => implode('/', array_reverse(explode('-', $valor))),
             default => $valor,
         };
     }

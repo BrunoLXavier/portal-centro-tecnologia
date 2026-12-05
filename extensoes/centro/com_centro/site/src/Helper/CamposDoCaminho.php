@@ -114,6 +114,23 @@ final class CamposDoCaminho
     }
 
 
+    /**
+     * RN-107: "Entrega e dados contábeis"; sem a entrega, o fecho do Forms que pagamentos, prestação de contas e
+     * viagens usam (Forms 81eff).
+     */
+    public function contabil(bool $comEntrega): string
+    {
+        $entrega = $comEntrega
+            ? $this->opcao('local_entrega', 'COM_CENTRO_ADM_LOCAL_ENTREGA', Lista::LocaisEntrega, true) : '';
+
+        return '<h3>' . Text::_($comEntrega ? 'COM_CENTRO_ADM_ENTREGA_E_CONTABIL' : 'COM_CENTRO_ADM_CONTABIL') . '</h3>'
+            . $entrega
+            . $this->opcao('centro_custo', 'COM_CENTRO_ADM_CENTRO_CUSTO', Lista::CentrosCusto)
+            . $this->texto('item_contabil', 'COM_CENTRO_ADM_ITEM_CONTABIL', true, 'maxlength="100"')
+            . $this->texto('classe_valor', 'COM_CENTRO_ADM_CLASSE_VALOR', true, 'maxlength="100"')
+            . $this->area('observacoes', 'COM_CENTRO_ADM_OBSERVACOES', false);
+    }
+
     /** O desvio interno do caminho: o bloco aparece só quando o campo tem um dos valores (separados por |). */
     public function revela(string $campo, string $valores, string $html): string
     {
