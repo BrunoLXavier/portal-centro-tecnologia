@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "com_centro",
+  "version": "1.23.0",
+  "description": "Scripts do site do Centro de Tecnologia",
+  "license": "GPL-2.0-or-later",
+  "assets": [
+    {
+      "name": "com_centro.formulario-site",
+      "type": "script",
+      "uri": "com_centro/formulario-site.js",
+      "dependencies": ["core"],
+      "attributes": {"defer": true}
+    }
+  ]
+}
