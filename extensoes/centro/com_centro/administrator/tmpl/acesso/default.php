@@ -67,7 +67,6 @@ if (!$this->podeMudar) {
         . ($item->motivo === null ? '' : ': ' . $this->escape((string) $item->motivo))];
 }
 $decisao = $this->podeMudar ? Ficha::mudarEstado(
-    Route::_('index.php?option=com_centro&id=' . (int) $item->id),
     'acesso.mudar',
     $estados,
     $item

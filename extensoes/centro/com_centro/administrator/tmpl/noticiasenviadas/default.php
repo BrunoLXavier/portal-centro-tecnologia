@@ -14,23 +14,21 @@ use Joomla\CMS\Router\Route;
 /** @var \Firjan\Component\Centro\Administrator\View\Noticiasenviadas\HtmlView $this */
 
 $abrir = 'index.php?option=com_centro&view=noticiaenviada&id=';
-$aba = 'index.php?option=com_centro&view=noticiasenviadas&sobre=' . $this->sobre . '&situacao=';
 ?>
-<ul class="nav nav-tabs mb-3">
-    <?php foreach (NoticiasenviadasModel::SITUACOES as $situacao) : ?>
-        <?php $atual = $situacao === $this->situacao; ?>
-        <li class="nav-item">
-            <a class="nav-link<?php echo $atual ? ' active" aria-current="page' : ''; ?>"
-                href="<?php echo Route::_($aba . $situacao); ?>">
-                <?php echo Text::_('COM_CENTRO_NOTICIAS_' . strtoupper($situacao)); ?></a>
-        </li>
-    <?php endforeach; ?>
-</ul>
-<?php // RN-53: filtro "Sobre o quê?"; o formulário GET repete a view e a aba (seção 15 do AGENTS.md). ?>
-<form action="<?php echo Route::_('index.php'); ?>" method="get" class="mb-3">
+<?php // RN-53, RN-168: filtros Situação e "Sobre o quê?"; o formulário GET repete a view (seção 15 do AGENTS.md). ?>
+<form action="<?php echo Route::_('index.php'); ?>" method="get" class="d-flex flex-wrap gap-2 mb-3">
     <input type="hidden" name="option" value="com_centro">
     <input type="hidden" name="view" value="noticiasenviadas">
-    <input type="hidden" name="situacao" value="<?php echo $this->escape($this->situacao); ?>">
+    <label class="visually-hidden" for="filtro-situacao"><?php echo Text::_('COM_CENTRO_NOTICIA_SITUACAO'); ?></label>
+    <select id="filtro-situacao" name="situacao" class="form-select w-auto" onchange="this.form.submit()">
+        <?php foreach (NoticiasenviadasModel::SITUACOES as $situacao) : ?>
+            <option value="<?php echo $situacao; ?>"<?php echo $situacao === $this->situacao ? ' selected' : ''; ?>>
+                <?php echo Text::sprintf(
+                    'COM_CENTRO_SITUACAO_FILTRO',
+                    Text::_('COM_CENTRO_NOTICIAS_' . strtoupper($situacao))
+                ); ?></option>
+        <?php endforeach; ?>
+    </select>
     <label class="visually-hidden" for="filtro-sobre"><?php echo Text::_('COM_CENTRO_ENVIADA_SOBRE'); ?></label>
     <select id="filtro-sobre" name="sobre" class="form-select w-auto" onchange="this.form.submit()">
         <option value=""><?php echo Text::_('COM_CENTRO_ENVIADA_SOBRE_TODOS'); ?></option>

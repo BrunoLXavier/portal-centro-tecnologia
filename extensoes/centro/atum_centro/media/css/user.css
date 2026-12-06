@@ -209,3 +209,6 @@ form[data-equipes]>.centro-equipe{margin-bottom:.625rem}
 .centro-tempo li::before{content:"";position:absolute;left:-1.3125rem;top:.375rem;width:.5rem;height:.5rem;
   border-radius:50%;background:var(--centro-azul)}
 .centro-tempo time{display:block;font-weight:600;color:var(--centro-azul)}
+.centro-texto-longo{white-space:pre-line}
+.centro-ficha__foto{max-width:240px}
+.centro-ficha__miniatura{width:120px;margin:0}

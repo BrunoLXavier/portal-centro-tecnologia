@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\View\Administrativos;
 
+use Firjan\Component\Centro\Administrator\Helper\NavegacaoDaFicha;
 use Firjan\Component\Centro\Administrator\Model\AdministrativosModel;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
@@ -35,6 +36,7 @@ final class HtmlView extends BaseHtmlView
         $this->filtros = $modelo->filtros();
         $itens = $modelo->getItems();
         $this->itens = is_array($itens) ? array_values($itens) : [];
+        NavegacaoDaFicha::guardar('administrativos', $this->itens);
         $this->paginas = $modelo->getPagination();
         $this->coordenacoes = $modelo->coordenacoes();
         ToolbarHelper::title(Text::_('COM_CENTRO_ADMINISTRATIVOS'));
