@@ -45,6 +45,8 @@ services:
       CENTRO_SMTP_SEGURANCA: ${CENTRO_SMTP_SEGURANCA-tls}
       CENTRO_EMAIL_REMETENTE: ${CENTRO_EMAIL_REMETENTE-}
       # A mesma chave do protótipo: sem ela, CPF e dados bancários copiados ficam ilegíveis (ADR 0007).
+      # RF-75, ADR 0011: conversor de Word em PDF dos modelos de documentos. Vazio, "Preencher no site" fica fora do ar.
+      CENTRO_CONVERSOR_URL: ${CENTRO_CONVERSOR_URL-http://conversor:3000}
       CENTRO_CHAVE_CIFRA: ${CENTRO_CHAVE_CIFRA:?preencha CENTRO_CHAVE_CIFRA no .env.producao}
       TZ: America/Sao_Paulo
     volumes:
@@ -53,6 +55,11 @@ services:
       - centro_documentos:/var/www/centro-documentos
       - ./_build:/pacotes:ro
       - ./ferramentas/php-envios.ini:/usr/local/etc/php/conf.d/centro-envios.ini:ro
+
+  # Converte o Word preenchido dos modelos em PDF (RF-75, ADR 0011). Sem porta publicada: só o Joomla o chama.
+  conversor:
+    image: gotenberg/gotenberg:8.40.0
+    restart: unless-stopped
 
   # HTTPS com a autoridade local do Caddy (tls internal) e HTTP levado a HTTPS (RF-65, ADR 0009).
   proxy:

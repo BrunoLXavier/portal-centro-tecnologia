@@ -48,6 +48,8 @@ services:
       CENTRO_SMTP_SENHA: ${CENTRO_SMTP_SENHA-}
       CENTRO_SMTP_SEGURANCA: ${CENTRO_SMTP_SEGURANCA-}
       CENTRO_EMAIL_REMETENTE: ${CENTRO_EMAIL_REMETENTE-site@exemplo.invalid}
+      # RF-75, ADR 0011: conversor de Word em PDF dos modelos de documentos. Vazio, "Preencher no site" fica fora do ar.
+      CENTRO_CONVERSOR_URL: ${CENTRO_CONVERSOR_URL-http://conversor:3000}
       CENTRO_CHAVE_CIFRA: ${CENTRO_CHAVE_CIFRA-}
       TZ: America/Sao_Paulo
     volumes:
@@ -63,6 +65,11 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:8027:8025"
+
+  # Converte o Word preenchido dos modelos em PDF (RF-75, ADR 0011). Sem porta publicada: só o Joomla o chama.
+  conversor:
+    image: gotenberg/gotenberg:8.40.0
+    restart: unless-stopped
 
   # Só para lint, tipos, arquitetura, testes e empacotamento; não sobe com o site.
   ferramentas:

@@ -5,6 +5,8 @@ services:
     restart: "no"
   joomla:
     restart: "no"
+  conversor:
+    restart: "no"
   proxy:
     restart: "no"
     ports: !override
