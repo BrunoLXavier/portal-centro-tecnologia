@@ -49,7 +49,7 @@ O mesmo marcador repetido no Word recebe o mesmo valor. O modelo só é publicad
 - "Gerar PDF" preenche o Word e o converte. Sem assinatura, o PDF entra no campo como arquivo anexado, com "Ver", "Refazer" e "Tirar" (3A). Com assinatura, o PDF não entra no pedido: a faixa mostra "Baixar para assinar", os três passos (preencher, assinar pelo gov.br ou à mão, anexar) e o campo espera o PDF assinado como arquivo solto (4A).
 - "Refazer" reabre o preenchimento com os valores da vez anterior e troca o PDF.
 - A conversão tem até 30 segundos; se falhar, a pessoa vê "Não foi possível gerar o PDF agora. Baixe o modelo e anexe o arquivo." e o formulário segue.
-- Gerar não exige login, como os formulários; o PDF gerado e os valores ficam presos à sessão até o envio. Se o pedido não for enviado, a rotina diária apaga o que tiver mais de 24 horas.
+- Gerar não exige login, como os formulários; o PDF gerado e os valores ficam presos à sessão até o envio. Se o pedido não for enviado, a rotina diária apaga o que tiver mais de 24 horas. Para o conversor não virar serviço aberto, valem até 20 gerações por sessão e 200 no site inteiro por hora; passado o limite, a pessoa vê o aviso e baixa o modelo.
 
 **RN-157 (novo): o que fica guardado.** No envio, o PDF gerado vira anexo do pedido, com as regras dos anexos de hoje, e os valores do preenchimento ficam guardados com o pedido, os sensíveis cifrados (ADR 0007). Quando o pedido chega ao fim (administrativo: concluído ou não atendido; acesso: liberado ou não atendido; evento: realizado, recusado ou cancelado), os valores se apagam e fica só o PDF. A mudança de estado apaga na hora, e a rotina diária apaga o que tiver escapado. Origem: 6B e 2A do segundo questionário.
 

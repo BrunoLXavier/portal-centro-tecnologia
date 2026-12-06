@@ -44,9 +44,9 @@ services:
       CENTRO_SMTP_SENHA: ${CENTRO_SMTP_SENHA-}
       CENTRO_SMTP_SEGURANCA: ${CENTRO_SMTP_SEGURANCA-tls}
       CENTRO_EMAIL_REMETENTE: ${CENTRO_EMAIL_REMETENTE-}
-      # A mesma chave do protótipo: sem ela, CPF e dados bancários copiados ficam ilegíveis (ADR 0007).
       # RF-75, ADR 0011: conversor de Word em PDF dos modelos de documentos. Vazio, "Preencher no site" fica fora do ar.
       CENTRO_CONVERSOR_URL: ${CENTRO_CONVERSOR_URL-http://conversor:3000}
+      # A mesma chave do protótipo: sem ela, CPF e dados bancários copiados ficam ilegíveis (ADR 0007).
       CENTRO_CHAVE_CIFRA: ${CENTRO_CHAVE_CIFRA:?preencha CENTRO_CHAVE_CIFRA no .env.producao}
       TZ: America/Sao_Paulo
     volumes:

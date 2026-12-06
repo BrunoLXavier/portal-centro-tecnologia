@@ -6,6 +6,7 @@ namespace Firjan\Component\Centro\Administrator\Aplicacao\Modelos;
 
 use Firjan\Component\Centro\Administrator\Dominio\Modelos\ModeloDeDocumento;
 use Firjan\Component\Centro\Administrator\Dominio\Modelos\Preenchimento;
+use Throwable;
 
 /** Preenche o Word do modelo e o converte em PDF (RN-154, RN-156); também o "Testar" do painel (RF-74). */
 final class GerarDocumento
@@ -28,11 +29,20 @@ final class GerarDocumento
         if ($word === null) {
             throw new ConversaoFalhou('O Word do modelo não está na guarda.');
         }
-        $preenchido = $this->preenchedor->preencher($word, $preenchimento->paraODocumento());
+        $preenchido = null;
         try {
+            $preenchido = $this->preenchedor->preencher($word, $preenchimento->paraODocumento());
+
             return $this->conversor->converter($preenchido);
+        } catch (ConversaoFalhou $falha) {
+            throw $falha;
+        } catch (Throwable $falha) {
+            // Word corrompido ou conversor fora do contrato: para quem gera, é a mesma falha (RN-156).
+            throw new ConversaoFalhou($falha->getMessage(), 0, $falha);
         } finally {
-            unlink($preenchido);
+            if ($preenchido !== null && is_file($preenchido)) {
+                unlink($preenchido);
+            }
         }
     }
 

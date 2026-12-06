@@ -7,6 +7,7 @@ namespace Firjan\Component\Centro\Site\Controller;
 use DateTimeImmutable;
 use DateTimeZone;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\DocumentoGerado;
+use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\QuemGera;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Helper\ArquivoParaONavegador;
 use Firjan\Component\Centro\Site\Helper\SessaoDosModelos;
@@ -44,9 +45,7 @@ final class ModeloController extends BaseController
         $resultado = CentroComponent::instancia()->modelos()->gerarRascunho()->executar(
             $this->input->post->getInt('modelo', 0),
             $this->valores(),
-            SessaoDosModelos::resumo(),
-            SessaoDosModelos::conta(),
-            new DateTimeImmutable('now', new DateTimeZone('UTC'))
+            self::quem(SessaoDosModelos::conta())
         );
         $this->responder(...$this->resposta($resultado));
     }
@@ -77,11 +76,14 @@ final class ModeloController extends BaseController
         $resultado = CentroComponent::instancia()->modelos()->corrigir()->executar(
             $this->documento(),
             $this->valores(),
-            $conta,
-            SessaoDosModelos::resumo(),
-            new DateTimeImmutable('now', new DateTimeZone('UTC'))
+            self::quem($conta)
         );
         $this->responder(...$this->resposta($resultado));
+    }
+
+    private static function quem(?int $conta): QuemGera
+    {
+        return new QuemGera(SessaoDosModelos::resumo(), $conta, new DateTimeImmutable('now', new DateTimeZone('UTC')));
     }
 
     private function documento(): int

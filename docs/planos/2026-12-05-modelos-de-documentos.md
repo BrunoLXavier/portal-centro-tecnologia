@@ -78,7 +78,7 @@ Prova: um script em `_scratch` que preenche um Word fictício com `{{nome}}` no 
 | Arquivo ou objeto | Mudança |
 | --- | --- |
 | `tmpl/meusenvios/eventos.php`, `tmpl/meusenvios/acessos.php`, `tmpl/meusadministrativos/default.php` | Bloco Documentos (tela 4): cada gerado com Ver e, com o pedido aberto e o conversor no ar, "Corrigir"; arquivo solto sem "Corrigir". |
-| `ModeloController::corrigir` e `Aplicacao/Modelos/CorrigirDocumento` | Só o dono, pedido aberto. Abre a janela com os valores guardados (decifrados só para o dono). Sem assinatura: gera a versão N+1 e a anexa ao pedido (no administrativo, rodada nova de `_anexos`; no evento e no acesso, documento novo) e avisa a equipe. Com assinatura: só gera para baixar. |
+| `ModeloController::corrigir` e `Aplicacao/Modelos/CorrigirDocumento` | Só o dono, pedido aberto. Abre a janela com os valores guardados (decifrados só para o dono). Sem assinatura: gera a versão N+1 e a anexa ao pedido (mais um anexo do campo, com a versão no nome; no administrativo, na rodada 0 de `_anexos`, porque as rodadas são as do "Enviar o que falta") e avisa a equipe. Com assinatura: só gera para baixar. |
 | `Aplicacao/Avisos/AvisoPorEmail` e `Infra/Avisos/AvisoPeloJoomla` | `documentoCorrigido(string $formulario, int $numero, string $para): void`, para o endereço que o formulário já usa no pedido novo, sem nome e sem dado sensível (ADR 0006); texto configurável no catálogo de textos (RN-121). |
 | `site/src/View/Modelos`, `tmpl/modelos/default.php`, roteador, `centro:configurar` | Página "Modelos de documentos" (tela 3), item de menu `modelos-de-documentos` oculto da barra (`menu_show = 0`), criado só se não existir. |
 | `Site/Helper/CartoesDosPedidos` | Cartão "Modelos de documentos" na página Pedidos (RF-69). |

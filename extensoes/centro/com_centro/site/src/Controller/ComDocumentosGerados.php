@@ -43,9 +43,14 @@ trait ComDocumentosGerados
         return [...$arquivos, ...array_values($gerados[$campo] ?? [])];
     }
 
-    /** @param array<string, array<int, DocumentoDoEnvio>> $gerados */
-    private function prenderGerados(array $gerados, int $pedidoId, ?int $donoId): void
+    /**
+     * Prende os gerados ao pedido gravado e esquece os devolvidos de um envio recusado antes, que não voltam mais.
+     *
+     * @param array<string, array<int, DocumentoDoEnvio>> $gerados
+     */
+    private function prenderGerados(string $formulario, array $gerados, int $pedidoId, ?int $donoId): void
     {
+        SessaoDosModelos::devolver($formulario, []);
         // O robô da armadilha recebe a confirmação sem pedido gravado (RN-23).
         if ($pedidoId <= 0) {
             return;

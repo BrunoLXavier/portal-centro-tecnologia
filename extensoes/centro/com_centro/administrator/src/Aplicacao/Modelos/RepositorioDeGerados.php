@@ -17,8 +17,8 @@ interface RepositorioDeGerados
     /** @return list<DocumentoGuardado> os do pedido, do mais antigo ao mais novo */
     public function doPedido(string $formulario, int $pedidoId): array;
 
-    /** Quantos a sessão gerou desde o instante, para o limite de gerações. */
-    public function daSessaoDesde(string $sessao, DateTimeImmutable $desde): int;
+    /** Quantos foram gerados desde o instante, pela sessão ou, sem ela, no site inteiro (limite de gerações). */
+    public function geradosDesde(DateTimeImmutable $desde, ?string $sessao = null): int;
 
     /** Prende o rascunho ao pedido gravado (RN-157), como a versão dada (RN-158). */
     public function anexar(int $id, int $pedidoId, ?int $donoId, int $versao = 1): void;

@@ -46,7 +46,7 @@ final class AdministrativoController extends BaseController
         }
         $resultado = $pedir->executar($pedido, $comGerados, $conta, $this->chaveDoEnvio());
         if ($resultado->foiEnviado()) {
-            $this->prenderGerados($gerados, (int) $resultado->id, $conta?->id);
+            $this->prenderGerados(FimDoPedido::ADMINISTRATIVO, $gerados, (int) $resultado->id, $conta?->id);
             $this->aplicacao()->setUserState(AdministrativoModel::ESTADO_FORMULARIO, null);
             $this->aplicacao()->setUserState(AdministrativoModel::ESTADO_ENVIADO, [
                 'numero' => $resultado->id,
