@@ -194,3 +194,18 @@ form[data-equipes]>.centro-equipe{margin-bottom:.625rem}
 .centro-contabil .control-group{margin-bottom:0}
 .centro-contabil__trocar{padding-left:0}
 .centro-decisao .field-calendar .input-group{flex-wrap:nowrap}
+
+/* Fichas em duas colunas (RN-168). */
+.centro-ficha__dados{display:grid;gap:1rem}
+.centro-grupo{padding:1rem 1.25rem .5rem}
+.centro-grupo__titulo{font:600 1rem "Barlow",sans-serif;color:var(--centro-texto);margin:0 0 .625rem}
+.centro-grupo__dados{display:grid;grid-template-columns:minmax(9rem,13rem) minmax(0,1fr);gap:.5rem 1rem;margin:0}
+.centro-grupo__dados dt{font-weight:500;color:var(--centro-sec)}
+.centro-grupo__dados dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:575.98px){.centro-grupo__dados{grid-template-columns:minmax(0,1fr)}.centro-grupo__dados dd{margin-bottom:.5rem}}
+.centro-decisao .centro-grupo__titulo{margin-top:1.25rem}
+.centro-tempo{list-style:none;padding:0 0 0 1rem;margin:0;border-left:2px solid var(--centro-borda);font-size:.875rem}
+.centro-tempo li{position:relative;padding:0 0 .625rem}
+.centro-tempo li::before{content:"";position:absolute;left:-1.3125rem;top:.375rem;width:.5rem;height:.5rem;
+  border-radius:50%;background:var(--centro-azul)}
+.centro-tempo time{display:block;font-weight:600;color:var(--centro-azul)}
