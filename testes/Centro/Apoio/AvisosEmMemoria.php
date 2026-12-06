@@ -15,6 +15,9 @@ final class AvisosEmMemoria implements AvisoPorEmail
     /** @var list<array{visita: int, conflitos: int, para: string}> */
     public array $visitas = [];
 
+    /** @var list<string> formulário, número e endereço de cada documento corrigido (RN-158) */
+    public array $corrigidos = [];
+
     public function pedidoDeManutencao(int $numero, string $para): void
     {
     }
@@ -38,5 +41,6 @@ final class AvisosEmMemoria implements AvisoPorEmail
 
     public function documentoCorrigido(string $formulario, int $numero, string $para): void
     {
+        $this->corrigidos[] = $formulario . ' ' . $numero . ' ' . $para;
     }
 }
