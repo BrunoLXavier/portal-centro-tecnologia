@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\RegraDosDocumentos;
+use Firjan\Component\Centro\Site\Helper\CartaoDeArquivo;
 use Firjan\Component\Centro\Site\Helper\Escolha;
 use Firjan\Component\Centro\Site\Helper\ModeloDoCampo;
 use Joomla\CMS\HTML\HTMLHelper;
@@ -39,7 +40,6 @@ $incluir = function (string $arquivo) use ($blocos): string {
 $oEvento = function () use ($tela, $desenho, $iniciativas, $aceitos): string {
     $documentos = function () use ($tela, $desenho, $aceitos): string {
         ob_start(); ?>
-        <div class="control-group">
             <label for="jform_documentos"><?php echo $desenho->rotulo('documentos', 'COM_CENTRO_EVENTO_DOCUMENTOS')
                 . ($desenho->obrigatorio('documentos', false) ? ' *' : ''); ?></label>
             <?php echo ModeloDoCampo::faixa('evento', 'o_evento.documentos'); ?>
@@ -49,8 +49,14 @@ $oEvento = function () use ($tela, $desenho, $iniciativas, $aceitos): string {
             <div class="form-text" id="documentos-dica">
                 <?php echo $desenho->ajuda('documentos', 'COM_CENTRO_EVENTO_DOCUMENTOS_DICA'); ?></div>
             <?php echo $tela->erro('documentos'); ?>
-        </div>
-        <?php return (string) ob_get_clean();
+        <?php
+        $limites = $desenho->limites('documentos');
+
+        return CartaoDeArquivo::envolver(
+            (string) ob_get_clean(),
+            $limites?->arquivos ?? RegraDosDocumentos::MAXIMO_DE_ARQUIVOS,
+            $limites?->megabytes ?? intdiv(RegraDosDocumentos::MAXIMO_DE_BYTES, RegraDosDocumentos::MEGABYTE)
+        );
     };
 
     return $desenho->cabecalhoDoBloco('o_evento', Text::_('COM_CENTRO_EVENTO_O_EVENTO'))
