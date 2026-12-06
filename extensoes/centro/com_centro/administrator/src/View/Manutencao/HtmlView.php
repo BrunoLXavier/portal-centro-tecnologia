@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\View\Manutencao;
 
+use Firjan\Component\Centro\Administrator\Helper\NavegacaoDaFicha;
 use Firjan\Component\Centro\Administrator\Model\ManutencaoModel;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
@@ -31,7 +32,7 @@ final class HtmlView extends BaseHtmlView
         $modelo->marcarAberto($numero);
         $this->item = $item;
         ToolbarHelper::title(Text::sprintf('COM_CENTRO_MANUTENCAO_NUMERO', $numero));
-        ToolbarHelper::back('JTOOLBAR_BACK', 'index.php?option=com_centro&view=manutencoes');
+        NavegacaoDaFicha::barra('manutencoes', 'manutencao', $numero);
         parent::display($tpl);
     }
 }

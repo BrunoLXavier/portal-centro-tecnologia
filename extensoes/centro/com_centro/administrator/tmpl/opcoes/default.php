@@ -1,11 +1,10 @@
 <?php
 
-/** Tela 11: listas de opções (RF-01, RN-02, RN-03). */
+/** Tela 11: listas de opções (RF-01, RN-02, RN-03), com a coluna de listas por assunto e a busca (RN-164). */
 
 declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
-use Firjan\Component\Centro\Administrator\Helper\AbasDosCadastros;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -25,24 +24,47 @@ if ($this->podeGerir && $this->linhas !== []) {
 $urlDaOrdem = 'index.php?option=com_centro&task=opcoes.saveOrderAjax&tmpl=component&' . Session::getFormToken() . '=1';
 $confirmarExclusao = $this->escape((string) json_encode(Text::_('COM_CENTRO_CONFIRMA_EXCLUIR')));
 $editar = 'index.php?option=com_centro&task=opcao.edit&id=';
+$nomeDaLista = static fn (Lista $lista): string => Text::_('COM_CENTRO_LISTA_' . strtoupper($lista->value));
+$this->getDocument()->getWebAssetManager()
+    ->registerAndUseScript('com_centro.indice-listas', 'com_centro/indice-listas.js', [], ['defer' => true]);
 ?>
 <form action="<?php echo Route::_('index.php?option=com_centro&view=opcoes'); ?>" method="post"
     name="adminForm" id="adminForm">
-    <?php echo AbasDosCadastros::html('opcoes'); ?>
-    <ul class="nav nav-pills mb-3" role="tablist" aria-label="<?php echo Text::_('COM_CENTRO_ESCOLHA_A_LISTA'); ?>">
-        <?php foreach (Lista::naTelaDeListas() as $lista) : ?>
-            <li class="nav-item">
-                <a class="nav-link<?php echo $lista === $this->lista ? ' active' : ''; ?>"
-                    <?php echo $lista === $this->lista ? 'aria-current="page"' : ''; ?>
-                    href="<?php echo Route::_('index.php?option=com_centro&view=opcoes&lista=' . $lista->value); ?>">
-                    <?php echo Text::_('COM_CENTRO_LISTA_' . strtoupper($lista->value)); ?>
-                </a>
-            </li>
+<div class="centro-indice">
+    <nav class="card centro-indice__coluna" aria-label="<?php echo Text::_('COM_CENTRO_ESCOLHA_A_LISTA'); ?>"
+        data-indice-listas>
+        <label class="visually-hidden" for="centro-procurar-lista">
+            <?php echo Text::_('COM_CENTRO_PROCURAR_LISTA'); ?></label>
+        <input type="search" class="form-control" id="centro-procurar-lista"
+            placeholder="<?php echo Text::_('COM_CENTRO_PROCURAR_LISTA'); ?>" data-indice-busca>
+        <?php foreach (Lista::porAssunto() as $assunto => $listas) : ?>
+        <div class="centro-indice__grupo" data-indice-grupo>
+            <h2 class="centro-indice__titulo"><?php echo Text::_('COM_CENTRO_ASSUNTO_' . strtoupper($assunto)); ?></h2>
+            <?php foreach ($listas as $lista) :
+                $sugestoes = $this->sugestoesPorLista[$lista->value] ?? 0;
+                ?>
+            <a href="<?php echo Route::_('index.php?option=com_centro&view=opcoes&lista=' . $lista->value); ?>"
+                <?php echo $lista === $this->lista ? 'class="ativa" aria-current="page"' : ''; ?> data-indice-item>
+                <span><?php echo $nomeDaLista($lista); ?></span>
+                <small><?php echo $this->contagens[$lista->value] ?? 0; ?>
+                    <?php if ($sugestoes > 0) : ?>
+                    <span class="centro-marcador centro-marcador--mudou"
+                        title="<?php echo Text::plural('COM_CENTRO_N_SUGESTOES_PENDENTES', $sugestoes); ?>">
+                        <?php echo $sugestoes; ?></span>
+                    <?php endif; ?></small>
+            </a>
+            <?php endforeach; ?>
+        </div>
         <?php endforeach; ?>
-    </ul>
-
+        <p class="form-text px-3" data-indice-vazio hidden><?php echo Text::_('COM_CENTRO_NENHUMA_LISTA'); ?></p>
+    </nav>
+    <div class="card centro-indice__conteudo">
+    <div class="centro-indice__cabeca">
+        <h2><?php echo $nomeDaLista($this->lista); ?></h2>
+        <p><?php echo Text::_('COM_CENTRO_LISTA_' . strtoupper($this->lista->value) . '_ONDE'); ?></p>
+    </div>
     <?php if ($this->sugestoes !== []) : ?>
-        <div class="alert alert-info">
+        <div class="alert alert-info mx-3">
             <strong><?php echo Text::plural('COM_CENTRO_N_SUGESTOES_PENDENTES', count($this->sugestoes)); ?></strong>
             <?php echo Text::_('COM_CENTRO_VINDAS_DE_NAO_ESTA_NA_LISTA'); ?>
             <?php echo $this->escape(implode(', ', array_map(
@@ -55,12 +77,10 @@ $editar = 'index.php?option=com_centro&task=opcao.edit&id=';
     <?php endif; ?>
 
     <?php if ($this->linhas === []) : ?>
-        <div class="alert alert-info"><?php echo Text::_('COM_CENTRO_LISTA_VAZIA'); ?></div>
+        <div class="alert alert-info mx-3"><?php echo Text::_('COM_CENTRO_LISTA_VAZIA'); ?></div>
     <?php else : ?>
         <table class="table" id="opcoesList">
-            <caption class="visually-hidden">
-                <?php echo Text::_('COM_CENTRO_LISTA_' . strtoupper($this->lista->value)); ?>
-            </caption>
+            <caption class="visually-hidden"><?php echo $nomeDaLista($this->lista); ?></caption>
             <thead>
                 <tr>
                     <td class="w-1 text-center"><?php echo HTMLHelper::_('grid.checkall'); ?></td>
@@ -128,7 +148,9 @@ $editar = 'index.php?option=com_centro&task=opcao.edit&id=';
             </tbody>
         </table>
     <?php endif; ?>
-    <p class="small text-muted"><?php echo Text::_('COM_CENTRO_REGRA_DAS_OPCOES'); ?></p>
+    <p class="form-text px-3"><?php echo Text::_('COM_CENTRO_REGRA_DAS_OPCOES'); ?></p>
+    </div>
+</div>
 
     <input type="hidden" name="task" value="">
     <input type="hidden" name="boxchecked" value="0">

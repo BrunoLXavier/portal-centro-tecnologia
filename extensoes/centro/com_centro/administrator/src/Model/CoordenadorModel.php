@@ -49,6 +49,26 @@ final class CoordenadorModel extends AdminModel
         return true;
     }
 
+    /**
+     * O gestor novo criado dentro de uma coordenação ("Novo gestor aqui") entra nela, se for da mesma unidade
+     * (RN-140, RN-165).
+     *
+     * @param array<string, mixed> $data
+     */
+    public function save($data): bool
+    {
+        $novo = (int) ($data['id'] ?? 0) === 0;
+        if (!parent::save($data)) {
+            return false;
+        }
+        $coordenacao = (int) ($data['coordenacao_id'] ?? 0);
+        if ($novo && $coordenacao > 0) {
+            $this->entrarNaCoordenacao((int) $this->getState($this->getName() . '.id'), $coordenacao);
+        }
+
+        return true;
+    }
+
     /** @param array<string, mixed> $options */
     public function getTable($name = 'Coordenador', $prefix = 'Administrator', $options = []): Table
     {
@@ -76,8 +96,18 @@ final class CoordenadorModel extends AdminModel
         $dados = $aplicacao instanceof CMSApplication
             ? $aplicacao->getUserState('com_centro.edit.coordenador.data', [])
             : [];
+        if (is_array($dados) && $dados !== []) {
+            return $dados;
+        }
+        $item = (array) $this->getItem();
+        // RN-165: "Novo gestor da unidade" e "Novo gestor aqui" já vêm com a unidade e a coordenação.
+        if (empty($item['id'])) {
+            $entrada = $aplicacao->getInput();
+            $item['unidade_id'] = $entrada->getInt('unidade_id') ?: ($item['unidade_id'] ?? null);
+            $item['coordenacao_id'] = $entrada->getInt('coordenacao_id');
+        }
 
-        return is_array($dados) && $dados !== [] ? $dados : (array) $this->getItem();
+        return $item;
     }
 
     /** @param object $record */
@@ -95,5 +125,26 @@ final class CoordenadorModel extends AdminModel
     private function podeGerir(): bool
     {
         return Factory::getApplication()->getIdentity()?->authorise('centro.listas.gerir', 'com_centro') ?? false;
+    }
+
+    private function entrarNaCoordenacao(int $gestor, int $coordenacao): void
+    {
+        $banco = $this->getDatabase();
+        $mesmaUnidade = $banco->getQuery(true)
+            ->select('COUNT(*)')
+            ->from($banco->quoteName(RepositorioDoPredioJoomla::COORDENACOES, 'k'))
+            ->join(
+                'INNER',
+                $banco->quoteName(RepositorioDoPredioJoomla::COORDENADORES, 'd'),
+                'd.unidade_id = k.unidade_id'
+            )
+            ->where(['k.id = :coordenacao', 'd.id = :gestor'])
+            ->bind(':coordenacao', $coordenacao, ParameterType::INTEGER)
+            ->bind(':gestor', $gestor, ParameterType::INTEGER);
+        if ((int) $banco->setQuery($mesmaUnidade)->loadResult() === 0) {
+            return;
+        }
+        $ligacao = (object) ['coordenacao_id' => $coordenacao, 'coordenador_id' => $gestor];
+        $banco->insertObject(RepositorioDoPredioJoomla::GESTORES_DAS_COORDENACOES, $ligacao);
     }
 }

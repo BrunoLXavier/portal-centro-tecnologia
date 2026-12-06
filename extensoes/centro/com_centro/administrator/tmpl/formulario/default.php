@@ -1,13 +1,13 @@
 <?php
 
 /**
- * Tela 2 do mockup da configuração (RF-63): os blocos na ordem efetiva. O primeiro e o último ficam parados
- * (RN-116); os do meio se arrastam pelo título, e os campos de cada bloco pela alça, só dentro do bloco.
+ * Tela 2 do mockup da configuração (RF-63, RN-169): à esquerda, os textos e os blocos na ordem efetiva, com a busca;
+ * à direita, um bloco por vez. Todos ficam no mesmo formulário, e Salvar grava tudo. O primeiro e o último bloco
+ * ficam parados (RN-116); os do meio se arrastam na coluna, e os campos de cada bloco pela alça, só dentro do bloco.
  */
 
 declare(strict_types=1);
 
-use Firjan\Component\Centro\Administrator\Dominio\Formularios\PosicaoDoBloco;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -20,7 +20,8 @@ foreach (
     [
         'PADRAO_TETO', 'CONTA_OK', 'CONTA_ACIMA', 'CONTA_OK_1', 'CONTA_ACIMA_1', 'LIMITE_CARACTERES', 'LIMITE_NUMERO',
         'LIMITE_ARQUIVOS', 'LIMITE_ARQUIVO', 'MARCADOR_DESCONHECIDO', 'SEM_LINK', 'TIRADO', 'BLOCO_DIALOGO',
-        'PADRAO_DO_TITULO',
+        'PADRAO_DO_TITULO', 'BUSCA_RESUMO', 'BUSCA_RESUMO_1', 'BUSCA_NADA', 'BUSCA_ACHADOS', 'BUSCA_ACHADOS_1',
+        'MUDADOS',
     ] as $texto
 ) {
     Text::script('COM_CENTRO_FORMULARIOS_' . $texto);
@@ -28,20 +29,22 @@ foreach (
 $this->getDocument()->getWebAssetManager()->useScript('core')
     ->registerAndUseScript('com_centro.formulario', 'com_centro/formulario.js', [], ['defer' => true], ['core'])
     ->registerAndUseScript(
+        'com_centro.formulario-busca',
+        'com_centro/formulario-busca.js',
+        [],
+        ['defer' => true],
+        ['core']
+    )
+    ->registerAndUseScript(
         'com_centro.formulario-textos',
         'com_centro/formulario-textos.js',
         [],
         ['defer' => true],
         ['core']
     );
-$porPosicao = ['primeiro' => [], 'livre' => [], 'ultimo' => []];
-foreach ($this->configuracao->blocos() as [$bloco, $campos]) {
-    $porPosicao[$bloco->posicao->value][] = [$bloco, $campos];
-}
-$vagas = $this->vagas(array_map(fn (array $grupo) => $this->indiceDoBloco($grupo[0]), $porPosicao['livre']));
-$desenhar = function (array $grupo) use (&$vagas): string {
-    [$this->bloco, $this->campos] = $grupo;
-    $this->ordemDoBloco = $this->bloco->posicao === PosicaoDoBloco::Livre ? (int) array_shift($vagas) : 0;
+$blocos = $this->blocosNaTela();
+$desenhar = function (array $grupo): string {
+    [$this->bloco, $this->campos, $this->ordemDoBloco] = $grupo;
 
     return $this->loadTemplate('bloco');
 };
@@ -58,16 +61,18 @@ $desenhar = function (array $grupo) use (&$vagas): string {
             </ul>
         </div>
     <?php endif; ?>
-    <?php echo $this->loadTemplate('secoes'); ?>
-    <?php echo implode('', array_map($desenhar, $porPosicao[PosicaoDoBloco::Primeiro->value])); ?>
-    <div data-lista>
-        <?php echo implode('', array_map($desenhar, $porPosicao[PosicaoDoBloco::Livre->value])); ?>
+    <div class="centro-indice">
+        <?php echo $this->loadTemplate('coluna'); ?>
+        <div>
+            <p class="visually-hidden" aria-live="polite" data-busca-resumo></p>
+            <?php echo $this->loadTemplate('secoes'); ?>
+            <?php echo implode('', array_map($desenhar, $blocos)); ?>
+            <p class="small text-body-secondary">
+                <span class="badge text-bg-warning"><?php echo Text::_('COM_CENTRO_FORMULARIOS_MUDOU'); ?></span>
+                <?php echo Text::_('COM_CENTRO_FORMULARIOS_LEGENDA'); ?>
+            </p>
+        </div>
     </div>
-    <?php echo implode('', array_map($desenhar, $porPosicao[PosicaoDoBloco::Ultimo->value])); ?>
-    <p class="small text-body-secondary">
-        <span class="badge text-bg-warning"><?php echo Text::_('COM_CENTRO_FORMULARIOS_MUDOU'); ?></span>
-        <?php echo Text::_('COM_CENTRO_FORMULARIOS_LEGENDA'); ?>
-    </p>
     <input type="hidden" name="formulario" value="<?php echo $this->escape($this->configuracao->catalogo->chave); ?>">
     <input type="hidden" name="task" value="">
     <?php echo HTMLHelper::_('form.token'); ?>

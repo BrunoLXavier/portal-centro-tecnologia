@@ -92,6 +92,36 @@ final class RespostasDaFicha
         return $linhas;
     }
 
+    /**
+     * RN-168: as mesmas linhas, separadas pelo bloco de cada campo, na ordem de $nomes; o campo fora de todos vai
+     * para o primeiro.
+     *
+     * @param list<NomesDaFicha> $nomes
+     * @return list<list<array{string, string}>>
+     */
+    public function emGrupos(string $json, array $nomes): array
+    {
+        $grupos = array_fill(0, max(1, \count($nomes)), []);
+        $respostas = json_decode($json, true);
+        $campos = array_merge(
+            array_keys(is_array($respostas['valores'] ?? null) ? $respostas['valores'] : []),
+            (array) ($respostas['apagados'] ?? [])
+        );
+        foreach ($this->linhas($json, $nomes) as $i => $linha) {
+            $campo = (string) ($campos[$i] ?? '');
+            $onde = 0;
+            foreach ($nomes as $posicao => $bloco) {
+                if ($bloco->tem($campo)) {
+                    $onde = $posicao;
+                    break;
+                }
+            }
+            $grupos[$onde][] = $linha;
+        }
+
+        return $grupos;
+    }
+
     /** @param list<NomesDaFicha> $nomes */
     private static function rotulo(string $campo, array $nomes): string
     {

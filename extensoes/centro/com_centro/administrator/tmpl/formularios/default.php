@@ -4,6 +4,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Helper\OpcoesDaTela;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
@@ -43,3 +44,4 @@ $linha = function (array $formulario): string {
         <?php endforeach; ?>
     </tbody>
 </table>
+<?php echo OpcoesDaTela::painel('formularios'); ?>
