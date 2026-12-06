@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\Extension;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarAdministracao;
+use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarDocumentoCorrigido;
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarFinanceiro;
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\EnderecosDoFinanceiro;
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarManutencao;
@@ -52,16 +53,24 @@ final class ComposicaoDosAvisos
     /** RN-112: o e-mail da equipe do tipo, ou o geral do financeiro. */
     public static function financeiro(): AvisarFinanceiro
     {
+        return new AvisarFinanceiro(self::email(), self::enderecosDoFinanceiro());
+    }
+
+    private static function enderecosDoFinanceiro(): EnderecosDoFinanceiro
+    {
         $opcoes = ComponentHelper::getParams('com_centro');
         $porEquipe = [];
         foreach (['compras', 'pagamentos', 'viagens', 'protocolo'] as $equipe) {
             $porEquipe[$equipe] = (string) $opcoes->get('email_financeiro_' . $equipe, '');
         }
 
-        return new AvisarFinanceiro(
-            self::email(),
-            new EnderecosDoFinanceiro((string) $opcoes->get('email_financeiro', ''), $porEquipe)
-        );
+        return new EnderecosDoFinanceiro((string) $opcoes->get('email_financeiro', ''), $porEquipe);
+    }
+
+    /** RN-158: a correção de um documento gerado, para a equipe do formulário. */
+    public static function documentoCorrigido(): AvisarDocumentoCorrigido
+    {
+        return new AvisarDocumentoCorrigido(self::email(), self::enderecos(), self::enderecosDoFinanceiro());
     }
 
     private static function email(): AvisoPeloJoomla

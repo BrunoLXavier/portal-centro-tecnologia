@@ -32,6 +32,8 @@ use Throwable;
  */
 final class AvisoPeloJoomla implements AvisoPorEmail
 {
+    private const SIGLAS = ['administrativo' => 'adm'];
+
     /** @param Closure(DateTimeImmutable, DateTimeImmutable): string $periodo o período por extenso, como na agenda */
     public function __construct(
         private readonly DatabaseInterface $banco,
@@ -239,6 +241,26 @@ final class AvisoPeloJoomla implements AvisoPorEmail
             'tipo' => $nomeDoTipo,
             'coordenacao' => $coordenacao,
         ]));
+    }
+
+    public function documentoCorrigido(string $formulario, int $numero, string $para): void
+    {
+        $prefixo = 'COM_CENTRO_SITE_AVISO_' . strtoupper(self::SIGLAS[$formulario] ?? $formulario) . '_CORRIGIDO_DOC';
+        $ficha = [
+            'administrativo' => 'index.php?option=com_centro&view=administrativo&id=',
+            'acesso' => 'index.php?option=com_centro&view=acesso&id=',
+            'evento' => 'index.php?option=com_centro&task=visita.edit&id=',
+        ][$formulario] ?? null;
+        if ($ficha === null) {
+            return;
+        }
+        $this->enviar($this->texto->aplicar(new MensagemDoAviso(
+            $para,
+            Text::sprintf($prefixo . '_ASSUNTO', $numero),
+            Text::sprintf($prefixo, $numero),
+            [],
+            $ficha . $numero
+        ), [$formulario, 'documento_corrigido'], ['numero' => (string) $numero]));
     }
 
     /** Falha no envio não impede o pedido: vai para o registro do Joomla (ADR 0006). */

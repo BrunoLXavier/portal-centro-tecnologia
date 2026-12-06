@@ -9,6 +9,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\ApagarValoresDoPedid
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\ArquivosDosModelos;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\CamposComModelo;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\ConversorDePdf;
+use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\CorrigirDocumento;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\GerarDocumento;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\GerarRascunho;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\LimparGerados;
@@ -17,6 +18,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\RepositorioDeGerados
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\RepositorioDeModelos;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\SalvarModelo;
 use Firjan\Component\Centro\Administrator\Infra\Cifra\CifraSodium;
+use Firjan\Component\Centro\Administrator\Infra\Modelos\AnexosDosPedidosJoomla;
 use Firjan\Component\Centro\Administrator\Infra\Modelos\ArquivosDosModelosEmDisco;
 use Firjan\Component\Centro\Administrator\Infra\Modelos\ConversorGotenberg;
 use Firjan\Component\Centro\Administrator\Infra\Modelos\PreenchedorPhpWord;
@@ -80,6 +82,19 @@ final class ComposicaoDosModelos
     public function anexarGerados(): AnexarGerados
     {
         return new AnexarGerados($this->repositorio(), $this->gerados(), $this->arquivos());
+    }
+
+    public function corrigir(): CorrigirDocumento
+    {
+        return new CorrigirDocumento(
+            $this->repositorio(),
+            $this->gerados(),
+            $this->gerarRascunho(),
+            $this->arquivos(),
+            new AnexosDosPedidosJoomla($this->banco),
+            ComposicaoDosAvisos::documentoCorrigido(),
+            new CifraSodium()
+        );
     }
 
     public function apagarValores(): ApagarValoresDoPedido

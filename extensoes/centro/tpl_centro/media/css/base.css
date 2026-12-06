@@ -184,3 +184,8 @@ h2,.h4{font-size:1.375rem;margin:2.1rem 0 .75rem}
 .centro-modelo-janela__erro{font-size:13px;color:#9b2d1c;margin-top:4px}.centro-modelo-janela__erro:empty{display:none}
 .centro-modelo-janela__rodape{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center;margin:14px -16px 0;padding:12px 16px;border-top:1px solid var(--borda);background:var(--fundo-leitura)}
 .centro-modelo-janela__aviso{flex:1 1 100%;margin:0;font-size:14px}.centro-modelo-janela__aviso:empty{display:none}
+.centro-documentos .centro-gerado--pedido{background:#fff;border-color:var(--borda);margin-top:6px}
+.centro-modelos__grupo{margin-top:24px}.centro-modelos__grupo h2{font-size:18px;margin-bottom:8px}
+.centro-modelos__linha{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--borda);padding:10px 12px;margin-bottom:6px}
+.centro-modelos__linha small{display:block;color:var(--texto-secundario);font-size:13px}
+.centro-modelos__acoes{display:flex;gap:14px;white-space:nowrap}

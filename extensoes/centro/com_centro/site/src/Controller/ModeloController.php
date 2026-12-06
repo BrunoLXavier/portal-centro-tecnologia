@@ -51,6 +51,44 @@ final class ModeloController extends BaseController
         $this->responder(...$this->resposta($resultado));
     }
 
+    /** RN-158: os valores da vez anterior, para "Corrigir" abrir preenchido; só a conta dona, pedido aberto. */
+    public function anteriores(): void
+    {
+        $conta = SessaoDosModelos::conta();
+        $valores = $this->checkToken('post', false) && $conta !== null
+            ? CentroComponent::instancia()->modelos()->corrigir()->valores($this->documento(), $conta) : null;
+        if ($valores === null) {
+            $this->responder(['mensagem' => Text::_('COM_CENTRO_SITE_MODELO_NAO_CORRIGE')], 403);
+
+            return;
+        }
+        $this->responder(['valores' => $valores]);
+    }
+
+    /** RN-158: gera a versão nova e a anexa ao pedido. */
+    public function corrigir(): void
+    {
+        $conta = SessaoDosModelos::conta();
+        if (!$this->checkToken('post', false) || $conta === null) {
+            $this->responder(['mensagem' => Text::_('COM_CENTRO_SITE_MODELO_NAO_CORRIGE')], 403);
+
+            return;
+        }
+        $resultado = CentroComponent::instancia()->modelos()->corrigir()->executar(
+            $this->documento(),
+            $this->valores(),
+            $conta,
+            SessaoDosModelos::resumo(),
+            new DateTimeImmutable('now', new DateTimeZone('UTC'))
+        );
+        $this->responder(...$this->resposta($resultado));
+    }
+
+    private function documento(): int
+    {
+        return $this->input->post->getInt('documento', 0);
+    }
+
     public function ver(): void
     {
         $modelos = CentroComponent::instancia()->modelos();

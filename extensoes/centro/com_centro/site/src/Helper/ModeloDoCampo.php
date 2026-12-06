@@ -44,11 +44,8 @@ final class ModeloDoCampo
         $dica = $noAr ? 'COM_CENTRO_SITE_MODELO_DICA' : 'COM_CENTRO_SITE_MODELO_DICA_FORA';
         $assinatura = Text::_($modelo->pedeAssinatura ? 'COM_CENTRO_SITE_MODELO_COM_ASSINATURA' : $dica);
 
-        return '<div class="centro-modelo" data-modelo="' . $modelo->id . '" data-campo="'
-            . htmlspecialchars($campo, ENT_QUOTES, 'UTF-8') . '" data-nome="' . $nome . '" data-assinatura="'
-            . (int) $modelo->pedeAssinatura . '" data-marcadores="'
-            . htmlspecialchars((string) json_encode(self::marcadores($modelo)), ENT_QUOTES, 'UTF-8') . '"'
-            . self::devolvido($formulario, $modelo) . '>'
+        return '<div class="centro-modelo" data-campo="' . htmlspecialchars($campo, ENT_QUOTES, 'UTF-8') . '"'
+            . self::atributos($modelo) . self::devolvido($formulario, $modelo) . '>'
             . '<div class="centro-modelo__faixa"><div class="centro-modelo__doc">'
             . Text::sprintf('COM_CENTRO_SITE_MODELO_NOME', $nome) . '<small>' . $assinatura . '</small></div>'
             . '<a class="centro-modelo__baixar" href="' . $baixar . '">' . Text::_('COM_CENTRO_SITE_MODELO_BAIXAR')
@@ -58,6 +55,14 @@ final class ModeloDoCampo
             . '</div>'
             . ($noAr ? '' : '<p class="centro-modelo__fora">' . Text::_('COM_CENTRO_SITE_MODELO_FORA_DO_AR') . '</p>')
             . '<div class="centro-modelo__gerado" aria-live="polite"></div></div>';
+    }
+
+    /** O que o modelo-site.js precisa para abrir a janela do modelo: id, nome, assinatura e marcadores. */
+    public static function atributos(ModeloDeDocumento $modelo): string
+    {
+        return ' data-modelo="' . $modelo->id . '" data-nome="' . htmlspecialchars($modelo->nome, ENT_QUOTES, 'UTF-8')
+            . '" data-assinatura="' . (int) $modelo->pedeAssinatura . '" data-marcadores="'
+            . htmlspecialchars((string) json_encode(self::marcadores($modelo)), ENT_QUOTES, 'UTF-8') . '"';
     }
 
     /** O gerado que estava no envio recusado volta ao campo (RN-156), se ainda for desta sessão e sem pedido. */
@@ -112,13 +117,13 @@ final class ModeloDoCampo
         return self::$publicados;
     }
 
-    private static function conversorNoAr(): bool
+    public static function conversorNoAr(): bool
     {
         return self::$conversorNoAr ??= CentroComponent::instancia()->modelos()->conversor()->disponivel();
     }
 
     /** RN-156: o script e os textos só nas páginas com modelo. */
-    private static function ligarScript(): void
+    public static function ligarScript(): void
     {
         if (self::$scriptLigado) {
             return;

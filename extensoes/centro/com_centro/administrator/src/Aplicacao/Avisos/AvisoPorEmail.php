@@ -27,4 +27,7 @@ interface AvisoPorEmail
 
     /** RN-112: o número, o tipo e a plataforma, e o link da ficha; sem nome, dado sensível nem anexo. */
     public function pedidoAdministrativo(int $numero, TipoAdministrativo $tipo, bool $corrigido, string $para): void;
+
+    /** RN-158: um documento gerado no site foi corrigido; só o número e o link da ficha, sem nome nem valores. */
+    public function documentoCorrigido(string $formulario, int $numero, string $para): void;
 }

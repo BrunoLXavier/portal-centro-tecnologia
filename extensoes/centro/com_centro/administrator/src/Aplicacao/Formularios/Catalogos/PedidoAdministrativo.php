@@ -103,6 +103,11 @@ final class PedidoAdministrativo
                 ['COM_CENTRO_SITE_AVISO_ADM_CORRIGIDO_ASSUNTO', ['numero', 'tipo']],
                 ['COM_CENTRO_SITE_AVISO_ADM_CORRIGIDO_TEXTO', ['numero', 'tipo', 'link', 'coordenacao']]
             ),
+            ...Textos::doEmail(
+                'documento_corrigido',
+                ['COM_CENTRO_SITE_AVISO_ADM_CORRIGIDO_DOC_ASSUNTO', ['numero']],
+                ['COM_CENTRO_SITE_AVISO_ADM_CORRIGIDO_DOC_TEXTO', ['numero', 'link']]
+            ),
         ];
     }
 

@@ -74,6 +74,10 @@ final class MandarResumoDaRecepcaoTest extends TestCase
                 string $para
             ): void {
             }
+
+            public function documentoCorrigido(string $formulario, int $numero, string $para): void
+            {
+            }
         };
 
         return new MandarResumoDaRecepcao(
