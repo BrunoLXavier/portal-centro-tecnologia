@@ -4,12 +4,18 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Extension;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\CamposComModelo;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\ConversorDePdf;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\PreenchedorDeModelo;
+use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\RepositorioDeGerados;
+use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\RepositorioDeModelos;
 use Firjan\Component\Centro\Administrator\Infra\Modelos\ConversorGotenberg;
 use Firjan\Component\Centro\Administrator\Infra\Modelos\PreenchedorPhpWord;
+use Firjan\Component\Centro\Administrator\Infra\Modelos\RepositorioDeGeradosJoomla;
+use Firjan\Component\Centro\Administrator\Infra\Modelos\RepositorioDeModelosJoomla;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseInterface;
 use Joomla\Http\HttpFactory;
 
 \defined('_JEXEC') or die;
@@ -17,6 +23,25 @@ use Joomla\Http\HttpFactory;
 /** Os modelos de documentos (RN-152 a RN-160, ADR 0011), ligados aos adaptadores; sai de CentroComponent. */
 final class ComposicaoDosModelos
 {
+    public function __construct(private readonly DatabaseInterface $banco)
+    {
+    }
+
+    public function repositorio(): RepositorioDeModelos
+    {
+        return new RepositorioDeModelosJoomla($this->banco);
+    }
+
+    public function gerados(): RepositorioDeGerados
+    {
+        return new RepositorioDeGeradosJoomla($this->banco);
+    }
+
+    public function campos(): CamposComModelo
+    {
+        return new CamposComModelo((new ComposicaoDosFormularios($this->banco))->registro());
+    }
+
     public function preenchedor(): PreenchedorDeModelo
     {
         return new PreenchedorPhpWord();
