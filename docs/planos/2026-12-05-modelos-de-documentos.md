@@ -90,9 +90,10 @@ Feita no 8081 depois da instalação, com o ok do Bruno e cópia do banco antes 
 - Os 5 documentos do e-mail viram Word em branco em `_scratch\modelos-iniciais\` no PC: dados apagados, marcadores no lugar, ajuda escrita para cada marcador. Campo proposto para cada um, conferido pelo Bruno antes de cadastrar:
   - Ficha do produto → Abertura de SC › Ficha do produto;
   - TR → Abertura de SC › TR (termo de referência);
-  - Justificativa de preço e técnica → Abertura de SC › Justificativa técnica;
-  - Termo de compromisso da frota SL-006 → Viagens › Documentos da locação (pede assinatura);
-  - Solicitação de enquadramento NIT (Art. 8º do RCA) → campo a definir com o Bruno (palpite: Abertura de SC › Outros anexos).
+  - Justificativa de preço e técnica → Abertura de SC › Justificativa técnica (Bruno, 06/12, 2A);
+  - Termo de compromisso da frota SL-006 → Viagens › SL-006 (pede assinatura);
+  - Solicitação de enquadramento NIT (Art. 8º do RCA) → Abertura de SC › Outros anexos (Bruno, 06/12, 3A).
+- Ajudas (Bruno, 06/12, 1A): as 9 de `/mnt/project-files/modelos-de-documentos/ajudas-e-modelos-iniciais.md`; a de "Autenticação dos comprovantes" fica vazia até o Bruno dizer o que é.
 - Cadastro dos 5 pelo painel, "Testar" de cada um e a captura do PDF de exemplo para o Bruno.
 - Ajuda de todo campo dos formulários que hoje não tem: a lista (formulário, campo, texto proposto) vai ao Bruno em `/mnt/project-files/modelos-de-documentos/`, e só depois do ok é gravada pelo painel (configuração dos formulários), mandando todos os ajustes do formulário juntos (o `SalvarConfiguracao` substitui os do formulário).
 
