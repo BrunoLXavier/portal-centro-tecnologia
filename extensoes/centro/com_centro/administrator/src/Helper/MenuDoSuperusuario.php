@@ -8,6 +8,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
 use Joomla\CMS\User\User;
+use Joomla\Registry\Registry;
 
 \defined('_JEXEC') or die;
 
@@ -37,6 +38,21 @@ final class MenuDoSuperusuario
         $usuario->setParam(self::PARAMETRO, $menu === self::CENTRO ? self::CENTRO : self::JOOMLA);
 
         return $usuario->save(true);
+    }
+
+    /** O menu que um módulo de menu do painel mostra; null para os outros módulos. */
+    public static function menuDoModulo(object $modulo): ?string
+    {
+        if (($modulo->module ?? '') !== 'mod_menu' || ($modulo->position ?? '') !== 'menu') {
+            return null;
+        }
+        $tipo = (string) (new Registry($modulo->params ?? ''))->get('menutype', '*');
+
+        return match ($tipo) {
+            'painel-do-centro' => self::CENTRO,
+            '', '*' => self::JOOMLA,
+            default => null,
+        };
     }
 
     /** Primeira tela do painel com cada menu. */

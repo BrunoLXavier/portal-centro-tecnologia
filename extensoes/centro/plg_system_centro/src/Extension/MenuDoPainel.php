@@ -76,7 +76,7 @@ final class MenuDoPainel extends CMSPlugin implements SubscriberInterface
         $modulos = [];
         $tirou = false;
         foreach ($evento->getModules() as $modulo) {
-            $menu = self::menuDoModulo($modulo);
+            $menu = MenuDoSuperusuario::menuDoModulo($modulo);
             if ($menu !== null && $menu !== $escolha) {
                 $tirou = true;
                 continue;
@@ -88,21 +88,6 @@ final class MenuDoPainel extends CMSPlugin implements SubscriberInterface
             array_unshift($modulos, self::moduloDoBotao(MenuDoSuperusuario::botao($escolha)));
         }
         $evento->updateModules($modulos);
-    }
-
-    /** O menu que um módulo de menu do painel mostra; null para os outros módulos. */
-    private static function menuDoModulo(object $modulo): ?string
-    {
-        if (($modulo->module ?? '') !== 'mod_menu' || ($modulo->position ?? '') !== 'menu') {
-            return null;
-        }
-        $tipo = (string) (new Registry($modulo->params ?? ''))->get('menutype', '*');
-
-        return match ($tipo) {
-            'painel-do-centro' => MenuDoSuperusuario::CENTRO,
-            '', '*' => MenuDoSuperusuario::JOOMLA,
-            default => null,
-        };
     }
 
     private static function moduloDoBotao(string $html): \stdClass
