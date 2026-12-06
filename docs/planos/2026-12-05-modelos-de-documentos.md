@@ -127,6 +127,6 @@ Feita no 8081 depois da instalação, com o ok do Bruno e cópia do banco antes 
 
 - [x] Especificação aprovada (05/12/2026)
 - [x] Plano aprovado (05/12/2026)
-- [ ] Implementado e conferido pelos checks
+- [x] Implementado e conferido pelos checks (tarefas 1 a 6 nos PRs 147 a 152, revisão no PR 153, 06/12/2026; a tarefa 7 fica fora do Git)
 - [ ] Verificado pelo Bruno
 - [ ] Merge
