@@ -36,6 +36,26 @@ final class VisitaModel extends AdminModel
         return $this->loadForm('com_centro.visita', 'visita', ['control' => 'jform', 'load_data' => $loadData]);
     }
 
+    /**
+     * RN-167: na visita (não no evento), o tipo de solicitação é obrigatório no painel. Fica aqui, e não no XML,
+     * porque o campo só aparece na visita e o filtro de inteiro troca o vazio por 0, que passaria no "required".
+     *
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>|false
+     */
+    public function validate($form, $data, $group = null): array|false
+    {
+        $validos = parent::validate($form, $data, $group);
+        $visita = $validos !== false && ($validos['natureza'] ?? 'visita') === 'visita';
+        if ($visita && (int) ($validos['tipo_solicitacao_id'] ?? 0) === 0) {
+            $this->setError(Text::_('COM_CENTRO_VISITA_TIPO_OBRIGATORIO'));
+
+            return false;
+        }
+
+        return $validos;
+    }
+
     /** @param array<string, mixed> $data */
     public function save($data): bool
     {

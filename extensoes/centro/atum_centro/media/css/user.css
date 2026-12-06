@@ -13,6 +13,7 @@
 :root:root{
   --centro-noite:#0a1430;
   --centro-noite-2:#16224a;
+  --centro-botao:#2b3fa6;
   --centro-azul:#2b3fa6;
   --centro-azul-claro:#e6eaf8;
   --centro-laranja:#f28c28;
@@ -22,26 +23,46 @@
   --centro-sec:#4a5a70;
   --centro-borda:#cfd8e4;
   --centro-fundo:#eef2f7;
+  --centro-superficie:#fff;
+  --centro-faixa:#dfe6f0;
   --hue:226;
   --template-bg-dark:var(--centro-noite);
   --template-bg-dark-80:var(--centro-noite);
   --template-sidebar-bg:var(--centro-noite);
   --template-special-color:var(--centro-noite);
+  --body-font-family:"Barlow",system-ui,sans-serif;
+  --font-sans-serif:"Barlow",system-ui,sans-serif;
+  --btn-font-family:"Barlow",system-ui,sans-serif;
+  --primary:var(--centro-botao);
+  --btn-primary-bg:var(--centro-botao);
+  --btn-primary-border-color:var(--centro-botao);
+}
+
+/* Cores de texto e de fundo do Atum só no modo claro: no escuro (preferência do sistema ou do perfil), o Atum
+   mantém as dele, e as do Centro passam para a versão escura abaixo. */
+:root:root:not([data-color-scheme="dark"]){
   --template-bg-light:var(--centro-fundo);
   --template-text-dark:var(--centro-texto);
   --template-link-color:var(--centro-azul);
   --link-color:var(--centro-azul);
   --link-color-rgb:43,63,166;
-  --body-font-family:"Barlow",system-ui,sans-serif;
-  --font-sans-serif:"Barlow",system-ui,sans-serif;
-  --btn-font-family:"Barlow",system-ui,sans-serif;
   --body-color:var(--centro-texto);
-  --primary:var(--centro-azul);
-  --btn-primary-bg:var(--centro-azul);
-  --btn-primary-border-color:var(--centro-azul);
+}
+:root:root[data-color-scheme="dark"]{
+  --centro-azul:#9fb0ff;
+  --centro-azul-claro:#1f2a55;
+  --centro-laranja-texto:#ffb46b;
+  --centro-laranja-claro:#3a2914;
+  --centro-texto:#e6ebf3;
+  --centro-sec:#aab5c5;
+  --centro-borda:#33405a;
+  --centro-fundo:#1a2333;
+  --centro-superficie:#141c2a;
+  --centro-faixa:#202b3e;
 }
 
-body{font-family:"Barlow",system-ui,sans-serif;color:var(--centro-texto)}
+body{font-family:"Barlow",system-ui,sans-serif}
+:root:not([data-color-scheme="dark"]) body{color:var(--centro-texto)}
 h1,h2,h3,.page-title,.card-header,legend{font-family:"Chakra Petch",sans-serif;font-weight:500}
 .page-title{font-size:1.5rem}
 .page-title [class^="icon-"]{display:none}
@@ -53,9 +74,11 @@ h1,h2,h3,.page-title,.card-header,legend{font-family:"Chakra Petch",sans-serif;f
 .control-label label{font-weight:500}
 
 /* Botão principal e realce: azul nas ações, laranja só para marcar o ativo e as contagens. */
-.btn-primary{--btn-bg:var(--centro-azul);--btn-border-color:var(--centro-azul);
-  background-color:var(--centro-azul);border-color:var(--centro-azul)}
+.btn-primary{--btn-bg:var(--centro-botao);--btn-border-color:var(--centro-botao);
+  background-color:var(--centro-botao);border-color:var(--centro-botao)}
 .btn-primary:hover,.btn-primary:focus{background-color:#22328a;border-color:#22328a}
+[data-color-scheme="dark"] .btn-outline-primary{--btn-color:var(--centro-azul);--btn-border-color:var(--centro-azul);
+  --btn-hover-bg:var(--centro-botao);--btn-hover-border-color:var(--centro-azul);--btn-hover-color:#fff}
 .sidebar-wrapper .main-nav a[aria-current="page"],.sidebar-wrapper .main-nav li.mm-active>a{
   box-shadow:inset 3px 0 0 var(--centro-laranja);background:var(--centro-noite-2)}
 .sidebar-wrapper .menu-badge{margin-left:auto;padding-left:.5rem}
@@ -119,13 +142,37 @@ h1,h2,h3,.page-title,.card-header,legend{font-family:"Chakra Petch",sans-serif;f
 .centro-indice__cabeca h2{margin:0 0 .25rem}
 .centro-indice__cabeca p{color:var(--centro-sec);margin:0 0 .5rem}
 
+/* Configurar formulário (RN-169): a coluna das partes, um painel por vez e a busca. */
+.centro-blocos{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto}
+.centro-blocos__lista{list-style:none;margin:0;padding:0}
+.centro-blocos__item{display:grid;grid-template-columns:1.5rem minmax(0,1fr);align-items:center;position:relative}
+.centro-blocos__alca .visually-hidden-focusable:focus{position:absolute!important;left:1.75rem;z-index:2;
+  background:var(--centro-superficie);padding:.125rem .5rem!important;border:1px solid var(--centro-azul)}
+.centro-blocos__item[draggable="true"]{cursor:grab}
+.centro-blocos__item[draggable="false"] .centro-blocos__alca{visibility:hidden}
+.centro-blocos__alca{display:flex;justify-content:center;font-size:.75rem}
+.centro-blocos__botao{display:flex;justify-content:space-between;gap:.625rem;align-items:center;width:100%;
+  padding:.375rem .875rem .375rem .5rem;border:0;border-left:3px solid transparent;background:none;text-align:left;
+  color:var(--centro-texto)}
+.centro-blocos__botao:hover{background:var(--centro-fundo)}
+.centro-blocos__botao[aria-current]{background:var(--centro-azul-claro);border-left-color:var(--centro-azul);
+  font-weight:500}
+.centro-blocos__botao small{display:flex;gap:.375rem;align-items:center}
+.centro-formulario tr[data-campo],.centro-formulario tr:has([data-editar-texto]){cursor:pointer}
+.centro-formulario tr[data-campo]:hover>*,.centro-formulario tr:has([data-editar-texto]):hover>*{
+  background:var(--centro-fundo)}
+.centro-formulario__nome{color:var(--centro-texto);text-decoration:none;font-weight:500}
+[data-busca-resumo]:not(.visually-hidden){font-weight:500;margin-bottom:.75rem}
+::highlight(centro-busca){background:var(--centro-laranja-claro);color:var(--centro-laranja-texto)}
+@media (max-width:1099.98px){.centro-blocos{position:static;max-height:none}}
+
 /* Unidades e equipes (RN-165). */
 .centro-equipes__barra{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:1rem}
 .centro-equipes__barra>.form-control{max-width:360px}
 .centro-equipes__barra .form-check{margin:0}
 .centro-equipes{background:transparent;margin-bottom:.5rem}
 .centro-equipes>tbody>tr>td{padding:0 0 .625rem;border:0;background:transparent}
-.centro-equipe{margin:0;background:#fff;border:1px solid var(--centro-borda);border-radius:.5rem}
+.centro-equipe{margin:0;background:var(--centro-superficie);border:1px solid var(--centro-borda);border-radius:.5rem}
 .centro-equipe>summary{display:flex;flex-wrap:wrap;gap:.625rem;align-items:center;padding:.75rem 1rem;cursor:pointer}
 .centro-equipe>summary small{color:var(--centro-sec)}
 .centro-equipe>summary .sortable-handler{cursor:grab;color:var(--centro-sec)}
@@ -150,9 +197,9 @@ form[data-equipes]>.centro-equipe{margin-bottom:.625rem}
 .centro-dias__marcar{display:flex;gap:.5rem;align-items:center;margin:0 0 .5rem}
 .centro-dia{margin:0 0 1rem}
 .centro-dia>h3{display:flex;justify-content:space-between;gap:1rem;font-size:1rem;margin:0;padding:.5rem .875rem;
-  background:#dfe6f0;border:1px solid var(--centro-borda);border-bottom:0;border-radius:.25rem .25rem 0 0}
+  background:var(--centro-faixa);border:1px solid var(--centro-borda);border-bottom:0;border-radius:.25rem .25rem 0 0}
 .centro-dia>h3 small{font-weight:400;color:var(--centro-sec);font-size:.875rem}
-.centro-dia__tabela{background:#fff;border:1px solid var(--centro-borda);margin:0;table-layout:fixed}
+.centro-dia__tabela{background:var(--centro-superficie);border:1px solid var(--centro-borda);margin:0;table-layout:fixed}
 .centro-dia__tabela>thead>tr>:nth-child(1){width:2.75rem}
 .centro-dia__tabela>thead>tr>:nth-child(2){width:9.5rem}
 .centro-dia__tabela>thead>tr>:nth-child(3){width:6rem}
@@ -169,7 +216,7 @@ form[data-equipes]>.centro-equipe{margin-bottom:.625rem}
   color:var(--centro-laranja-texto);background:var(--centro-laranja-claro);border:1px solid #f1c79b;
   border-radius:.5625rem;padding:0 .5rem;line-height:1.5}
 .centro-conflito__marca::before{content:"";width:.5rem;height:.5rem;background:var(--centro-laranja);transform:rotate(45deg)}
-.centro-conflito__balao{position:absolute;left:0;top:1.75rem;z-index:5;width:20rem;background:#fff;
+.centro-conflito__balao{position:absolute;left:0;top:1.75rem;z-index:5;width:20rem;background:var(--centro-superficie);
   border:1px solid var(--centro-borda);box-shadow:0 6px 18px rgba(10,20,48,.18);padding:.625rem .75rem;
   font-weight:400;font-size:.875rem;color:var(--centro-texto);white-space:normal}
 .centro-conflito__balao strong,.centro-conflito__outra{display:block}
@@ -184,7 +231,8 @@ form[data-equipes]>.centro-equipe{margin-bottom:.625rem}
 .centro-estado-escolha{display:grid!important;grid-template-columns:1fr 1fr;gap:.375rem}
 .centro-estado-escolha .form-check{margin:0;padding:.4375rem .5625rem .4375rem 2rem;border:1px solid var(--centro-borda);
   border-radius:.1875rem}
-.centro-estado-escolha .form-check:has(:checked){border-color:#1f6b3a;background:#e3f2e8;font-weight:600}
+.centro-estado-escolha .form-check:has(:checked){border-color:#1f6b3a;background:#e3f2e8;color:#1f6b3a;font-weight:600}
+.centro-estado-escolha .form-check:has(:checked) .form-check-label{color:#1f6b3a}
 .centro-decisao__conflito{margin:-.25rem 0 1rem;padding:.5rem .625rem;font-size:.875rem;color:var(--centro-laranja-texto);
   background:var(--centro-laranja-claro);border-left:3px solid var(--centro-laranja)}
 .centro-decisao__meta{font-size:.875rem;color:var(--centro-sec);border-top:1px solid var(--centro-borda);
@@ -209,3 +257,20 @@ form[data-equipes]>.centro-equipe{margin-bottom:.625rem}
 .centro-tempo li::before{content:"";position:absolute;left:-1.3125rem;top:.375rem;width:.5rem;height:.5rem;
   border-radius:50%;background:var(--centro-azul)}
 .centro-tempo time{display:block;font-weight:600;color:var(--centro-azul)}
+.centro-texto-longo{white-space:pre-line}
+.centro-ficha__foto{max-width:240px}
+.centro-ficha__miniatura{width:120px;margin:0}
+
+/* Painel Opções de cada tela (RN-170): à direita, com a altura da janela; seções com título, sem abas. */
+.centro-opcoes{margin:0 0 0 auto;padding:0;border:0;width:min(30rem,100vw);max-width:100vw;height:100vh;
+  max-height:100vh;box-shadow:-10px 0 30px rgba(10,20,48,.25)}
+.centro-opcoes::backdrop{background:rgba(10,20,48,.45)}
+.centro-opcoes__forma{display:flex;flex-direction:column;height:100%}
+.centro-opcoes__topo{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;
+  border-bottom:1px solid var(--centro-borda)}
+.centro-opcoes__rolar{flex:1;overflow:auto;padding:1rem 1.25rem}
+.centro-opcoes__secao+.centro-opcoes__secao{border-top:1px solid var(--centro-borda);padding-top:1rem;margin-top:.5rem}
+.centro-opcoes .control-group{display:block}
+.centro-opcoes .control-label{width:auto;padding:0 0 .25rem}
+.centro-opcoes .controls{margin:0}
+.centro-opcoes__rodape{display:flex;gap:.5rem;padding:.875rem 1.25rem;border-top:1px solid var(--centro-borda)}

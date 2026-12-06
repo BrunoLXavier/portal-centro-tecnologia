@@ -6,13 +6,17 @@ namespace Firjan\Plugin\System\Centro\Extension;
 
 use Firjan\Component\Centro\Administrator\Helper\PermissoesDasTelas;
 use Joomla\CMS\Application\CMSApplication;
+use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Event\Model\BeforeSaveEvent;
 use Joomla\CMS\Event\Menu\PreprocessMenuItemsEvent;
 use Joomla\CMS\Menu\AdministratorMenuItem;
 use Joomla\CMS\Menu\MenuItem;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\Router\Route;
+use Joomla\CMS\Table\Extension;
 use Joomla\CMS\User\User;
 use Joomla\Event\SubscriberInterface;
+use Joomla\Registry\Registry;
 
 \defined('_JEXEC') or die;
 
@@ -20,14 +24,34 @@ use Joomla\Event\SubscriberInterface;
  * RF-15: no menu do painel, cada item do Centro aparece só para quem pode abrir a tela dele. O Joomla confere só o
  * acesso ao componente; sem isto, o grupo Manutenção veria Visitas, Listas e o resto, e receberia 403 ao clicar.
  * O grupo que fica sem item o próprio Joomla tira (RN-162). Quem abre o painel cai na página Início do Centro
- * (RN-163, ADR 0012).
+ * (RN-163, ADR 0012). As Opções do Joomla para o Centro têm só as permissões (RN-170): salvar ali mantém as opções
+ * de cada tela.
  */
 final class MenuDoPainel extends CMSPlugin implements SubscriberInterface
 {
     /** @return array<string, string> */
     public static function getSubscribedEvents(): array
     {
-        return ['onPreprocessMenuItems' => 'filtrar', 'onAfterRoute' => 'levarAoInicio'];
+        return [
+            'onPreprocessMenuItems' => 'filtrar',
+            'onAfterRoute' => 'levarAoInicio',
+            'onExtensionBeforeSave' => 'manterOpcoes',
+        ];
+    }
+
+    /** O com_config grava só o formulário dele, hoje só as permissões: sem isto, apagaria as opções das telas. */
+    public function manterOpcoes(BeforeSaveEvent $evento): void
+    {
+        $tabela = $evento->getItem();
+        if (
+            $evento->getContext() !== 'com_config.component' || !$tabela instanceof Extension
+            || $tabela->element !== 'com_centro'
+        ) {
+            return;
+        }
+        $opcoes = clone ComponentHelper::getParams('com_centro');
+        $opcoes->merge(new Registry($tabela->params));
+        $tabela->params = $opcoes->toString();
     }
 
     public function filtrar(PreprocessMenuItemsEvent $evento): void

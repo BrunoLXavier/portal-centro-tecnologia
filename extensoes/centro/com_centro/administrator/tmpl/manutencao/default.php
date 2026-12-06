@@ -11,7 +11,6 @@ use Firjan\Component\Centro\Administrator\Dominio\Manutencao\EstadoManutencao;
 use Firjan\Component\Centro\Administrator\Helper\Ficha;
 use Firjan\Component\Centro\Administrator\Helper\NomesDaFicha;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Router\Route;
 
 \defined('_JEXEC') or die;
 
@@ -48,7 +47,6 @@ foreach (EstadoManutencao::cases() as $estado) {
     $estados[$estado->value] = $texto('COM_CENTRO_MANUTENCAO_ESTADO_', $estado->value);
 }
 $decisao = Ficha::mudarEstado(
-    Route::_('index.php?option=com_centro&id=' . (int) $item->id),
     'manutencao.mudar',
     $estados,
     $item

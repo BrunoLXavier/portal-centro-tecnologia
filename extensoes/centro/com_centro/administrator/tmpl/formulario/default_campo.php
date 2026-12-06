@@ -57,7 +57,8 @@ $notas = array_filter([
             <span aria-hidden="true">↳</span>
             <span class="visually-hidden"><?php echo Text::_('COM_CENTRO_FORMULARIOS_DEPENDENTE'); ?></span>
         <?php endif; ?>
-        <span data-nome><?php echo $this->escape(TextosDoFormulario::nome($campo)); ?></span>
+        <button type="button" class="btn btn-link p-0 text-start centro-formulario__nome" data-editar>
+            <span data-nome><?php echo $this->escape(TextosDoFormulario::nome($campo)); ?></span></button>
         <?php foreach ($notas as $nota) : ?>
             <div class="small text-body-secondary"><?php echo $this->escape($nota); ?></div>
         <?php endforeach; ?>
@@ -80,10 +81,4 @@ $notas = array_filter([
         $catalogo->travado() && $catalogo->obrigatorio
     ); ?></td>
     <td data-resumo><?php echo $this->escape(TextosDoFormulario::limite($catalogo, $campo->limites)); ?></td>
-    <td>
-        <button type="button" class="btn btn-secondary btn-sm" data-editar>
-            <?php echo Text::_('COM_CENTRO_FORMULARIOS_EDITAR'); ?>
-            <span class="visually-hidden"><?php echo $this->escape(TextosDoFormulario::nome($campo)); ?></span>
-        </button>
-    </td>
 </tr>
