@@ -25,11 +25,15 @@ final class ModeloWord extends TemplateProcessor
      * também juntava a chave de um identificador do Word (imagem, linha de assinatura: "{28A0...}") com o próximo
      * marcador, apagava as etiquetas entre os dois e deixava o XML inválido, que o conversor recusava.
      *
-     * @param string $documentPart
-     * @return string
+     * @param string|false $documentPart
+     * @return string|false
      */
     protected function fixBrokenMacros($documentPart)
     {
+        // Word sem settings.xml: o PHPWord passa false, e o conserto original devolvia como veio.
+        if (!is_string($documentPart)) {
+            return $documentPart;
+        }
         $etiquetas = '(?:<[^<>]*>)*';
 
         return (string) preg_replace_callback(
