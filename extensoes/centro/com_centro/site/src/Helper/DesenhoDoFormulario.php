@@ -241,8 +241,8 @@ final class DesenhoDoFormulario
         }
 
         $ajuda = '<div class="form-text">' . $texto . '</div>';
-        // Campo que só aparece com outra resposta, ou numa coluna da grade: a ajuda vai dentro do invólucro, para sumir
-        // junto com o campo e ficar sob ele (chamado 116), sem virar uma linha a mais na grade.
+        // Campo que só aparece com outra resposta, ou numa coluna da grade: a ajuda vai dentro do invólucro, para
+        // sumir junto com o campo e ficar sob ele (chamado 116), sem virar uma linha a mais na grade.
         $envolvido = preg_match('/^<div class="(centro-pedido__revela|col-)/', $html) === 1
             && str_ends_with($html, '</div>');
 
