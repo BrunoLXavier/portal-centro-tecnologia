@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: painel da administração reorganizado</title>
+<!-- Mockup de referência (06/12/2026), respostas 1A a 10A. Conteúdo fictício (exemplo.invalid). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{
+  --noite:#0a1430;--noite-2:#16224a;--noite-texto:#c9d3ec;--noite-sec:#8fa0c8;
+  --azul:#2b3fa6;--azul-claro:#e6eaf8;--laranja:#f28c28;--laranja-texto:#a3500a;--laranja-claro:#fdf0e2;
+  --texto:#0d1a2b;--sec:#4a5a70;--borda:#cfd8e4;--fundo:#eef2f7;--branco:#fff;--erro:#9b2d1c;--ok:#1f6b3a;--ok-claro:#e3f2e8
+}
+*{box-sizing:border-box}
+body{margin:0;background:#dde3ec;font:15px/1.45 Barlow,Arial,sans-serif;color:var(--texto)}
+h1,h2,h3{font-family:'Chakra Petch',sans-serif;font-weight:500;margin:0}
+.nota{max-width:820px;margin:26px auto 6px;padding:0 14px;color:#33445a;font-size:15px;line-height:1.55}
+.nota h1{font-size:27px;color:var(--texto);margin-bottom:6px}
+.nota ul{padding-left:20px;margin:6px 0}
+.capd{width:min(1280px,97vw);margin:40px auto 0;font-weight:600;font-size:17px}
+.capd small{display:block;font-weight:400;color:#33445a;font-size:14px;margin-top:3px;max-width:860px;line-height:1.5}
+.capd small s{color:#7d8a9c}
+
+/* ---------- moldura do painel ---------- */
+.tela{width:min(1280px,97vw);margin:10px auto;border:1px solid #b9c3d1;background:var(--fundo);display:grid;grid-template-columns:236px 1fr;min-height:560px}
+.lado{background:var(--noite);color:var(--noite-texto);padding:0 0 18px;font-size:15px}
+.marca{display:flex;align-items:center;gap:10px;padding:16px 18px 14px;border-bottom:1px solid #1d2a52}
+.marca b{font-family:'Chakra Petch';font-weight:500;color:#fff;font-size:16px;line-height:1.15}
+.marca i{width:26px;height:26px;background:var(--laranja);display:block;clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}
+.grupo{padding:14px 0 2px}
+.grupo h4{font:500 13px 'Chakra Petch';color:var(--noite-sec);margin:0 18px 6px;letter-spacing:.02em}
+.item{display:flex;justify-content:space-between;align-items:center;padding:7px 18px 7px 15px;border-left:3px solid transparent;color:var(--noite-texto)}
+.item.on{background:var(--noite-2);border-left-color:var(--laranja);color:#fff;font-weight:600}
+.item em{font-style:normal;font-size:13px;font-weight:600;background:var(--laranja);color:#1a0d00;padding:0 7px;border-radius:9px;min-width:22px;text-align:center}
+.item.joomla{color:var(--noite-sec);font-size:14px}
+.principal{display:flex;flex-direction:column;min-width:0}
+.topo{background:var(--noite);color:#fff;display:flex;align-items:center;gap:14px;padding:0 22px;height:60px;border-left:1px solid #1d2a52}
+.topo h1{font-size:23px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topo .trilha{font-size:14px;color:var(--noite-sec)}
+.topo .conta{font-size:14px;border:1px solid #33427a;padding:5px 10px;color:var(--noite-texto)}
+.barra-acoes{background:var(--branco);border-bottom:1px solid var(--borda);display:flex;gap:8px;padding:10px 22px;align-items:center;flex-wrap:wrap}
+.btn{font:500 15px Barlow;border:1px solid var(--borda);background:var(--branco);color:var(--texto);padding:7px 14px;border-radius:3px;white-space:nowrap}
+.btn.pri{background:var(--azul);border-color:var(--azul);color:#fff}
+.btn.peq{font-size:14px;padding:4px 10px}
+.btn.perigo{color:var(--erro);border-color:#e3b9b1}
+.btn.mudo{color:#8995a6}
+.barra-acoes .direita{margin-left:auto}
+.corpo{padding:20px 22px 26px}
+.cartao{background:var(--branco);border:1px solid var(--borda);border-radius:4px}
+.ajuda{font-size:14px;color:var(--sec);margin:4px 0 0}
+.rot{display:block;font-weight:600;font-size:15px;margin:0 0 4px}
+.campo{width:100%;font:15px Barlow;border:1px solid #b9c3d1;border-radius:3px;padding:8px 10px;background:#fff;color:var(--texto)}
+.campo.sel{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2355657a' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center;padding-right:30px}
+.campo.area{min-height:70px}
+.linha-campo{margin:0 0 16px}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.marcador{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:9px;white-space:nowrap}
+.m-sol{background:var(--azul-claro);color:var(--azul)}
+.m-apr{background:var(--ok-claro);color:var(--ok)}
+.m-rec{background:#f7e3df;color:var(--erro)}
+.m-can{background:#eceff3;color:#55657a}
+.m-novo{background:var(--laranja);color:#1a0d00}
+.m-mud{background:var(--laranja-claro);color:var(--laranja-texto)}
+a,.lk{color:var(--azul);text-decoration:none}
+.lk{font-weight:600}
+
+/* ---------- 1. início ---------- */
+.inicio{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.inicio h2{font-size:19px;margin:0 0 10px}
+.fila{list-style:none;margin:0;padding:0}
+.fila li{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:12px 16px;border-top:1px solid var(--borda)}
+.fila li:first-child{border-top:0}
+.fila b{font-weight:600}
+.fila small{display:block;color:var(--sec);font-size:14px}
+.fila .n{font:500 22px 'Chakra Petch';min-width:34px;text-align:right}
+.fila .n.zero{color:#9aa6b6}
+.hoje{list-style:none;margin:0;padding:6px 0}
+.hoje li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:9px 16px}
+.hoje time{font-weight:600;color:var(--azul)}
+.hoje small{display:block;color:var(--sec);font-size:14px}
+.atalhos{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+/* ---------- 2. visitas por dia ---------- */
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;align-items:center}
+.filtros .campo{width:auto}
+.filtros .busca{flex:1;min-width:220px}
+.semana{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.semana h2{font-size:19px}
+.dia{margin:0 0 14px}
+.dia>h3{font-size:16px;padding:8px 14px;background:#dfe6f0;border:1px solid var(--borda);border-bottom:0;border-radius:4px 4px 0 0;display:flex;justify-content:space-between}
+.dia>h3 span{font:400 14px Barlow;color:var(--sec)}
+table{border-collapse:collapse;width:100%}
+.tab td,.tab th{padding:9px 12px;text-align:left;border-top:1px solid var(--borda);vertical-align:middle;white-space:nowrap}
+.tab th{font-weight:600;font-size:14px;color:var(--sec);background:#f6f8fb}
+.tab td.cresce{white-space:normal;width:40%}
+.tab tr.novo td{font-weight:600}
+.tab tr.novo td:first-child{box-shadow:inset 3px 0 0 var(--laranja)}
+.tab .sub{display:block;font-weight:400;color:var(--sec);font-size:14px}
+.conf{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--laranja-texto);background:var(--laranja-claro);border:1px solid #f1c79b;border-radius:9px;padding:0 8px;margin-left:6px;position:relative}
+.conf:before{content:"";width:8px;height:8px;background:var(--laranja);transform:rotate(45deg)}
+.balao{position:absolute;left:0;top:26px;z-index:2;width:300px;background:#fff;border:1px solid var(--borda);box-shadow:0 6px 18px rgba(10,20,48,.18);padding:10px 12px;font-weight:400;color:var(--texto);font-size:14px;white-space:normal}
+.balao b{display:block;margin-bottom:2px}
+
+/* ---------- 3. editar visita ---------- */
+.edicao{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+.abas{display:flex;gap:2px;border-bottom:1px solid var(--borda);padding:0 16px;background:#f6f8fb;border-radius:4px 4px 0 0}
+.abas span{padding:11px 14px;font-weight:500;color:var(--sec);border-bottom:3px solid transparent;margin-bottom:-1px}
+.abas span.on{color:var(--texto);border-bottom-color:var(--azul);font-weight:600}
+.abas span i{font-style:normal;font-size:13px;color:var(--erro);margin-left:4px}
+.painel-aba{padding:18px 20px 6px}
+.fixo{position:sticky;top:12px;padding:16px 16px 6px}
+.fixo h2{font-size:17px;margin:0 0 12px}
+.estado-escolha{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 14px}
+.estado-escolha span{border:1px solid var(--borda);border-radius:3px;padding:7px 9px;font-size:14px;display:flex;gap:7px;align-items:center}
+.estado-escolha span:before{content:"";flex:0 0 12px;height:12px;border:1.5px solid #8a97a8;border-radius:50%;box-sizing:border-box}
+.estado-escolha span.on{border-color:var(--ok);background:var(--ok-claro);font-weight:600}
+.estado-escolha span.on:before{border-color:var(--ok);background:var(--ok);box-shadow:inset 0 0 0 2px #fff}
+.meta{font-size:14px;color:var(--sec);border-top:1px solid var(--borda);padding:10px 0 8px;margin-top:6px}
+.contabil{display:grid;grid-template-columns:1fr;gap:0}
+.contabil .par{display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:start;padding:12px 0;border-top:1px solid var(--borda)}
+.contabil .par:first-child{border-top:0}
+.ou{font-size:14px;color:var(--sec);margin:6px 0}
+
+/* ---------- 4. ficha ---------- */
+.ficha{display:grid;grid-template-columns:1fr 330px;gap:18px;align-items:start}
+.grupo-dados{padding:14px 18px 6px;border-top:1px solid var(--borda)}
+.grupo-dados:first-child{border-top:0}
+.grupo-dados h2{font-size:16px;margin:0 0 8px;color:var(--azul)}
+.dl{display:grid;grid-template-columns:220px 1fr;gap:6px 16px;margin:0 0 10px}
+.dl dt{color:var(--sec)}
+.dl dd{margin:0}
+.anexo{display:flex;gap:8px;align-items:center;padding:6px 0}
+.anexo:before{content:"PDF";font:600 11px Barlow;background:#f7e3df;color:var(--erro);padding:2px 5px;border-radius:2px}
+.tempo{list-style:none;margin:0;padding:0 0 4px;border-top:1px solid var(--borda)}
+.tempo li{position:relative;padding:9px 0 9px 22px;font-size:14px}
+.tempo li:before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--azul)}
+.tempo li:after{content:"";position:absolute;left:7px;top:25px;bottom:-9px;width:2px;background:var(--borda)}
+.tempo li:last-child:after{display:none}
+.tempo b{display:block;font-weight:600;font-size:15px}
+
+/* ---------- 5. listas de opções ---------- */
+.duas{display:grid;grid-template-columns:270px 1fr;gap:18px;align-items:start}
+.indice{padding:10px 0}
+.indice .campo{margin:0 12px 8px;width:calc(100% - 24px)}
+.indice h3{font:600 14px Barlow;color:var(--sec);padding:10px 14px 4px;display:flex;justify-content:space-between}
+.indice a{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 14px 6px 11px;color:var(--texto);border-left:3px solid transparent}
+.indice a.on{background:var(--azul-claro);border-left-color:var(--azul);font-weight:600}
+.indice a small{color:var(--sec);font-size:13px}
+.indice a .m-mud{margin-left:6px}
+.cab-lista{display:flex;align-items:baseline;gap:12px;padding:14px 16px 10px}
+.cab-lista h2{font-size:20px}
+.cab-lista p{margin:0;color:var(--sec);font-size:14px;flex:1}
+.alca{color:#9aa6b6;letter-spacing:-2px;cursor:grab}
+.inativa td{color:#7d8a9c}
+
+/* ---------- 6. unidades e equipes ---------- */
+.arvore{list-style:none;margin:0;padding:0}
+.uni{border-top:1px solid var(--borda)}
+.uni:first-child{border-top:0}
+.uni-cab{display:grid;grid-template-columns:22px 1fr auto auto;gap:12px;align-items:center;padding:12px 16px}
+.uni-cab .seta{color:var(--sec)}
+.uni-cab b{font-size:16px}
+.uni-cab small{display:block;color:var(--sec);font-size:14px}
+.uni-cab .conta{font-size:14px;color:var(--sec);white-space:nowrap}
+.dentro{padding:0 16px 14px 50px}
+.coord{border:1px solid var(--borda);border-radius:4px;margin:0 0 10px;background:#fafbfd}
+.coord-cab{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--borda)}
+.coord-cab b{flex:1}
+.pessoa{display:grid;grid-template-columns:1fr 160px 210px 70px auto;gap:12px;align-items:center;padding:8px 12px;border-top:1px solid #e6ebf2;font-size:14px}
+.pessoa:first-of-type{border-top:0}
+.pessoa b{font-size:15px;font-weight:600}
+.estrela{color:var(--laranja-texto);font-weight:600;font-size:13px}
+.sem-coord{font-size:14px;color:var(--sec);padding:4px 0 8px}
+
+/* ---------- 7. formulário ---------- */
+.blocos{padding:8px 0}
+.blocos h3{font:600 14px Barlow;color:var(--sec);padding:10px 14px 4px}
+.blocos a{display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:center;padding:7px 14px 7px 11px;color:var(--texto);border-left:3px solid transparent}
+.blocos a.on{background:var(--azul-claro);border-left-color:var(--azul);font-weight:600}
+.blocos a small{color:var(--sec);font-size:13px;font-weight:400}
+.blocos a .alca{font-size:12px}
+.campos tr:hover td{background:#f4f7fc;cursor:pointer}
+.campos td{white-space:normal}
+.chave{display:inline-block;width:34px;height:18px;border-radius:10px;background:var(--azul);position:relative;vertical-align:middle}
+.chave:after{content:"";position:absolute;right:3px;top:3px;width:12px;height:12px;border-radius:50%;background:#fff}
+.chave.des{background:#c3ccd8}
+.chave.des:after{right:auto;left:3px}
+.chave.trava{opacity:.55}
+.filho td:nth-child(2){padding-left:34px}
+.travado{display:block;font-size:13px;color:var(--sec)}
+
+mark{background:var(--laranja-claro);color:var(--laranja-texto);padding:0 2px}
+/* ---------- 8. opções da tela ---------- */
+.sobre{position:relative}
+.sobre .vela{position:absolute;inset:0;background:rgba(10,20,48,.45)}
+.dialogo{position:absolute;right:0;top:0;bottom:0;width:470px;background:#fff;border-left:1px solid var(--borda);box-shadow:-10px 0 30px rgba(10,20,48,.25);display:flex;flex-direction:column}
+.dialogo header{padding:16px 20px;border-bottom:1px solid var(--borda);display:flex;align-items:center}
+.dialogo header h2{font-size:20px;flex:1}
+.dialogo .rolar{padding:16px 20px;overflow:hidden;flex:1}
+.dialogo h3{font:600 15px Barlow;color:var(--azul);margin:14px 0 10px}
+.dialogo h3:first-child{margin-top:0}
+.dialogo footer{border-top:1px solid var(--borda);padding:12px 20px;display:flex;gap:8px}
+.dias{display:flex;gap:6px;flex-wrap:wrap}
+.dias span{border:1px solid var(--borda);padding:4px 9px;border-radius:3px;font-size:14px}
+.dias span.on{background:var(--azul);color:#fff;border-color:var(--azul)}
+
+/* ---------- 9. tipos administrativos ---------- */
+.tipos .lt{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:start;padding:12px 16px;border-top:1px solid var(--borda)}
+.tipos .lt:first-child{border-top:0}
+.tipos .lt b{padding-top:8px}
+
+/* tela estreita */
+.estreita{width:400px;margin:10px auto;border:1px solid #b9c3d1;background:var(--fundo)}
+.estreita .topo{height:52px;border-left:0}
+.estreita .topo h1{font-size:19px}
+.estreita .corpo{padding:14px}
+.estreita .menu-btn{border:1px solid #33427a;padding:4px 9px;font-size:14px;color:var(--noite-texto)}
+
+/* leitura */
+.antes-depois{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.antes-depois .rotulo-ad{font:600 14px Barlow;color:var(--sec);margin:0 0 6px}
+.mini-antes{font:12px Roboto,Arial,sans-serif;color:#22262a}
+.mini-antes .rot{font:400 15px Roboto,Arial;color:#132f53}
+.mini-antes .campo{width:200px;font:15px Roboto,Arial;overflow:hidden;white-space:nowrap}
+.mini-antes .ajuda{font-size:12px;color:#5b6570}
+</style>
+</head>
+<body>
+
+<div class="nota">
+  <h1>Painel da administração reorganizado</h1>
+  <p>Mockup das respostas 1A a 10A de 06/12/2026. Os dados são fictícios. As telas usam a moldura do Joomla (Atum) com as cores e as fontes do site. Abaixo de cada tela há uma linha com <s>o que sai</s> e o que entra.</p>
+  <ul>
+    <li>Um menu próprio com três grupos (Pedidos, Cadastros, Configurações) leva a todas as telas. Nenhuma tela usa abas para navegar entre telas.</li>
+    <li>Abas só dentro da edição da visita, para separar assuntos do mesmo registro.</li>
+    <li>O que se decide (estado, datas, sala, motivo) fica numa coluna fixa à direita. O que se lê fica à esquerda, em grupos com título.</li>
+    <li>Ajuda a 14 px, campos na largura do conteúdo e contraste maior em todas as telas.</li>
+  </ul>
+</div>
+
+<!-- ================= 1. INÍCIO ================= -->
+<div class="capd">1. Início do painel
+  <small>É a primeira tela depois de entrar. À esquerda, cada tipo de pedido mostra quantos esperam a administração e há quanto tempo está o mais antigo. À direita fica o dia no prédio. O menu mostra o mesmo número ao lado de cada tela. Quem é da Manutenção, da Segurança ou da Recepção vê só as linhas das suas telas. <s>Painel do Joomla com tour de boas-vindas, Dados de exemplo e atalhos de sistema.</s></small></div>
+<div class="tela">
+  <nav class="lado">
+    <div class="marca"><i></i><b>Centro de<br>Tecnologia</b></div>
+    <div class="grupo"><div class="item on">Início</div></div>
+    <div class="grupo"><h4>Pedidos</h4>
+      <div class="item">Visitas e eventos <em>3</em></div>
+      <div class="item">Visitantes do dia</div>
+      <div class="item">Manutenção <em>1</em></div>
+      <div class="item">Acesso ao Parque <em>2</em></div>
+      <div class="item">Administrativo <em>1</em></div>
+      <div class="item">Notícias enviadas <em>1</em></div>
+      <div class="item">Achados do site <em>2</em></div>
+    </div>
+    <div class="grupo"><h4>Cadastros</h4>
+      <div class="item">Listas de opções</div>
+      <div class="item">Unidades e equipes</div>
+      <div class="item">Sugestões pendentes</div>
+    </div>
+    <div class="grupo"><h4>Configurações</h4>
+      <div class="item">Formulários</div>
+      <div class="item">Tipos administrativos</div>
+      <div class="item">Modelos de documentos</div>
+    </div>
+    <div class="grupo"><h4>Site</h4>
+      <div class="item joomla">Notícias e páginas</div>
+      <div class="item joomla">Página inicial</div>
+      <div class="item joomla">Usuários</div>
+    </div>
+  </nav>
+  <div class="principal">
+    <div class="topo"><h1>Início</h1><span class="conta">Pessoa Exemplo A</span></div>
+    <div class="corpo">
+      <div class="inicio">
+        <section>
+          <h2>Esperando a administração</h2>
+          <div class="cartao">
+            <ul class="fila">
+              <li><span><b>Visitas e eventos solicitados</b><small>Mais antigo há 2 dias. 1 com conflito de sala.</small></span><span class="n">3</span><span class="btn peq">Abrir</span></li>
+              <li><span><b>Pedidos de manutenção recebidos</b><small>1 urgente, desde hoje às 09h10.</small></span><span class="n">1</span><span class="btn peq">Abrir</span></li>
+              <li><span><b>Pedidos de acesso recebidos</b><small>Mais antigo há 1 dia.</small></span><span class="n">2</span><span class="btn peq">Abrir</span></li>
+              <li><span><b>Pedidos administrativos recebidos</b><small>Correios, desde ontem.</small></span><span class="n">1</span><span class="btn peq">Abrir</span></li>
+              <li><span><b>Notícias enviadas para avaliar</b><small>Feira fictícia de química.</small></span><span class="n">1</span><span class="btn peq">Abrir</span></li>
+              <li><span><b>Sugestões de opção</b><small>Nada esperando.</small></span><span class="n zero">0</span><span class="btn peq mudo">Abrir</span></li>
+            </ul>
+          </div>
+          <div class="atalhos"><span class="btn pri">Registrar visita</span><span class="btn">Nova notícia</span><span class="btn">Adicionar visitante avulso</span></div>
+        </section>
+        <section>
+          <h2>Hoje no prédio, segunda 07/12</h2>
+          <div class="cartao">
+            <ul class="hoje">
+              <li><time>08:00</time><span><b>Laboratório universitário parceiro</b><small>Sala do Conselho, 5º andar. 6 visitantes.</small></span></li>
+              <li><time>10:00</time><span><b>Visitante avulso: Empresa Exemplo</b><small>Recepção. Ponto focal: Pessoa Exemplo D.</small></span></li>
+              <li><time>14:00</time><span><b>Empresa do setor de energia</b><small>Sala Conecta, 5º andar. Aprovada.</small></span></li>
+              <li><time>15:30</time><span><b>Secretaria estadual de ciência</b><small>Sala GRT. <span class="marcador m-sol">Solicitada</span></small></span></li>
+            </ul>
+          </div>
+          <p class="ajuda">Visitas aprovadas e solicitadas do dia, mais os visitantes avulsos.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="capd" style="margin-top:14px"><small>Grupo "Site": atalhos para telas do Joomla que a administração usa (Artigos, Módulos da posição "inicio", Usuários), com outro nome e em cinza, porque abrem telas que não mudam nesta reorganização. O superusuário vê também Sistema. <s>Content, Menus, Components, Users, System e Help, com Banners, Contacts, News Feeds, Smart Search e Tags.</s></small></div>
+
+<!-- ================= 2. VISITAS ================= -->
+<div class="capd">2. Visitas e eventos, agrupados por dia
+  <small>Cada dia tem um título com o número de visitas. Cada visita ocupa uma linha. O conflito de sala vira uma marca, e o detalhe aparece ao passar o mouse ou ao tocar. Pedido novo do site fica em negrito, com a faixa laranja. O botão Opções abre os ajustes de visitas (tela 8). <s>Dia repetido em cada linha, linhas de 3 a 4 alturas, aviso de conflito em texto longo com &amp;quot;.</s></small></div>
+<div class="tela">
+  <nav class="lado">
+    <div class="marca"><i></i><b>Centro de<br>Tecnologia</b></div>
+    <div class="grupo"><div class="item">Início</div></div>
+    <div class="grupo"><h4>Pedidos</h4>
+      <div class="item on">Visitas e eventos <em>3</em></div>
+      <div class="item">Visitantes do dia</div>
+      <div class="item">Manutenção <em>1</em></div>
+      <div class="item">Acesso ao Parque <em>2</em></div>
+      <div class="item">Administrativo <em>1</em></div>
+      <div class="item">Notícias enviadas <em>1</em></div>
+      <div class="item">Achados do site <em>2</em></div>
+    </div>
+    <div class="grupo"><h4>Cadastros</h4><div class="item">Listas de opções</div><div class="item">Unidades e equipes</div><div class="item">Sugestões pendentes</div></div>
+    <div class="grupo"><h4>Configurações</h4><div class="item">Formulários</div><div class="item">Tipos administrativos</div><div class="item">Modelos de documentos</div></div>
+  </nav>
+  <div class="principal">
+    <div class="topo"><h1>Visitas e eventos</h1><span class="conta">Pessoa Exemplo A</span></div>
+    <div class="barra-acoes"><span class="btn pri">Registrar visita</span><span class="btn mudo">Aprovar</span><span class="btn mudo">Recusar</span><span class="btn mudo">Cancelar visita</span><span class="btn direita">Opções</span></div>
+    <div class="corpo">
+      <div class="semana"><span class="btn peq">Semana anterior</span><h2>30/11 a 04/12</h2><span class="btn peq">Próxima semana</span><span class="btn peq">Esta semana</span></div>
+      <div class="filtros">
+        <span class="campo sel">Sala: todas</span><span class="campo sel">Estado: todos</span><span class="campo sel">Origem: todas</span><span class="campo sel">Natureza: todas</span>
+        <label style="display:flex;gap:6px;align-items:center;font-size:15px"><input type="checkbox"> Só com conflito</label>
+        <span class="campo busca" style="color:#7d8a9c">Buscar por organização ou demandante</span>
+      </div>
+
+      <div class="dia"><h3>Segunda, 30/11 <span>2 visitas</span></h3>
+        <div class="cartao" style="border-radius:0 0 4px 4px"><table class="tab">
+          <tr><th style="width:34px"></th><th>Horário</th><th>Natureza</th><th>Organização</th><th>Sala</th><th>Demandante</th><th>Origem</th><th>Estado</th></tr>
+          <tr><td><input type="checkbox"></td><td>08:00 a 12:00</td><td>Visita</td><td class="cresce"><a class="lk">Laboratório universitário parceiro</a></td><td>Sala do Conselho</td><td>Pessoa Exemplo A</td><td>Painel</td><td><span class="marcador m-apr">Aprovada</span></td></tr>
+          <tr><td><input type="checkbox"></td><td>14:00 a 16:00</td><td>Visita</td><td class="cresce"><a class="lk">Empresa do setor de energia</a></td><td>Sala Conecta</td><td>Pessoa Exemplo B</td><td>Site</td><td><span class="marcador m-apr">Aprovada</span></td></tr>
+        </table></div>
+      </div>
+
+      <div class="dia"><h3>Quinta, 03/12 <span>4 visitas, 3 com conflito</span></h3>
+        <div class="cartao" style="border-radius:0 0 4px 4px;overflow:visible"><table class="tab">
+          <tr><th style="width:34px"></th><th>Horário</th><th>Natureza</th><th>Organização</th><th>Sala</th><th>Demandante</th><th>Origem</th><th>Estado</th></tr>
+          <tr><td><input type="checkbox"></td><td>09:00 a 11:00</td><td>Visita</td><td class="cresce"><a class="lk">Secretaria estadual de ciência</a><span class="conf">Conflito</span></td><td>Sala do Conselho</td><td>Pessoa Exemplo E</td><td>Painel</td><td><span class="marcador m-apr">Aprovada</span></td></tr>
+          <tr><td><input type="checkbox"></td><td>09:00, até 04/12 12:00</td><td>Evento</td><td class="cresce"><a class="lk">Encontro fictício de inovação</a></td><td>Inovateca</td><td>Pessoa Exemplo G</td><td>Painel</td><td><span class="marcador m-apr">Aprovada</span></td></tr>
+          <tr class="novo"><td><input type="checkbox"></td><td>09:30 a 10:30</td><td>Visita</td><td class="cresce"><a class="lk">Empresa do setor têxtil</a> <span class="marcador m-novo">Novo</span><span class="conf">Conflito<span class="balao"><b>Mesma sala, mesmo horário</b>Secretaria estadual de ciência, 09:00 a 11:00, Sala do Conselho. <a class="lk">Abrir essa visita</a></span></span></td><td>Sala do Conselho</td><td>Pessoa Exemplo F</td><td>Site</td><td><span class="marcador m-sol">Solicitada</span></td></tr>
+          <tr><td><input type="checkbox"></td><td>14:30 a 17:00</td><td>Visita</td><td class="cresce"><a class="lk">Empresa do setor de energia</a><span class="conf">Conflito</span></td><td>Sala Conecta</td><td>Pessoa Exemplo C</td><td>Site</td><td><span class="marcador m-apr">Aprovada</span></td></tr>
+        </table></div>
+      </div>
+      <p class="ajuda">Dias sem visita não aparecem. Em vez dos dias, "Período" no filtro leva a uma lista corrida (mês, intervalo de datas), também agrupada por dia.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 3. EDITAR VISITA ================= -->
+<div class="capd">3. Editar visita
+  <small>A coluna da direita fica parada enquanto a página rola: estado, datas, sala e motivo de recusa, com os registros de quando chegou e de quem abriu. À esquerda ficam cinco abas curtas. Uma aba com campo obrigatório vazio mostra um número vermelho. Os pares "Centro de custo" e "Centro de custo digitado" viram um campo só, com "ou digite" embaixo. <s>Uma coluna com uns 30 campos separados por linhas finas, com "None" nas seleções.</s></small></div>
+<div class="tela">
+  <nav class="lado">
+    <div class="marca"><i></i><b>Centro de<br>Tecnologia</b></div>
+    <div class="grupo"><div class="item">Início</div></div>
+    <div class="grupo"><h4>Pedidos</h4><div class="item on">Visitas e eventos <em>3</em></div><div class="item">Visitantes do dia</div><div class="item">Manutenção <em>1</em></div><div class="item">Acesso ao Parque <em>2</em></div><div class="item">Administrativo <em>1</em></div><div class="item">Notícias enviadas <em>1</em></div><div class="item">Achados do site <em>2</em></div></div>
+    <div class="grupo"><h4>Cadastros</h4><div class="item">Listas de opções</div><div class="item">Unidades e equipes</div><div class="item">Sugestões pendentes</div></div>
+  </nav>
+  <div class="principal">
+    <div class="topo"><h1>Visita: Empresa do setor têxtil</h1><span class="trilha">Visitas e eventos</span></div>
+    <div class="barra-acoes"><span class="btn pri">Salvar e fechar</span><span class="btn">Salvar</span><span class="btn">Salvar e registrar outra</span><span class="btn">Fechar sem salvar</span></div>
+    <div class="corpo">
+      <div class="edicao">
+        <div class="cartao">
+          <div class="abas"><span class="on">Pedido</span><span>Solicitante</span><span>Apoio <i>1</i></span><span>Contábil</span><span>Observações</span></div>
+          <div class="painel-aba">
+            <div class="dupla">
+              <div class="linha-campo"><span class="rot">Natureza</span><div class="campo sel">Visita</div></div>
+              <div class="linha-campo"><span class="rot">Tipo de solicitação</span><div class="campo sel">Visita técnica</div><p class="ajuda">Grupo de fora que vem conhecer a infraestrutura e as competências.</p></div>
+            </div>
+            <div class="linha-campo"><span class="rot">Organizações</span><div class="campo" style="display:flex;gap:6px;align-items:center"><span class="marcador m-sol">Empresa do setor têxtil ×</span><span style="color:#7d8a9c">Digite para buscar</span></div>
+              <p class="ajuda">Não está na lista? <a class="lk">Digitar organização nova</a>. Ela vira sugestão em Sugestões pendentes.</p></div>
+            <div class="linha-campo"><span class="rot">Objetivo</span><div class="campo sel">Reunião de projeto</div><p class="ajuda">Acompanhamento de um projeto em andamento com o cliente ou o parceiro.</p></div>
+            <div class="dupla">
+              <div class="linha-campo"><span class="rot">Área de interesse</span><div class="campo sel">Escolha uma área</div></div>
+              <div class="linha-campo"><span class="rot">Origem da empresa</span><div class="campo sel">Nacional</div></div>
+            </div>
+            <div class="linha-campo"><span class="rot">Laboratórios</span><div class="campo" style="color:#7d8a9c">Digite para buscar</div></div>
+            <div class="linha-campo"><span class="rot">Projeto em andamento</span><div class="campo">&nbsp;</div><p class="ajuda">Vazio quando não é de um projeto.</p></div>
+          </div>
+        </div>
+        <aside class="cartao fixo">
+          <h2>Estado</h2>
+          <div class="estado-escolha"><span class="on">Solicitada</span><span>Aprovada</span><span>Recusada</span><span>Cancelada</span></div>
+          <div class="linha-campo"><span class="rot">Começa</span><div class="campo">03/12/2026 09:30</div></div>
+          <div class="linha-campo"><span class="rot">Termina</span><div class="campo">03/12/2026 10:30</div></div>
+          <div class="linha-campo"><span class="rot">Sala</span><div class="campo sel">Sala do Conselho (5º andar)</div>
+            <p class="ajuda" style="color:var(--laranja-texto)"><b>Conflito:</b> Secretaria estadual de ciência, 09:00 a 11:00.</p></div>
+          <div class="linha-campo"><span class="rot">Motivo de recusa ou cancelamento</span><div class="campo sel" style="color:#7d8a9c">Escolha ao recusar ou cancelar</div></div>
+          <div class="meta">Pedido do site, recebido em 01/12 às 16h02.<br>Aberto por Pessoa Exemplo A em 01/12 às 17h30.</div>
+        </aside>
+      </div>
+      <div class="cartao" style="margin-top:18px">
+        <div class="abas"><span>Pedido</span><span>Solicitante</span><span>Apoio <i>1</i></span><span class="on">Contábil</span><span>Observações</span></div>
+        <div class="painel-aba contabil">
+          <div class="par"><b>Centro de custo</b><div><div class="campo sel">9170100 (SVP)</div><p class="ou">ou digite um que não está na lista: <a class="lk">digitar</a></p></div></div>
+          <div class="par"><b>Item contábil</b><div><div class="campo sel" style="color:#7d8a9c">Escolha um item</div><p class="ou">ou digite: <a class="lk">digitar</a></p></div></div>
+          <div class="par"><b>Classe de valor</b><div><div class="campo" style="border-color:var(--azul)">Classe digitada pelo solicitante</div><p class="ou">Texto digitado no pedido. <a class="lk">Escolher da lista</a>. Também está em Sugestões pendentes.</p></div></div>
+        </div>
+      </div>
+      <p class="ajuda">Segundo recorte: a aba Contábil, com cada par de campos virando um só. Apoio tem alimentação, pessoas previstas e placas. Observações tem as observações internas.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 4. FICHA ================= -->
+<div class="capd">4. Ficha de pedido (vale para manutenção, acesso, administrativo e notícia enviada)
+  <small>À esquerda, os dados em grupos com título: Quem pede, O pedido e Anexos. À direita, uma coluna fixa com o estado, o texto para quem pediu e a linha do tempo. A linha do tempo mostra os momentos que o site já guarda: chegou, foi aberto, mudou de estado pela última vez e, no administrativo, cada vez que alguém enviou o que faltava. <s>Lista de rótulo e valor com rótulos quebrados em duas linhas e a caixa do estado embaixo, às vezes fora da tela.</s></small></div>
+<div class="tela">
+  <nav class="lado">
+    <div class="marca"><i></i><b>Centro de<br>Tecnologia</b></div>
+    <div class="grupo"><div class="item">Início</div></div>
+    <div class="grupo"><h4>Pedidos</h4><div class="item">Visitas e eventos <em>3</em></div><div class="item">Visitantes do dia</div><div class="item">Manutenção <em>1</em></div><div class="item">Acesso ao Parque <em>2</em></div><div class="item on">Administrativo <em>1</em></div><div class="item">Notícias enviadas <em>1</em></div><div class="item">Achados do site <em>2</em></div></div>
+  </nav>
+  <div class="principal">
+    <div class="topo"><h1>Pedido administrativo nº 2: Malote</h1><span class="trilha">Administrativo</span></div>
+    <div class="barra-acoes"><span class="btn">Voltar à lista</span><span class="btn">Anterior</span><span class="btn">Próximo</span></div>
+    <div class="corpo">
+      <div class="ficha">
+        <div class="cartao">
+          <div class="grupo-dados"><h2>Quem pede</h2>
+            <dl class="dl"><dt>Nome</dt><dd>Pessoa Exemplo B, Analista</dd><dt>Unidade</dt><dd>Instituto SENAI de Inovação em Química Verde e Biossintéticos</dd><dt>Contato</dt><dd>pessoa.b@exemplo.invalid, (21) 0000-0000. Sem conta no site.</dd><dt>Plataforma</dt><dd>CBT, Coord. de Biotecnologia</dd></dl></div>
+          <div class="grupo-dados"><h2>O pedido</h2>
+            <dl class="dl"><dt>Tipo</dt><dd>Malote</dd><dt>Remetente</dt><dd>Remetente fictício</dd><dt>Destinatário</dt><dd>Destinatário fictício, unidade Tijuca</dd><dt>O que vai</dt><dd>Documentos de projeto, 1 envelope</dd><dt>Com AR</dt><dd>Não</dd></dl></div>
+          <div class="grupo-dados"><h2>Anexos</h2>
+            <div class="anexo"><a class="lk">guia-de-remessa.pdf</a><span class="ajuda" style="margin:0">no envio, 120 KB</span></div>
+            <div class="anexo"><a class="lk">guia-de-remessa-assinada.pdf</a><span class="ajuda" style="margin:0">enviado depois, em 05/12</span></div>
+          </div>
+        </div>
+        <aside class="cartao fixo">
+          <h2>Estado</h2>
+          <div class="estado-escolha"><span>Recebido</span><span>Em andamento</span><span class="on">Aguardando correção</span><span>Concluído</span><span>Não atendido</span></div>
+          <div class="linha-campo"><span class="rot">O que falta, ou o motivo</span><div class="campo area">Falta a assinatura do coordenador na guia.</div><p class="ajuda">Quem pediu lê este texto. Obrigatório em "Aguardando correção" e em "Não atendido".</p></div>
+          <span class="btn pri" style="display:block;text-align:center;margin:0 0 14px">Gravar o estado</span>
+          <ul class="tempo">
+            <li><b>Chegou pelo site</b>04/12 às 10h12</li>
+            <li><b>Aberto pela administração</b>04/12 às 11h40</li>
+            <li><b>Aguardando correção</b>04/12 às 11h45</li>
+            <li><b>Quem pediu enviou o que faltava</b>05/12 às 09h03: "Segue a guia assinada."</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 5. LISTAS DE OPÇÕES ================= -->
+<div class="capd">5. Listas de opções
+  <small>À esquerda ficam as 25 listas, agrupadas por assunto, com a busca no topo. Cada lista mostra quantas opções tem e as sugestões que esperam. À direita fica a lista escolhida, com uma frase que diz onde ela aparece. Unidades, Gestores e Sugestões saem desta tela e viram itens do menu. <s>7 abas de cadastros e, abaixo delas, 27 abas de listas em quatro linhas.</s></small></div>
+<div class="tela">
+  <nav class="lado">
+    <div class="marca"><i></i><b>Centro de<br>Tecnologia</b></div>
+    <div class="grupo"><div class="item">Início</div></div>
+    <div class="grupo"><h4>Pedidos</h4><div class="item">Visitas e eventos <em>3</em></div><div class="item">Manutenção <em>1</em></div><div class="item">Acesso ao Parque <em>2</em></div><div class="item">Administrativo <em>1</em></div></div>
+    <div class="grupo"><h4>Cadastros</h4><div class="item on">Listas de opções</div><div class="item">Unidades e equipes</div><div class="item">Sugestões pendentes</div></div>
+    <div class="grupo"><h4>Configurações</h4><div class="item">Formulários</div><div class="item">Tipos administrativos</div><div class="item">Modelos de documentos</div></div>
+  </nav>
+  <div class="principal">
+    <div class="topo"><h1>Listas de opções</h1></div>
+    <div class="barra-acoes"><span class="btn pri">Nova opção em Salas</span><span class="btn mudo">Ativar</span><span class="btn mudo">Desativar</span></div>
+    <div class="corpo">
+      <div class="duas">
+        <div class="cartao indice">
+          <div class="campo" style="color:#7d8a9c">Procurar lista</div>
+          <h3>Visitas e eventos</h3>
+          <a class="on">Salas <small>4</small></a>
+          <a>Tipos de solicitação <small>5</small></a>
+          <a>Objetivos <small>6</small></a>
+          <a>Organizações <small>38 <span class="marcador m-mud">2</span></small></a>
+          <a>Motivos de recusa ou cancelamento <small>4</small></a>
+          <a>Áreas de interesse <small>9</small></a>
+          <a>Laboratórios <small>12</small></a>
+          <a>Alimentação <small>3</small></a>
+          <a>Públicos do evento <small>5</small></a>
+          <a>Necessidades do evento <small>7</small></a>
+          <a>Formatos de evento externo <small>4</small></a>
+          <h3>Acesso</h3>
+          <a>Tipos de contratação <small>6</small></a>
+          <a>Acessos ao Hub+ <small>3</small></a>
+          <a>Acessos às áreas comuns <small>4</small></a>
+          <a>Áreas restritas <small>5</small></a>
+          <h3>Notícias</h3>
+          <a>Seções da Conecta News <small>6</small></a>
+          <a>Motivos de não publicação <small>3</small></a>
+          <a>Participações <small>4</small></a>
+          <h3>Contábil</h3>
+          <a>Plataformas <small>8</small></a>
+          <a>Rubricas <small>11</small></a>
+          <a>Centros de custo <small>14 <span class="marcador m-mud">1</span></small></a>
+          <a>Itens contábeis <small>9</small></a>
+          <a>Classes de valor <small>3</small></a>
+          <a>Locais de entrega <small>4</small></a>
+          <h3>Pessoas</h3>
+          <a>Cargos <small>7</small></a>
+        </div>
+        <div class="cartao">
+          <div class="cab-lista"><h2>Salas</h2><p>Aparece em Pedir visita, Pedir evento e na agenda. A ficha da sala (área, lugares, endereço) aparece no pedido.</p></div>
+          <table class="tab">
+            <tr><th style="width:34px"></th><th style="width:40px"></th><th>Nome</th><th>Complemento</th><th>Área</th><th>Lugares</th><th>Situação</th><th>Usos</th></tr>
+            <tr><td><input type="checkbox"></td><td class="alca">⋮⋮</td><td><a class="lk">Sala do Conselho</a></td><td>5º andar</td><td>60 m²</td><td>24</td><td><span class="marcador m-apr">Ativa</span></td><td>4</td></tr>
+            <tr><td><input type="checkbox"></td><td class="alca">⋮⋮</td><td><a class="lk">Sala Conecta</a></td><td>5º andar</td><td>45 m²</td><td>16</td><td><span class="marcador m-apr">Ativa</span></td><td>4</td></tr>
+            <tr><td><input type="checkbox"></td><td class="alca">⋮⋮</td><td><a class="lk">Sala GRT</a></td><td></td><td>30 m²</td><td>10</td><td><span class="marcador m-apr">Ativa</span></td><td>3</td></tr>
+            <tr class="inativa"><td><input type="checkbox"></td><td class="alca">⋮⋮</td><td><a class="lk">Auditório antigo</a></td><td>térreo</td><td></td><td></td><td><span class="marcador m-can">Inativa</span></td><td>9</td></tr>
+          </table>
+          <p class="ajuda" style="padding:10px 16px 14px">Arraste pela alça para mudar a ordem. Opção já usada não se exclui, só se desativa. Ela some dos formulários e continua nos registros antigos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 6. UNIDADES E EQUIPES ================= -->
+<div class="capd">6. Unidades e equipes
+  <small>Uma tela para a estrutura inteira. Cada unidade abre e mostra as suas coordenações, e cada coordenação mostra os seus gestores. Gestor ligado à unidade, sem coordenação, aparece logo abaixo da unidade. Há um botão de criar em cada nível, que já vem com a unidade ou a coordenação preenchida. A edição continua nas telas simples de hoje, agora com rótulo em todos os campos. <s>Unidades, Coordenações e Gestores em três abas, sem ver quem responde por quem.</s></small></div>
+<div class="tela">
+  <nav class="lado">
+    <div class="marca"><i></i><b>Centro de<br>Tecnologia</b></div>
+    <div class="grupo"><div class="item">Início</div></div>
+    <div class="grupo"><h4>Cadastros</h4><div class="item">Listas de opções</div><div class="item on">Unidades e equipes</div><div class="item">Sugestões pendentes</div></div>
+    <div class="grupo"><h4>Configurações</h4><div class="item">Formulários</div><div class="item">Tipos administrativos</div><div class="item">Modelos de documentos</div></div>
+  </nav>
+  <div class="principal">
+    <div class="topo"><h1>Unidades e equipes</h1></div>
+    <div class="barra-acoes"><span class="btn pri">Nova unidade</span><span class="btn">Abrir todas</span><span class="btn">Fechar todas</span></div>
+    <div class="corpo">
+      <div class="filtros"><span class="campo busca" style="color:#7d8a9c">Buscar unidade, coordenação ou pessoa</span><label style="display:flex;gap:6px;align-items:center"><input type="checkbox"> Mostrar inativas</label></div>
+      <div class="cartao">
+        <ul class="arvore">
+          <li class="uni">
+            <div class="uni-cab"><span class="seta">▾</span><span><b>Instituto SENAI de Inovação em Química Verde e Biossintéticos</b><small>Instituto SENAI. Bioprocessos e química de renováveis.</small></span><span class="conta">2 coordenações, 3 gestores</span><span class="btn peq">Editar unidade</span></div>
+            <div class="dentro">
+              <div class="pessoa" style="border:1px solid var(--borda);border-radius:4px;margin-bottom:10px;background:#fafbfd"><span><b>Pessoa Exemplo A</b> <span class="estrela">em destaque</span></span><span>Gerente da unidade</span><span>pessoa.a@exemplo.invalid</span><span>1234</span><span class="btn peq">Editar</span></div>
+              <div class="coord">
+                <div class="coord-cab"><b>Coordenação de Biotecnologia</b><span class="ajuda" style="margin:0">2 centros de custo</span><span class="btn peq">Novo gestor aqui</span><span class="btn peq">Editar</span></div>
+                <div class="pessoa"><span><b>Pessoa Exemplo B</b></span><span>Coordenador</span><span>pessoa.b@exemplo.invalid</span><span>1235</span><span class="btn peq">Editar</span></div>
+              </div>
+              <div class="coord">
+                <div class="coord-cab"><b>Coordenação de Química Analítica</b><span class="ajuda" style="margin:0">1 centro de custo</span><span class="btn peq">Novo gestor aqui</span><span class="btn peq">Editar</span></div>
+                <div class="sem-coord" style="padding:8px 12px">Nenhum gestor. <a class="lk">Novo gestor aqui</a>.</div>
+              </div>
+              <span class="btn peq">Nova coordenação nesta unidade</span> <span class="btn peq">Novo gestor da unidade</span>
+            </div>
+          </li>
+          <li class="uni"><div class="uni-cab"><span class="seta">▸</span><span><b>Instituto SENAI de Inovação em Fibras e Integridade de Materiais</b><small>Instituto SENAI. Fibras, compósitos e ensaios de materiais.</small></span><span class="conta">0 coordenações, 1 gestor</span><span class="btn peq">Editar unidade</span></div></li>
+          <li class="uni"><div class="uni-cab"><span class="seta">▸</span><span><b>Instituto SENAI de Inovação em Sistemas Virtuais de Produção</b><small>Instituto SENAI. Simulação, gêmeos digitais e realidade estendida.</small></span><span class="conta">Nenhuma equipe ainda</span><span class="btn peq">Editar unidade</span></div></li>
+          <li class="uni"><div class="uni-cab"><span class="seta">▸</span><span><b>Centro de Inovação SESI em Saúde Ocupacional</b><small>Centro SESI. Ergonomia e saúde no trabalho.</small></span><span class="conta">Nenhuma equipe ainda</span><span class="btn peq">Editar unidade</span></div></li>
+        </ul>
+      </div>
+      <p class="ajuda">A ordem das unidades (que vale em "Fale com as nossas equipes") se muda arrastando a linha da unidade.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 7. FORMULÁRIO ================= -->
+<div class="capd">7. Configurar formulário (Pedido administrativo)
+  <small>À esquerda ficam Textos da página, E-mails de aviso e os blocos na ordem do formulário, cada um com o número de campos e de mudanças. Os blocos do meio se arrastam por ali. À direita aparece só o bloco escolhido. Clicar em qualquer ponto da linha abre a edição do campo, a mesma janela de hoje. A busca no topo da coluna procura em todos os blocos de uma vez. As chaves de Aparece e Obrigatório mudam direto na linha. <s>Uma página de 9.500 px com 13 blocos e 120 campos, cada linha com um botão Editar.</s></small></div>
+<div class="tela">
+  <nav class="lado">
+    <div class="marca"><i></i><b>Centro de<br>Tecnologia</b></div>
+    <div class="grupo"><div class="item">Início</div></div>
+    <div class="grupo"><h4>Configurações</h4><div class="item on">Formulários</div><div class="item">Tipos administrativos</div><div class="item">Modelos de documentos</div></div>
+  </nav>
+  <div class="principal">
+    <div class="topo"><h1>Formulário: Pedido administrativo</h1><span class="trilha">Formulários</span></div>
+    <div class="barra-acoes"><span class="btn pri">Salvar e fechar</span><span class="btn">Salvar</span><span class="btn">Fechar</span><span class="btn">Ver no site</span><span class="btn direita">Voltar tudo ao padrão</span></div>
+    <div class="corpo">
+      <div class="duas">
+        <div class="cartao blocos">
+          <div class="campo" style="margin:4px 12px 6px;width:calc(100% - 24px);color:#7d8a9c">Procurar campo ou texto</div>
+          <h3>Textos</h3>
+          <a><span></span>Textos da página <small>5</small></a>
+          <a><span></span>E-mails de aviso <small>3 e-mails</small></a>
+          <h3>Blocos do formulário</h3>
+          <a><span></span>Solicitante <small>comum</small></a>
+          <a><span></span>O pedido <small>2</small></a>
+          <a><span class="alca">⋮⋮</span>Abertura de SC <small>10</small></a>
+          <a><span class="alca">⋮⋮</span>Cadastro de produto <small>7</small></a>
+          <a class="on"><span class="alca">⋮⋮</span>Viagens <small>31 <span class="marcador m-mud">2</span></small></a>
+          <a><span class="alca">⋮⋮</span>Pagamentos <small>36</small></a>
+          <a><span class="alca">⋮⋮</span>Prestação de contas <small>4</small></a>
+          <a><span class="alca">⋮⋮</span>Armazém <small>6</small></a>
+          <a><span class="alca">⋮⋮</span>Compra direta <small>6</small></a>
+          <a><span class="alca">⋮⋮</span>Correios <small>10</small></a>
+          <a><span class="alca">⋮⋮</span>Malote <small>3</small></a>
+          <a><span></span>Entrega e dados contábeis <small>6</small></a>
+        </div>
+        <div class="cartao">
+          <div class="cab-lista"><h2>Viagens</h2><p>Aparece quando o tipo escolhido é Viagens. 31 campos, 2 mudados.</p><span class="btn peq">Editar título e introdução</span></div>
+          <table class="tab campos">
+            <tr><th style="width:36px"></th><th>Campo</th><th style="width:90px">Aparece</th><th style="width:110px">Obrigatório</th><th>Limite</th></tr>
+            <tr><td class="alca">⋮⋮</td><td>Data de nascimento</td><td><span class="chave"></span></td><td><span class="chave"></span></td><td>Data</td></tr>
+            <tr><td class="alca">⋮⋮</td><td>RG <span class="marcador m-mud">Mudado</span></td><td><span class="chave"></span></td><td><span class="chave des"></span></td><td>Até 30 caracteres</td></tr>
+            <tr><td class="alca">⋮⋮</td><td>CPF</td><td><span class="chave"></span></td><td><span class="chave"></span></td><td>Até 14 caracteres</td></tr>
+            <tr><td class="alca">⋮⋮</td><td>Necessita adiantamento?<span class="travado">Fixo: os desvios e o e-mail de cada equipe dependem dele.</span></td><td><span class="chave trava"></span></td><td><span class="chave des trava"></span></td><td>Sim ou Não</td></tr>
+            <tr class="filho"><td></td><td>↳ Formulário do adiantamento assinado</td><td><span class="chave"></span></td><td><span class="chave des"></span></td><td>1 arquivo de até 10 MB</td></tr>
+            <tr><td class="alca">⋮⋮</td><td>Seguro viagem?<span class="travado">Fixo: os desvios e o e-mail de cada equipe dependem dele.</span></td><td><span class="chave trava"></span></td><td><span class="chave trava"></span></td><td>Sim ou Não</td></tr>
+            <tr class="filho"><td></td><td>↳ Número do passaporte <span class="marcador m-mud">Mudado</span></td><td><span class="chave"></span></td><td><span class="chave"></span></td><td>Até 30 caracteres</td></tr>
+            <tr class="filho"><td></td><td>↳ Validade do passaporte</td><td><span class="chave"></span></td><td><span class="chave"></span></td><td>Data</td></tr>
+            <tr><td class="alca">⋮⋮</td><td>Data da ida</td><td><span class="chave"></span></td><td><span class="chave"></span></td><td>Data</td></tr>
+          </table>
+          <p class="ajuda" style="padding:10px 16px 14px">Os outros 22 campos de Viagens continuam abaixo. A tela tem a altura de um bloco, não a do formulário inteiro.</p>
+        </div>
+      </div>
+      <div class="duas" style="margin:18px 0 12px">
+        <div class="cartao blocos">
+          <div class="campo" style="margin:4px 12px 6px;width:calc(100% - 24px);border-color:var(--azul)">passaporte</div>
+          <h3>Achados em 2 blocos</h3>
+          <a class="on"><span></span>Viagens <small>3</small></a>
+          <a><span></span>E-mails de aviso <small>1</small></a>
+          <p class="ajuda" style="padding:6px 14px 4px">Os outros blocos somem enquanto há texto na busca. <span class="lk">Limpar</span></p>
+        </div>
+        <div class="cartao">
+          <div class="cab-lista"><h2>Busca: "passaporte"</h2><p>4 resultados no nome, na ajuda e nos textos. Clicar na linha abre a edição, como antes.</p></div>
+          <table class="tab campos">
+            <tr><th>Onde</th><th>Campo ou texto</th><th style="width:90px">Aparece</th><th style="width:110px">Obrigatório</th></tr>
+            <tr><td>Viagens</td><td>Número do <mark>passaporte</mark></td><td><span class="chave"></span></td><td><span class="chave"></span></td></tr>
+            <tr><td>Viagens</td><td>Validade do <mark>passaporte</mark></td><td><span class="chave"></span></td><td><span class="chave"></span></td></tr>
+            <tr><td>Viagens</td><td>Seguro viagem?<span class="travado">Ajuda: "Para viagem internacional, informe o <mark>passaporte</mark>."</span></td><td><span class="chave trava"></span></td><td><span class="chave trava"></span></td></tr>
+            <tr><td>E-mails de aviso</td><td>Pedido novo, texto<span class="travado">"... confira o <mark>passaporte</mark> do viajante ..."</span></td><td colspan="2" class="ajuda">texto</td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="ajuda" style="margin-bottom:10px">Acima, a mesma tela com "passaporte" na busca. A busca procura no nome, na ajuda e nos textos e e-mails, sem diferenciar acento nem maiúscula, e filtra enquanto se digita. Arrastar fica desligado durante a busca.</p>
+      <p class="ajuda">A lista de Formulários ganha o botão Opções com a Proteção do formulário (envios por navegador e intervalo), que sai das Opções do Joomla.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 8. OPÇÕES DA TELA ================= -->
+<div class="capd">8. Opções de cada tela (exemplo: Opções das visitas)
+  <small>O botão Opções de cada tela abre um painel lateral só com os ajustes daquele assunto, em seções com título e sem abas. A tela do Joomla (Sistema, Centro de Tecnologia) fica só com Permissões. Os e-mails de aviso vão cada um para a sua tela. <s>8 abas na tela de opções do Joomla, longe das telas que configuram.</s></small></div>
+<div class="tela">
+  <nav class="lado">
+    <div class="marca"><i></i><b>Centro de<br>Tecnologia</b></div>
+    <div class="grupo"><div class="item">Início</div></div>
+    <div class="grupo"><h4>Pedidos</h4><div class="item on">Visitas e eventos <em>3</em></div><div class="item">Visitantes do dia</div><div class="item">Manutenção <em>1</em></div><div class="item">Acesso ao Parque <em>2</em></div><div class="item">Administrativo <em>1</em></div></div>
+  </nav>
+  <div class="principal">
+    <div class="topo"><h1>Visitas e eventos</h1></div>
+    <div class="sobre" style="flex:1;min-height:860px">
+      <div class="barra-acoes"><span class="btn pri">Registrar visita</span><span class="btn mudo">Aprovar</span><span class="btn direita">Opções</span></div>
+      <div class="corpo"><div class="dia"><h3>Segunda, 30/11 <span>2 visitas</span></h3><div class="cartao" style="height:180px"></div></div></div>
+      <div class="vela"></div>
+      <div class="dialogo">
+        <header><h2>Opções das visitas</h2><span class="btn peq">Fechar</span></header>
+        <div class="rolar">
+          <h3>Horários</h3>
+          <div class="dupla"><div class="linha-campo"><span class="rot">Abre às</span><div class="campo">08:00</div></div><div class="linha-campo"><span class="rot">Fecha às</span><div class="campo">18:00</div></div></div>
+          <div class="linha-campo"><span class="rot">Intervalo dos horários</span><div class="campo sel">30 minutos</div><p class="ajuda">Passo entre os horários de início e fim nos formulários.</p></div>
+          <div class="linha-campo"><span class="rot">Dias com visitas</span><div class="dias"><span class="on">Seg</span><span class="on">Ter</span><span class="on">Qua</span><span class="on">Qui</span><span class="on">Sex</span><span>Sáb</span><span>Dom</span></div></div>
+          <h3>Pedido pelo site</h3>
+          <div class="linha-campo"><span class="rot">Tipo de solicitação já marcado</span><div class="campo sel">Visita técnica</div></div>
+          <div class="linha-campo"><span class="rot">Prazo do pedido com contratação ou peças de comunicação (dias)</span><div class="campo" style="width:120px">40</div><p class="ajuda">Com o início mais perto que isso, a página mostra um aviso a mais, sem impedir o envio.</p></div>
+          <h3>Agenda</h3>
+          <div class="dupla"><div class="linha-campo"><span class="rot">Semana seguinte aparece na</span><div class="campo sel">Sexta</div></div><div class="linha-campo"><span class="rot">a partir das</span><div class="campo">12:00</div></div></div>
+          <h3>E-mails</h3>
+          <div class="linha-campo"><span class="rot">E-mail do setor</span><div class="campo">administracao@exemplo.invalid</div><p class="ajuda">Aparece em Pedir visita, em Participe e em Esqueci minha senha. Nunca um e-mail pessoal.</p></div>
+          <div class="linha-campo"><span class="rot">Avisos de pedido novo vão para</span><div class="campo">administracao@exemplo.invalid</div></div>
+        </div>
+        <footer><span class="btn pri">Salvar opções</span><span class="btn">Cancelar</span></footer>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="capd" style="margin-top:14px"><small>Para onde vai cada grupo de opções. Visitas e eventos: horários, dias, tipo marcado, prazo, semana seguinte, e-mail do setor e e-mail de avisos. Manutenção: e-mails predial e de laboratório. Acesso ao Parque: e-mail da segurança e prazo para apagar. Visitantes do dia: e-mail da recepção, hora do resumo e prazo para apagar. Administrativo: e-mails do financeiro e prazo para apagar. Notícias enviadas: dia do prazo das pautas e seções com texto inteiro. Formulários: proteção (envios e intervalo).</small></div>
+
+<!-- ================= 9. LEITURA ================= -->
+<div class="capd">9. Leitura: Tipos administrativos e o padrão dos campos
+  <small>Os campos de texto ocupam a largura do conteúdo, e o texto de ajuda passa de 12 para 14 px, com mais contraste. O mesmo vale para todas as telas de edição (opção, unidade, coordenação, gestor, modelo). <s>Campos de 200 px que cortam a frase ("Compra de material ou servi"), sem botão Salvar no topo.</s></small></div>
+<div class="tela">
+  <nav class="lado">
+    <div class="marca"><i></i><b>Centro de<br>Tecnologia</b></div>
+    <div class="grupo"><h4>Configurações</h4><div class="item">Formulários</div><div class="item on">Tipos administrativos</div><div class="item">Modelos de documentos</div></div>
+  </nav>
+  <div class="principal">
+    <div class="topo"><h1>Tipos administrativos</h1></div>
+    <div class="barra-acoes"><span class="btn pri">Salvar</span></div>
+    <div class="corpo">
+      <p class="ajuda" style="margin:0 0 12px">O texto breve aparece embaixo de cada tipo, no Pedido administrativo.</p>
+      <div class="cartao tipos">
+        <div class="lt"><b>Abertura de SC</b><div><div class="campo">Compra de material ou serviço pelo sistema de compras da Firjan.</div></div></div>
+        <div class="lt"><b>Cadastro de produto</b><div><div class="campo">Item que ainda não existe no catálogo e precisa ser cadastrado antes da compra.</div></div></div>
+        <div class="lt"><b>Viagens</b><div><div class="campo">Passagens, hotel, seguro e locação de carro para viagens a trabalho.</div></div></div>
+        <div class="lt"><b>Compra direta (até R$ 920)</b><div><div class="campo">Compras de até R$ 920, com nota fiscal em nome da unidade.</div></div></div>
+      </div>
+      <div class="antes-depois" style="margin-top:20px">
+        <div><p class="rotulo-ad">Hoje</p><div class="cartao mini-antes" style="padding:14px"><span class="rot">Abertura de SC</span><div class="campo">Compra de material ou servi</div><p class="ajuda">Texto breve que aparece no pedido.</p></div></div>
+        <div><p class="rotulo-ad">Depois</p><div class="cartao" style="padding:14px"><span class="rot">Abertura de SC</span><div class="campo">Compra de material ou serviço pelo sistema de compras da Firjan.</div><p class="ajuda">Texto breve que aparece no pedido.</p></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 10. ESTREITA ================= -->
+<div class="capd">10. Em tela estreita (tablet na recepção, celular)
+  <small>Abaixo de 1.100 px de largura, a coluna fixa vai para cima dos dados, porque é o que se decide. O menu vira um botão. A lista por dia mostra só horário, organização e estado.</small></div>
+<div class="estreita">
+  <div class="topo"><span class="menu-btn">Menu</span><h1>Manutenção nº 1</h1></div>
+  <div class="corpo">
+    <div class="cartao" style="padding:14px;margin-bottom:12px">
+      <h2 style="font-size:17px;margin:0 0 10px">Estado</h2>
+      <div class="estado-escolha"><span class="on">Recebido</span><span>Em andamento</span><span>Concluído</span><span>Não atendido</span></div>
+      <span class="btn pri" style="display:block;text-align:center">Gravar o estado</span>
+    </div>
+    <div class="cartao">
+      <div class="grupo-dados"><h2>O pedido</h2><dl class="dl" style="grid-template-columns:110px 1fr"><dt>Tipo</dt><dd>Predial</dd><dt>Prioridade</dt><dd>Urgente</dd><dt>Descrição</dt><dd>Ar-condicionado da sala fictícia pingando sobre a bancada.</dd></dl></div>
+    </div>
+  </div>
+</div>
+
+<div class="nota" style="margin-bottom:60px">
+  <h1 style="font-size:21px">Escolhas minhas, para você conferir</h1>
+  <ul>
+    <li>Grupo "Site" no menu, abaixo dos três da resposta 2A, com os atalhos das telas do Joomla que a administração usa. Sem ele, Artigos e Usuários ficariam sem caminho.</li>
+    <li>Achados do site ficam em Pedidos. Tipos administrativos e Modelos de documentos ficam em Configurações, porque mudam o formulário, não guardam cadastro.</li>
+    <li>A linha do tempo das fichas mostra só os momentos que o site já guarda. Um histórico de cada mudança de estado, com quem mudou, precisa de uma tabela nova. Fica fora, a não ser que você peça.</li>
+    <li>Agrupamento das 25 listas: Visitas e eventos (11), Acesso (4), Notícias (3), Contábil (6) e Pessoas (1).</li>
+    <li>As telas de Manutenção, Acesso, Administrativo, Notícias enviadas, Achados e Visitantes do dia seguem as telas 2 e 4. A lista de visitantes, que já é por dia, só ganha a nova aparência.</li>
+  </ul>
+</div>
+</body>
+</html>
