@@ -6,6 +6,7 @@ namespace Firjan\Component\Centro\Administrator\View\Noticiasenviadas;
 
 use Firjan\Component\Centro\Administrator\Helper\NavegacaoDaFicha;
 use Firjan\Component\Centro\Administrator\Model\NoticiasenviadasModel;
+use Firjan\Component\Centro\Administrator\Helper\OpcoesDaTela;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
@@ -35,6 +36,7 @@ final class HtmlView extends BaseHtmlView
         $this->itens = is_array($itens) ? array_values($itens) : [];
         NavegacaoDaFicha::guardar('noticiasenviadas', $this->itens);
         ToolbarHelper::title(Text::_('COM_CENTRO_NOTICIAS_ENVIADAS'));
+        OpcoesDaTela::botao();
         parent::display($tpl);
     }
 }

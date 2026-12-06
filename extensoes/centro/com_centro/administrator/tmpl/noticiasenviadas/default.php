@@ -4,6 +4,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Helper\OpcoesDaTela;
 use Firjan\Component\Centro\Administrator\Model\NoticiaenviadaModel;
 use Firjan\Component\Centro\Administrator\Model\NoticiasenviadasModel;
 use Joomla\CMS\Language\Text;
@@ -82,3 +83,4 @@ $abrir = 'index.php?option=com_centro&view=noticiaenviada&id=';
         </tbody>
     </table>
 <?php endif; ?>
+<?php echo OpcoesDaTela::painel('noticias'); ?>

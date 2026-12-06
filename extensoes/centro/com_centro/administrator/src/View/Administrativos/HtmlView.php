@@ -6,6 +6,7 @@ namespace Firjan\Component\Centro\Administrator\View\Administrativos;
 
 use Firjan\Component\Centro\Administrator\Helper\NavegacaoDaFicha;
 use Firjan\Component\Centro\Administrator\Model\AdministrativosModel;
+use Firjan\Component\Centro\Administrator\Helper\OpcoesDaTela;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Pagination\Pagination;
@@ -40,6 +41,7 @@ final class HtmlView extends BaseHtmlView
         $this->paginas = $modelo->getPagination();
         $this->coordenacoes = $modelo->coordenacoes();
         ToolbarHelper::title(Text::_('COM_CENTRO_ADMINISTRATIVOS'));
+        OpcoesDaTela::botao();
         parent::display($tpl);
     }
 }

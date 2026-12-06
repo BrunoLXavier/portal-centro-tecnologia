@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Helper\OpcoesDaTela;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
@@ -43,3 +44,4 @@ $avulso = Route::_('index.php?option=com_centro&view=visitanteavulso&dia=' . $th
 </div>
 <?php echo $this->loadTemplate('tabela'); ?>
 <p class="small text-muted"><?php echo Text::_('COM_CENTRO_VISITANTES_SO_APROVADOS'); ?></p>
+<?php echo OpcoesDaTela::painel('visitantes'); ?>

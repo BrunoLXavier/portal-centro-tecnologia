@@ -119,8 +119,13 @@
     // O arraste fica desligado durante a busca: a ordem só faz sentido com todos à vista.
     tela.querySelectorAll('[data-item]').forEach((item) => { item.draggable = false; });
     tela.querySelectorAll('[data-mover]').forEach((botao) => { botao.disabled = true; });
+    // O título da seção (bloco, textos da página ou um e-mail) também conta: achado nele, a seção vem inteira.
+    const titulos = [...tela.querySelectorAll('[data-painel] .card-header h2')]
+      .filter((titulo) => plano(titulo.textContent).includes(termo));
+    const secoesAchadas = new Set(titulos.map((titulo) => titulo.closest('section')));
     const achadas = linhas().filter((linha) => {
-      const acha = plano(onde(linha).map((no) => no.textContent).join(' ') + ' ' + ajudaDe(linha)).includes(termo);
+      const acha = secoesAchadas.has(linha.closest('section'))
+        || plano(onde(linha).map((no) => no.textContent).join(' ') + ' ' + ajudaDe(linha)).includes(termo);
       if (!acha) {
         esconder(linha);
       }
@@ -132,12 +137,18 @@
       }
     });
     let partes = 0;
+    let total = 0;
     botoes.forEach((botao) => {
       const painel = painelDe(botao);
-      const quantas = achadas.filter((linha) => painel.contains(linha)).length;
+      // O bloco comum (sem linhas) conta 1 quando o título dele é achado.
+      const semLinhas = [...secoesAchadas]
+        .filter((secao) => painel.contains(secao) && !secao.querySelector('tr')).length;
+      const quantas = achadas.filter((linha) => painel.contains(linha)).length + semLinhas;
+      total += quantas;
       painel.hidden = quantas === 0;
       painel.querySelectorAll('section').forEach((secao) => {
-        if (!secao.querySelector('tr:not([hidden])[data-campo], tr:not([hidden]):has([data-editar-texto])')) {
+        const visivel = secao.querySelector('tr:not([hidden])[data-campo], tr:not([hidden]):has([data-editar-texto])');
+        if (!visivel && !secoesAchadas.has(secao)) {
           esconder(secao);
         }
       });
@@ -151,13 +162,13 @@
     tela.querySelector('[data-busca-achados]').textContent = partes === 1
       ? texto('BUSCA_ACHADOS_1') : texto('BUSCA_ACHADOS', partes);
     const termoDigitado = busca.value.trim();
-    if (achadas.length === 0) {
+    if (total === 0) {
       resumo.textContent = texto('BUSCA_NADA', termoDigitado);
     } else {
-      resumo.textContent = achadas.length === 1
-        ? texto('BUSCA_RESUMO_1', termoDigitado) : texto('BUSCA_RESUMO', termoDigitado, achadas.length);
+      resumo.textContent = total === 1
+        ? texto('BUSCA_RESUMO_1', termoDigitado) : texto('BUSCA_RESUMO', termoDigitado, total);
     }
-    destacar(termo, achadas.flatMap(onde));
+    destacar(termo, [...titulos, ...achadas.flatMap(onde)]);
   };
 
   botoes.forEach((botao) => {
