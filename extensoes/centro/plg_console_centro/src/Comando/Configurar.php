@@ -32,6 +32,7 @@ final class Configurar extends AbstractCommand
     use ConfigurarListasDoForms;
     use ConfigurarMenus;
     use ConfigurarNoticias;
+    use ConfigurarPainel;
     use ConfigurarPermissoes;
     use ConfigurarProducao;
     use ConfigurarTema;
@@ -89,6 +90,7 @@ final class Configurar extends AbstractCommand
         $this->configurarBlocos();
         $this->configurarPermissoes();
         $this->integrarAchados();
+        $this->configurarPainel();
         $this->definirAgendaComoInicial();
         $this->criarTarefaDasRealizadas();
         $this->definirTemaPadrao();

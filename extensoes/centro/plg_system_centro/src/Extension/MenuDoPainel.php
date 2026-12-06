@@ -17,6 +17,7 @@ use Joomla\Event\SubscriberInterface;
 /**
  * RF-15: no menu do painel, cada item do Centro aparece só para quem pode abrir a tela dele. O Joomla confere só o
  * acesso ao componente; sem isto, o grupo Manutenção veria Visitas, Listas e o resto, e receberia 403 ao clicar.
+ * O grupo que fica sem item o próprio Joomla tira (RN-162).
  */
 final class MenuDoPainel extends CMSPlugin implements SubscriberInterface
 {
@@ -35,6 +36,7 @@ final class MenuDoPainel extends CMSPlugin implements SubscriberInterface
         $visiveis = [];
         foreach ($evento->getItems() as $item) {
             if (self::visivel($item, $usuario)) {
+                self::mostrarContagem($item);
                 $visiveis[] = $item;
             } elseif ($item instanceof AdministratorMenuItem) {
                 // O menu se desenha pela árvore: tirar só da lista do evento deixaria o item na tela.
@@ -42,6 +44,17 @@ final class MenuDoPainel extends CMSPlugin implements SubscriberInterface
             }
         }
         $evento->setArgument('subject', $visiveis);
+    }
+
+    /**
+     * O leiaute do mod_menu só desenha o número do "ajax-badge" (RN-162) nos itens com destino; "_self" abre na
+     * mesma aba, como os outros.
+     */
+    private static function mostrarContagem(MenuItem $item): void
+    {
+        if ($item instanceof AdministratorMenuItem && $item->getParams()->get('ajax-badge') && empty($item->target)) {
+            $item->target = '_self';
+        }
     }
 
     private static function visivel(MenuItem $item, User $usuario): bool

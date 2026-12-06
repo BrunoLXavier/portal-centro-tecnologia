@@ -58,8 +58,9 @@ h1,h2,h3,.page-title,.card-header,legend{font-family:"Chakra Petch",sans-serif;f
 .btn-primary:hover,.btn-primary:focus{background-color:#22328a;border-color:#22328a}
 .sidebar-wrapper .main-nav a[aria-current="page"],.sidebar-wrapper .main-nav li.mm-active>a{
   box-shadow:inset 3px 0 0 var(--centro-laranja);background:var(--centro-noite-2)}
-.sidebar-wrapper .menu-badge .badge,.sidebar-wrapper .menu-badge .system-counter{
-  background:var(--centro-laranja);color:#1a0d00}
+.sidebar-wrapper .menu-badge{margin-left:auto;padding-left:.5rem}
+.sidebar-wrapper .menu-badge .badge{background:var(--centro-laranja)!important;color:#1a0d00!important;
+  border-radius:9px;font-weight:500}
 
 /* Marcadores de estado e de mudança, comuns às telas do Centro. */
 .centro-marcador{display:inline-block;font-size:.8125rem;font-weight:500;padding:0 .5rem;border-radius:9px;
@@ -83,3 +84,6 @@ h1,h2,h3,.page-title,.card-header,legend{font-family:"Chakra Petch",sans-serif;f
 /* Coluna de índice à esquerda (RN-164, RN-169). */
 .centro-indice{display:grid;grid-template-columns:270px minmax(0,1fr);gap:1.125rem;align-items:start}
 @media (max-width:1099.98px){.centro-indice{grid-template-columns:minmax(0,1fr)}}
+
+/* Contagem dos Pedidos no menu (RN-162): com zero, nenhuma marca. */
+.sidebar-wrapper .menu-badge .icon-check{display:none}
