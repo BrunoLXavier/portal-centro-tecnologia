@@ -1,12 +1,12 @@
 # Reorganizar as telas da administração: especificação
 
-Data: 2026-12-06 · Pedido por: Bruno Xavier · Situação: rascunho
+Data: 2026-12-06 · Pedido por: Bruno Xavier · Situação: aprovada
 
 ## Objetivo
 
 O painel do Centro fica fácil de achar e de ler. Hoje há abas em excesso: Cadastros abre atalhos, depois 7 abas e, nas Listas de opções, mais 27. Também há telas longas sem organização (Editar visita com uns 30 campos numa coluna, Configurar o Pedido administrativo com 9.500 px) e campos ilegíveis (ajuda a 12 px, campos que cortam o texto). Com a mudança, a administração entra numa página inicial que mostra o que espera por ela e navega por um menu único em grupos. Cada tela mostra à direita o que se decide e à esquerda o que se lê.
 
-Decisões do Bruno de 06/12/2026: questionário 1A 2A 3A 4A 5A 6A 7A 8A 9A 10A, mais a busca por texto no Configurar formulário. O mockup foi aprovado no mesmo dia, com as quatro escolhas que ele não decidiu: o grupo Site no menu, os Achados em Pedidos, a linha do tempo só com os momentos já guardados e o agrupamento das 25 listas.
+Decisões do Bruno de 06/12/2026: questionário 1A 2A 3A 4A 5A 6A 7A 8A 9A 10A, mais a busca por texto no Configurar formulário. O mockup foi aprovado no mesmo dia, e a especificação e o plano também (06/12/2026), com as quatro escolhas que ele não decidiu: o grupo Site no menu, os Achados em Pedidos, a linha do tempo só com os momentos já guardados e o agrupamento das 25 listas.
 
 ## Escopo
 

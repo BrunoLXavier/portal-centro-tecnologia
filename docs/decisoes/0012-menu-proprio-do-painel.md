@@ -1,6 +1,6 @@
 # Registro de decisão de arquitetura (ADR) 0012: menu próprio do painel, página inicial do Centro e opções em cada tela
 
-Data: 2026-12-06 · Situação: Proposto · Decidido por: Bruno Xavier (respostas 1A, 2A e 8A)
+Data: 2026-12-06 · Situação: Aceito · Decidido por: Bruno Xavier (respostas 1A, 2A e 8A)
 
 ## Contexto
 

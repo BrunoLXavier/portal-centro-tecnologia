@@ -58,7 +58,7 @@ Limite por PR de ~400 linhas: as tarefas 7, 8 e 9 podem se dividir em duas parte
 
 ## Andamento
 
-- [ ] Especificação e plano aprovados
+- [x] Especificação e plano aprovados (Bruno, 06/12/2026)
 - [ ] Implementado e conferido pelos checks
 - [ ] Verificado pelo Bruno
 - [ ] Merge
