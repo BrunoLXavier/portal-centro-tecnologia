@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Extension;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\ArquivosDosModelos;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\CamposComModelo;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\ConversorDePdf;
+use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\GerarDocumento;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\PreenchedorDeModelo;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\RepositorioDeGerados;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\RepositorioDeModelos;
+use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\SalvarModelo;
+use Firjan\Component\Centro\Administrator\Infra\Modelos\ArquivosDosModelosEmDisco;
 use Firjan\Component\Centro\Administrator\Infra\Modelos\ConversorGotenberg;
 use Firjan\Component\Centro\Administrator\Infra\Modelos\PreenchedorPhpWord;
 use Firjan\Component\Centro\Administrator\Infra\Modelos\RepositorioDeGeradosJoomla;
@@ -40,6 +44,21 @@ final class ComposicaoDosModelos
     public function campos(): CamposComModelo
     {
         return new CamposComModelo((new ComposicaoDosFormularios($this->banco))->registro());
+    }
+
+    public function arquivos(): ArquivosDosModelos
+    {
+        return new ArquivosDosModelosEmDisco();
+    }
+
+    public function salvar(): SalvarModelo
+    {
+        return new SalvarModelo($this->repositorio(), $this->campos(), $this->preenchedor(), $this->arquivos());
+    }
+
+    public function gerar(): GerarDocumento
+    {
+        return new GerarDocumento($this->preenchedor(), $this->conversor(), $this->arquivos());
     }
 
     public function preenchedor(): PreenchedorDeModelo

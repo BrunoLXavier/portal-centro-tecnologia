@@ -11,7 +11,7 @@ use Joomla\CMS\Router\Route;
 \defined('_JEXEC') or die;
 
 /**
- * RF-72 (chamado 107): as seis telas de Cadastros, com a mesma fila de abas no topo. O menu de um componente no
+ * RF-72 (chamado 107): as telas de Cadastros, com a mesma fila de abas no topo. O menu de um componente no
  * Joomla tem um nível só; por isso o item Cadastros abre a tela com os atalhos, e cada tela leva às outras pelas abas.
  */
 final class AbasDosCadastros
@@ -23,6 +23,7 @@ final class AbasDosCadastros
         'coordenacoes' => ['COM_CENTRO_COORDENACOES', 'COM_CENTRO_CADASTROS_COORDENACOES_DESC'],
         'coordenadores' => ['COM_CENTRO_COORDENADORES', 'COM_CENTRO_CADASTROS_COORDENADORES_DESC'],
         'tiposadministrativos' => ['COM_CENTRO_CADASTROS_TIPOS', 'COM_CENTRO_CADASTROS_TIPOS_DESC'],
+        'modelos' => ['COM_CENTRO_MODELOS', 'COM_CENTRO_CADASTROS_MODELOS_DESC'],
         'sugestoes' => ['COM_CENTRO_SUGESTOES', 'COM_CENTRO_CADASTROS_SUGESTOES_DESC'],
     ];
 
