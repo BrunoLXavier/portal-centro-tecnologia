@@ -174,3 +174,23 @@ form[data-equipes]>.centro-equipe{margin-bottom:.625rem}
   font-weight:400;font-size:.875rem;color:var(--centro-texto);white-space:normal}
 .centro-conflito__balao strong,.centro-conflito__outra{display:block}
 .centro-conflito__outra+.centro-conflito__outra{margin-top:.375rem}
+
+/* Editar visita (RN-167). */
+.centro-abas{padding:0 0 .5rem}
+.centro-abas joomla-tab-element{padding:1.125rem 1.25rem .375rem}
+.centro-aba__erros{display:inline-block;margin-left:.375rem;padding:0 .375rem;border-radius:.5rem;font-size:.8125rem;
+  font-weight:600;color:#fff;background:#9b2d1c}
+.centro-decisao h2{margin-bottom:.75rem}
+.centro-estado-escolha{display:grid!important;grid-template-columns:1fr 1fr;gap:.375rem}
+.centro-estado-escolha .form-check{margin:0;padding:.4375rem .5625rem .4375rem 2rem;border:1px solid var(--centro-borda);
+  border-radius:.1875rem}
+.centro-estado-escolha .form-check:has(:checked){border-color:#1f6b3a;background:#e3f2e8;font-weight:600}
+.centro-decisao__conflito{margin:-.25rem 0 1rem;padding:.5rem .625rem;font-size:.875rem;color:var(--centro-laranja-texto);
+  background:var(--centro-laranja-claro);border-left:3px solid var(--centro-laranja)}
+.centro-decisao__meta{font-size:.875rem;color:var(--centro-sec);border-top:1px solid var(--centro-borda);
+  padding-top:.625rem;margin:.375rem 0 0}
+.centro-contabil{padding:.75rem 0;border-top:1px solid var(--centro-borda)}
+.centro-contabil:first-child{border-top:0}
+.centro-contabil .control-group{margin-bottom:0}
+.centro-contabil__trocar{padding-left:0}
+.centro-decisao .field-calendar .input-group{flex-wrap:nowrap}

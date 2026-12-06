@@ -19,8 +19,9 @@
             label="COM_CENTRO_VISITA_ORGANIZACOES_TEXTO" description="COM_CENTRO_VISITA_ORGANIZACOES_TEXTO_DESC"/>
         <field name="evento_nome" type="text" maxlength="255" filter="string" showon="natureza:evento"
             label="COM_CENTRO_VISITA_EVENTO_NOME"/>
-        <field name="estado" type="list" label="COM_CENTRO_VISITA_ESTADO" default="aprovada"
-            description="COM_CENTRO_VISITA_ESTADO_DESC">
+        <!-- RN-167: o estado em botões de escolha, na coluna parada. -->
+        <field name="estado" type="radio" label="COM_CENTRO_VISITA_ESTADO" default="aprovada" hiddenLabel="true"
+            class="centro-estado-escolha" description="COM_CENTRO_VISITA_ESTADO_DESC">
             <option value="solicitada">COM_CENTRO_ESTADO_SOLICITADA</option>
             <option value="aprovada">COM_CENTRO_ESTADO_APROVADA</option>
             <option value="realizada">COM_CENTRO_ESTADO_REALIZADA</option>
@@ -36,9 +37,13 @@
             <option value="">COM_CENTRO_SEM_PREFERENCIA</option>
         </field>
         <field name="tipo_solicitacao_id" type="listacentro" lista="TiposSolicitacao" filter="integer"
-            label="COM_CENTRO_VISITA_TIPO" showon="natureza:visita"/>
+            label="COM_CENTRO_VISITA_TIPO" showon="natureza:visita">
+            <option value="">COM_CENTRO_ESCOLHA_TIPO</option>
+        </field>
         <field name="objetivo_id" type="listacentro" lista="ObjetivosVisita" filter="integer"
-            label="COM_CENTRO_VISITA_OBJETIVO" showon="natureza:visita"/>
+            label="COM_CENTRO_VISITA_OBJETIVO" showon="natureza:visita">
+            <option value="">COM_CENTRO_ESCOLHA_OBJETIVO</option>
+        </field>
         <field name="motivo_id" type="listacentro" lista="MotivosRecusaCancelamento" filter="integer"
             label="COM_CENTRO_VISITA_MOTIVO">
             <option value="">COM_CENTRO_ESCOLHA_AO_RECUSAR</option>
@@ -47,7 +52,9 @@
         <field name="unidade_id" type="unidadedopredio" filter="integer" label="COM_CENTRO_VISITA_UNIDADE"/>
         <field name="demandante" type="text" maxlength="150" label="COM_CENTRO_VISITA_DEMANDANTE"
             description="COM_CENTRO_VISITA_DEMANDANTE_DESC"/>
-        <field name="cargo_id" type="listacentro" lista="Cargos" filter="integer" label="COM_CENTRO_VISITA_CARGO"/>
+        <field name="cargo_id" type="listacentro" lista="Cargos" filter="integer" label="COM_CENTRO_VISITA_CARGO">
+            <option value="">COM_CENTRO_ESCOLHA_CARGO</option>
+        </field>
         <field name="email" type="email" maxlength="150" label="COM_CENTRO_VISITA_EMAIL"
             description="COM_CENTRO_VISITA_EMAIL_DESC"/>
         <field name="telefone" type="tel" maxlength="30" filter="string" label="COM_CENTRO_VISITA_TELEFONE"/>
@@ -58,13 +65,13 @@
     <fieldset name="forms_visita" label="COM_CENTRO_VISITA_A_VISITA">
         <field name="procedencia" type="list" filter="string" label="COM_CENTRO_VISITA_PROCEDENCIA"
             showon="natureza:visita">
-            <option value="">JNONE</option>
+            <option value="">COM_CENTRO_ESCOLHA_PROCEDENCIA</option>
             <option value="nacional">COM_CENTRO_VISITA_NACIONAL</option>
             <option value="internacional">COM_CENTRO_VISITA_INTERNACIONAL</option>
         </field>
         <field name="area_interesse_id" type="listacentro" lista="AreasInteresse" filter="integer"
             label="COM_CENTRO_VISITA_AREA_INTERESSE" showon="natureza:visita">
-            <option value="">JNONE</option>
+            <option value="">COM_CENTRO_ESCOLHA_AREA</option>
         </field>
         <field name="laboratorios" type="listacentro" lista="Laboratorios" multiple="true" filter="array"
             layout="joomla.form.field.list-fancy-select" label="COM_CENTRO_VISITA_LABORATORIOS"
@@ -87,7 +94,7 @@
         <field name="projeto" type="text" maxlength="255" filter="string" label="COM_CENTRO_VISITA_PROJETO"
             description="COM_CENTRO_VISITA_PROJETO_DESC"/>
         <field name="iniciativa" type="list" filter="string" label="COM_CENTRO_VISITA_INICIATIVA">
-            <option value="">JNONE</option>
+            <option value="">COM_CENTRO_ESCOLHA_INICIATIVA</option>
             <option value="interna">COM_CENTRO_VISITA_INTERNA</option>
             <option value="cliente">COM_CENTRO_VISITA_CLIENTE</option>
         </field>
@@ -100,19 +107,19 @@
         <!-- RN-137, RN-148: os três dados contábeis, cada um da lista ou digitado (lista vazia ou "Outro"). -->
         <field name="centro_custo_id" type="listacentro" lista="CentrosCusto" filter="integer"
             label="COM_CENTRO_VISITA_CENTRO_CUSTO">
-            <option value="">JNONE</option>
+            <option value="">COM_CENTRO_ESCOLHA_CENTRO_CUSTO</option>
         </field>
         <field name="centro_custo_texto" type="text" maxlength="100" filter="string"
             label="COM_CENTRO_VISITA_CENTRO_CUSTO_TEXTO"/>
         <field name="item_contabil_id" type="listacentro" lista="ItensContabeis" filter="integer"
             label="COM_CENTRO_VISITA_ITEM_CONTABIL">
-            <option value="">JNONE</option>
+            <option value="">COM_CENTRO_ESCOLHA_ITEM</option>
         </field>
         <field name="item_contabil" type="text" maxlength="100" filter="string"
             label="COM_CENTRO_VISITA_ITEM_CONTABIL_TEXTO"/>
         <field name="classe_valor_id" type="listacentro" lista="ClassesValor" filter="integer"
             label="COM_CENTRO_VISITA_CLASSE_VALOR">
-            <option value="">JNONE</option>
+            <option value="">COM_CENTRO_ESCOLHA_CLASSE</option>
         </field>
         <field name="classe_valor" type="text" maxlength="100" filter="string"
             label="COM_CENTRO_VISITA_CLASSE_VALOR_TEXTO"/>
