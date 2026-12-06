@@ -25,6 +25,9 @@ final class OpcoesDaTela
         'visitas', 'manutencao', 'acesso', 'visitantes', 'administrativo', 'noticias', 'formularios',
     ];
 
+    /** Na sessão: o envio recusado, para o painel voltar aberto com as mensagens nos campos. */
+    public const RECUSADO = 'com_centro.opcoesdatela.recusado';
+
     public const ARQUIVOS = JPATH_ADMINISTRATOR . '/components/com_centro/forms/opcoes_';
 
     /** Só quem tem a permissão de opções (core.options) vê o botão e grava. */
@@ -53,10 +56,22 @@ final class OpcoesDaTela
         }
         $formulario = self::formulario($assunto);
         $formulario->bind(ComponentHelper::getParams('com_centro')->toArray());
+        $erros = [];
+        $recusado = $aplicacao instanceof CMSApplication ? (array) $aplicacao->getUserState(self::RECUSADO, []) : [];
+        if ($aplicacao instanceof CMSApplication && ($recusado['assunto'] ?? '') === $assunto) {
+            $formulario->bind((array) $recusado['dados']);
+            $erros = (array) $recusado['erros'];
+            $aplicacao->setUserState(self::RECUSADO, null);
+        }
 
         return LayoutHelper::render(
             'centro.opcoes-da-tela',
-            ['assunto' => $assunto, 'formulario' => $formulario, 'volta' => Uri::getInstance()->toString()],
+            [
+                'assunto' => $assunto,
+                'formulario' => $formulario,
+                'volta' => Uri::getInstance()->toString(),
+                'erros' => $erros,
+            ],
             JPATH_ADMINISTRATOR . '/components/com_centro/layouts'
         );
     }
@@ -67,6 +82,27 @@ final class OpcoesDaTela
         $formulario->loadFile(self::ARQUIVOS . $assunto . '.xml');
 
         return $formulario;
+    }
+
+    /**
+     * A conferência de cada campo (obrigatório, e-mail, número), com a mensagem pelo nome do campo.
+     *
+     * @param array<string, mixed> $dados já filtrados pelo formulário
+     * @return array<string, string>
+     */
+    public static function errosPorCampo(Form $formulario, array $dados): array
+    {
+        $erros = [];
+        foreach ($formulario->getXml()->xpath('//field') ?: [] as $elemento) {
+            $nome = (string) $elemento['name'];
+            $campo = $formulario->getField($nome);
+            $resultado = $campo === false ? true : $campo->validate($dados[$nome] ?? null);
+            if ($resultado instanceof \Throwable) {
+                $erros[$nome] = $resultado->getMessage();
+            }
+        }
+
+        return $erros;
     }
 
     /**

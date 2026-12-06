@@ -4,7 +4,9 @@
  * O painel Opções de uma tela (RN-170): um painel lateral com os ajustes do assunto, em seções com título e sem
  * abas, que grava só as chaves dele (task=opcoesdatela.salvar).
  *
- * @var array{assunto: string, formulario: \Joomla\CMS\Form\Form, volta: string} $displayData
+ * @var array{
+ *     assunto: string, formulario: \Joomla\CMS\Form\Form, volta: string, erros: array<string, string>
+ * } $displayData
  */
 
 declare(strict_types=1);
@@ -18,7 +20,8 @@ use Joomla\CMS\Router\Route;
 $assunto = $displayData['assunto'];
 $formulario = $displayData['formulario'];
 ?>
-<dialog id="centro-opcoes" class="centro-opcoes" aria-labelledby="centro-opcoes-titulo">
+<dialog id="centro-opcoes" class="centro-opcoes" aria-labelledby="centro-opcoes-titulo"
+    data-erros="<?php echo htmlspecialchars((string) json_encode($displayData['erros']), ENT_QUOTES, 'UTF-8'); ?>">
     <form action="<?php echo Route::_('index.php?option=com_centro&task=opcoesdatela.salvar&assunto=' . $assunto); ?>"
         method="post" class="form-validate centro-opcoes__forma">
         <header class="centro-opcoes__topo">

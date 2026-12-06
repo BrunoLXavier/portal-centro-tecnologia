@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\Controller;
 
 use Firjan\Component\Centro\Administrator\Helper\OpcoesDaTela;
+use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
@@ -37,10 +38,14 @@ final class OpcoesdatelaController extends BaseController
         $this->setRedirect($volta !== '' && Uri::isInternal($volta) ? $volta : 'index.php?option=com_centro');
         $formulario = OpcoesDaTela::formulario($assunto);
         $dados = $formulario->filter($this->input->post->get('jform', [], 'array'));
-        if ($formulario->validate($dados) !== true) {
-            foreach ($formulario->getErrors() as $erro) {
-                $this->app->enqueueMessage($erro->getMessage(), 'error');
+        $erros = OpcoesDaTela::errosPorCampo($formulario, $dados);
+        if ($erros !== []) {
+            // O painel volta aberto, com o que foi digitado e a mensagem em cada campo recusado.
+            $recusado = ['assunto' => $assunto, 'dados' => $dados, 'erros' => $erros];
+            if ($this->app instanceof CMSApplication) {
+                $this->app->setUserState(OpcoesDaTela::RECUSADO, $recusado);
             }
+            $this->app->enqueueMessage(Text::_('COM_CENTRO_OPCOES_DA_TELA_RECUSADAS'), 'error');
 
             return;
         }
