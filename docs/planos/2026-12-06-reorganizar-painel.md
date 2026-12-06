@@ -2,7 +2,7 @@
 
 Data: 2026-12-06 · Especificação: `docs/especificacoes/2026-12-06-reorganizar-painel.md` · ADR 0012
 
-Pacote `pkg_centro` com a versão minor seguinte à do `main` na hora da tarefa 1. Os PRs 156 e 157, abertos, levam a 1.26.1 e a 1.27.0; se eles entrarem antes, esta será a 1.28.0. O `pkg_achados` só muda de aparência, pelo tema do painel.
+Pacote `pkg_centro` 1.28.0 (o `main` está na 1.27.0, dos chamados 114 a 116). O `pkg_achados` só muda de aparência, pelo tema do painel.
 
 Execução numa conversa só, em sequência, sem subagentes: cada tarefa no seu ramo e PR, empilhado no da tarefa anterior, como na melhoria dos formulários. Com a aprovação deste plano, isso vira exceção escrita na seção 13 do `AGENTS.md`. O Bruno verifica tudo junto no 8081 no fim, e os testes automatizados vêm depois dessa verificação (seção 9).
 
