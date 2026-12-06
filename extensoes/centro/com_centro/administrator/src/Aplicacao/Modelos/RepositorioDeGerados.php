@@ -20,8 +20,11 @@ interface RepositorioDeGerados
     /** Quantos a sessão gerou desde o instante, para o limite de gerações. */
     public function daSessaoDesde(string $sessao, DateTimeImmutable $desde): int;
 
-    /** Prende o rascunho ao pedido gravado (RN-157). */
-    public function anexar(int $id, int $pedidoId, ?int $donoId): void;
+    /** Prende o rascunho ao pedido gravado (RN-157), como a versão dada (RN-158). */
+    public function anexar(int $id, int $pedidoId, ?int $donoId, int $versao = 1): void;
+
+    /** O estado do pedido do formulário; null quando o pedido não existe (RN-158). */
+    public function estadoDoPedido(string $formulario, int $pedidoId): ?string;
 
     /** RN-157: esvazia valores e cifrados dos documentos do pedido. */
     public function apagarValoresDoPedido(string $formulario, int $pedidoId): void;

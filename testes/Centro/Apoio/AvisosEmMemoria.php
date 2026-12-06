@@ -35,4 +35,8 @@ final class AvisosEmMemoria implements AvisoPorEmail
     public function pedidoAdministrativo(int $numero, TipoAdministrativo $tipo, bool $corrigido, string $para): void
     {
     }
+
+    public function documentoCorrigido(string $formulario, int $numero, string $para): void
+    {
+    }
 }

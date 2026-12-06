@@ -37,6 +37,13 @@ trait ConfigurarMenus
         ],
         // RN-126 (achado 96): a página com um cartão por formulário, no lugar deles na linha do menu.
         ['Pedidos', 'pedidos', 'index.php?option=com_centro&view=pedidos', self::ACESSO_PUBLICO],
+        // RN-160: aberta a todos, pelo cartão da página Pedidos; não entra na linha do menu.
+        [
+            'Modelos de documentos',
+            'modelos-de-documentos',
+            'index.php?option=com_centro&view=modelos',
+            self::ACESSO_PUBLICO,
+        ],
         // RF-71: aberta a todos, como o bloco Contatos da página inicial.
         ['Contatos', 'contatos', 'index.php?option=com_centro&view=contatos', self::ACESSO_PUBLICO],
         // RN-94 (achado 89): sai do botão no fim da agenda, não da linha do menu.

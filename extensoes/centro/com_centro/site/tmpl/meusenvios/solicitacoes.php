@@ -11,6 +11,7 @@ declare(strict_types=1);
 use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\AcessoResumido;
 use Firjan\Component\Centro\Administrator\Aplicacao\Manutencao\ConsultarMinhasSolicitacoes;
 use Firjan\Component\Centro\Administrator\Aplicacao\Manutencao\Solicitacao;
+use Firjan\Component\Centro\Site\Helper\DocumentosDoPedido;
 use Firjan\Component\Centro\Site\Helper\Formato;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -72,6 +73,9 @@ usort($cartoes, static fn (array $a, array $b): int => strcmp($b[0], $a[0]));
                     <?php $motivo = Text::sprintf('COM_CENTRO_MINHAS_SOLICITACOES_MOTIVO', $pedido->motivo); ?>
                     <?php echo $this->escape($motivo); ?>
                 </div>
+            <?php endif; ?>
+            <?php if ($pedido instanceof AcessoResumido) : ?>
+                <?php echo DocumentosDoPedido::bloco('acesso', $pedido->numero); ?>
             <?php endif; ?>
         </div>
     <?php endforeach; ?>

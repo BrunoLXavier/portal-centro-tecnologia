@@ -13,5 +13,5 @@ use Joomla\CMS\Language\Text;
 <div class="centro-pedidos">
     <h1><?php echo Text::_('COM_CENTRO_PEDIDOS_TITULO'); ?></h1>
     <p class="lead"><?php echo Text::_('COM_CENTRO_PEDIDOS_INTRO'); ?></p>
-    <?php echo CartoesDosPedidos::html(); ?>
+    <?php echo CartoesDosPedidos::html(true); ?>
 </div>

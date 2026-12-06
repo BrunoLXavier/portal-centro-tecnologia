@@ -36,6 +36,11 @@ final class PedirAcesso
                 ['COM_CENTRO_SITE_AVISO_ACESSO_ASSUNTO', ['numero', 'quem_recebe', 'area']],
                 ['COM_CENTRO_SITE_AVISO_ACESSO_TEXTO', ['numero', 'link', 'quem_recebe', 'area']]
             ),
+            ...Textos::doEmail(
+                'documento_corrigido',
+                ['COM_CENTRO_SITE_AVISO_ACESSO_CORRIGIDO_DOC_ASSUNTO', ['numero']],
+                ['COM_CENTRO_SITE_AVISO_ACESSO_CORRIGIDO_DOC_TEXTO', ['numero', 'link']]
+            ),
         ]);
     }
 

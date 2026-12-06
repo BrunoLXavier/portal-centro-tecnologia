@@ -83,10 +83,24 @@ final class RepositorioDeGeradosJoomla implements RepositorioDeGerados
         return (int) $this->banco->setQuery($consulta)->loadResult();
     }
 
-    public function anexar(int $id, int $pedidoId, ?int $donoId): void
+    public function anexar(int $id, int $pedidoId, ?int $donoId, int $versao = 1): void
     {
-        $linha = (object) ['id' => $id, 'pedido_id' => $pedidoId, 'dono_id' => $donoId];
+        $linha = (object) ['id' => $id, 'pedido_id' => $pedidoId, 'dono_id' => $donoId, 'versao' => $versao];
         $this->banco->updateObject(self::TABELA, $linha, 'id', true);
+    }
+
+    public function estadoDoPedido(string $formulario, int $pedidoId): ?string
+    {
+        $tabela = self::PEDIDOS[$formulario] ?? null;
+        if ($tabela === null) {
+            return null;
+        }
+        $estado = $this->banco->setQuery(
+            $this->banco->getQuery(true)->select('estado')->from($this->banco->quoteName($tabela))
+                ->where('id = :id')->bind(':id', $pedidoId, ParameterType::INTEGER)
+        )->loadResult();
+
+        return $estado === null ? null : (string) $estado;
     }
 
     public function apagarValoresDoPedido(string $formulario, int $pedidoId): void

@@ -29,6 +29,11 @@ final class PedirEvento
                 ['COM_CENTRO_ENVIADO_TITULO', 'COM_CENTRO_EVENTO_ENVIADO_RESPOSTA', ['email']]
             ),
             ...Textos::faixasDoPrazo('COM_CENTRO_EVENTO_PRAZO'),
+            ...Textos::doEmail(
+                'documento_corrigido',
+                ['COM_CENTRO_SITE_AVISO_EVENTO_CORRIGIDO_DOC_ASSUNTO', ['numero']],
+                ['COM_CENTRO_SITE_AVISO_EVENTO_CORRIGIDO_DOC_TEXTO', ['numero', 'link']]
+            ),
         ]);
     }
 

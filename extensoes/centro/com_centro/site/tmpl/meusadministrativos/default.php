@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\EnviarOQueFalta;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\EstadoAdministrativo;
+use Firjan\Component\Centro\Site\Helper\DocumentosDoPedido;
 use Firjan\Component\Centro\Site\Helper\Formato;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
@@ -48,6 +49,7 @@ $acao = Route::_('index.php?option=com_centro&task=administrativo.corrigir');
                     $pedido->texto
                 )); ?></div>
             <?php endif; ?>
+            <?php echo DocumentosDoPedido::bloco('administrativo', $pedido->numero); ?>
             <?php if ($aguardando) : ?>
                 <?php $id = 'falta-' . $pedido->numero; ?>
                 <details class="mt-2">

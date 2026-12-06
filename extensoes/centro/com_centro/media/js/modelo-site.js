@@ -127,13 +127,20 @@
     .filter(([nome]) => nome.startsWith('valores['))
     .map(([nome, valor]) => [nome.slice('valores['.length, -1), String(valor)]));
 
-  const enviar = async (modelo, valores) => {
+  // Gerar no formulário manda o modelo; Corrigir (RN-158) manda o documento que será a versão anterior.
+  const postar = async (tarefa, campos) => {
     const dados = new FormData();
-    dados.append('modelo', modelo);
-    Object.entries(valores).forEach(([chave, valor]) => dados.append('valores[' + chave + ']', valor));
+    Object.entries(campos).forEach(([nome, valor]) => dados.append(nome, valor));
     dados.append(opcoes.token, '1');
-    const resposta = await fetch(opcoes.base + 'gerar', { method: 'POST', body: dados, credentials: 'same-origin' });
+    const resposta = await fetch(opcoes.base + tarefa, { method: 'POST', body: dados, credentials: 'same-origin' });
     return { situacao: resposta.status, corpo: await resposta.json().catch(() => ({})) };
+  };
+
+  const enviar = (faixa, valores) => {
+    const campos = Object.fromEntries(Object.entries(valores).map(([chave, valor]) => ['valores[' + chave + ']',
+      valor]));
+    return faixa.dataset.documento ? postar('corrigir', { documento: faixa.dataset.documento, ...campos })
+      : postar('gerar', { modelo: faixa.dataset.modelo, ...campos });
   };
 
   const rodape = (janela, corpo) => {
@@ -181,7 +188,7 @@
       gerar.disabled = true;
       aviso.textContent = texto('GERANDO');
       try {
-        const { situacao, corpo: resposta } = await enviar(faixa.dataset.modelo, daVez);
+        const { situacao, corpo: resposta } = await enviar(faixa, daVez);
         if (situacao === 200 && resposta.id) {
           janela.close();
           aoGerar(resposta, daVez);
@@ -200,7 +207,7 @@
     janela.append(topo, corpo);
     janela.addEventListener('close', () => {
       janela.remove();
-      faixa.querySelector('[data-modelo-preencher]')?.focus();
+      faixa.querySelector('[data-modelo-preencher], [data-modelo-corrigir]')?.focus();
     });
     document.body.append(janela);
     janela.showModal();
@@ -279,10 +286,28 @@
     comecar();
   }
 
+  // RN-158: a versão nova entra no pedido, e a página mostra a lista atualizada; com assinatura, só baixa.
+  const corrigir = async (faixa) => {
+    const { situacao, corpo } = await postar('anteriores', { documento: faixa.dataset.documento });
+    if (situacao !== 200) {
+      faixa.querySelector('.centro-modelo__gerado').textContent = corpo.mensagem || texto('FALHOU');
+      return;
+    }
+    abrir(faixa, corpo.valores, (resposta) => {
+      if (resposta.assinatura) {
+        mostrarGerado(faixa, resposta);
+      } else {
+        window.location.reload();
+      }
+    });
+  };
+
   document.addEventListener('click', (evento) => {
-    const botao = evento.target.closest('[data-modelo-preencher]');
+    const botao = evento.target.closest('[data-modelo-preencher], [data-modelo-corrigir]');
     const faixa = botao ? botao.closest('.centro-modelo') : null;
-    if (faixa) {
+    if (faixa && botao.hasAttribute('data-modelo-corrigir')) {
+      corrigir(faixa);
+    } else if (faixa) {
       abrir(faixa, anteriores.get(faixa), (resposta, valores) => gerado(faixa, resposta, valores));
     }
   });

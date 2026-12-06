@@ -40,8 +40,11 @@ final class CartoesDosPedidos
         EnviarNoticia::CHAVE => ['noticia', 'COM_CENTRO_NOTICIA_TITULO', 'COM_CENTRO_CARTAO_NOTICIA'],
     ];
 
-    /** A grade dos seis cartões; fora do com_centro (o Participe é do tema), carrega antes os textos do site. */
-    public static function html(): string
+    /**
+     * A grade dos seis cartões; fora do com_centro (o Participe é do tema), carrega antes os textos do site. A página
+     * Pedidos traz também o cartão "Modelos de documentos" (RN-160).
+     */
+    public static function html(bool $comModelos = false): string
     {
         Factory::getApplication()->getLanguage()->load('com_centro', JPATH_SITE . '/components/com_centro');
         $html = '';
@@ -50,6 +53,12 @@ final class CartoesDosPedidos
             $html .= '<a class="pedidos__cartao" href="' . Route::_('index.php?option=com_centro&view=' . $view) . '">'
                 . '<b>' . $textos->linha('titulo', htmlspecialchars(Text::_($titulo))) . '</b>'
                 . '<span>' . $textos->linha('descricao_cartao', htmlspecialchars(Text::_($descricao))) . '</span></a>';
+        }
+
+        if ($comModelos) {
+            $html .= '<a class="pedidos__cartao" href="' . Route::_('index.php?option=com_centro&view=modelos') . '">'
+                . '<b>' . Text::_('COM_CENTRO_SITE_MODELOS_TITULO') . '</b>'
+                . '<span>' . Text::_('COM_CENTRO_CARTAO_MODELOS') . '</span></a>';
         }
 
         return '<div class="pedidos">' . $html . '</div>';

@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Infra\Visitas\OrganizacoesDaVisita;
+use Firjan\Component\Centro\Site\Helper\DocumentosDoPedido;
 use Firjan\Component\Centro\Site\Helper\FerramentasDaLista;
 use Firjan\Component\Centro\Site\Helper\Formato;
 use Firjan\Component\Centro\Site\Helper\Lembretes;
@@ -65,6 +66,9 @@ $deEventos = $this->getLayout() === 'eventos';
                         · <a href="<?php echo $corrigir; ?>"><?php echo Text::_('COM_CENTRO_CORRIGIR_TITULO'); ?></a>
                     <?php endif; ?>
                 </div>
+            <?php endif; ?>
+            <?php if ($visita->natureza === 'evento') : ?>
+                <?php echo DocumentosDoPedido::bloco('evento', (int) $visita->id); ?>
             <?php endif; ?>
         </div>
     <?php endforeach; ?>
