@@ -133,7 +133,7 @@ Da especificação `docs/especificacoes/2026-12-06-reorganizar-painel.md` (ADR 0
 | RN-170 | O botão Opções de cada tela (só com `core.options`) abre um painel lateral com os ajustes do assunto, em seções sem abas: Visitas e eventos, Manutenção, Acesso ao Parque, Visitantes do dia, Administrativo, Notícias enviadas e Formulários (proteção). As chaves e quem as lê não mudam; a tela de opções do Joomla fica só com Permissões. | painel |
 | RN-171 | Tema do painel com as cores e fontes do site (noite, azul nas ações, laranja só no item ativo e nas contagens; Barlow e Chakra Petch); ajuda a 14 px com mais contraste; campos de texto na largura do conteúdo e com rótulo visível; Salvar na barra de Tipos administrativos. | painel |
 | RN-172 | Abaixo de 1.100 px, a coluna da direita das fichas e da edição vai para cima dos dados e o menu vira um botão; as listas por dia mostram horário, organização e estado. | painel |
-| RF-76 | Telas `view=inicio` e `view=equipes` no `com_centro`; saem `cadastros`, `unidades`, `coordenacoes` e `coordenadores` (endereços antigos levam a `equipes`; `cadastros` a `opcoes`); menu do painel do ADR 0012. Substitui RF-72. | painel |
+| RF-76 | Telas `view=inicio` e `view=equipes` no `com_centro`; saem `cadastros`, `unidades`, `coordenacoes` e `coordenadores` (endereços antigos levam a `equipes`; `cadastros` a `opcoes`); menu do painel do ADR 0012; tarefa `opcoesdatela.salvar` e campos das opções em `forms/opcoes_*.xml` (RN-170). Substitui RF-72. | painel |
 
 
 ## Agenda de visitas (6.1)
