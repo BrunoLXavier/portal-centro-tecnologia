@@ -8,6 +8,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\AnexoGuardado
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\EnviarOQueFalta;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\Catalogos\PedidoAdministrativo;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
+use Firjan\Component\Centro\Administrator\Helper\NavegacaoDaFicha;
 use Firjan\Component\Centro\Administrator\Helper\NomesDaFicha;
 use Firjan\Component\Centro\Administrator\Helper\RespostasDaFicha;
 use Firjan\Component\Centro\Administrator\Model\AdministrativoModel;
@@ -26,8 +27,11 @@ final class HtmlView extends BaseHtmlView
 {
     public object $item;
 
-    /** @var list<array{string, string}> */
+    /** @var list<list<array{string, string}>> RN-168: as respostas do tipo e as de entrega e dados contábeis */
     public array $respostas = [];
+
+    /** @var list<object> as correções enviadas, para a linha do tempo */
+    public array $correcoes = [];
 
     /** @var list<AnexoGuardado> */
     public array $anexos = [];
@@ -55,11 +59,12 @@ final class HtmlView extends BaseHtmlView
         $guarda = $centro->administrativo()->guarda();
         $this->item = $item;
         $this->nomes = NomesDaFicha::de(PedidoAdministrativo::CHAVE);
-        $this->respostas = (new RespostasDaFicha($guarda->opcoes, $guarda->cifra))->linhas(
+        $this->respostas = (new RespostasDaFicha($guarda->opcoes, $guarda->cifra))->emGrupos(
             (string) $item->respostas,
             [$this->nomes->bloco((string) $item->tipo), $this->nomes->bloco(PedidoAdministrativo::ENTREGA)]
         );
         $this->anexos = $guarda->arquivos->doPedido($numero);
+        $this->correcoes = $modelo->correcoes($numero);
         // RN-147: cada arquivo com o nome do documento; os enviados na correção, com o nome do campo da correção.
         $doTipo = $this->nomes->bloco((string) $item->tipo);
         foreach ($this->anexos as $anexo) {
@@ -73,7 +78,7 @@ final class HtmlView extends BaseHtmlView
             $numero,
             Text::_('COM_CENTRO_ADM_TIPO_' . strtoupper((string) $item->tipo))
         ));
-        ToolbarHelper::back('JTOOLBAR_BACK', 'index.php?option=com_centro&view=administrativos');
+        NavegacaoDaFicha::barra('administrativos', 'administrativo', $numero);
         parent::display($tpl);
     }
 }

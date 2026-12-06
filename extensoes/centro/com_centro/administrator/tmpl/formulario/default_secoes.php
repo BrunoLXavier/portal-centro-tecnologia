@@ -1,8 +1,8 @@
 <?php
 
 /**
- * Antes dos blocos (RF-67): "Textos da página" e, nos formulários que mandam aviso, "E-mails de aviso", um par
- * assunto e texto por e-mail (mockup dos textos, telas 1 e 4).
+ * Antes dos blocos (RF-67, RN-169): o painel "Textos da página" e, nos formulários que mandam aviso, o painel
+ * "E-mails de aviso", com um par assunto e texto por e-mail (mockup dos textos, telas 1 e 4).
  */
 
 declare(strict_types=1);
@@ -13,15 +13,7 @@ use Joomla\CMS\Language\Text;
 
 /** @var \Firjan\Component\Centro\Administrator\View\Formulario\HtmlView $this */
 
-$daPagina = [];
-$porEmail = [];
-foreach ($this->configuracao->catalogo->textos as $texto) {
-    if ($texto->email === null) {
-        $daPagina[] = $texto;
-    } else {
-        $porEmail[$texto->email][] = $texto;
-    }
-}
+[$daPagina, $porEmail] = $this->textosSeparados();
 $secao = function (string $titulo, array $textos): string {
     $this->textosDaSecao = $textos;
 
@@ -30,11 +22,17 @@ $secao = function (string $titulo, array $textos): string {
 };
 ?>
 <?php if ($daPagina !== []) : ?>
-    <?php echo $secao(Text::_('COM_CENTRO_FORMULARIOS_SECAO_TEXTOS'), $daPagina); ?>
+    <div id="painel-textos" data-painel hidden>
+        <?php echo $secao(Text::_('COM_CENTRO_FORMULARIOS_SECAO_TEXTOS'), $daPagina); ?>
+    </div>
 <?php endif; ?>
-<?php foreach ($porEmail as $email => $textos) : ?>
-    <?php echo $secao(Text::sprintf(
-        'COM_CENTRO_FORMULARIOS_SECAO_EMAIL',
-        Text::_('COM_CENTRO_FORMULARIOS_EMAIL_' . strtoupper($email))
-    ), $textos); ?>
-<?php endforeach;
+<?php if ($porEmail !== []) : ?>
+    <div id="painel-emails" data-painel hidden>
+        <?php foreach ($porEmail as $email => $textos) : ?>
+            <?php echo $secao(Text::sprintf(
+                'COM_CENTRO_FORMULARIOS_SECAO_EMAIL',
+                Text::_('COM_CENTRO_FORMULARIOS_EMAIL_' . strtoupper($email))
+            ), $textos); ?>
+        <?php endforeach; ?>
+    </div>
+<?php endif;

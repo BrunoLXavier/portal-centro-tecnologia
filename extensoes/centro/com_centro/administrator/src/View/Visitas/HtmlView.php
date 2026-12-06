@@ -10,6 +10,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\OrganizacoesDaVisita;
 use Firjan\Component\Centro\Administrator\Model\VisitasModel;
+use Firjan\Component\Centro\Administrator\Helper\OpcoesDaTela;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
@@ -139,6 +140,7 @@ final class HtmlView extends BaseHtmlView
     private function montarBarra(): void
     {
         ToolbarHelper::title(Text::_('COM_CENTRO_VISITAS'));
+        OpcoesDaTela::botao();
         if ($this->podeGerir) {
             $barra = Toolbar::getInstance();
             $barra->addNew('visita.add', 'COM_CENTRO_NOVA_VISITA');
@@ -149,7 +151,7 @@ final class HtmlView extends BaseHtmlView
                 ->listCheck(true);
         }
         if (Factory::getApplication()->getIdentity()?->authorise('core.admin', 'com_centro')) {
-            ToolbarHelper::preferences('com_centro');
+            ToolbarHelper::preferences('com_centro', 550, 875, 'JCONFIG_PERMISSIONS_LABEL');
         }
     }
 }
