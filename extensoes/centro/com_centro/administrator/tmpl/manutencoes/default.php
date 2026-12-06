@@ -10,10 +10,13 @@ use Firjan\Component\Centro\Administrator\Dominio\Manutencao\Prioridade;
 use Firjan\Component\Centro\Administrator\Dominio\Manutencao\TipoDeServico;
 use Firjan\Component\Centro\Administrator\Model\ManutencoesModel;
 use Firjan\Component\Centro\Administrator\Model\NoticiaenviadaModel;
+use Firjan\Component\Centro\Administrator\Helper\ColunasDaTabela;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
 \defined('_JEXEC') or die;
+
+ColunasDaTabela::usar();
 
 /** @var \Firjan\Component\Centro\Administrator\View\Manutencoes\HtmlView $this */
 
@@ -78,7 +81,7 @@ foreach ($this->unidades as $unidade) {
 <?php if ($this->itens === []) : ?>
     <div class="alert alert-info"><?php echo Text::_('COM_CENTRO_MANUTENCOES_VAZIA'); ?></div>
 <?php else : ?>
-    <table class="table">
+    <table class="table" id="centro-manutencoes" data-name="centro-manutencoes">
         <caption class="visually-hidden"><?php echo Text::_('COM_CENTRO_MANUTENCOES'); ?></caption>
         <thead>
             <tr>
@@ -86,7 +89,7 @@ foreach ($this->unidades as $unidade) {
                 <th scope="col"><?php echo Text::_('COM_CENTRO_MANUTENCAO_PRIORIDADE'); ?></th>
                 <th scope="col"><?php echo Text::_('COM_CENTRO_MANUTENCAO_ENVIADO'); ?></th>
                 <th scope="col"><?php echo Text::_('COM_CENTRO_MANUTENCAO_DEMANDA'); ?></th>
-                <th scope="col"><?php echo Text::_('COM_CENTRO_MANUTENCAO_TIPO'); ?></th>
+                <th scope="col" data-centro-oculta><?php echo Text::_('COM_CENTRO_MANUTENCAO_TIPO'); ?></th>
                 <th scope="col"><?php echo Text::_('COM_CENTRO_SOLICITANTE_UNIDADE'); ?></th>
                 <th scope="col"><?php echo Text::_('COM_CENTRO_MANUTENCAO_ESTADO'); ?></th>
             </tr>
@@ -112,6 +115,7 @@ foreach ($this->unidades as $unidade) {
             <?php endforeach; ?>
         </tbody>
     </table>
+    <?php echo ColunasDaTabela::padrao('centro-manutencoes'); ?>
     <?php echo $this->paginas?->getListFooter(); ?>
 <?php endif; ?>
 <?php echo OpcoesDaTela::painel('manutencao'); ?>

@@ -10,10 +10,13 @@ use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Dominio\Pessoas\Cpf;
 use Firjan\Component\Centro\Administrator\Model\AcessosModel;
 use Firjan\Component\Centro\Administrator\Model\NoticiaenviadaModel;
+use Firjan\Component\Centro\Administrator\Helper\ColunasDaTabela;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
 \defined('_JEXEC') or die;
+
+ColunasDaTabela::usar();
 
 /** @var \Firjan\Component\Centro\Administrator\View\Acessos\HtmlView $this */
 
@@ -73,15 +76,15 @@ $selecao = function (string $nome, string $rotulo, array $opcoes, string $atual)
 <?php if ($this->itens === []) : ?>
     <div class="alert alert-info"><?php echo Text::_('COM_CENTRO_ACESSOS_VAZIA'); ?></div>
 <?php else : ?>
-    <table class="table">
+    <table class="table" id="centro-acessos" data-name="centro-acessos">
         <caption class="visually-hidden"><?php echo Text::_('COM_CENTRO_ACESSOS'); ?></caption>
         <thead>
             <tr>
                 <th scope="col" class="w-5"><?php echo Text::_('COM_CENTRO_MANUTENCAO_NUMERO_COLUNA'); ?></th>
                 <th scope="col"><?php echo Text::_('COM_CENTRO_MANUTENCAO_ENVIADO'); ?></th>
                 <th scope="col"><?php echo Text::_('COM_CENTRO_ACESSO_QUEM_RECEBE'); ?></th>
-                <th scope="col"><?php echo Text::_('COM_CENTRO_ACESSO_CPF'); ?></th>
-                <th scope="col"><?php echo Text::_('COM_CENTRO_ACESSO_CRACHA'); ?></th>
+                <th scope="col" data-centro-oculta><?php echo Text::_('COM_CENTRO_ACESSO_CPF'); ?></th>
+                <th scope="col" data-centro-oculta><?php echo Text::_('COM_CENTRO_ACESSO_CRACHA'); ?></th>
                 <th scope="col"><?php echo Text::_('COM_CENTRO_ACESSO_AREA'); ?></th>
                 <th scope="col"><?php echo Text::_('COM_CENTRO_MANUTENCAO_ESTADO'); ?></th>
             </tr>
@@ -111,6 +114,7 @@ $selecao = function (string $nome, string $rotulo, array $opcoes, string $atual)
             <?php endforeach; ?>
         </tbody>
     </table>
+    <?php echo ColunasDaTabela::padrao('centro-acessos'); ?>
     <?php echo $this->paginas?->getListFooter(); ?>
 <?php endif; ?>
 <?php echo OpcoesDaTela::painel('acesso'); ?>

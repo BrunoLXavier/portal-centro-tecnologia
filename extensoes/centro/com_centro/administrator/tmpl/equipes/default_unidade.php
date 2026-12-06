@@ -27,6 +27,7 @@ $gestor = function (object $pessoa): string {
 ?>
 <details class="centro-equipe" data-equipes-ramo>
     <summary>
+        <span class="centro-equipe__seta icon-chevron-right" aria-hidden="true"></span>
         <?php if ($unidade !== null) : ?>
             <?php echo $this->marcar('cid', $id, $nome); ?>
             <span class="sortable-handler<?php echo $this->podeGerir ? '' : ' inactive'; ?>" aria-hidden="true">

@@ -7,10 +7,13 @@ declare(strict_types=1);
 use Firjan\Component\Centro\Administrator\Helper\OpcoesDaTela;
 use Firjan\Component\Centro\Administrator\Model\NoticiaenviadaModel;
 use Firjan\Component\Centro\Administrator\Model\NoticiasenviadasModel;
+use Firjan\Component\Centro\Administrator\Helper\ColunasDaTabela;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
 \defined('_JEXEC') or die;
+
+ColunasDaTabela::usar();
 
 /** @var \Firjan\Component\Centro\Administrator\View\Noticiasenviadas\HtmlView $this */
 
@@ -42,15 +45,17 @@ $abrir = 'index.php?option=com_centro&view=noticiaenviada&id=';
 <?php if ($this->itens === []) : ?>
     <div class="alert alert-info"><?php echo Text::_('COM_CENTRO_NOTICIAS_ENVIADAS_VAZIA'); ?></div>
 <?php else : ?>
-    <table class="table">
+    <table class="table" id="centro-noticiasenviadas" data-name="centro-noticiasenviadas">
         <caption class="visually-hidden"><?php echo Text::_('COM_CENTRO_NOTICIAS_ENVIADAS'); ?></caption>
         <thead>
             <tr>
-                <th scope="col"><?php echo Text::_('COM_CENTRO_NOTICIA_TITULO_COLUNA'); ?></th>
+                <th scope="col" class="centro-coluna-titulo">
+                    <?php echo Text::_('COM_CENTRO_NOTICIA_TITULO_COLUNA'); ?></th>
                 <th scope="col"><?php echo Text::_('COM_CENTRO_NOTICIA_ENVIADA_POR'); ?></th>
                 <th scope="col"><?php echo Text::_('COM_CENTRO_ENVIADA_SOBRE'); ?></th>
-                <th scope="col" class="w-5"><?php echo Text::_('COM_CENTRO_ENVIADA_ATIVIDADE_CONTATOS'); ?></th>
-                <th scope="col"><?php echo Text::_('COM_CENTRO_NOTICIA_CATEGORIA_SUGERIDA'); ?></th>
+                <th scope="col" data-centro-oculta class="w-5">
+                    <?php echo Text::_('COM_CENTRO_ENVIADA_ATIVIDADE_CONTATOS'); ?></th>
+                <th scope="col" data-centro-oculta><?php echo Text::_('COM_CENTRO_NOTICIA_CATEGORIA_SUGERIDA'); ?></th>
                 <th scope="col" class="w-5"><?php echo Text::_('COM_CENTRO_NOTICIA_COM_FOTO'); ?></th>
                 <th scope="col" class="w-10"><?php echo Text::_('COM_CENTRO_NOTICIA_RECEBIDA_EM'); ?></th>
             </tr>
@@ -82,5 +87,6 @@ $abrir = 'index.php?option=com_centro&view=noticiaenviada&id=';
             <?php endforeach; ?>
         </tbody>
     </table>
+    <?php echo ColunasDaTabela::padrao('centro-noticiasenviadas'); ?>
 <?php endif; ?>
 <?php echo OpcoesDaTela::painel('noticias'); ?>
