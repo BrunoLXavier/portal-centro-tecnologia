@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\ApagarValoresDoPedido;
+use Firjan\Component\Centro\Administrator\Dominio\Modelos\FimDoPedido;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\MotivoObrigatorio;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\TransicaoInvalida;
@@ -11,8 +13,10 @@ use Firjan\Component\Centro\Administrator\Dominio\Visitas\TransicaoInvalida;
 /** Ações em lote da tela 9: aprovar, recusar e cancelar (RN-10, RN-11). Cada visita muda ou não por si. */
 final class MudarEstadoDeVisitas
 {
-    public function __construct(private readonly RepositorioDeVisitas $repositorio)
-    {
+    public function __construct(
+        private readonly RepositorioDeVisitas $repositorio,
+        private readonly ?ApagarValoresDoPedido $apagarValores = null,
+    ) {
     }
 
     /** @param list<int> $ids */
@@ -33,6 +37,7 @@ final class MudarEstadoDeVisitas
                 continue;
             }
             $this->repositorio->gravarEstado($visita);
+            $this->apagarValores?->executar(FimDoPedido::EVENTO, $id, $destino->value);
             $mudaram++;
         }
 

@@ -42,7 +42,11 @@ final class ComposicaoDoAcesso
 
     public function mudarEstado(): MudarEstadoDoAcesso
     {
-        return new MudarEstadoDoAcesso(new RepositorioDeAcessosJoomla($this->banco), $this->relogio);
+        return new MudarEstadoDoAcesso(
+            new RepositorioDeAcessosJoomla($this->banco),
+            $this->relogio,
+            (new ComposicaoDosModelos($this->banco))->apagarValores()
+        );
     }
 
     public function meusAcessos(): ConsultarMeusAcessos

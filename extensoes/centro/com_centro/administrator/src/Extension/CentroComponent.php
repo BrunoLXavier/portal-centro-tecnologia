@@ -298,7 +298,7 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
 
     public function mudarEstadoDeVisitas(): MudarEstadoDeVisitas
     {
-        return new MudarEstadoDeVisitas($this->repositorioDeVisitas);
+        return new MudarEstadoDeVisitas($this->repositorioDeVisitas, $this->modelos()->apagarValores());
     }
 
     /** Dia e hora em que a semana seguinte entra na agenda, lidos a cada uso (tela 22, RN-20). */
@@ -322,6 +322,6 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
 
     public function marcarRealizadas(): MarcarRealizadas
     {
-        return new MarcarRealizadas($this->repositorioDeVisitas);
+        return new MarcarRealizadas($this->repositorioDeVisitas, $this->modelos()->apagarValores());
     }
 }

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Acesso;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\ApagarValoresDoPedido;
+use Firjan\Component\Centro\Administrator\Dominio\Modelos\FimDoPedido;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
 use Firjan\Component\Centro\Administrator\Dominio\Acesso\EstadoAcesso;
 use Firjan\Component\Centro\Administrator\Dominio\Acesso\MudancaDeEstadoDoAcesso;
@@ -15,6 +17,7 @@ final class MudarEstadoDoAcesso
     public function __construct(
         private readonly RepositorioDeAcessos $repositorio,
         private readonly Relogio $relogio,
+        private readonly ?ApagarValoresDoPedido $apagarValores = null,
     ) {
     }
 
@@ -31,6 +34,7 @@ final class MudarEstadoDoAcesso
             return $erro->getMessage();
         }
         $this->repositorio->mudarEstado($numero, $mudanca, $this->relogio->agora());
+        $this->apagarValores?->executar(FimDoPedido::ACESSO, $numero, $destino->value);
 
         return null;
     }

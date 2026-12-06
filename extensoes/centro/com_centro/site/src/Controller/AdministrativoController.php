@@ -7,6 +7,8 @@ namespace Firjan\Component\Centro\Site\Controller;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\EnviarOQueFalta;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\PedidoAdministrativo;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Conta;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DocumentoDoEnvio;
+use Firjan\Component\Centro\Administrator\Dominio\Modelos\FimDoPedido;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\ChaveDoEnvio;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\DocumentoEnviado;
@@ -25,6 +27,8 @@ use RuntimeException;
  */
 final class AdministrativoController extends BaseController
 {
+    use ComDocumentosGerados;
+
     public function enviar(): void
     {
         $this->checkToken();
@@ -34,8 +38,15 @@ final class AdministrativoController extends BaseController
         $dados = $this->comDadosDaConta(is_array($bruto) ? $bruto : [], $conta);
         $pedido = $pedir->lerPedido($dados);
         $anexos = $this->anexos();
-        $resultado = $pedir->executar($pedido, $anexos, $conta, $this->chaveDoEnvio());
+        $gerados = $this->geradosDoTipo((string) ($dados['tipo'] ?? ''));
+        $comGerados = $anexos;
+        foreach ($gerados as $campo => $documentos) {
+            $nome = substr($campo, strpos($campo, '.') + 1);
+            $comGerados[$nome] = self::comGerados($comGerados[$nome] ?? [], $gerados, $campo);
+        }
+        $resultado = $pedir->executar($pedido, $comGerados, $conta, $this->chaveDoEnvio());
         if ($resultado->foiEnviado()) {
+            $this->prenderGerados($gerados, (int) $resultado->id, $conta?->id);
             $this->aplicacao()->setUserState(AdministrativoModel::ESTADO_FORMULARIO, null);
             $this->aplicacao()->setUserState(AdministrativoModel::ESTADO_ENVIADO, [
                 'numero' => $resultado->id,
@@ -50,7 +61,22 @@ final class AdministrativoController extends BaseController
             Text::_($resultado->foiBloqueado() ? 'COM_CENTRO_PEDIDO_BLOQUEADO' : 'COM_CENTRO_PEDIDO_REVISE'),
             $resultado->foiBloqueado() ? 'warning' : 'error'
         );
+        $this->devolverGerados(FimDoPedido::ADMINISTRATIVO, $gerados);
         $this->voltarAoFormulario($dados, $pedido, $resultado->erros, $anexos);
+    }
+
+    /**
+     * RN-155: só os gerados dos campos do tipo escolhido; os de outro tipo ficam de fora, como os campos dele.
+     *
+     * @return array<string, array<int, DocumentoDoEnvio>>
+     */
+    private function geradosDoTipo(string $tipo): array
+    {
+        return array_filter(
+            $this->documentosGerados(FimDoPedido::ADMINISTRATIVO),
+            static fn (string $campo): bool => $tipo !== '' && str_starts_with($campo, $tipo . '.'),
+            ARRAY_FILTER_USE_KEY
+        );
     }
 
     /**

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\Helper;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\GerarRascunho;
 use Firjan\Component\Centro\Administrator\Dominio\Modelos\Marcador;
 use Firjan\Component\Centro\Administrator\Dominio\Modelos\ModeloDeDocumento;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
@@ -46,7 +47,8 @@ final class ModeloDoCampo
         return '<div class="centro-modelo" data-modelo="' . $modelo->id . '" data-campo="'
             . htmlspecialchars($campo, ENT_QUOTES, 'UTF-8') . '" data-nome="' . $nome . '" data-assinatura="'
             . (int) $modelo->pedeAssinatura . '" data-marcadores="'
-            . htmlspecialchars((string) json_encode(self::marcadores($modelo)), ENT_QUOTES, 'UTF-8') . '">'
+            . htmlspecialchars((string) json_encode(self::marcadores($modelo)), ENT_QUOTES, 'UTF-8') . '"'
+            . self::devolvido($formulario, $modelo) . '>'
             . '<div class="centro-modelo__faixa"><div class="centro-modelo__doc">'
             . Text::sprintf('COM_CENTRO_SITE_MODELO_NOME', $nome) . '<small>' . $assinatura . '</small></div>'
             . '<a class="centro-modelo__baixar" href="' . $baixar . '">' . Text::_('COM_CENTRO_SITE_MODELO_BAIXAR')
@@ -56,6 +58,26 @@ final class ModeloDoCampo
             . '</div>'
             . ($noAr ? '' : '<p class="centro-modelo__fora">' . Text::_('COM_CENTRO_SITE_MODELO_FORA_DO_AR') . '</p>')
             . '<div class="centro-modelo__gerado" aria-live="polite"></div></div>';
+    }
+
+    /** O gerado que estava no envio recusado volta ao campo (RN-156), se ainda for desta sessão e sem pedido. */
+    private static function devolvido(string $formulario, ModeloDeDocumento $modelo): string
+    {
+        $modelos = CentroComponent::instancia()->modelos();
+        foreach (array_reverse(SessaoDosModelos::devolvidos($formulario, $modelo->campo)) as $id) {
+            $gerado = $modelos->gerados()->documento($id);
+            $caminho = $gerado === null ? null : $modelos->arquivos()->caminho($gerado->arquivo);
+            if (
+                $caminho !== null && $gerado->pedidoId === null && $gerado->modeloId === $modelo->id
+                && hash_equals($gerado->sessao, SessaoDosModelos::resumo())
+            ) {
+                $dados = ['id' => $id, 'paginas' => GerarRascunho::paginas((string) file_get_contents($caminho))];
+
+                return ' data-gerado="' . htmlspecialchars((string) json_encode($dados), ENT_QUOTES, 'UTF-8') . '"';
+            }
+        }
+
+        return '';
     }
 
     /**
