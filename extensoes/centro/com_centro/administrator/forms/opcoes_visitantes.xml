@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Opções dos visitantes (RN-170): os campos das opções do com_centro, com os nomes de sempre. Dias pela ISO 8601. -->
+<form>
+    <fieldset name="recepcao" label="Resumo da recepção">
+        <field name="email_recepcao" type="email" validate="email" default=""
+            label="E-mail da recepção"
+            description="Recebe todo dia a quantidade de visitantes do dia e o link da lista, sem nomes (RN-104). Vazio: sem resumo."/>
+        <field name="recepcao_hora" type="time" default="07:00" step="3600" min="00:00" max="23:00"
+            label="Hora do resumo diário"
+            description="Hora cheia em que o resumo sai, no horário do prédio. Dia sem visitantes não tem e-mail."/>
+    </fieldset>
+    <fieldset name="prazo" label="Prazo para apagar"
+        description="Dados dos visitantes dos pedidos de visita e de evento e dos avulsos (ADR 0007). O prazo conta do fim do pedido.">
+        <field name="visitantes_apagar_dias" type="number" min="1" filter="integer" default=""
+            label="Apagar CPF e telefone dos visitantes depois de (dias)"
+            description="Uma tarefa diária apaga o CPF e o telefone; nome, e-mail e empresa ficam no histórico. Vazio: nunca apaga (RN-101)."/>
+    </fieldset>
+</form>

@@ -8,6 +8,7 @@ use DateTimeImmutable;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\VisitanteDoDia;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Site\Helper\Formato;
+use Firjan\Component\Centro\Administrator\Helper\OpcoesDaTela;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
@@ -48,6 +49,7 @@ final class HtmlView extends BaseHtmlView
         $this->titulo = Text::sprintf('COM_CENTRO_VISITANTES_DO_DIA', $dia);
         if ($this->getLayout() !== 'imprimir') {
             ToolbarHelper::title($this->titulo);
+            OpcoesDaTela::botao();
         }
         $this->getDocument()->setTitle($this->titulo);
         parent::display($tpl);

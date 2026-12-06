@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Opções de manutenção (RN-170): os campos das opções do com_centro, com os nomes de sempre. Dias pela ISO 8601. -->
+<form>
+    <fieldset name="avisos" label="Avisos por e-mail"
+        description="A cada pedido novo feito pelo site, o site avisa por e-mail quem atende. Campo vazio: o pedido é gravado e aparece no painel, sem aviso.">
+        <field name="email_manutencao_predial" type="email" validate="email" default=""
+            label="E-mail da manutenção predial" description="Recebe os pedidos de manutenção predial."/>
+        <field name="email_manutencao_laboratorio" type="email" validate="email" default=""
+            label="E-mail da manutenção de laboratório"
+            description="Recebe os pedidos de equipamento de laboratório. Vazio: usa o da manutenção predial."/>
+    </fieldset>
+</form>

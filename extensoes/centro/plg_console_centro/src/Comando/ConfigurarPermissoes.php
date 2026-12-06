@@ -38,6 +38,10 @@ trait ConfigurarPermissoes
             'centro.formularios.gerir',
         ],
         'com_achados' => ['core.manage', 'achados.gerir'],
+        // Grupo "Site" do menu (RN-162; Bruno, 06/12/2026): os blocos da Página inicial e os usuários. Criar, editar
+        // e publicar o Gerente (pai da Administração) já tem na raiz; pôr alguém no Super Users exige core.admin.
+        'com_modules' => ['core.manage'],
+        'com_users' => ['core.manage'],
     ];
 
     /**

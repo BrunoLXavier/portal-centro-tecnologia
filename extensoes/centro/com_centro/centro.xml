@@ -28,21 +28,12 @@
     </media>
     <administration>
         <menu>COM_CENTRO</menu>
-        <submenu>
-            <menu link="option=com_centro&amp;view=visitas">COM_CENTRO_MENU_VISITAS</menu>
-            <menu link="option=com_centro&amp;view=manutencoes">COM_CENTRO_MENU_MANUTENCOES</menu>
-            <menu link="option=com_centro&amp;view=acessos">COM_CENTRO_MENU_ACESSOS</menu>
-            <menu link="option=com_centro&amp;view=visitantesdodia">COM_CENTRO_MENU_VISITANTES</menu>
-            <menu link="option=com_centro&amp;view=administrativos">COM_CENTRO_MENU_ADMINISTRATIVOS</menu>
-            <menu link="option=com_centro&amp;view=cadastros">COM_CENTRO_MENU_CADASTROS</menu>
-            <menu link="option=com_centro&amp;view=formularios">COM_CENTRO_MENU_FORMULARIOS</menu>
-            <menu link="option=com_centro&amp;view=noticiasenviadas">COM_CENTRO_MENU_NOTICIAS_ENVIADAS</menu>
-        </submenu>
         <files folder="administrator">
             <filename>access.xml</filename>
             <filename>config.xml</filename>
             <folder>forms</folder>
             <folder>language</folder>
+            <folder>layouts</folder>
             <folder>services</folder>
             <folder>sql</folder>
             <folder>src</folder>

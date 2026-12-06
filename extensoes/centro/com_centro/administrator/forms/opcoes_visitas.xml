@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Opções de visitas e eventos (RN-170): os campos das opções do com_centro, com os nomes de sempre. Dias pela ISO 8601. -->
+<form>
+    <fieldset name="horarios" label="Horários e dias">
+        <field name="abertura" type="time" step="900" default="08:00" label="Abre às"/>
+        <field name="fechamento" type="time" step="900" default="18:00" label="Fecha às"
+            description="Os horários dos formulários vão de 30 em 30 minutos dentro deste intervalo."/>
+        <field name="intervalo_minutos" type="list" default="30" filter="integer" label="Intervalo dos horários"
+            description="Passo entre os horários de início e fim nos formulários.">
+            <option value="15">15 minutos</option>
+            <option value="30">30 minutos</option>
+            <option value="60">1 hora</option>
+        </field>
+        <field name="dias_com_visitas" type="checkboxes" default="1,2,3,4,5" label="Dias com visitas">
+            <option value="1">Segunda</option>
+            <option value="2">Terça</option>
+            <option value="3">Quarta</option>
+            <option value="4">Quinta</option>
+            <option value="5">Sexta</option>
+            <option value="6">Sábado</option>
+            <option value="7">Domingo</option>
+        </field>
+    </fieldset>
+    <fieldset name="pedido" label="Pedido do site">
+        <field name="tipo_solicitacao_padrao" type="listacentro" lista="TiposSolicitacao" filter="integer" default=""
+            addfieldprefix="Firjan\Component\Centro\Administrator\Field"
+            label="Tipo de solicitação já marcado no pedido do site"
+            description="A pessoa pode escolher outro tipo no formulário; a administração pode trocar no registro."/>
+        <field name="prazo_complexo_dias" type="number" min="1" filter="integer" default="40"
+            label="Prazo, em dias, do pedido com contratação ou peças de comunicação"
+            description="Aparece em &quot;Pedir visita&quot; e &quot;Pedir evento&quot;; com o início mais perto que isso, a página mostra um aviso a mais, sem impedir o envio (RN-48)."/>
+        <field name="email_setor" type="email" validate="email" default="" label="E-mail do setor"
+            description="Aparece em &quot;Pedir visita&quot;, em &quot;Participe&quot; e em &quot;Esqueci minha senha&quot;. Nunca um e-mail pessoal."/>
+    </fieldset>
+    <fieldset name="semana" label="Agenda da semana seguinte">
+        <field name="semana_seguinte_dia" type="list" default="5" filter="integer"
+            label="Semana seguinte aparece a partir de">
+            <option value="1">Segunda</option>
+            <option value="2">Terça</option>
+            <option value="3">Quarta</option>
+            <option value="4">Quinta</option>
+            <option value="5">Sexta</option>
+            <option value="6">Sábado</option>
+            <option value="7">Domingo</option>
+        </field>
+        <field name="semana_seguinte_hora" type="time" step="1800" default="12:00" label="Às"/>
+    </fieldset>
+    <fieldset name="avisos" label="Aviso por e-mail"
+        description="A cada pedido novo feito pelo site, o site avisa por e-mail quem atende. Campo vazio: o pedido é gravado e aparece no painel, sem aviso.">
+        <field name="email_administracao" type="email" validate="email" default=""
+            label="E-mail da administração (visitas e eventos)"
+            description="Recebe os pedidos de visita e de evento feitos pelo site."/>
+    </fieldset>
+</form>

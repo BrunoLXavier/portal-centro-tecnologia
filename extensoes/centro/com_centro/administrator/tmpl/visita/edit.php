@@ -1,11 +1,12 @@
 <?php
 
-/** Tela 10: registrar ou editar visita (6.1, RN-16). */
+/**
+ * Tela 10: registrar ou editar visita (6.1, RN-16). RN-167: à esquerda, as abas Pedido, Solicitante, Apoio, Contábil
+ * e Observações; à direita, parada, a decisão (estado, começa, termina, sala com o conflito, motivo, chegada).
+ */
 
 declare(strict_types=1);
 
-use Firjan\Component\Centro\Administrator\Infra\Visitas\OrganizacoesDaVisita;
-use Firjan\Component\Centro\Administrator\Model\VisitasModel;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -14,87 +15,76 @@ use Joomla\CMS\Router\Route;
 
 /** @var \Firjan\Component\Centro\Administrator\View\Visita\HtmlView $this */
 
-$this->getDocument()->getWebAssetManager()->useScript('keepalive')->useScript('form.validate');
+$this->getDocument()->getWebAssetManager()->useScript('keepalive')->useScript('form.validate')
+    ->registerAndUseScript('com_centro.visita-edicao', 'com_centro/visita-edicao.js', [], ['defer' => true]);
 $item = $this->item;
 $campo = fn (string $nome): string => $this->form->renderField($nome);
-$quando = static fn (string $utc): string => HTMLHelper::_('date', $utc, Text::_('COM_CENTRO_FORMATO_DATA_HORA'));
+$campos = fn (string ...$nomes): string => implode('', array_map($campo, $nomes));
+$aba = static fn (string $nome): string => HTMLHelper::_(
+    'uitab.addTab',
+    'visitaAbas',
+    $nome,
+    Text::_('COM_CENTRO_ABA_' . strtoupper($nome))
+);
+$fimDaAba = HTMLHelper::_('uitab.endTab');
 $sugestoes = Route::_('index.php?option=com_centro&view=sugestoes');
 // Texto digitado em "Não está na lista" (RN-04), com o caminho para a tela de sugestões.
 $veioDaSugestao = fn (?string $texto): string => empty($texto) ? '' : '<p class="small text-muted">'
     . Text::sprintf('COM_CENTRO_VEIO_DE_NAO_ESTA_NA_LISTA', $this->escape($texto))
     . ' <a href="' . $sugestoes . '">' . Text::_('COM_CENTRO_TRANSFORMAR_EM_OPCAO') . '</a></p>';
-$emDuasColunas = static fn (string $esquerda, string $direita): string => '<div class="row"><div class="col-md-7">'
-    . $esquerda . '</div><div class="col-md-5">' . $direita . '</div></div>';
-$origem = match (true) {
-    empty($item->id) => Text::_('COM_CENTRO_ORIGEM_ADMINISTRACAO_LONGA'),
-    $item->origem === 'site' && $this->registradoPor === '' => Text::_('COM_CENTRO_ORIGEM_SITE_SEM_LOGIN'),
-    $item->origem === 'site' => Text::sprintf('COM_CENTRO_ORIGEM_SITE_POR', $this->registradoPor),
-    default => Text::sprintf('COM_CENTRO_ORIGEM_ADMINISTRACAO_POR', $this->registradoPor),
-};
+// RN-148, RN-167: cada dado contábil num lugar só, a escolha da lista ou o texto digitado (visita-edicao.js).
+$contabil = static fn (string $escolha, string $texto): string => '<div class="centro-contabil" data-contabil>'
+    . $escolha . $texto . '</div>';
 ?>
 <form action="<?php echo Route::_('index.php?option=com_centro&layout=edit&id=' . (int) $item->id); ?>"
-    method="post" name="adminForm" id="visita-form" class="form-validate">
-    <?php if ($this->conflitos !== []) : ?>
-        <div class="alert alert-warning" role="alert">
-            <strong><?php echo Text::_('COM_CENTRO_CONFLITO_DE_SALA'); ?></strong>
-            <?php foreach ($this->conflitos as $outra) : ?>
-                <?php echo $this->escape(Text::sprintf(
-                    'COM_CENTRO_CONFLITO_AVISO',
-                    implode(', ', array_filter([(string) $outra->sala, $outra->andar])),
-                    (string) $outra->estado,
-                    VisitasModel::periodoEmUmaLinha($outra),
-                    $outra->natureza === 'evento'
-                        ? (string) $outra->evento_nome : OrganizacoesDaVisita::juntar($outra->organizacao)
-                )); ?>
-            <?php endforeach; ?>
-            <?php echo Text::_('COM_CENTRO_CONFLITO_PODE_SALVAR'); ?>
-            <?php if ($this->pedeConfirmacao) : ?>
-                <div class="mt-2">
-                    <button type="button" class="btn btn-warning"
-                        onclick="document.getElementById('jform_salvar_mesmo_assim').value = 1;
-                            Joomla.submitbutton('visita.apply');">
-                        <?php echo Text::_('COM_CENTRO_SALVAR_MESMO_ASSIM'); ?></button>
-                </div>
-            <?php endif; ?>
-        </div>
-    <?php endif; ?>
-    <div class="card">
-        <div class="card-body">
-            <h3 class="h5"><?php echo Text::_('COM_CENTRO_SOLICITANTE'); ?></h3>
-            <?php echo $campo('demandante') . $campo('unidade_id'); ?>
+    method="post" name="adminForm" id="visita-form" class="form-validate" data-visita-edicao
+    data-texto-digitar="<?php echo $this->escape(Text::_('COM_CENTRO_CONTABIL_DIGITAR')); ?>"
+    data-texto-escolher="<?php echo $this->escape(Text::_('COM_CENTRO_CONTABIL_ESCOLHER')); ?>"
+    data-texto-erros="<?php echo $this->escape(Text::_('COM_CENTRO_ABA_COM_ERROS')); ?>">
+    <div class="centro-duas">
+        <div class="card centro-abas">
+            <?php echo HTMLHelper::_('uitab.startTabSet', 'visitaAbas', ['active' => 'pedido', 'recall' => true]); ?>
+            <?php echo $aba('pedido'); ?>
+            <?php echo $campos('natureza', 'tipo_solicitacao_id', 'organizacoes', 'organizacoes_texto', 'evento_nome')
+                . $campo('objetivo_id') . $veioDaSugestao($item->objetivo_texto ?? null); ?>
+            <?php echo $campos(
+                'area_interesse_id',
+                'procedencia',
+                'laboratorios',
+                'evento_descricao',
+                'evento_cronograma',
+                'publicos',
+                'necessidades'
+            ); ?>
+            <?php echo $this->loadTemplate('documentos'); ?>
+            <?php echo $campo('projeto'); ?>
+            <?php echo $fimDaAba . $aba('solicitante'); ?>
+            <?php echo $campos('demandante', 'unidade_id'); ?>
             <?php // Unidade "Outra" (RN-56) ou gravada antes da lista mudar (chamado 59): o nome fica à vista. ?>
-            <?php $unidadeAnterior = (string) ($this->item->unidade_nome ?? ''); ?>
-            <?php if ($unidadeAnterior !== '' && (int) ($this->item->unidade_id ?? 0) === 0) : ?>
+            <?php $unidadeAnterior = (string) ($item->unidade_nome ?? ''); ?>
+            <?php if ($unidadeAnterior !== '' && (int) ($item->unidade_id ?? 0) === 0) : ?>
                 <?php $anterior = Text::sprintf('COM_CENTRO_VISITA_UNIDADE_ANTERIOR', $unidadeAnterior); ?>
                 <p class="small text-muted"><?php echo $this->escape($anterior); ?></p>
             <?php endif; ?>
-            <?php echo $campo('cargo_id') . $emDuasColunas($campo('email'), $campo('telefone')); ?>
-            <hr>
-            <?php echo $campo('natureza') . $campo('organizacoes') . $campo('organizacoes_texto')
-                . $campo('evento_nome'); ?>
-            <?php echo $campo('estado') . $emDuasColunas($campo('inicio_em'), $campo('fim_em')); ?>
-            <?php echo $campo('sala_id') . $campo('tipo_solicitacao_id'); ?>
-            <?php echo $campo('objetivo_id') . $veioDaSugestao($item->objetivo_texto ?? null); ?>
-            <?php echo $campo('motivo_id'); ?>
-            <div class="control-group">
-                <div class="control-label">
-                    <span class="form-label"><?php echo Text::_('COM_CENTRO_VISITA_ORIGEM'); ?></span>
-                </div>
-                <div class="controls"><p class="form-control-plaintext"><?php echo $this->escape($origem); ?></p></div>
-            </div>
-            <?php echo $campo('observacoes'); ?>
-            <?php echo $this->loadTemplate('forms'); ?>
-            <?php if (!empty($item->id)) : ?>
-                <p class="small text-muted">
-                    <?php echo Text::sprintf('COM_CENTRO_RECEBIDO_EM', $quando($item->criada_em)); ?>
-                    <?php if ($item->aberta_em !== null) : ?>
-                        <?php echo Text::sprintf('COM_CENTRO_ABERTO_EM', $quando($item->aberta_em)); ?>
-                    <?php endif; ?>
-                </p>
+            <?php echo $campos('cargo_id', 'email', 'telefone'); ?>
+            <?php echo $fimDaAba . $aba('apoio'); ?>
+            <?php echo $campos('iniciativa', 'pessoas', 'placas', 'alimentacao_id'); ?>
+            <?php if (!empty($item->ciente_em)) : ?>
+                <?php $ciente = HTMLHelper::_('date', $item->ciente_em, Text::_('COM_CENTRO_FORMATO_DATA_HORA')); ?>
+                <p class="small text-muted"><?php echo Text::sprintf('COM_CENTRO_VISITA_CIENTE_EM', $ciente); ?></p>
             <?php endif; ?>
+            <?php echo $fimDaAba . $aba('contabil'); ?>
+            <?php echo $contabil($campo('centro_custo_id'), $campo('centro_custo_texto'))
+                . $contabil($campo('item_contabil_id'), $campo('item_contabil'))
+                . $contabil($campo('classe_valor_id'), $campo('classe_valor'))
+                . $campo('dados_contabeis'); ?>
+            <?php echo $fimDaAba . $aba('observacoes'); ?>
+            <?php echo $campo('observacoes'); ?>
+            <?php echo $fimDaAba . HTMLHelper::_('uitab.endTabSet'); ?>
         </div>
+        <?php echo $this->loadTemplate('decisao'); ?>
     </div>
-    <?php echo $campo('id') . $campo('salvar_mesmo_assim') . $campo('objetivo_texto'); ?>
+    <?php echo $campos('id', 'salvar_mesmo_assim', 'objetivo_texto'); ?>
     <input type="hidden" name="task" value="">
     <?php echo HTMLHelper::_('form.token'); ?>
 </form>

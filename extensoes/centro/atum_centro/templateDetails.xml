@@ -16,6 +16,11 @@
         <filename>templateDetails.xml</filename>
         <folder>html</folder>
     </files>
+    <!-- RN-171: user.css (asset "template.user" do Atum) e as fontes do site. -->
+    <media destination="templates/administrator/atum_centro" folder="media">
+        <folder>css</folder>
+        <folder>fonts</folder>
+    </media>
     <!-- Os logos do painel (chamado 36): o formulário do estilo filho lê só este arquivo, então repete os campos
          de imagem do Atum, com os textos dele. -->
     <config>
