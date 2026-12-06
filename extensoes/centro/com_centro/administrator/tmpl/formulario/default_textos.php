@@ -25,7 +25,6 @@ $marcar = fn (string $texto): string => (string) preg_replace(
         <tr>
             <th scope="col" class="w-20"><?php echo Text::_('COM_CENTRO_FORMULARIOS_TEXTO'); ?></th>
             <th scope="col"><?php echo Text::_('COM_CENTRO_FORMULARIOS_COMO_ESTA'); ?></th>
-            <td class="w-1"></td>
         </tr>
     </thead>
     <tbody>
@@ -43,7 +42,10 @@ $marcar = fn (string $texto): string => (string) preg_replace(
             ?>
             <tr class="<?php echo $mudado === '' ? '' : 'table-warning'; ?>"
                 data-dados="<?php echo $this->escape((string) json_encode($dados)); ?>">
-                <th scope="row" class="fw-normal" data-nome><?php echo $this->escape($dados['nome']); ?></th>
+                <th scope="row" class="fw-normal">
+                    <button type="button" class="btn btn-link p-0 text-start centro-formulario__nome" data-editar-texto>
+                        <span data-nome><?php echo $this->escape($dados['nome']); ?></span></button>
+                </th>
                 <td>
                     <div data-como-esta><?php echo $marcar($mudado === '' ? $padrao : $mudado); ?></div>
                     <?php if ($padrao === '' && $mudado === '') : ?>
@@ -56,12 +58,6 @@ $marcar = fn (string $texto): string => (string) preg_replace(
                     <?php endif; ?>
                     <input type="hidden" name="textos[<?php echo $texto->chave; ?>]" data-texto
                         value="<?php echo $this->escape($mudado); ?>">
-                </td>
-                <td>
-                    <button type="button" class="btn btn-secondary btn-sm" data-editar-texto>
-                        <?php echo Text::_('COM_CENTRO_FORMULARIOS_EDITAR'); ?>
-                        <span class="visually-hidden"><?php echo $this->escape($dados['nome']); ?></span>
-                    </button>
                 </td>
             </tr>
         <?php endforeach; ?>

@@ -24,6 +24,8 @@ final class HtmlView extends BaseHtmlView
     {
         $this->textos = CentroComponent::instancia()->administrativo()->textos()->todos();
         ToolbarHelper::title(Text::_('COM_CENTRO_ADM_TIPOS'));
+        // RN-171: Salvar na barra, como nas outras telas de edição.
+        ToolbarHelper::apply('tiposadministrativos.salvar', 'JSAVE');
         parent::display($tpl);
     }
 }

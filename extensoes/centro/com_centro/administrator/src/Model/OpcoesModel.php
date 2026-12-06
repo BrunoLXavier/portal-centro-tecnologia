@@ -14,7 +14,7 @@ use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 
 \defined('_JEXEC') or die;
 
-/** Tela 11: as opções da lista escolhida, com os usos de cada uma (RF-01). */
+/** Tela 11: as opções da lista escolhida, com os usos de cada uma (RF-01), e a coluna de listas (RN-164). */
 final class OpcoesModel extends BaseDatabaseModel
 {
     /** A lista escolhida fica na sessão, para voltar a ela depois de salvar, ativar ou ordenar. */
@@ -38,6 +38,29 @@ final class OpcoesModel extends BaseDatabaseModel
         }
 
         return $linhas;
+    }
+
+    /** @return array<string, int> quantas opções cada lista tem, pelo valor da lista (RN-164) */
+    public function contagens(): array
+    {
+        $banco = $this->getDatabase();
+        $consulta = $banco->getQuery(true)
+            ->select(['lista', 'COUNT(*) AS quantas'])
+            ->from($banco->quoteName('#__centro_opcoes'))
+            ->group('lista');
+
+        return array_map('intval', $banco->setQuery($consulta)->loadAssocList('lista', 'quantas'));
+    }
+
+    /** @return array<string, int> quantas sugestões esperam em cada lista, pelo valor da lista (RN-164) */
+    public function sugestoesPorLista(): array
+    {
+        $porLista = [];
+        foreach (CentroComponent::instancia()->repositorioDeOpcoes()->sugestoesPendentes() as $sugestao) {
+            $porLista[$sugestao->lista->value] = ($porLista[$sugestao->lista->value] ?? 0) + 1;
+        }
+
+        return $porLista;
     }
 
     /** @return list<Sugestao> */

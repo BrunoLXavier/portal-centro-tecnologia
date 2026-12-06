@@ -10,6 +10,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Formularios\Catalogo;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\TextoAjustado;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Helper\TextosDoFormulario;
+use Firjan\Component\Centro\Administrator\Helper\OpcoesDaTela;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
@@ -54,6 +55,7 @@ final class HtmlView extends BaseHtmlView
             }
         }
         ToolbarHelper::title(Text::_('COM_CENTRO_FORMULARIOS'));
+        OpcoesDaTela::botao();
         parent::display($tpl);
     }
 

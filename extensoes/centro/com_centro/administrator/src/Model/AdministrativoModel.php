@@ -33,6 +33,24 @@ final class AdministrativoModel extends BaseDatabaseModel
     }
 
     /** RF-60: o pedido sai do destaque de novo quando alguém o abre pela primeira vez (e volta ao corrigir). */
+    /**
+     * RN-168: cada correção enviada pelo "Enviar o que falta", com o comentário, para a linha do tempo.
+     *
+     * @return list<object>
+     */
+    public function correcoes(int $numero): array
+    {
+        $banco = $this->getDatabase();
+        $consulta = $banco->getQuery(true)
+            ->select(['rodada', 'comentario', 'criado_em'])
+            ->from($banco->quoteName(RepositorioDeAdministrativosJoomla::CORRECOES))
+            ->where('administrativo_id = :id')
+            ->order(['criado_em ASC', 'id ASC'])
+            ->bind(':id', $numero, ParameterType::INTEGER);
+
+        return array_values($banco->setQuery($consulta)->loadObjectList());
+    }
+
     public function marcarAberto(int $numero): void
     {
         $banco = $this->getDatabase();
