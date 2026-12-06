@@ -54,6 +54,10 @@ h2,.h4{font-size:1.375rem;margin:2.1rem 0 .75rem}
 .leitura form .escolha legend{display:block;margin:0 0 6px;font-weight:400;font-size:1rem}
 .leitura form .control-label label{margin:0}
 .leitura form .form-text,.leitura form small.form-text{display:block;margin-top:4px}
+/* Chamado 116: a ajuda fica colada no campo de cima e separada do campo de baixo. */
+.leitura form :is(.control-group,.mb-3,.escolha):has(+ .form-text){margin-bottom:4px}
+.leitura form :is(.control-group,.mb-3,.escolha) + .form-text{margin-bottom:16px}
+.leitura form :is(.control-group,.mb-3,.escolha) + .form-text:has(+ .invalid-feedback){margin-bottom:0}
 .leitura form .invalid-feedback{margin:4px 0 12px}
 .form-control-feedback{display:block;font-size:14px;color:var(--laranja-texto-escuro)}
 /* Listas com busca do site (Choices.js do Joomla, RN-05): etiquetas brancas com × para tirar, como antes. */

@@ -34,6 +34,7 @@ $solicitante = new BlocoSolicitante(
     'COM_CENTRO_SITE_ADM_QUEM_VE'
 );
 $tipoAtual = $this->dados['tipo'] ?? '';
+$blocoDaCoordenacao = '';
 $desenho = $this->desenho->bloco('o_pedido');
 $ajudaDaCoordenacao = $desenho->ajuda('coordenacao', '');
 $coordenacao = Escolha::campo(
@@ -59,6 +60,15 @@ $tipos = Escolha::emCartoes(
 );
 $ajudaDoTipo = $desenho->ajuda('tipo', '');
 $tipos .= $ajudaDoTipo === '' ? '' : '<div class="form-text">' . $ajudaDoTipo . '</div>';
+if ($this->coordenacoes !== []) {
+    $blocoDaCoordenacao = '<div data-coordenacoes>' . $coordenacao
+        . ($ajudaDaCoordenacao === '' ? '' : '<div class="form-text">' . $ajudaDaCoordenacao . '</div>') . '</div>';
+}
+// Chamado 114: a coordenação que veio da conta, sem erro, fica escondida com o Solicitante até "Corrigir" (RN-144).
+if ($nomeDaCoordenacao !== '' && !isset($this->erros['coordenacao'])) {
+    $solicitante->juntar($blocoDaCoordenacao);
+    $blocoDaCoordenacao = '';
+}
 include __DIR__ . '/default_script.php';
 ?>
 <div class="centro-pedido centro-administrativo">
@@ -77,13 +87,7 @@ include __DIR__ . '/default_script.php';
             $recursos,
             $this->desenho->comum('solicitante')
         ); ?>
-        <?php if ($this->coordenacoes !== []) : ?>
-            <div data-coordenacoes><?php echo $coordenacao; ?>
-                <?php if ($ajudaDaCoordenacao !== '') : ?>
-                    <div class="form-text"><?php echo $ajudaDaCoordenacao; ?></div>
-                <?php endif; ?>
-            </div>
-        <?php endif; ?>
+        <?php echo $blocoDaCoordenacao; ?>
 
         <h2><?php echo $this->desenho->tituloDoBloco('o_pedido', Text::_('COM_CENTRO_SITE_ADM_O_PEDIDO')); ?></h2>
         <?php echo $this->desenho->introducaoDoBloco('o_pedido') . $tipos; ?>
