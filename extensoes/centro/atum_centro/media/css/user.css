@@ -1,0 +1,85 @@
+/*
+ * Tema do painel com as cores e as fontes do site e os ajustes de leitura (RN-171, RN-172; ADR 0012).
+ * O Atum carrega este arquivo (asset "template.user") depois do CSS dele. As cores do Atum vêm de um estilo em
+ * linha em :root, por isso as variáveis aqui usam :root:root, que vence pela especificidade sem depender da ordem.
+ */
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;
+  src:url("../fonts/barlow-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-style:normal;font-display:swap;
+  src:url("../fonts/barlow-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:500;font-style:normal;font-display:swap;
+  src:url("../fonts/chakra-petch-latin-500-normal.woff2") format("woff2")}
+
+:root:root{
+  --centro-noite:#0a1430;
+  --centro-noite-2:#16224a;
+  --centro-azul:#2b3fa6;
+  --centro-azul-claro:#e6eaf8;
+  --centro-laranja:#f28c28;
+  --centro-laranja-texto:#a3500a;
+  --centro-laranja-claro:#fdf0e2;
+  --centro-texto:#0d1a2b;
+  --centro-sec:#4a5a70;
+  --centro-borda:#cfd8e4;
+  --centro-fundo:#eef2f7;
+  --hue:226;
+  --template-bg-dark:var(--centro-noite);
+  --template-bg-dark-80:var(--centro-noite);
+  --template-sidebar-bg:var(--centro-noite);
+  --template-special-color:var(--centro-noite);
+  --template-bg-light:var(--centro-fundo);
+  --template-text-dark:var(--centro-texto);
+  --template-link-color:var(--centro-azul);
+  --link-color:var(--centro-azul);
+  --link-color-rgb:43,63,166;
+  --body-font-family:"Barlow",system-ui,sans-serif;
+  --font-sans-serif:"Barlow",system-ui,sans-serif;
+  --btn-font-family:"Barlow",system-ui,sans-serif;
+  --body-color:var(--centro-texto);
+  --primary:var(--centro-azul);
+  --btn-primary-bg:var(--centro-azul);
+  --btn-primary-border-color:var(--centro-azul);
+}
+
+body{font-family:"Barlow",system-ui,sans-serif;color:var(--centro-texto)}
+h1,h2,h3,.page-title,.card-header,legend{font-family:"Chakra Petch",sans-serif;font-weight:500}
+.page-title{font-size:1.5rem}
+.page-title [class^="icon-"]{display:none}
+
+/* Leitura: ajuda a 14 px com mais contraste; campos na largura do conteúdo; rótulo sempre visível. */
+.form-text,.small.text-muted,small.text-muted,.text-body-secondary,.control-group .form-text{
+  font-size:.875rem;color:var(--centro-sec)}
+.controls .form-control,.controls .form-select,td>.form-control,.centro-campo .form-control{width:100%;max-width:none}
+.control-label label{font-weight:500}
+
+/* Botão principal e realce: azul nas ações, laranja só para marcar o ativo e as contagens. */
+.btn-primary{--btn-bg:var(--centro-azul);--btn-border-color:var(--centro-azul);
+  background-color:var(--centro-azul);border-color:var(--centro-azul)}
+.btn-primary:hover,.btn-primary:focus{background-color:#22328a;border-color:#22328a}
+.sidebar-wrapper .main-nav a[aria-current="page"],.sidebar-wrapper .main-nav li.mm-active>a{
+  box-shadow:inset 3px 0 0 var(--centro-laranja);background:var(--centro-noite-2)}
+.sidebar-wrapper .menu-badge .badge,.sidebar-wrapper .menu-badge .system-counter{
+  background:var(--centro-laranja);color:#1a0d00}
+
+/* Marcadores de estado e de mudança, comuns às telas do Centro. */
+.centro-marcador{display:inline-block;font-size:.8125rem;font-weight:500;padding:0 .5rem;border-radius:9px;
+  white-space:nowrap;line-height:1.5}
+.centro-marcador--solicitada,.centro-marcador--recebido{background:var(--centro-azul-claro);color:var(--centro-azul)}
+.centro-marcador--aprovada,.centro-marcador--ok{background:#e3f2e8;color:#1f6b3a}
+.centro-marcador--recusada,.centro-marcador--erro{background:#f7e3df;color:#9b2d1c}
+.centro-marcador--neutro{background:#eceff3;color:#55657a}
+.centro-marcador--novo{background:var(--centro-laranja);color:#1a0d00}
+.centro-marcador--mudou{background:var(--centro-laranja-claro);color:var(--centro-laranja-texto)}
+
+/* Duas colunas: dados à esquerda, decisão parada à direita (RN-167, RN-168). Abaixo de 1.100 px, a decisão vai
+   para cima dos dados (RN-172). */
+.centro-duas{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:1.125rem;align-items:start}
+.centro-decisao{position:sticky;top:1rem}
+@media (max-width:1099.98px){
+  .centro-duas{grid-template-columns:minmax(0,1fr)}
+  .centro-decisao{position:static;order:-1}
+}
+
+/* Coluna de índice à esquerda (RN-164, RN-169). */
+.centro-indice{display:grid;grid-template-columns:270px minmax(0,1fr);gap:1.125rem;align-items:start}
+@media (max-width:1099.98px){.centro-indice{grid-template-columns:minmax(0,1fr)}}

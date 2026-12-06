@@ -15,7 +15,9 @@ use Joomla\CMS\Router\Route;
 /** @var \Firjan\Component\Centro\Administrator\View\Tiposadministrativos\HtmlView $this */
 ?>
 <?php echo AbasDosCadastros::html('tiposadministrativos'); ?>
-<form action="<?php echo Route::_('index.php?option=com_centro&task=tiposadministrativos.salvar'); ?>" method="post">
+<p class="form-text mt-0"><?php echo Text::_('COM_CENTRO_ADM_TIPOS_INTRO'); ?></p>
+<form action="<?php echo Route::_('index.php?option=com_centro&view=tiposadministrativos'); ?>" method="post"
+    name="adminForm" id="adminForm">
     <table class="table">
         <caption class="visually-hidden"><?php echo Text::_('COM_CENTRO_ADM_TIPOS'); ?></caption>
         <thead>
@@ -31,12 +33,12 @@ use Joomla\CMS\Router\Route;
                     <th scope="row"><label for="<?php echo $id; ?>">
                         <?php echo Text::_('COM_CENTRO_ADM_TIPO_' . strtoupper($tipo->value)); ?></label></th>
                     <td><input type="text" id="<?php echo $id; ?>" name="textos[<?php echo $tipo->value; ?>]"
-                        class="form-control" maxlength="255"
+                        class="form-control w-100" maxlength="255"
                         value="<?php echo $this->escape($this->textos[$tipo->value] ?? ''); ?>"></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>
     </table>
-    <button type="submit" class="btn btn-primary"><?php echo Text::_('JSAVE'); ?></button>
+    <input type="hidden" name="task" value="">
     <?php echo HTMLHelper::_('form.token'); ?>
 </form>
