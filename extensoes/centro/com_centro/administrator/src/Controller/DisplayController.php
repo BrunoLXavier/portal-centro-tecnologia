@@ -18,7 +18,12 @@ final class DisplayController extends BaseController
     protected $default_view = 'inicio';
 
     /** Telas que saíram e a que as substitui, para quem guardou o endereço antigo (RF-76). */
-    private const SUBSTITUIDAS = ['cadastros' => 'opcoes'];
+    private const SUBSTITUIDAS = [
+        'cadastros' => 'opcoes',
+        'unidades' => 'equipes',
+        'coordenacoes' => 'equipes',
+        'coordenadores' => 'equipes',
+    ];
 
     /**
      * RF-15: cada tela exige a sua permissão; quem abre o Centro sem dizer a tela vai para a página Início (RN-163).

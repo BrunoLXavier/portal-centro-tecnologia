@@ -4,6 +4,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Helper\OpcoesDaTela;
 use Firjan\Component\Centro\Administrator\Dominio\Acesso\EstadoAcesso;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Dominio\Pessoas\Cpf;
@@ -112,3 +113,4 @@ $selecao = function (string $nome, string $rotulo, array $opcoes, string $atual)
     </table>
     <?php echo $this->paginas?->getListFooter(); ?>
 <?php endif; ?>
+<?php echo OpcoesDaTela::painel('acesso'); ?>

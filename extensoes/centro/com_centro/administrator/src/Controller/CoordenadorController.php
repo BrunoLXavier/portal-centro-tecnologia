@@ -11,8 +11,10 @@ use Joomla\CMS\MVC\Controller\FormController;
 /** Quem está no prédio (tela 27, RN-42): quem gere as listas gere também unidades e coordenadores. */
 final class CoordenadorController extends FormController
 {
+    use LevaUnidadeECoordenacao;
+
     /** @var string */
-    protected $view_list = 'coordenadores';
+    protected $view_list = 'equipes';
 
     /** @param array<string, mixed> $data */
     protected function allowAdd($data = []): bool

@@ -28,7 +28,7 @@ As regras ficam no catálogo `docs/requisitos/requisitos.md`, seção "Painel re
 - **Pedidos:** Visitas e eventos, Visitantes do dia, Manutenção, Acesso ao Parque, Administrativo, Notícias enviadas e Achados do site.
 - **Cadastros:** Listas de opções, Unidades e equipes e Sugestões pendentes.
 - **Configurações:** Formulários, Tipos administrativos e Modelos de documentos.
-- **Site:** Notícias e páginas (Artigos), Página inicial (Módulos da posição `inicio`) e Usuários.
+- **Site:** Notícias e páginas (Artigos), Página inicial (Módulos da posição `inicio`) e Usuários. A Administração ganha o acesso aos módulos e aos usuários (`core.manage` em `com_modules` e `com_users`; Bruno, 06/12/2026).
 
 Regras do menu:
 - Cada item aparece só para quem abre a tela, como hoje (RF-15). Um grupo sem item visível some.
@@ -70,7 +70,7 @@ Regras do menu:
 **RN-167 (novo), Editar visita:**
 - À direita fica uma coluna parada: estado (em botões de escolha), começa, termina, sala (com o aviso de conflito embaixo), motivo de recusa ou cancelamento e quando chegou e quem abriu.
 - À esquerda ficam as abas:
-  - **Pedido:** natureza, tipo de solicitação, organizações, objetivo, área de interesse, origem da empresa, laboratórios e projeto.
+  - **Pedido:** natureza, tipo de solicitação (obrigatório na visita, não no evento; Bruno, 06/12/2026), organizações, objetivo, área de interesse, origem da empresa, laboratórios e projeto.
   - **Solicitante:** o bloco Solicitante.
   - **Apoio:** iniciativa, pessoas previstas, placas e alimentação.
   - **Contábil.**
