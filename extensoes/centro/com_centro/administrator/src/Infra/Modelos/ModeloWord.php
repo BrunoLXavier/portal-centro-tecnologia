@@ -19,4 +19,23 @@ final class ModeloWord extends TemplateProcessor
 
         return new self($caminhoDocx);
     }
+
+    /**
+     * Junta só o marcador que a formatação quebrou: entre as chaves, apenas etiquetas do XML. O conserto do PHPWord
+     * também juntava a chave de um identificador do Word (imagem, linha de assinatura: "{28A0...}") com o próximo
+     * marcador, apagava as etiquetas entre os dois e deixava o XML inválido, que o conversor recusava.
+     *
+     * @param string $documentPart
+     * @return string
+     */
+    protected function fixBrokenMacros($documentPart)
+    {
+        $etiquetas = '(?:<[^<>]*>)*';
+
+        return (string) preg_replace_callback(
+            '/\{' . $etiquetas . '\{[^{}<>]*(?:<[^<>]*>[^{}<>]*)*\}' . $etiquetas . '\}/',
+            static fn (array $quebrado): string => strip_tags($quebrado[0]),
+            $documentPart
+        );
+    }
 }
