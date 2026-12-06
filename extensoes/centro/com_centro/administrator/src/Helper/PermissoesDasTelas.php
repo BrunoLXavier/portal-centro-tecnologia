@@ -45,6 +45,8 @@ final class PermissoesDasTelas
         'coordenacao' => 'cadastros',
         'coordenadores' => 'cadastros',
         'coordenador' => 'cadastros',
+        'modelos' => 'cadastros',
+        'modelo' => 'cadastros',
         'noticiaenviada' => 'noticiasenviadas',
         'formulario' => 'formularios',
     ];
