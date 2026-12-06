@@ -12,7 +12,7 @@ use Joomla\CMS\MVC\Controller\FormController;
 final class UnidadeController extends FormController
 {
     /** @var string */
-    protected $view_list = 'unidades';
+    protected $view_list = 'equipes';
 
     /** @param array<string, mixed> $data */
     protected function allowAdd($data = []): bool

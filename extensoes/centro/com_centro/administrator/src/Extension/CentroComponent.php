@@ -264,6 +264,15 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
         return new ComposicaoDosModelos(Factory::getContainer()->get(DatabaseInterface::class));
     }
 
+    public function painel(): ComposicaoDoPainel
+    {
+        return new ComposicaoDoPainel(
+            Factory::getContainer()->get(DatabaseInterface::class),
+            $this->repositorioDeVisitas,
+            $this->relogio
+        );
+    }
+
     /** RN-23: lido a cada uso, porque a administração muda o limite nas opções do site. */
     private function limitadorDeEnvios(): LimitadorDeEnvios
     {

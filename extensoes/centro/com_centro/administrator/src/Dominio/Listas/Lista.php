@@ -37,14 +37,38 @@ enum Lista: string
     case ClassesValor = 'ClassesValor';
 
     /**
-     * As listas da tela de listas. Plataformas saiu (RN-134): a coordenação vem dos gestores; a lista fica só para
-     * ler os pedidos administrativos de antes.
+     * As listas da tela de listas, por assunto e na ordem da coluna (RN-164). Plataformas fica de fora (RN-134): a
+     * coordenação vem dos gestores; a lista fica só para ler os pedidos administrativos de antes.
      *
-     * @return list<self>
+     * @return array<string, list<self>> pelo assunto: visitas, acesso, noticias, contabil e pessoas
      */
-    public static function naTelaDeListas(): array
+    public static function porAssunto(): array
     {
-        return array_values(array_filter(self::cases(), static fn (self $lista): bool => $lista !== self::Plataformas));
+        return [
+            'visitas' => [
+                self::Salas,
+                self::TiposSolicitacao,
+                self::ObjetivosVisita,
+                self::OrganizacoesVisitantes,
+                self::MotivosRecusaCancelamento,
+                self::AreasInteresse,
+                self::Laboratorios,
+                self::Alimentacao,
+                self::PublicosEvento,
+                self::NecessidadesEvento,
+                self::FormatosEventoExterno,
+            ],
+            'acesso' => [self::TiposContratacao, self::AcessosHub, self::AcessosComuns, self::AreasRestritas],
+            'noticias' => [self::SecoesConecta, self::MotivosNaoPublicacao, self::Participacoes],
+            'contabil' => [
+                self::Rubricas,
+                self::CentrosCusto,
+                self::ItensContabeis,
+                self::ClassesValor,
+                self::LocaisEntrega,
+            ],
+            'pessoas' => [self::Cargos],
+        ];
     }
 
     /** RN-04: só onde a lista não prevê tudo o formulário oferece "Não está na lista". */
