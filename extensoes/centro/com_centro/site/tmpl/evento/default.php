@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\RegraDosDocumentos;
 use Firjan\Component\Centro\Site\Helper\Escolha;
+use Firjan\Component\Centro\Site\Helper\ModeloDoCampo;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -41,6 +42,7 @@ $oEvento = function () use ($tela, $desenho, $iniciativas, $aceitos): string {
         <div class="control-group">
             <label for="jform_documentos"><?php echo $desenho->rotulo('documentos', 'COM_CENTRO_EVENTO_DOCUMENTOS')
                 . ($desenho->obrigatorio('documentos', false) ? ' *' : ''); ?></label>
+            <?php echo ModeloDoCampo::faixa('evento', 'o_evento.documentos'); ?>
             <input class="form-control" type="file" id="jform_documentos" name="jform[documentos][]" multiple
                 accept="<?php echo $this->escape($aceitos); ?>" aria-describedby="documentos-dica"<?php
                 echo $desenho->obrigatorio('documentos', false) ? ' required' : ''; ?>>

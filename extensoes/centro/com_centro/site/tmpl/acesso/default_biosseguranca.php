@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Dominio\Acesso\RegraDoDeAcordo;
+use Firjan\Component\Centro\Site\Helper\ModeloDoCampo;
 use Joomla\CMS\Language\Text;
 
 \defined('_JEXEC') or die;
@@ -37,6 +38,7 @@ $rotulo = fn (string $nome, string $chave): string => '<label for="jform_' . $no
             . ' value="' . $this->escape($treinamento) . '">' . $erro('treinamento') . '</div>',
         'de_acordo' => fn (): string => '<div class="control-group">'
             . $rotulo('de_acordo', 'COM_CENTRO_SITE_ACESSO_DE_ACORDO')
+            . ModeloDoCampo::faixa('acesso', 'biosseguranca.de_acordo')
             . '<input class="form-control" type="file" id="jform_de_acordo" name="jform[de_acordo][]" multiple '
             . $desenho->atributos('de_acordo', 'required') . ' accept="' . $this->escape($aceitos)
             . '" aria-describedby="de_acordo-dica"><div class="form-text" id="de_acordo-dica">'

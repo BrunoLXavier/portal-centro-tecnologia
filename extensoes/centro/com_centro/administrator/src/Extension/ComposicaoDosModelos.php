@@ -8,10 +8,12 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\ArquivosDosModelos;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\CamposComModelo;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\ConversorDePdf;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\GerarDocumento;
+use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\GerarRascunho;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\PreenchedorDeModelo;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\RepositorioDeGerados;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\RepositorioDeModelos;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\SalvarModelo;
+use Firjan\Component\Centro\Administrator\Infra\Cifra\CifraSodium;
 use Firjan\Component\Centro\Administrator\Infra\Modelos\ArquivosDosModelosEmDisco;
 use Firjan\Component\Centro\Administrator\Infra\Modelos\ConversorGotenberg;
 use Firjan\Component\Centro\Administrator\Infra\Modelos\PreenchedorPhpWord;
@@ -59,6 +61,17 @@ final class ComposicaoDosModelos
     public function gerar(): GerarDocumento
     {
         return new GerarDocumento($this->preenchedor(), $this->conversor(), $this->arquivos());
+    }
+
+    public function gerarRascunho(): GerarRascunho
+    {
+        return new GerarRascunho(
+            $this->repositorio(),
+            $this->gerados(),
+            $this->gerar(),
+            $this->arquivos(),
+            new CifraSodium()
+        );
     }
 
     public function preenchedor(): PreenchedorDeModelo
