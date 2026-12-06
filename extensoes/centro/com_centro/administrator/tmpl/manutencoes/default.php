@@ -4,6 +4,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Helper\OpcoesDaTela;
 use Firjan\Component\Centro\Administrator\Dominio\Manutencao\EstadoManutencao;
 use Firjan\Component\Centro\Administrator\Dominio\Manutencao\Prioridade;
 use Firjan\Component\Centro\Administrator\Dominio\Manutencao\TipoDeServico;
@@ -113,3 +114,4 @@ foreach ($this->unidades as $unidade) {
     </table>
     <?php echo $this->paginas?->getListFooter(); ?>
 <?php endif; ?>
+<?php echo OpcoesDaTela::painel('manutencao'); ?>
