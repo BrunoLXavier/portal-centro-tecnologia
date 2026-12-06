@@ -31,6 +31,7 @@ $selo = static fn (EstadoAdministrativo $estado): string => match ($estado) {
 };
 $acao = Route::_('index.php?option=com_centro&task=administrativo.corrigir');
 CartaoDeArquivo::usar($this->getDocument());
+$megabytesDoAnexo = intdiv(RegraDosAnexos::MAXIMO_DE_BYTES, RegraDosAnexos::MEGABYTE);
 ?>
 <div class="centro-meus-envios">
     <h1><?php echo Text::_('COM_CENTRO_MEUS_ADM_TITULO'); ?></h1>
@@ -66,14 +67,14 @@ CartaoDeArquivo::usar($this->getDocument());
                             <ul class="small"><li><?php
                                 echo implode('</li><li>', $this->faltam[$pedido->numero]); ?></li></ul>
                         <?php endif; ?>
-                        <?php echo CartaoDeArquivo::envolver('<label class="form-label" for="' . $id . '-arquivos">'
+                        <?php
+                        $arquivos = '<label class="form-label" for="' . $id . '-arquivos">'
                             . Text::_('COM_CENTRO_MEUS_ADM_ARQUIVOS') . '</label>'
                             . '<input class="form-control" type="file" multiple id="' . $id . '-arquivos" name="'
                             . EnviarOQueFalta::CAMPO . '[]"><div class="form-text">'
-                            . Text::plural('COM_CENTRO_ADM_ANEXO_DICA', CampoDeAnexo::MAXIMO_PADRAO) . '</div>',
-                            CampoDeAnexo::MAXIMO_PADRAO,
-                            intdiv(RegraDosAnexos::MAXIMO_DE_BYTES, RegraDosAnexos::MEGABYTE)
-                        ); ?>
+                            . Text::plural('COM_CENTRO_ADM_ANEXO_DICA', CampoDeAnexo::MAXIMO_PADRAO) . '</div>';
+                        echo CartaoDeArquivo::envolver($arquivos, CampoDeAnexo::MAXIMO_PADRAO, $megabytesDoAnexo);
+                        ?>
                         <label class="form-label mt-2" for="<?php echo $id; ?>-comentario">
                             <?php echo Text::_('COM_CENTRO_MEUS_ADM_COMENTARIO'); ?></label>
                         <textarea class="form-control" id="<?php echo $id; ?>-comentario" name="comentario"

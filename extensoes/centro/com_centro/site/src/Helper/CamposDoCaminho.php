@@ -187,7 +187,7 @@ final class CamposDoCaminho
 
         [$arquivos, $megabytes] = $this->limitesDoAnexo($campo);
 
-        return CartaoDeArquivo::envolver('<label for="' . $id . '">'
+        $conteudo = '<label for="' . $id . '">'
             . $this->rotulo($campo->nome, $rotulo, $obrigatorio) . '</label>'
             . ModeloDoCampo::faixa(PedidoAdministrativo::CHAVE, $this->bloco . '.' . $campo->nome)
             . '<input type="file" multiple'
@@ -195,8 +195,9 @@ final class CamposDoCaminho
             . $campo->nome . '][]" aria-describedby="' . $id . '-dica"' . ($obrigatorio ? ' required' : '')
             . '><div class="form-text" id="' . $id . '-dica">' . ($ajuda === '' ? '' : $ajuda . ' ')
             . $this->limiteDoAnexo($campo) . '</div>'
-            . ($erro === '' ? '' : '<div class="invalid-feedback d-block">' . htmlspecialchars($erro) . '</div>'),
-            $arquivos, $megabytes);
+            . ($erro === '' ? '' : '<div class="invalid-feedback d-block">' . htmlspecialchars($erro) . '</div>');
+
+        return CartaoDeArquivo::envolver($conteudo, $arquivos, $megabytes);
     }
 
     /** O dado que a conta já tem (RN-113): aparece mascarado e não se digita. */
