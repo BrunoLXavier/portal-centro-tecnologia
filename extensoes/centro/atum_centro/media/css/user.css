@@ -274,3 +274,18 @@ form[data-equipes]>.centro-equipe{margin-bottom:.625rem}
 .centro-opcoes .control-label{width:auto;padding:0 0 .25rem}
 .centro-opcoes .controls{margin:0}
 .centro-opcoes__rodape{display:flex;gap:.5rem;padding:.875rem 1.25rem;border-top:1px solid var(--centro-borda)}
+
+/* Linhas destacadas no modo escuro: o Atum mantém o fundo claro das linhas .table-primary (pedido ainda não aberto)
+   e .table-warning (mudado) com o texto claro do modo escuro. Aqui elas ganham fundo escuro com texto claro. */
+[data-color-scheme="dark"] .table-primary{--table-bg:var(--centro-azul-claro);--table-color:var(--centro-texto);
+  --table-border-color:var(--centro-borda);--table-striped-bg:#243063;--table-striped-color:var(--centro-texto);
+  --table-hover-bg:#28366e;--table-hover-color:var(--centro-texto);--table-active-bg:#28366e;
+  --table-active-color:var(--centro-texto)}
+[data-color-scheme="dark"] .table-warning{--table-bg:var(--centro-laranja-claro);--table-color:var(--centro-texto);
+  --table-border-color:var(--centro-borda);--table-striped-bg:#43301a;--table-striped-color:var(--centro-texto);
+  --table-hover-bg:#4a351c;--table-hover-color:var(--centro-texto);--table-active-bg:#4a351c;
+  --table-active-color:var(--centro-texto)}
+[data-color-scheme="dark"] :is(.table-primary,.table-warning)>*{color:var(--centro-texto)}
+[data-color-scheme="dark"] :is(.table-primary,.table-warning) a:not(.btn){color:var(--centro-azul)}
+[data-color-scheme="dark"] :is(.table-primary,.table-warning) .text-muted{color:var(--centro-sec)!important}
+[data-color-scheme="dark"] :is(.table-primary,.table-warning) .text-danger{color:#ff9a8a!important}
