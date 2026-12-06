@@ -20,6 +20,8 @@ final class BlocoSolicitante
 {
     private ?DesenhoDoFormulario $desenho = null;
 
+    private string $junto = '';
+
     /** RN-130: com erro num destes, os campos ficam abertos. */
     private const DO_RESUMO = ['nome', 'unidade_id', 'unidade_nome', 'cargo_id', 'email', 'telefone'];
 
@@ -35,6 +37,17 @@ final class BlocoSolicitante
         private readonly string $campoDoNome = 'nome',
         private readonly string $quemVe = 'COM_CENTRO_PEDIDO_DADOS_SO_ADMINISTRACAO',
     ) {
+    }
+
+    /**
+     * Um campo que vem da conta e anda com o Solicitante: escondido junto com os campos quando há a linha-resumo e
+     * aberto por "Corrigir" (chamado 114, a Coordenação do Pedido administrativo, RN-144).
+     */
+    public function juntar(string $html): self
+    {
+        $this->junto = $html;
+
+        return $this;
     }
 
     /**
@@ -72,6 +85,7 @@ final class BlocoSolicitante
         ];
         $campos = $desenho === null ? implode('', array_map(static fn ($trecho): string => $trecho(), $trechos))
             : $desenho->campos(Solicitante::COMUM, $trechos);
+        $campos .= $this->junto;
 
         $titulo = Text::_('COM_CENTRO_SITE_SOLICITANTE');
 

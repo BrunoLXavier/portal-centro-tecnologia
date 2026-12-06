@@ -54,6 +54,10 @@ h2,.h4{font-size:1.375rem;margin:2.1rem 0 .75rem}
 .leitura form .escolha legend{display:block;margin:0 0 6px;font-weight:400;font-size:1rem}
 .leitura form .control-label label{margin:0}
 .leitura form .form-text,.leitura form small.form-text{display:block;margin-top:4px}
+/* Chamado 116: a ajuda fica colada no campo de cima e separada do campo de baixo. */
+.leitura form :is(.control-group,.mb-3,.escolha):has(+ .form-text){margin-bottom:4px}
+.leitura form :is(.control-group,.mb-3,.escolha) + .form-text{margin-bottom:16px}
+.leitura form :is(.control-group,.mb-3,.escolha) + .form-text:has(+ .invalid-feedback){margin-bottom:0}
 .leitura form .invalid-feedback{margin:4px 0 12px}
 .form-control-feedback{display:block;font-size:14px;color:var(--laranja-texto-escuro)}
 /* Listas com busca do site (Choices.js do Joomla, RN-05): etiquetas brancas com × para tirar, como antes. */
@@ -162,6 +166,29 @@ h2,.h4{font-size:1.375rem;margin:2.1rem 0 .75rem}
 .bloco-frase{color:var(--texto-secundario);margin:-.25rem 0 .75rem}
 .bloco{scroll-margin-top:calc(var(--altura-barra,52px) + 12px)}
 .centro-modelo{margin:6px 0 10px;font-size:14px}
+/* Um cartão por documento (RN-161, chamado 115): nome e ajuda no alto, modelo, área de escolher ou arrastar, lista
+   dos escolhidos e o estado no canto. A ordem visual vem do flex; o campo nativo fica no lugar, para o teclado. */
+.leitura form .cartao-arquivo{position:relative;display:flex;flex-direction:column;background:#fff;
+  border:1px solid var(--borda);border-left:4px solid var(--azul);padding:14px 16px;margin:0 0 16px}
+.cartao-arquivo > label,.cartao-arquivo > legend{order:0;font-weight:500!important;padding-right:110px;float:none}
+.cartao-arquivo > .form-text{order:1;margin:0 0 10px!important}
+.cartao-arquivo > .centro-modelo{order:2;margin:0 0 8px}
+.cartao-arquivo > input[type=file],.cartao-arquivo__zona{order:3}
+.cartao-arquivo__aviso,.cartao-arquivo > .invalid-feedback{order:4}
+.cartao-arquivo__lista{order:5;list-style:none;margin:0;padding:0}
+.cartao-arquivo__zona{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;
+  border:1.5px dashed #b9c5d4;background:#f8fafc;padding:12px;font-size:14px;color:var(--texto-secundario)}
+.cartao-arquivo__zona--sobre{border-color:var(--azul);background:#eef1fb}
+.cartao-arquivo__aviso{font-size:14px;color:#a3261c}.cartao-arquivo__aviso:not(:empty){margin-top:6px}
+.cartao-arquivo__item{display:flex;gap:10px;align-items:center;border:1px solid var(--borda);padding:4px 10px;
+  margin-top:6px;font-size:14px}
+.cartao-arquivo__item b{font-weight:500;flex:1;overflow-wrap:anywhere}
+.cartao-arquivo__item span{color:var(--texto-secundario);white-space:nowrap}
+.cartao-arquivo__item .btn-link{padding:0;font-size:14px;color:#a3261c}
+.cartao-arquivo__estado{position:absolute;top:14px;right:16px;font-size:13px;color:var(--texto-secundario)}
+.cartao-arquivo__estado--ok{color:#1d7a4a}
+.cartao-arquivo:has(> .is-invalid){border-left-color:#a3261c}
+.mais-fotos.cartao-arquivo{display:block}
 .centro-modelo__faixa{display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:var(--fundo-leitura);border:1px solid var(--borda);padding:8px 10px}
 .centro-modelo__doc{flex:1;min-width:180px}.centro-modelo__doc small{display:block;color:var(--texto-secundario);font-size:13px}
 .centro-modelo__baixar{white-space:nowrap}

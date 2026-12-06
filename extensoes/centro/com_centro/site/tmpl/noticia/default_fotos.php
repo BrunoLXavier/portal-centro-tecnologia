@@ -44,7 +44,7 @@ $linha = function (int $numero, string $descricao, string $autorizacao) use ($op
 };
 $erro = $this->erros['fotos'] ?? '';
 ?>
-<fieldset class="mais-fotos" id="jform_mais_fotos" data-limite="<?php echo (int) $limite; ?>">
+<fieldset class="mais-fotos cartao-arquivo" id="jform_mais_fotos" data-limite="<?php echo (int) $limite; ?>">
     <legend><?php echo $desenho->rotulo('fotos', 'COM_CENTRO_NOTICIA_FOTOS')
         . ($desenho->obrigatorio('fotos', false) ? ' *' : ''); ?></legend>
     <div class="form-text mt-0 mb-2"><?php echo $desenho->ajuda('fotos', 'COM_CENTRO_NOTICIA_FOTOS_DICA'); ?></div>
