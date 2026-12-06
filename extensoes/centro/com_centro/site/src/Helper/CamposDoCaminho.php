@@ -185,7 +185,9 @@ final class CamposDoCaminho
         $obrigatorio = $this->obrigatorio($campo->nome, $campo->obrigatorio);
         $ajuda = $this->ajuda($campo->nome, $dica);
 
-        return '<div class="control-group"><label for="' . $id . '">'
+        [$arquivos, $megabytes] = $this->limitesDoAnexo($campo);
+
+        $conteudo = '<label for="' . $id . '">'
             . $this->rotulo($campo->nome, $rotulo, $obrigatorio) . '</label>'
             . ModeloDoCampo::faixa(PedidoAdministrativo::CHAVE, $this->bloco . '.' . $campo->nome)
             . '<input type="file" multiple'
@@ -193,8 +195,9 @@ final class CamposDoCaminho
             . $campo->nome . '][]" aria-describedby="' . $id . '-dica"' . ($obrigatorio ? ' required' : '')
             . '><div class="form-text" id="' . $id . '-dica">' . ($ajuda === '' ? '' : $ajuda . ' ')
             . $this->limiteDoAnexo($campo) . '</div>'
-            . ($erro === '' ? '' : '<div class="invalid-feedback d-block">' . htmlspecialchars($erro) . '</div>')
-            . '</div>';
+            . ($erro === '' ? '' : '<div class="invalid-feedback d-block">' . htmlspecialchars($erro) . '</div>');
+
+        return CartaoDeArquivo::envolver($conteudo, $arquivos, $megabytes);
     }
 
     /** O dado que a conta já tem (RN-113): aparece mascarado e não se digita. */
@@ -257,11 +260,20 @@ final class CamposDoCaminho
         return $outro;
     }
 
-    private function limiteDoAnexo(CampoDeAnexo $campo): string
+    /** @return array{int, int} o máximo de arquivos e de megabytes por arquivo, com os ajustes do painel */
+    private function limitesDoAnexo(CampoDeAnexo $campo): array
     {
         $limites = $this->doBloco?->limitesAjustados($campo->nome);
-        $arquivos = $limites->arquivos ?? $campo->maximo;
-        $megabytes = $limites->megabytes ?? intdiv($campo->bytes, RegraDosAnexos::MEGABYTE);
+
+        return [
+            $limites->arquivos ?? $campo->maximo,
+            $limites->megabytes ?? intdiv($campo->bytes, RegraDosAnexos::MEGABYTE),
+        ];
+    }
+
+    private function limiteDoAnexo(CampoDeAnexo $campo): string
+    {
+        [$arquivos, $megabytes] = $this->limitesDoAnexo($campo);
 
         return $megabytes * RegraDosAnexos::MEGABYTE === RegraDosAnexos::MAXIMO_DE_BYTES
             ? Text::plural('COM_CENTRO_ADM_ANEXO_DICA', $arquivos)

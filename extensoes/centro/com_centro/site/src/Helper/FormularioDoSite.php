@@ -16,7 +16,8 @@ use Joomla\CMS\Language\Text;
 /**
  * Liga os scripts comuns dos formulários do site e os textos que eles usam: o formulário com `data-indice` ganha
  * blocos numerados e índice (RN-132); o com `data-resumo`, o resumo antes de enviar (RN-133); os campos com
- * `data-formato` e `data-aviso-data`, o formato e os avisos de data (RN-136, RN-138), com as mensagens do domínio.
+ * `data-formato` e `data-aviso-data`, o formato e os avisos de data (RN-136, RN-138), com as mensagens do domínio; os
+ * campos de arquivo em `CartaoDeArquivo`, o cartão por documento (RN-161).
  */
 final class FormularioDoSite
 {
@@ -28,6 +29,7 @@ final class FormularioDoSite
     {
         $documento->getWebAssetManager()->useScript('com_centro.formulario-site')
             ->useScript('com_centro.formulario-resumo')->useScript('com_centro.formatos-site');
+        CartaoDeArquivo::usar($documento);
         foreach (self::TEXTOS as $chave) {
             Text::script('COM_CENTRO_SITE_' . $chave);
         }

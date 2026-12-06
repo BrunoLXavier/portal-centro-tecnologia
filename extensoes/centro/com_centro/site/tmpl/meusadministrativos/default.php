@@ -9,6 +9,9 @@ declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\EnviarOQueFalta;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\EstadoAdministrativo;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\RegraDosAnexos;
+use Firjan\Component\Centro\Administrator\Dominio\Administrativo\CampoDeAnexo;
+use Firjan\Component\Centro\Site\Helper\CartaoDeArquivo;
 use Firjan\Component\Centro\Site\Helper\DocumentosDoPedido;
 use Firjan\Component\Centro\Site\Helper\Formato;
 use Joomla\CMS\HTML\HTMLHelper;
@@ -27,6 +30,8 @@ $selo = static fn (EstadoAdministrativo $estado): string => match ($estado) {
     default => 'text-bg-light',
 };
 $acao = Route::_('index.php?option=com_centro&task=administrativo.corrigir');
+CartaoDeArquivo::usar($this->getDocument());
+$megabytesDoAnexo = intdiv(RegraDosAnexos::MAXIMO_DE_BYTES, RegraDosAnexos::MEGABYTE);
 ?>
 <div class="centro-meus-envios">
     <h1><?php echo Text::_('COM_CENTRO_MEUS_ADM_TITULO'); ?></h1>
@@ -62,11 +67,14 @@ $acao = Route::_('index.php?option=com_centro&task=administrativo.corrigir');
                             <ul class="small"><li><?php
                                 echo implode('</li><li>', $this->faltam[$pedido->numero]); ?></li></ul>
                         <?php endif; ?>
-                        <label class="form-label" for="<?php echo $id; ?>-arquivos">
-                            <?php echo Text::_('COM_CENTRO_MEUS_ADM_ARQUIVOS'); ?></label>
-                        <input class="form-control" type="file" multiple id="<?php echo $id; ?>-arquivos"
-                            name="<?php echo EnviarOQueFalta::CAMPO; ?>[]">
-                        <div class="form-text"><?php echo Text::plural('COM_CENTRO_ADM_ANEXO_DICA', 10); ?></div>
+                        <?php
+                        $arquivos = '<label class="form-label" for="' . $id . '-arquivos">'
+                            . Text::_('COM_CENTRO_MEUS_ADM_ARQUIVOS') . '</label>'
+                            . '<input class="form-control" type="file" multiple id="' . $id . '-arquivos" name="'
+                            . EnviarOQueFalta::CAMPO . '[]"><div class="form-text">'
+                            . Text::plural('COM_CENTRO_ADM_ANEXO_DICA', CampoDeAnexo::MAXIMO_PADRAO) . '</div>';
+                        echo CartaoDeArquivo::envolver($arquivos, CampoDeAnexo::MAXIMO_PADRAO, $megabytesDoAnexo);
+                        ?>
                         <label class="form-label mt-2" for="<?php echo $id; ?>-comentario">
                             <?php echo Text::_('COM_CENTRO_MEUS_ADM_COMENTARIO'); ?></label>
                         <textarea class="form-control" id="<?php echo $id; ?>-comentario" name="comentario"
