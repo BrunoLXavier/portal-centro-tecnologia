@@ -103,9 +103,8 @@ function ziparExtensao(string $extensao, string $destino, string $versao): void
     unlink($copia . '/composer.json');
     unlink($copia . '/composer.lock');
     // Só o código vai ao site: com --prefer-source (ou sem as exclusões do dist), viriam também o .git e os testes.
-    foreach (glob($copia . '/*/vendor/*/*/{.git,.github,tests,samples,docs}', GLOB_BRACE | GLOB_ONLYDIR) ?: [] as $sobra) {
-        apagarPasta($sobra);
-    }
+    $sobras = glob($copia . '/*/vendor/*/*/{.git,.github,tests,samples,docs}', GLOB_BRACE | GLOB_ONLYDIR) ?: [];
+    array_map('apagarPasta', $sobras);
     zipar($copia, $destino, $versao);
     apagarPasta(dirname($copia));
 }
