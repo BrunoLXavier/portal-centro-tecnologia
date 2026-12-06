@@ -141,3 +141,36 @@ h1,h2,h3,.page-title,.card-header,legend{font-family:"Chakra Petch",sans-serif;f
 .centro-equipe__coordenacao>p{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 .25rem}
 .centro-equipe__coordenacao>p small{color:var(--centro-sec)}
 form[data-equipes]>.centro-equipe{margin-bottom:.625rem}
+
+/* Visitas por dia (RN-166). */
+.centro-marcador--realizada{background:#eceff3;color:#3b4a5e}
+.centro-marcador--cancelada{background:#f4ece0;color:#7a5418}
+.centro-semana{display:flex;flex-wrap:wrap;align-items:center;gap:.625rem;margin:0 0 .75rem}
+.centro-semana h2{margin:0 .25rem}
+.centro-dias__marcar{display:flex;gap:.5rem;align-items:center;margin:0 0 .5rem}
+.centro-dia{margin:0 0 1rem}
+.centro-dia>h3{display:flex;justify-content:space-between;gap:1rem;font-size:1rem;margin:0;padding:.5rem .875rem;
+  background:#dfe6f0;border:1px solid var(--centro-borda);border-bottom:0;border-radius:.25rem .25rem 0 0}
+.centro-dia>h3 small{font-weight:400;color:var(--centro-sec);font-size:.875rem}
+.centro-dia__tabela{background:#fff;border:1px solid var(--centro-borda);margin:0;table-layout:fixed}
+.centro-dia__tabela>thead>tr>:nth-child(1){width:2.75rem}
+.centro-dia__tabela>thead>tr>:nth-child(2){width:9.5rem}
+.centro-dia__tabela>thead>tr>:nth-child(3){width:6rem}
+.centro-dia__tabela>thead>tr>:nth-child(5){width:12%}
+.centro-dia__tabela>thead>tr>:nth-child(6){width:14%}
+.centro-dia__tabela>thead>tr>:nth-child(7){width:7.5rem}
+.centro-dia__tabela>thead>tr>:nth-child(8){width:7rem}
+.centro-dia__tabela td,.centro-dia__tabela th{vertical-align:middle}
+.centro-dia__nome{font-weight:400}
+.centro-linha--nova>*{font-weight:600}
+.centro-linha--nova>:first-child{box-shadow:inset 3px 0 0 var(--centro-laranja)}
+.centro-conflito{position:relative;display:inline-block;margin-left:.375rem}
+.centro-conflito__marca{display:inline-flex;align-items:center;gap:.3rem;font-size:.8125rem;font-weight:600;
+  color:var(--centro-laranja-texto);background:var(--centro-laranja-claro);border:1px solid #f1c79b;
+  border-radius:.5625rem;padding:0 .5rem;line-height:1.5}
+.centro-conflito__marca::before{content:"";width:.5rem;height:.5rem;background:var(--centro-laranja);transform:rotate(45deg)}
+.centro-conflito__balao{position:absolute;left:0;top:1.75rem;z-index:5;width:20rem;background:#fff;
+  border:1px solid var(--centro-borda);box-shadow:0 6px 18px rgba(10,20,48,.18);padding:.625rem .75rem;
+  font-weight:400;font-size:.875rem;color:var(--centro-texto);white-space:normal}
+.centro-conflito__balao strong,.centro-conflito__outra{display:block}
+.centro-conflito__outra+.centro-conflito__outra{margin-top:.375rem}
