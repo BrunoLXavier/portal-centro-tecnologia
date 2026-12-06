@@ -48,7 +48,7 @@ final class AcessoController extends BaseController
         $comGerados = self::comGerados($documentos, $gerados, self::CAMPO_DO_MODELO);
         $resultado = $pedir->executar($pedido, $comGerados, $conta, $this->chaveDoEnvio());
         if ($resultado->foiEnviado()) {
-            $this->prenderGerados($gerados, (int) $resultado->id, $conta?->id);
+            $this->prenderGerados(FimDoPedido::ACESSO, $gerados, (int) $resultado->id, $conta?->id);
             $this->aplicacao()->setUserState(AcessoModel::ESTADO_FORMULARIO, null);
             $this->aplicacao()->setUserState(AcessoModel::ESTADO_ENVIADO, [
                 'numero' => $resultado->id,

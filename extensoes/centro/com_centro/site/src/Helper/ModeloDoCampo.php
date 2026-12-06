@@ -57,7 +57,7 @@ final class ModeloDoCampo
             . '<div class="centro-modelo__gerado" aria-live="polite"></div></div>';
     }
 
-    /** O que o modelo-site.js precisa para abrir a janela do modelo: id, nome, assinatura e marcadores. */
+    /** O que o modelo-janela.js precisa para abrir a janela do modelo: id, nome, assinatura e marcadores. */
     public static function atributos(ModeloDeDocumento $modelo): string
     {
         return ' data-modelo="' . $modelo->id . '" data-nome="' . htmlspecialchars($modelo->nome, ENT_QUOTES, 'UTF-8')

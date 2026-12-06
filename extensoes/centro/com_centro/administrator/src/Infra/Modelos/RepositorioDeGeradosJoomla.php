@@ -72,13 +72,15 @@ final class RepositorioDeGeradosJoomla implements RepositorioDeGerados
         );
     }
 
-    public function daSessaoDesde(string $sessao, DateTimeImmutable $desde): int
+    public function geradosDesde(DateTimeImmutable $desde, ?string $sessao = null): int
     {
         $quando = $this->utc($desde);
         $consulta = $this->banco->getQuery(true)->select('COUNT(*)')->from(self::TABELA)
-            ->where(['sessao = :sessao', 'criado_em >= :desde'])
-            ->bind(':sessao', $sessao)
+            ->where('criado_em >= :desde')
             ->bind(':desde', $quando);
+        if ($sessao !== null) {
+            $consulta->where('sessao = :sessao')->bind(':sessao', $sessao);
+        }
 
         return (int) $this->banco->setQuery($consulta)->loadResult();
     }

@@ -40,6 +40,8 @@ $valores = ['dias_ate_inicio' => (string) $this->diasAteInicio, 'prazo_dias' => 
         <span class="escolha__texto"><?php
             echo $this->desenho->rotulo('ciente', 'COM_CENTRO_PEDIDO_CIENTE'); ?> *</span>
     </label>
+    <?php $ajudaCiente = $this->desenho->ajuda('ciente', ''); // RN-146: a ajuda da configuração, quando há. ?>
+    <?php echo $ajudaCiente === '' ? '' : '<div class="form-text">' . $ajudaCiente . '</div>'; ?>
     <?php echo $this->tela->erro('ciente'); ?>
 </div>
 

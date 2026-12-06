@@ -78,7 +78,7 @@ Prova: um script em `_scratch` que preenche um Word fictício com `{{nome}}` no 
 | Arquivo ou objeto | Mudança |
 | --- | --- |
 | `tmpl/meusenvios/eventos.php`, `tmpl/meusenvios/acessos.php`, `tmpl/meusadministrativos/default.php` | Bloco Documentos (tela 4): cada gerado com Ver e, com o pedido aberto e o conversor no ar, "Corrigir"; arquivo solto sem "Corrigir". |
-| `ModeloController::corrigir` e `Aplicacao/Modelos/CorrigirDocumento` | Só o dono, pedido aberto. Abre a janela com os valores guardados (decifrados só para o dono). Sem assinatura: gera a versão N+1 e a anexa ao pedido (no administrativo, rodada nova de `_anexos`; no evento e no acesso, documento novo) e avisa a equipe. Com assinatura: só gera para baixar. |
+| `ModeloController::corrigir` e `Aplicacao/Modelos/CorrigirDocumento` | Só o dono, pedido aberto. Abre a janela com os valores guardados (decifrados só para o dono). Sem assinatura: gera a versão N+1 e a anexa ao pedido (mais um anexo do campo, com a versão no nome; no administrativo, na rodada 0 de `_anexos`, porque as rodadas são as do "Enviar o que falta") e avisa a equipe. Com assinatura: só gera para baixar. |
 | `Aplicacao/Avisos/AvisoPorEmail` e `Infra/Avisos/AvisoPeloJoomla` | `documentoCorrigido(string $formulario, int $numero, string $para): void`, para o endereço que o formulário já usa no pedido novo, sem nome e sem dado sensível (ADR 0006); texto configurável no catálogo de textos (RN-121). |
 | `site/src/View/Modelos`, `tmpl/modelos/default.php`, roteador, `centro:configurar` | Página "Modelos de documentos" (tela 3), item de menu `modelos-de-documentos` oculto da barra (`menu_show = 0`), criado só se não existir. |
 | `Site/Helper/CartoesDosPedidos` | Cartão "Modelos de documentos" na página Pedidos (RF-69). |
@@ -90,9 +90,10 @@ Feita no 8081 depois da instalação, com o ok do Bruno e cópia do banco antes 
 - Os 5 documentos do e-mail viram Word em branco em `_scratch\modelos-iniciais\` no PC: dados apagados, marcadores no lugar, ajuda escrita para cada marcador. Campo proposto para cada um, conferido pelo Bruno antes de cadastrar:
   - Ficha do produto → Abertura de SC › Ficha do produto;
   - TR → Abertura de SC › TR (termo de referência);
-  - Justificativa de preço e técnica → Abertura de SC › Justificativa técnica;
-  - Termo de compromisso da frota SL-006 → Viagens › Documentos da locação (pede assinatura);
-  - Solicitação de enquadramento NIT (Art. 8º do RCA) → campo a definir com o Bruno (palpite: Abertura de SC › Outros anexos).
+  - Justificativa de preço e técnica → Abertura de SC › Justificativa técnica (Bruno, 06/12, 2A);
+  - Termo de compromisso da frota SL-006 → Viagens › SL-006 (pede assinatura);
+  - Solicitação de enquadramento NIT (Art. 8º do RCA) → Abertura de SC › Outros anexos (Bruno, 06/12, 3A).
+- Ajudas (Bruno, 06/12, 1A): as 9 de `/mnt/project-files/modelos-de-documentos/ajudas-e-modelos-iniciais.md`; a de "Autenticação dos comprovantes" fica vazia até o Bruno dizer o que é.
 - Cadastro dos 5 pelo painel, "Testar" de cada um e a captura do PDF de exemplo para o Bruno.
 - Ajuda de todo campo dos formulários que hoje não tem: a lista (formulário, campo, texto proposto) vai ao Bruno em `/mnt/project-files/modelos-de-documentos/`, e só depois do ok é gravada pelo painel (configuração dos formulários), mandando todos os ajustes do formulário juntos (o `SalvarConfiguracao` substitui os do formulário).
 
@@ -127,6 +128,6 @@ Feita no 8081 depois da instalação, com o ok do Bruno e cópia do banco antes 
 
 - [x] Especificação aprovada (05/12/2026)
 - [x] Plano aprovado (05/12/2026)
-- [ ] Implementado e conferido pelos checks
+- [x] Implementado e conferido pelos checks (tarefas 1 a 6 nos PRs 147 a 152, revisão no PR 153, 06/12/2026; a tarefa 7 fica fora do Git)
 - [ ] Verificado pelo Bruno
 - [ ] Merge

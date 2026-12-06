@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Modelos;
 
-use DateTimeImmutable;
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarDocumentoCorrigido;
 use Firjan\Component\Centro\Administrator\Aplicacao\Cifra\Cifra;
 use Firjan\Component\Centro\Administrator\Dominio\Modelos\FimDoPedido;
@@ -59,24 +58,22 @@ final class CorrigirDocumento
     }
 
     /** @param array<string, string> $valores */
-    public function executar(
-        int $id,
-        array $valores,
-        int $donoId,
-        string $sessao,
-        DateTimeImmutable $agora,
-    ): DocumentoGerado {
-        $anterior = $this->doDono($id, $donoId);
+    public function executar(int $id, array $valores, QuemGera $quem): DocumentoGerado
+    {
+        $anterior = $quem->donoId === null ? null : $this->doDono($id, $quem->donoId);
         $modelo = $anterior === null ? null : $this->modelos->modelo($anterior->modeloId);
-        if ($anterior === null || $modelo === null || $anterior->pedidoId === null) {
+        // O modelo pode ter mudado de campo depois do envio: a versão nova iria para o campo errado.
+        $mesmoCampo = $modelo !== null
+            && $modelo->formulario === $anterior->formulario && $modelo->campo === $anterior->campo;
+        if ($anterior === null || $anterior->pedidoId === null || $modelo === null || !$mesmoCampo) {
             return new DocumentoGerado(falhou: true);
         }
-        $novo = $this->gerar->executar($modelo->id, $valores, $sessao, $donoId, $agora);
+        $novo = $this->gerar->executar($modelo->id, $valores, $quem);
         if (!$novo->gerado() || $modelo->pedeAssinatura) {
             return $novo;
         }
         $versao = $this->proximaVersao($anterior);
-        $this->gerados->anexar($novo->id, $anterior->pedidoId, $donoId, $versao);
+        $this->gerados->anexar($novo->id, $anterior->pedidoId, $quem->donoId, $versao);
         $guardado = $this->gerados->documento($novo->id);
         $pdf = $guardado === null ? null
             : $this->arquivos->paraOEnvio($guardado->arquivo, $modelo->nome . ', versão ' . $versao . '.pdf');
