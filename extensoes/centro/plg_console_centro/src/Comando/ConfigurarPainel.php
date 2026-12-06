@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Firjan\Plugin\Console\Centro\Comando;
 
 use Joomla\CMS\MVC\Model\AdminModel;
+use Joomla\CMS\Table\Nested;
 use Joomla\Registry\Registry;
 use RuntimeException;
 
@@ -74,6 +75,8 @@ trait ConfigurarPainel
             'client_id' => 1,
         ]);
         $itens = $this->modelo('com_menus', 'Item');
+        $centro = (int) $this->extensao(['type' => 'component', 'element' => 'com_centro'])->extension_id;
+        $this->criarInicio($itens, $centro);
         foreach (self::$gruposDoPainel as [[$titulo, $apelido, $icone], $filhos]) {
             $grupo = ['title' => $titulo, 'alias' => $apelido, 'type' => 'heading'];
             $grupo = $this->criarItemDoPainel($itens, $grupo, 1, ['img' => 'class:' . $icone]);
@@ -89,6 +92,24 @@ trait ConfigurarPainel
             }
         }
         $this->apontarModulosDoMenu();
+    }
+
+    /** RN-163: Início fica em cima dos grupos; o modelo do item só põe em primeiro um item que já existe. */
+    private function criarInicio(AdminModel $itens, int $centro): void
+    {
+        $novo = !$itens->getTable()->load(['menutype' => self::MENU_DO_PAINEL, 'alias' => 'inicio', 'client_id' => 1]);
+        $id = $this->criarItemDoPainel($itens, [
+            'title' => 'Início',
+            'alias' => 'inicio',
+            'type' => 'component',
+            'link' => self::CENTRO . 'inicio',
+            'component_id' => $centro,
+        ], 1, ['img' => 'class:home']);
+        $tabela = $itens->getTable();
+        if ($novo && $tabela instanceof Nested && $tabela->load($id)) {
+            $tabela->setLocation(1, 'first-child');
+            $tabela->store();
+        }
     }
 
     /**

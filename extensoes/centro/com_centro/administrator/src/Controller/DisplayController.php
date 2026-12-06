@@ -14,10 +14,10 @@ use RuntimeException;
 final class DisplayController extends BaseController
 {
     /** @var string */
-    protected $default_view = 'visitas';
+    protected $default_view = 'inicio';
 
     /**
-     * RF-15: cada tela exige a sua permissão; quem abre o Centro sem dizer a tela vai para a primeira que pode ver.
+     * RF-15: cada tela exige a sua permissão; quem abre o Centro sem dizer a tela vai para a página Início (RN-163).
      *
      * @param bool $cachable
      * @param array<string, mixed> $urlparams
@@ -28,11 +28,7 @@ final class DisplayController extends BaseController
         if ($usuario === null) {
             throw new RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
         }
-        $tela = $this->input->getCmd('view', '');
-        if ($tela === '') {
-            $tela = PermissoesDasTelas::primeiraVisivel($usuario) ?? $this->default_view;
-            $this->input->set('view', $tela);
-        }
+        $tela = $this->input->getCmd('view', $this->default_view);
         if (!PermissoesDasTelas::podeVer($usuario, $tela)) {
             throw new RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
         }

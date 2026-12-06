@@ -87,3 +87,21 @@ h1,h2,h3,.page-title,.card-header,legend{font-family:"Chakra Petch",sans-serif;f
 
 /* Contagem dos Pedidos no menu (RN-162): com zero, nenhuma marca. */
 .sidebar-wrapper .menu-badge .icon-check{display:none}
+
+/* Página Início (RN-163): o que espera à esquerda, o dia à direita; uma coluna abaixo de 1.100 px. */
+.centro-inicio{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.125rem;align-items:start}
+@media (max-width:1099.98px){.centro-inicio{grid-template-columns:minmax(0,1fr)}}
+.centro-inicio h2{margin:0 0 .625rem}
+.centro-fila,.centro-hoje{list-style:none;margin:0;padding:0}
+.centro-fila li{display:grid;grid-template-columns:1fr auto auto;gap:.875rem;align-items:center;padding:.75rem 1rem;
+  border-top:1px solid var(--centro-borda)}
+.centro-fila li:first-child,.centro-hoje li:first-child{border-top:0}
+.centro-fila strong,.centro-hoje strong{font-weight:500}
+.centro-fila small,.centro-hoje small{display:block;color:var(--centro-sec);font-size:.875rem}
+.centro-fila__n{font:500 1.375rem "Chakra Petch",sans-serif;min-width:2.125rem;text-align:right}
+.centro-fila__n--zero{color:#8995a6}
+.centro-atalhos{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.875rem}
+.centro-hoje li{display:grid;grid-template-columns:4.25rem 1fr;gap:.625rem;padding:.625rem 1rem;
+  border-top:1px solid var(--centro-borda)}
+.centro-hoje time{font-weight:500;color:var(--centro-azul)}
+.centro-hoje__vazio{display:block!important;color:var(--centro-sec)}

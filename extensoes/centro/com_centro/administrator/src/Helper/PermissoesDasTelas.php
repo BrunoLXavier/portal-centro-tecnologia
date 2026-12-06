@@ -15,7 +15,7 @@ use Joomla\CMS\User\User;
  */
 final class PermissoesDasTelas
 {
-    /** @var array<string, array{string, string}> a tela da lista, na ordem do submenu, com a ação e o componente */
+    /** @var array<string, array{string, string}> a tela da lista, com a ação e o componente */
     private const LISTAS = [
         'visitas' => ['centro.visitas.gerir', 'com_centro'],
         'manutencoes' => ['centro.manutencao.gerir', 'com_centro'],
@@ -60,17 +60,5 @@ final class PermissoesDasTelas
         [$acao, $componente] = self::LISTAS[$lista];
 
         return $usuario->authorise($acao, $componente);
-    }
-
-    /** A primeira lista que a pessoa pode ver, para quem abre o Centro sem dizer a tela. */
-    public static function primeiraVisivel(User $usuario): ?string
-    {
-        foreach (array_keys(self::LISTAS) as $lista) {
-            if (self::podeVer($usuario, $lista)) {
-                return $lista;
-            }
-        }
-
-        return null;
     }
 }
