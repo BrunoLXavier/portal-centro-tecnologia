@@ -4,7 +4,6 @@
 
 declare(strict_types=1);
 
-use Firjan\Component\Centro\Administrator\Helper\AbasDosCadastros;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -17,7 +16,6 @@ $editar = 'index.php?option=com_centro&task=coordenador.edit&id=';
 ?>
 <form action="<?php echo Route::_('index.php?option=com_centro&view=coordenadores'); ?>" method="post"
     name="adminForm" id="adminForm">
-    <?php echo AbasDosCadastros::html('coordenadores'); ?>
     <?php if ($this->itens === []) : ?>
         <div class="alert alert-info"><?php echo Text::_('COM_CENTRO_COORDENADORES_VAZIA'); ?></div>
     <?php else : ?>

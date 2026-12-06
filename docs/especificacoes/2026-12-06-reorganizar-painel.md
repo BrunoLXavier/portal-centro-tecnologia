@@ -6,7 +6,7 @@ Data: 2026-12-06 · Pedido por: Bruno Xavier · Situação: aprovada
 
 O painel do Centro fica fácil de achar e de ler. Hoje há abas em excesso: Cadastros abre atalhos, depois 7 abas e, nas Listas de opções, mais 27. Também há telas longas sem organização (Editar visita com uns 30 campos numa coluna, Configurar o Pedido administrativo com 9.500 px) e campos ilegíveis (ajuda a 12 px, campos que cortam o texto). Com a mudança, a administração entra numa página inicial que mostra o que espera por ela e navega por um menu único em grupos. Cada tela mostra à direita o que se decide e à esquerda o que se lê.
 
-Decisões do Bruno de 06/12/2026: questionário 1A 2A 3A 4A 5A 6A 7A 8A 9A 10A, mais a busca por texto no Configurar formulário. O mockup foi aprovado no mesmo dia, e a especificação e o plano também (06/12/2026), com as quatro escolhas que ele não decidiu: o grupo Site no menu, os Achados em Pedidos, a linha do tempo só com os momentos já guardados e o agrupamento das 25 listas.
+Decisões do Bruno de 06/12/2026: questionário 1A 2A 3A 4A 5A 6A 7A 8A 9A 10A, mais a busca por texto no Configurar formulário. O mockup foi aprovado no mesmo dia, e a especificação e o plano também (06/12/2026), com as quatro escolhas que ele não decidiu: o grupo Site no menu, os Achados em Pedidos, a linha do tempo só com os momentos já guardados e o agrupamento das 24 listas.
 
 ## Escopo
 
@@ -43,11 +43,11 @@ Regras do menu:
 - Cada linha e cada atalho aparece só para quem abre a tela correspondente. O painel do Joomla continua acessível ao superusuário pelo menu do Joomla.
 
 **RN-164 (novo), Listas de opções:**
-- À esquerda ficam as 25 listas, agrupadas por assunto:
+- À esquerda ficam as 24 listas, agrupadas por assunto (Plataformas continua fora da tela, RN-134):
   - **Visitas e eventos:** Salas, Tipos de solicitação, Objetivos, Organizações, Motivos de recusa ou cancelamento, Áreas de interesse, Laboratórios, Alimentação, Públicos do evento, Necessidades do evento e Formatos de evento externo.
   - **Acesso:** Tipos de contratação, Acessos ao Hub+, Acessos às áreas comuns e Áreas restritas.
   - **Notícias:** Seções da Conecta News, Motivos de não publicação e Participações.
-  - **Contábil:** Plataformas, Rubricas, Centros de custo, Itens contábeis, Classes de valor e Locais de entrega.
+  - **Contábil:** Rubricas, Centros de custo, Itens contábeis, Classes de valor e Locais de entrega.
   - **Pessoas:** Cargos.
 - No topo da coluna há uma busca pelo nome da lista. Cada lista mostra o número de opções e, quando há, o número de sugestões pendentes.
 - À direita fica a lista escolhida, com uma frase que diz onde ela aparece e a tabela de hoje (ordem por arraste, situação e usos).

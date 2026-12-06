@@ -4,7 +4,6 @@
 
 declare(strict_types=1);
 
-use Firjan\Component\Centro\Administrator\Helper\AbasDosCadastros;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -17,7 +16,6 @@ $editar = 'index.php?option=com_centro&task=coordenacao.edit&id=';
 ?>
 <form action="<?php echo Route::_('index.php?option=com_centro&view=coordenacoes'); ?>" method="post"
     name="adminForm" id="adminForm">
-    <?php echo AbasDosCadastros::html('coordenacoes'); ?>
     <div class="d-flex gap-2 mb-3">
         <label class="visually-hidden" for="busca"><?php echo Text::_('JSEARCH_FILTER'); ?></label>
         <input type="search" class="form-control" id="busca" name="busca"

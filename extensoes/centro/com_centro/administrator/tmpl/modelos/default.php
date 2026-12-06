@@ -4,7 +4,6 @@
 
 declare(strict_types=1);
 
-use Firjan\Component\Centro\Administrator\Helper\AbasDosCadastros;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -17,7 +16,6 @@ $editar = 'index.php?option=com_centro&task=modelo.edit&id=';
 ?>
 <form action="<?php echo Route::_('index.php?option=com_centro&view=modelos'); ?>" method="post"
     name="adminForm" id="adminForm">
-    <?php echo AbasDosCadastros::html('modelos'); ?>
     <?php if (!$this->conversorNoAr) : ?>
         <div class="alert alert-warning"><?php echo Text::_('COM_CENTRO_MODELOS_CONVERSOR_FORA'); ?></div>
     <?php endif; ?>
