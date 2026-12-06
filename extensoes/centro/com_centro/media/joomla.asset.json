@@ -70,6 +70,17 @@
       "attributes": {
         "defer": true
       }
+    },
+    {
+      "name": "com_centro.arquivos-site",
+      "type": "script",
+      "uri": "com_centro/arquivos-site.js",
+      "dependencies": [
+        "core"
+      ],
+      "attributes": {
+        "defer": true
+      }
     }
   ]
 }
