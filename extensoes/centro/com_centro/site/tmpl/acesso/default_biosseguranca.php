@@ -38,7 +38,8 @@ $rotulo = fn (string $nome, string $chave): string => '<label for="jform_' . $no
             . '<input type="date" class="form-control' . (isset($this->erros['treinamento']) ? ' is-invalid' : '')
             . '" id="jform_treinamento" name="jform[treinamento]" ' . $desenho->atributos('treinamento', 'required')
             . ' value="' . $this->escape($treinamento) . '">' . $erro('treinamento') . '</div>',
-        'de_acordo' => fn (): string => CartaoDeArquivo::envolver($rotulo('de_acordo', 'COM_CENTRO_SITE_ACESSO_DE_ACORDO')
+        'de_acordo' => fn (): string => CartaoDeArquivo::envolver(
+            $rotulo('de_acordo', 'COM_CENTRO_SITE_ACESSO_DE_ACORDO')
             . ModeloDoCampo::faixa('acesso', 'biosseguranca.de_acordo')
             . '<input class="form-control" type="file" id="jform_de_acordo" name="jform[de_acordo][]" multiple '
             . $desenho->atributos('de_acordo', 'required') . ' accept="' . $this->escape($aceitos)
