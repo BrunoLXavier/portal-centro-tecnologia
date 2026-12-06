@@ -94,6 +94,46 @@ final class HtmlView extends BaseHtmlView
         return $posicoes;
     }
 
+    /**
+     * Os blocos na ordem da tela (RN-116): o primeiro, os livres e o último, cada um com a ordem que manda.
+     *
+     * @return list<array{BlocoDoCatalogo, list<CampoEfetivo>, int}>
+     */
+    public function blocosNaTela(): array
+    {
+        $porPosicao = ['primeiro' => [], 'livre' => [], 'ultimo' => []];
+        foreach ($this->configuracao->blocos() as [$bloco, $campos]) {
+            $porPosicao[$bloco->posicao->value][] = [$bloco, $campos, 0];
+        }
+        $livres = $porPosicao['livre'];
+        $vagas = self::vagas(array_map(fn (array $grupo): int => $this->indiceDoBloco($grupo[0]), $livres));
+        foreach ($vagas as $lugar => $ordem) {
+            $porPosicao['livre'][$lugar][2] = $ordem;
+        }
+
+        return array_merge($porPosicao['primeiro'], $porPosicao['livre'], $porPosicao['ultimo']);
+    }
+
+    /**
+     * Os textos do catálogo (RF-67): os da página e, por e-mail de aviso, o assunto e o texto.
+     *
+     * @return array{list<TextoDoCatalogo>, array<string, list<TextoDoCatalogo>>}
+     */
+    public function textosSeparados(): array
+    {
+        $daPagina = [];
+        $porEmail = [];
+        foreach ($this->configuracao->catalogo->textos as $texto) {
+            if ($texto->email === null) {
+                $daPagina[] = $texto;
+            } else {
+                $porEmail[$texto->email][] = $texto;
+            }
+        }
+
+        return [$daPagina, $porEmail];
+    }
+
     /** A posição do bloco no catálogo, que é a ordem dele quando ninguém o moveu. */
     public function indiceDoBloco(BlocoDoCatalogo $bloco): int
     {

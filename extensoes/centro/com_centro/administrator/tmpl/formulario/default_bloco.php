@@ -1,8 +1,9 @@
 <?php
 
 /**
- * Um bloco da tela 2 (RN-116, RN-117): o bloco comum vira uma linha com o endereço da sua configuração; nos outros,
- * cada campo de cima abre um tbody com os dependentes que o seguem, e o tbody inteiro se move.
+ * Um bloco da tela 2 (RN-116, RN-117, RN-169), um painel que a coluna mostra: o bloco comum vira uma linha com o
+ * endereço da sua configuração; nos outros, cada campo de cima abre um tbody com os dependentes que o seguem, e o
+ * tbody inteiro se move. A ordem do bloco fica na coluna, onde ele se arrasta.
  */
 
 declare(strict_types=1);
@@ -16,7 +17,6 @@ use Joomla\CMS\Router\Route;
 /** @var \Firjan\Component\Centro\Administrator\View\Formulario\HtmlView $this */
 
 $bloco = $this->bloco;
-$livre = $bloco->posicao === PosicaoDoBloco::Livre;
 $padraoDoTitulo = Text::_($bloco->titulo);
 $tituloMudado = (string) $this->configuracao->tituloDoBloco($bloco->chave);
 $introducao = (string) $this->configuracao->introducaoDoBloco($bloco->chave);
@@ -30,18 +30,13 @@ foreach ($this->campos as $campo) {
 }
 $vagas = $this->vagas(array_map(fn (array $grupo) => $this->indiceDoCampo($grupo[0]), $grupos));
 ?>
-<section class="card mb-4" <?php echo $livre ? 'data-item draggable="true"' : ''; ?>
+<section class="card mb-4" id="painel-bloco-<?php echo $bloco->chave; ?>" data-painel hidden
     aria-labelledby="bloco-<?php echo $bloco->chave; ?>"
     data-padrao-titulo="<?php echo $this->escape($padraoDoTitulo); ?>">
     <div class="card-header d-flex align-items-center gap-2 <?php
         echo $tituloMudado . $introducao === '' ? '' : 'table-warning'; ?>">
-        <?php if ($livre) : ?>
-            <?php echo $this->loadTemplate('alca'); ?>
-            <input type="hidden" name="blocos[<?php echo $bloco->chave; ?>][ordem]" data-ordem
-                value="<?php echo $this->ordemDoBloco; ?>">
-        <?php endif; ?>
         <h2 class="h5 mb-0" id="bloco-<?php echo $bloco->chave; ?>" data-nome><?php echo $titulo; ?></h2>
-        <?php if (!$livre) : ?>
+        <?php if ($bloco->posicao !== PosicaoDoBloco::Livre) : ?>
             <span class="small text-body-secondary">
                 <?php echo Text::_('COM_CENTRO_FORMULARIOS_SEMPRE_' . strtoupper($bloco->posicao->value)); ?></span>
         <?php endif; ?>
@@ -76,7 +71,6 @@ $vagas = $this->vagas(array_map(fn (array $grupo) => $this->indiceDoCampo($grupo
                     <th scope="col" class="w-10"><?php echo Text::_('COM_CENTRO_FORMULARIOS_APARECE'); ?></th>
                     <th scope="col" class="w-10"><?php echo Text::_('COM_CENTRO_FORMULARIOS_OBRIGATORIO'); ?></th>
                     <th scope="col" class="w-20"><?php echo Text::_('COM_CENTRO_FORMULARIOS_LIMITE'); ?></th>
-                    <td class="w-1"></td>
                 </tr>
             </thead>
             <?php foreach ($grupos as $grupo) : ?>
