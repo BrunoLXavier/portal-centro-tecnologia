@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-color-scheme="dark">
+<head>
+<meta charset="utf-8">
+<title>Chamados 117 a 120 — menus, tabelas e árvore do painel</title>
+<style>
+:root{--noite:#0a1430;--sup:#141c2a;--fundo:#1a2333;--faixa:#202b3e;--borda:#33405a;--texto:#e6ebf3;--sec:#aab5c5;
+  --azul:#9fb0ff;--botao:#2b3fa6;--laranja:#f28c28;--erro:#ff9a8a}
+*{box-sizing:border-box}
+body{max-width:1400px;margin:0 auto;background:#0f1622;color:var(--texto);font:15px/1.45 "Barlow",system-ui,sans-serif;padding:32px}
+h1,h2,h3{font-family:"Chakra Petch","Barlow",sans-serif;font-weight:500;margin:0}
+h1{font-size:26px}h2{font-size:20px;margin:40px 0 6px}h3{font-size:15px;margin-bottom:8px}
+p.lead{color:var(--sec);max-width:78ch;margin:6px 0 18px}
+.opcoes{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.op{border:1px solid var(--borda);background:#111827;padding:14px;border-radius:6px}
+.op.rec{border-color:var(--laranja)}
+.op>p{color:var(--sec);margin:8px 0 0;font-size:14px}
+.tag{font-size:12px;color:var(--laranja);margin-left:6px}
+/* painel em miniatura */
+.painel{display:flex;border:1px solid var(--borda);height:300px;overflow:hidden;font-size:12.5px;background:var(--fundo)}
+.lado{width:150px;background:var(--noite);padding:8px 0;flex:none;overflow:hidden}
+.lado div{padding:4px 12px;color:#cfd6e4;white-space:nowrap}
+.lado .t{color:#8b97ad;font-size:11px;padding-top:10px}
+.lado .at{background:#1d2a56;border-left:3px solid var(--laranja)}
+.lado .n{float:right;background:var(--laranja);color:#111;border-radius:8px;padding:0 6px;font-size:11px}
+.conteudo{flex:1;min-width:0;padding:10px;display:flex;flex-direction:column;gap:8px}
+.topo{background:var(--noite);margin:-10px -10px 0;padding:8px 10px;font-family:"Chakra Petch";font-size:14px}
+.barra{display:flex;gap:6px}.barra span{background:var(--faixa);border:1px solid var(--borda);padding:2px 8px;border-radius:4px}
+.barra .p{background:var(--botao);border-color:var(--botao)}
+.caixa{border:1px solid var(--borda);background:var(--sup);border-radius:4px;overflow-x:auto;min-width:0}
+table{border-collapse:collapse;font-size:12px;width:100%}
+th,td{border-bottom:1px solid var(--borda);padding:5px 7px;text-align:left;vertical-align:top}
+th{color:var(--sec);font-weight:500;background:var(--faixa)}
+.nw{white-space:nowrap}
+.fixa{position:sticky;left:0;background:var(--sup);box-shadow:1px 0 0 var(--borda)}
+th.fixa{background:var(--faixa)}
+.quebra td,.quebra th{word-break:break-all}
+.estoura{width:150%}
+.rola{font-size:11px;color:var(--sec)}
+.cartoes{display:grid;gap:6px}
+.cartao{border:1px solid var(--borda);background:var(--sup);padding:6px 8px;border-radius:4px}
+.cartao b{display:block}.cartao small{color:var(--sec)}
+.colsel{font-size:11px;color:var(--azul)}
+/* árvore */
+.ramo{border:1px solid var(--borda);background:var(--sup);border-radius:6px;margin-bottom:6px}
+.ramo summary{display:flex;gap:8px;align-items:center;padding:8px 10px;cursor:pointer;list-style:none}
+.ramo summary::-webkit-details-marker{display:none}
+.seta{width:18px;height:18px;display:inline-grid;place-items:center;border:1px solid var(--borda);border-radius:4px;color:var(--azul);transition:transform .15s}
+.ramo[open] .seta{transform:rotate(90deg)}
+.ramo summary small{color:var(--sec)}
+.ramo summary .ct{margin-left:auto;color:var(--sec)}
+.ramo .corpo{padding:6px 10px 10px 38px;border-top:1px solid var(--borda);font-size:13px}
+.dica{font-size:12.5px;color:var(--sec);margin:0 0 8px}
+.mud{color:var(--laranja)}
+</style>
+</head>
+<body>
+<h1>Chamados 117 a 120: menus, tabelas e árvore do painel</h1>
+<p class="lead">Telas no modo escuro, como você usa. Janela de 1280 px, como nas capturas. O laranja marca o que muda. A pergunta 1 é o chamado 117; a pergunta 2 junta o 118 e o 120. O 119 não tem pergunta: vai como está no fim desta página.</p>
+
+<h2>1. Menu do superusuário (chamado 117)</h2>
+<p class="lead">Hoje o superusuário vê o menu do Centro e, colado embaixo, sem divisão, o menu do Joomla, com duas casinhas seguidas (Início e Painel Principal).</p>
+<div class="opcoes">
+  <div class="op rec"><h3>A. Só o menu do Joomla <span class="tag">★ recomendada</span></h3>
+    <div class="painel"><div class="lado"><div class="at">Painel Principal</div><div>Conteúdo ›</div><div>Menus ›</div><div>Componentes ›</div><div class="mud">&nbsp;&nbsp;Centro › Início…</div><div>Usuários ›</div><div>Sistema</div><div>Ajuda</div></div>
+    <div class="conteudo"><div class="topo">Painel Principal</div><div class="rola">Entrar no painel abre o do Joomla. O Centro fica em Componentes › Centro.</div></div></div>
+    <p>A Administração e os outros grupos continuam com o menu do Centro, sem mudança.</p></div>
+  <div class="op"><h3>B. Só o menu do Joomla, entrando no Início do Centro</h3>
+    <div class="painel"><div class="lado"><div>Painel Principal</div><div>Conteúdo ›</div><div>Componentes ›</div><div>Usuários ›</div><div>Sistema</div></div>
+    <div class="conteudo"><div class="topo">Início do Centro</div><div class="rola">Como A, mas a primeira tela da sessão continua sendo o Início do Centro, com os pedidos esperando.</div></div></div></div>
+  <div class="op"><h3>C. Os dois menus, separados e com título</h3>
+    <div class="painel"><div class="lado"><div class="t mud">Centro</div><div class="at">Início</div><div>Pedidos › <span class="n">3</span></div><div>Cadastros ›</div><div>Configurações ›</div><div class="t mud">Joomla</div><div>Painel Principal</div><div>Conteúdo ›</div><div>Sistema</div></div>
+    <div class="conteudo"><div class="topo">Início</div></div></div></div>
+  <div class="op"><h3>D. Botão para trocar de menu</h3>
+    <div class="painel"><div class="lado"><div class="mud">[ Centro | Joomla ]</div><div class="at">Início</div><div>Pedidos › <span class="n">3</span></div><div>Cadastros ›</div><div>Configurações ›</div><div>Site ›</div></div>
+    <div class="conteudo"><div class="topo">Início</div><div class="rola">A escolha fica guardada para cada superusuário.</div></div></div></div>
+</div>
+
+<h2>2. Tabelas do painel (chamados 118 e 120)</h2><style>.largas{grid-template-columns:repeat(auto-fit,minmax(640px,1fr))}</style>
+<p class="lead">Hoje a tabela fica mais larga que a tela: ela empurra a página, o cabeçalho e a barra de ferramentas não acompanham, sobra uma faixa clara à direita, e o título quebra no meio da palavra ("pa / rabéns"). Vale para Artigos, Listas de opções e as outras listas.</p>
+<div class="opcoes largas">
+  <div class="op"><h3>Hoje</h3>
+    <div class="painel"><div class="lado"><div>Pedidos ›</div><div>Cadastros ›</div><div class="at">Site ›</div></div>
+    <div class="conteudo" style="overflow:hidden"><div class="topo">Artigos</div><div class="barra"><span class="p">Novo</span><span>Ações</span></div>
+    <div class="estoura quebra"><table><tr><th>Etapa</th><th>Situação</th><th style="width:60px">Título</th><th>Edição da Conecta News</th><th>Foto</th><th>Acesso</th><th>Autor</th><th>Criado</th><th>Acessos</th><th>ID</th></tr>
+    <tr><td>Publicada</td><td>✓</td><td>Vai ter parabéns! (novembro)</td><td>Conecta News nov/2026</td><td>Com foto</td><td>Público</td><td>Comunicação</td><td>05/12/2026</td><td>12</td><td>41</td></tr></table></div></div></div></div>
+  <div class="op rec"><h3>A. A tabela rola por dentro, título parado <span class="tag">★ recomendada</span></h3>
+    <div class="painel"><div class="lado"><div>Pedidos ›</div><div>Cadastros ›</div><div class="at">Site ›</div></div>
+    <div class="conteudo"><div class="topo">Artigos</div><div class="barra"><span class="p">Novo</span><span>Ações</span></div>
+    <div class="caixa"><table style="width:760px"><tr><th class="nw">Situação</th><th class="fixa" style="min-width:190px">Título</th><th>Edição da Conecta News</th><th class="nw">Foto</th><th class="nw">Acesso</th><th class="nw">Autor</th><th class="nw">Criado</th><th class="nw">Acessos</th><th class="nw">ID</th></tr>
+    <tr><td>✓</td><td class="fixa">Vai ter parabéns! (novembro)</td><td>Conecta News nov/2026</td><td class="nw">Com foto</td><td class="nw">Público</td><td class="nw">Comunicação</td><td class="nw">05/12/2026</td><td>12</td><td>41</td></tr></table></div>
+    <div class="rola mud">↔ a barra de rolagem fica só na tabela; cabeçalho e barra de ferramentas ficam inteiros</div></div></div>
+    <p>Vale para todas as tabelas do painel, também as do Joomla, só com CSS. Data, número, ID e botões não quebram; o título quebra só entre palavras e fica parado ao rolar de lado.</p></div>
+  <div class="op"><h3>B. A mais colunas menos usadas escondidas</h3>
+    <div class="painel"><div class="lado"><div>Pedidos ›</div><div>Cadastros ›</div><div class="at">Site ›</div></div>
+    <div class="conteudo"><div class="topo">Artigos</div><div class="barra"><span class="p">Novo</span><span>Ações</span><span class="colsel mud">Colunas 8/12 ▾</span></div>
+    <div class="caixa"><table><tr><th class="nw">Situação</th><th style="min-width:190px">Título</th><th>Edição da Conecta News</th><th class="nw">Foto</th><th class="nw">Autor</th><th class="nw">Criado</th></tr>
+    <tr><td>✓</td><td>Vai ter parabéns! (novembro)</td><td>Conecta News nov/2026</td><td class="nw">Com foto</td><td class="nw">Comunicação</td><td class="nw">05/12/2026</td></tr></table></div></div></div>
+    <p>Igual a A, e cada tela já abre sem as colunas que quase ninguém olha (Artigos: Acesso, Acessos, ID, Etapa). O seletor "Colunas" do Joomla mostra de volta, e a escolha fica no navegador.</p></div>
+  <div class="op"><h3>C. Linhas viram cartões em janela estreita</h3>
+    <div class="painel"><div class="lado"><div>Pedidos ›</div><div>Cadastros ›</div><div class="at">Site ›</div></div>
+    <div class="conteudo"><div class="topo">Artigos</div><div class="cartoes">
+      <div class="cartao"><b>Vai ter parabéns! (novembro)</b><small>Publicada · Conecta News nov/2026 · Com foto · 05/12/2026 · ID 41</small></div>
+      <div class="cartao"><b>Novo laboratório de robótica</b><small>Em revisão · sem edição · Sem foto · 04/12/2026 · ID 40</small></div></div></div></div>
+    <p>Abaixo de 1440 px, cada linha vira um cartão. Nada rola de lado, mas não dá para comparar em coluna, e cada lista precisa de um leiaute próprio.</p></div>
+  <div class="op"><h3>D. Só tirar o estouro</h3>
+    <div class="painel"><div class="lado"><div>Pedidos ›</div><div>Cadastros ›</div><div class="at">Site ›</div></div>
+    <div class="conteudo"><div class="topo">Artigos</div><div class="barra"><span class="p">Novo</span><span>Ações</span></div>
+    <div class="caixa quebra"><table style="width:700px"><tr><th>Situação</th><th style="width:60px">Título</th><th>Edição da Conecta News</th><th>Foto</th><th>Acesso</th><th>Autor</th><th>Criado</th><th>Acessos</th><th>ID</th></tr>
+    <tr><td>✓</td><td>Vai ter parabéns! (novembro)</td><td>Conecta News nov/2026</td><td>Com foto</td><td>Público</td><td>Comunicação</td><td>05/12/2026</td><td>12</td><td>41</td></tr></table></div></div></div>
+    <p>A tabela rola por dentro e a página para de estourar, mas as colunas continuam estreitas e o título segue quebrando no meio da palavra.</p></div>
+</div>
+
+<h2>Unidades e equipes (chamado 119), sem pergunta</h2>
+<p class="lead">Cada cartão ganha uma seta à esquerda, que gira quando abre, e a frase "Clique numa unidade para ver as coordenações e os gestores" acima da árvore. Os botões "Abrir todas" e "Fechar todas" continuam.</p>
+<div style="max-width:720px">
+  <p class="dica">Clique numa unidade para ver as coordenações e os gestores.</p>
+  <details class="ramo"><summary><span class="seta">›</span><b>Gerência de P&amp;D</b><small>Área</small><span class="ct">1 coordenação</span></summary><div class="corpo">GPD - Gestão</div></details>
+  <details class="ramo" open><summary><span class="seta">›</span><b>Instituto SENAI de Inovação</b><small>Instituto</small><span class="ct">2 coordenações</span></summary><div class="corpo">Coordenação de Projetos<br>Coordenação de Laboratórios</div></details>
+</div>
+</body>
+</html>

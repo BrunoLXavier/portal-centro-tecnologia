@@ -175,6 +175,16 @@ h1,h2,h3,.page-title,.card-header,legend{font-family:"Chakra Petch",sans-serif;f
 .centro-equipe{margin:0;background:var(--centro-superficie);border:1px solid var(--centro-borda);border-radius:.5rem}
 .centro-equipe>summary{display:flex;flex-wrap:wrap;gap:.625rem;align-items:center;padding:.75rem 1rem;cursor:pointer}
 .centro-equipe>summary small{color:var(--centro-sec)}
+/* Chamado 119: o summary em flex perde o triângulo do navegador; a seta mostra que o cartão abre e fecha. */
+.centro-equipe>summary::-webkit-details-marker{display:none}
+.centro-equipe__seta{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border:1px solid var(--centro-borda);
+  border-radius:.25rem;color:var(--centro-azul);font-size:.75rem;transition:transform .15s}
+.centro-equipe[open]>summary>.centro-equipe__seta{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){.centro-equipe__seta{transition:none}}
+.centro-equipe>summary:hover>.centro-equipe__seta{background:var(--centro-azul-claro)}
+.centro-equipes__dica{margin:0 0 .5rem}
+/* O corpo do cartão fechado vazava por baixo do resumo (botões e a primeira coordenação à mostra, chamado 119). */
+.centro-equipe:not([open])>.centro-equipe__corpo{display:none}
 .centro-equipe>summary .sortable-handler{cursor:grab;color:var(--centro-sec)}
 .centro-equipe__contagem{margin-left:auto}
 .centro-equipe[open]>summary{border-bottom:1px solid var(--centro-borda)}
@@ -289,3 +299,26 @@ form[data-equipes]>.centro-equipe{margin-bottom:.625rem}
 [data-color-scheme="dark"] :is(.table-primary,.table-warning) a:not(.btn){color:var(--centro-azul)}
 [data-color-scheme="dark"] :is(.table-primary,.table-warning) .text-muted{color:var(--centro-sec)!important}
 [data-color-scheme="dark"] :is(.table-primary,.table-warning) .text-danger{color:#ff9a8a!important}
+
+/* Tabelas (RN-171, chamados 118 e 120): a tabela larga rola de lado dentro da própria caixa, sem empurrar a página,
+   o cabeçalho e a barra de ferramentas. Os itens em flex do Atum (área principal e colunas) aceitam encolher; quem
+   segura a tabela rola. O título ou nome tem largura mínima, quebra só entre palavras e fica parado ao rolar. */
+.wrapper>.container-main,.row>[class*="col-"]{min-width:0}
+:is(div,form,section):has(>table.table){position:relative;overflow-x:auto;max-width:100%}
+.table :is(th,td),.table :is(th,td) *{word-break:normal;overflow-wrap:break-word}
+.table>thead>tr>th,.table>tbody>tr>td.text-center,.table .btn,.table time{white-space:nowrap}
+.table:has(.centro-coluna-titulo)>tbody>tr>th[scope="row"],.table>thead>tr>th.centro-coluna-titulo{min-width:16rem;
+  position:sticky;left:0;z-index:1;
+  background-color:var(--body-bg);box-shadow:inset -1px 0 0 var(--centro-borda)}
+.centro-indice:has(#opcoesList){grid-template-columns:220px minmax(0,1fr)}
+
+/* Botão "Centro | Joomla" do superusuário no alto do menu (RN-162, chamado 117). Recolhido, só o ícone do outro. */
+.centro-menus{display:flex;gap:.25rem;margin:.5rem .75rem;padding:.25rem;border:1px solid rgba(255,255,255,.2);
+  border-radius:.375rem}
+.centro-menus__opcao{flex:1;display:flex;align-items:center;justify-content:center;gap:.375rem;padding:.375rem .5rem;
+  border-radius:.25rem;color:#fff;text-decoration:none;font-size:.875rem}
+.centro-menus a.centro-menus__opcao:hover,.centro-menus a.centro-menus__opcao:focus-visible{background:rgba(255,255,255,.12);
+  color:#fff}
+.centro-menus__opcao[aria-current]{background:var(--centro-laranja);color:var(--centro-noite);font-weight:500}
+.wrapper.closed .centro-menus{margin:.5rem .25rem;border:0;padding:0}
+.wrapper.closed .centro-menus__opcao[aria-current],.wrapper.closed .centro-menus .sidebar-item-title{display:none}

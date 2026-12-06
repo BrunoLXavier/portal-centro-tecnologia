@@ -43,6 +43,7 @@ $semUnidade = array_values(array_filter($this->arvore, static fn (array $ramo): 
         <button type="button" class="btn btn-outline-secondary btn-sm" data-equipes-fechar>
             <?php echo Text::_('COM_CENTRO_EQUIPES_FECHAR'); ?></button>
     </div>
+    <p class="form-text centro-equipes__dica"><?php echo Text::_('COM_CENTRO_EQUIPES_DICA'); ?></p>
     <?php if ($ramos === []) : ?>
         <div class="alert alert-info"><?php echo Text::_('COM_CENTRO_UNIDADES_VAZIA'); ?></div>
     <?php endif; ?>

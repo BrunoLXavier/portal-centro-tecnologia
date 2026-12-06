@@ -95,7 +95,7 @@ $assoc = Associations::isEnabled();
                         <?php echo Text::_('JGLOBAL_NO_MATCHING_RESULTS'); ?>
                     </div>
                 <?php else : ?>
-                    <table class="table itemList" id="articleList">
+                    <table class="table itemList" id="articleList" data-name="artigos">
                         <caption class="visually-hidden">
                             <?php echo $featured === '1' ? Text::_('COM_CONTENT_FEATURED_TABLE_CAPTION') : Text::_('COM_CONTENT_ARTICLES_TABLE_CAPTION'); ?>,
                             <span id="orderedBy"><?php echo Text::_('JGLOBAL_SORTED_BY'); ?> </span>,
@@ -120,7 +120,7 @@ $assoc = Associations::isEnabled();
                                 <th scope="col" class="w-1 text-center">
                                     <?php echo HTMLHelper::_('searchtools.sort', 'JSTATUS', 'a.state', $listDirn, $listOrder); ?>
                                 </th>
-                                <th scope="col" style="min-width:100px">
+                                <th scope="col" class="centro-coluna-titulo">
                                     <?php echo HTMLHelper::_('searchtools.sort', 'JGLOBAL_TITLE', 'a.title', $listDirn, $listOrder); ?>
                                 </th>
                                 <?php // Centro: colunas Edição e Foto. ?>
@@ -130,7 +130,7 @@ $assoc = Associations::isEnabled();
                                 <th scope="col" class="w-10 d-none d-md-table-cell">
                                     <?php echo Text::_('TPL_ATUM_CENTRO_FOTO'); ?>
                                 </th>
-                                <th scope="col" class="w-10 d-none d-md-table-cell">
+                                <th scope="col" data-centro-oculta class="w-10 d-none d-md-table-cell">
                                     <?php echo HTMLHelper::_('searchtools.sort', 'JGRID_HEADING_ACCESS', 'a.access', $listDirn, $listOrder); ?>
                                 </th>
                                 <th scope="col" class="w-10 d-none d-md-table-cell">
@@ -150,7 +150,7 @@ $assoc = Associations::isEnabled();
                                     <?php echo HTMLHelper::_('searchtools.sort', 'COM_CONTENT_HEADING_DATE_' . strtoupper($orderingColumn), 'a.' . $orderingColumn, $listDirn, $listOrder); ?>
                                 </th>
                                 <?php if ($this->hits) : ?>
-                                    <th scope="col" class="w-3 d-none d-lg-table-cell text-center">
+                                    <th scope="col" data-centro-oculta class="w-3 d-none d-lg-table-cell text-center">
                                         <?php echo HTMLHelper::_('searchtools.sort', 'JGLOBAL_HITS', 'a.hits', $listDirn, $listOrder); ?>
                                     </th>
                                 <?php endif; ?>
@@ -162,7 +162,7 @@ $assoc = Associations::isEnabled();
                                         <?php echo HTMLHelper::_('searchtools.sort', 'JGLOBAL_RATINGS', 'rating', $listDirn, $listOrder); ?>
                                     </th>
                                 <?php endif; ?>
-                                <th scope="col" class="w-3 d-none d-lg-table-cell">
+                                <th scope="col" data-centro-oculta class="w-3 d-none d-lg-table-cell">
                                     <?php echo HTMLHelper::_('searchtools.sort', 'JGRID_HEADING_ID', 'a.id', $listDirn, $listOrder); ?>
                                 </th>
                             </tr>
@@ -413,6 +413,7 @@ $assoc = Associations::isEnabled();
                         <?php endforeach; ?>
                         </tbody>
                     </table>
+                    <?php echo \Firjan\Component\Centro\Administrator\Helper\ColunasDaTabela::padrao('articleList'); ?>
 
                     <?php // load the pagination. ?>
                     <?php echo $this->pagination->getListFooter(); ?>

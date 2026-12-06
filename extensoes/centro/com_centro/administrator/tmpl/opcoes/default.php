@@ -85,7 +85,7 @@ $this->getDocument()->getWebAssetManager()
                 <tr>
                     <td class="w-1 text-center"><?php echo HTMLHelper::_('grid.checkall'); ?></td>
                     <th scope="col" class="w-1 text-center"><?php echo Text::_('COM_CENTRO_ORDEM'); ?></th>
-                    <th scope="col"><?php echo Text::_('COM_CENTRO_OPCAO_NOME'); ?></th>
+                    <th scope="col" class="centro-coluna-titulo"><?php echo Text::_('COM_CENTRO_OPCAO_NOME'); ?></th>
                     <th scope="col"><?php echo Text::_('COM_CENTRO_OPCAO_COMPLEMENTO'); ?></th>
                     <th scope="col" class="w-10"><?php echo Text::_('COM_CENTRO_OPCAO_SITUACAO'); ?></th>
                     <th scope="col" class="w-5 text-center"><?php echo Text::_('COM_CENTRO_USOS'); ?></th>

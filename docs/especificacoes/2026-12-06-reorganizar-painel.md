@@ -33,7 +33,7 @@ As regras ficam no catálogo `docs/requisitos/requisitos.md`, seção "Painel re
 Regras do menu:
 - Cada item aparece só para quem abre a tela, como hoje (RF-15). Um grupo sem item visível some.
 - Ao lado de cada item de Pedidos aparece o número de registros que esperam a administração, conforme RN-163. Com zero, não aparece número.
-- O superusuário vê também, abaixo do menu, o menu do Joomla (Sistema, Componentes etc.).
+- O superusuário vê um menu por vez, o do Centro ou o do Joomla (Sistema, Componentes etc.), e troca pelo botão "Centro | Joomla" no alto do menu; o padrão é o do Joomla (chamado 117, RN-162).
 - Nenhuma tela do Centro usa abas para ir de uma tela a outra.
 
 **RN-163 (novo), página Início:** é a primeira tela depois de entrar no painel.
