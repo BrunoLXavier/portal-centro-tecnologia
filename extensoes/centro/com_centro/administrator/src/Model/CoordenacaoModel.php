@@ -110,8 +110,17 @@ final class CoordenacaoModel extends AdminModel
         $dados = $aplicacao instanceof CMSApplication
             ? $aplicacao->getUserState('com_centro.edit.coordenacao.data', [])
             : [];
+        if (is_array($dados) && $dados !== []) {
+            return $dados;
+        }
+        $item = (array) $this->getItem();
+        $unidade = $aplicacao->getInput()->getInt('unidade_id');
+        // RN-165: "Nova coordenação nesta unidade" já vem com a unidade.
+        if (empty($item['id']) && $unidade > 0) {
+            $item['unidade_id'] = $unidade;
+        }
 
-        return is_array($dados) && $dados !== [] ? $dados : (array) $this->getItem();
+        return $item;
     }
 
     /** @param object $record */

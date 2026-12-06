@@ -5,6 +5,7 @@
     <fieldset name="coordenador">
         <field name="id" type="hidden" filter="integer"/>
         <field name="ordem" type="hidden" filter="integer"/>
+        <field name="coordenacao_id" type="hidden" filter="integer"/>
         <field name="nome" type="text" label="COM_CENTRO_COORDENADOR_NOME" required="true" maxlength="150"
             filter="string"/>
         <field name="unidade_id" type="sql" label="COM_CENTRO_COORDENADOR_UNIDADE" required="true"

@@ -229,15 +229,19 @@ final class Configurar extends AbstractCommand
     }
 
     /**
-     * O instalador não grava os padrões do config.xml (tela 22); gravados aqui, quem lê as opções
-     * não repete os padrões no código. Valor que a administração já salvou fica como está.
+     * O instalador não grava os padrões das opções de cada tela (forms/opcoes_*.xml, RN-170); gravados aqui, quem
+     * lê as opções não repete os padrões no código. Valor que a administração já salvou fica como está.
      */
     private function preencherOpcoesDoSite(): void
     {
         $extensao = $this->extensao(['type' => 'component', 'element' => 'com_centro']);
         $opcoes = new Registry($extensao->params);
-        $config = simplexml_load_file(JPATH_ADMINISTRATOR . '/components/com_centro/config.xml');
-        foreach (($config === false ? null : $config->xpath('//field[@default]')) ?? [] as $campo) {
+        $campos = [];
+        foreach (glob(JPATH_ADMINISTRATOR . '/components/com_centro/forms/opcoes_*.xml') ?: [] as $arquivo) {
+            $xml = simplexml_load_file($arquivo);
+            $campos = [...$campos, ...(($xml === false ? null : $xml->xpath('//field[@default]')) ?? [])];
+        }
+        foreach ($campos as $campo) {
             $nome = (string) $campo['name'];
             $padrao = (string) $campo['default'];
             if (!$opcoes->exists($nome)) {

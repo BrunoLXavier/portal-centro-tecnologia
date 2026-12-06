@@ -8,6 +8,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Cifra\Cifra;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DocumentoGuardado;
 use Firjan\Component\Centro\Administrator\Dominio\Pessoas\Cpf;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
+use Firjan\Component\Centro\Administrator\Helper\NavegacaoDaFicha;
 use Firjan\Component\Centro\Administrator\Model\AcessoModel;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
@@ -65,7 +66,7 @@ final class HtmlView extends BaseHtmlView
         $this->arquivos = $this->podeDecifrar ? $arquivos : [];
         $this->cpf = $this->textoDoCpf($item, $guarda->cifra);
         ToolbarHelper::title(Text::sprintf('COM_CENTRO_ACESSO_NUMERO', $numero));
-        ToolbarHelper::back('JTOOLBAR_BACK', 'index.php?option=com_centro&view=acessos');
+        NavegacaoDaFicha::barra('acessos', 'acesso', $numero);
         parent::display($tpl);
     }
 
