@@ -46,6 +46,7 @@ trait ConfigurarPainel
         ]],
         [['Cadastros', 'cadastros', 'folder-open'], [
             ['Listas de opções', 'listas', 'com_centro', self::CENTRO . 'opcoes', ''],
+            ['Unidades e equipes', 'equipes', 'com_centro', self::CENTRO . 'equipes', ''],
             ['Sugestões pendentes', 'sugestoes', 'com_centro', self::CENTRO . 'sugestoes', 'sugestoes'],
         ]],
         [['Configurações', 'configuracoes', 'cogs'], [
