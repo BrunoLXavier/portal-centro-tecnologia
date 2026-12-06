@@ -2,6 +2,7 @@ _scratch/
 .superpowers/
 .env
 .env.producao
+.env.piloto
 vendor/
 _build/
 .deptrac.cache

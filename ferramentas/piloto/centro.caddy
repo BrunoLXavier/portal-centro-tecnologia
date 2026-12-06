@@ -1,0 +1,12 @@
+# Endereço do piloto (ADR 0013), importado pelo Caddyfile do Prometheus v2 (import /etc/caddy/sites/*.caddy).
+# Troque o nome pelo CENTRO_ENDERECO do .env.piloto. Com um nome público, o Caddy tira e renova o certificado
+# do Let's Encrypt sozinho e leva http:// a https://.
+centro.0-0-0-0.sslip.io {
+	encode gzip
+	# 110 MB por envio no PHP (RN-109), com folga para o resto do formulário.
+	request_body {
+		max_size 115MB
+	}
+	# X-Forwarded-Proto vai junto: o Joomla o lê para o force_ssl.
+	reverse_proxy centro-joomla:80
+}
