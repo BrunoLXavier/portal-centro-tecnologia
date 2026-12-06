@@ -8,30 +8,17 @@ O piloto roda na VM `prometheus-vm` (grupo `prometheus-homologacao`), ligada de 
 
 1. Disco do DIPPT em HDD padrão e consumo real conferido no portal (tarefas 1 e 2 do plano).
 2. Prometheus v2 com o Caddy importando `/etc/caddy/sites/*.caddy`, com a pasta `/opt/prometheus-sites` da VM montada em `/etc/caddy/sites` no serviço `proxy` (tarefa 4).
-3. Usuário SMTP do piloto no ACS do Prometheus: os comandos da seção 4.2 do guia `docs/operacao/05-homologacao-no-azure.md` do Prometheus v2, com `centro-piloto-smtp` no lugar de `prometheus-smtp` (aplicativo, recurso `smtpUsernames` e usuário `centro-piloto-<sufixo>`).
-4. Memória: com o Prometheus no ar, `free -m` mostra 1,5 GB ou mais em "available"; senão, o piloto para.
+3. Memória: com o Prometheus no ar, `free -m` mostra 1,5 GB ou mais em "available"; senão, o piloto para.
 
-## 2. Instalar (na VM, como root, por `az vm run-command`)
+## 2. Instalar
 
-```sh
-git clone https://github.com/BrunoLXavier/portal-centro-tecnologia.git /opt/centro
-cd /opt/centro && cp .env.piloto.exemplo .env.piloto && chmod 600 .env.piloto
-# Bruno preenche o .env.piloto (segredos como parâmetros protegidos do run-command, nunca na conversa).
-docker compose -f compose.piloto.yaml --env-file .env.piloto up -d
-```
-
-A cópia do 8081 (`ferramentas/producao/copia.sh _scratch/copias centro-tecnologia`, no PC) chega à VM pelo contêiner `copias` (`centro-piloto/carga/`), com `azcopy`. Na VM:
+Com a VM ligada, o Bruno roda no PC, no Git Bash, na raiz do repositório (com `az login` na assinatura certa):
 
 ```sh
-echo centro-piloto | ferramentas/producao/restaurar.sh /var/backups/centro-carga/centro-AAAAMMDD-HHMM centro-piloto
-docker exec -u www-data centro-piloto-joomla-1 php cli/joomla.php centro:configurar --producao
-sed "s/centro.0-0-0-0.sslip.io/$(grep ^CENTRO_ENDERECO= .env.piloto | cut -d= -f2)/" ferramentas/piloto/centro.caddy \
-    > /opt/prometheus-sites/centro.caddy
-docker exec prometheus-proxy-1 caddy reload --config /etc/caddy/Caddyfile
-crontab -l | cat - ferramentas/piloto/crontab | crontab -
+ferramentas/piloto/implantar.sh
 ```
 
-`restaurar.sh` pede o nome do projeto antes de apagar; o `echo` responde. No fim, ele compara as contagens com as da cópia.
+Ele pede "PILOTO" e então: cria o usuário SMTP do piloto no ACS do Prometheus (aplicativo `centro-piloto-smtp`, cujo segredo vai direto à VM); faz a cópia do 8081 (`copia.sh`) e a envia ao contêiner `copias` (`centro-piloto/carga/`); e chama, por `az vm run-command`, o `ferramentas/piloto/preparar-vm.sh`, com banco e chave da cifra lidos do `.env` do 8081 como parâmetros protegidos. Na VM, o `preparar-vm.sh` clona o repositório em `/opt/centro`, grava o `.env.piloto` (modo 600, com `COPIAS_URL` e `AGE_CHAVE_PUBLICA` do `.env` do Prometheus e a rede do proxy dele), sobe os contêineres, restaura a carga, roda `centro:configurar --producao`, apaga a carga da VM e do blob, põe o `centro.caddy` em `/opt/prometheus-sites`, recarrega o Caddy e acrescenta o cron. No fim, mostra o código HTTP do endereço e a memória.
 
 ## 3. Desligar ou desfazer
 
