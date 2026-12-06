@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Modelos;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DocumentoDoEnvio;
+
 /** Os Word dos modelos e os PDFs gerados, fora da pasta pública (ADR 0011). Caminhos relativos à pasta da guarda. */
 interface ArquivosDosModelos
 {
@@ -20,4 +22,7 @@ interface ArquivosDosModelos
     public function caminho(string $relativo): ?string;
 
     public function apagar(string $relativo): void;
+
+    /** O PDF gerado como um arquivo do envio, com o nome dado; null quando o arquivo não existe (RN-155). */
+    public function paraOEnvio(string $relativo, string $nome): ?DocumentoDoEnvio;
 }

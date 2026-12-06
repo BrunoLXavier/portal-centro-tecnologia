@@ -35,6 +35,9 @@ final class Realizadas extends CMSPlugin implements SubscriberInterface
     /** RN-111: o prazo de exclusão dos dados sensíveis do pedido administrativo, uma vez por dia. */
     public const ROTINA_DADOS_ADMINISTRATIVOS = 'centro.administrativos.apagar';
 
+    /** RN-156, RN-157: rascunhos de documentos gerados com mais de 24 horas e valores de pedidos no fim. */
+    public const ROTINA_DOCUMENTOS_GERADOS = 'centro.modelos.limpar';
+
     /** @var array<string, array<string, string>> */
     // Lidos pelo TaskPluginTrait: a rotina é achada no mapa e o método chamado pelo nome.
     protected const TASKS_MAP = [
@@ -57,6 +60,10 @@ final class Realizadas extends CMSPlugin implements SubscriberInterface
         self::ROTINA_DADOS_ADMINISTRATIVOS => [
             'langConstPrefix' => 'PLG_TASK_CENTRO_DADOS_ADMINISTRATIVOS',
             'method' => 'apagarDadosAdministrativos',
+        ],
+        self::ROTINA_DOCUMENTOS_GERADOS => [
+            'langConstPrefix' => 'PLG_TASK_CENTRO_DOCUMENTOS_GERADOS',
+            'method' => 'limparDocumentosGerados',
         ],
     ];
 
@@ -131,6 +138,16 @@ final class Realizadas extends CMSPlugin implements SubscriberInterface
         $this->logTask($prazo > 0
             ? "{$quantos} pedido(s) administrativo(s) tiveram os dados sensíveis apagados (prazo de {$prazo} dias)."
             : 'Sem prazo de exclusão dos pedidos administrativos nas opções: nada apagado.');
+
+        return Status::OK;
+    }
+
+    protected function limparDocumentosGerados(ExecuteTaskEvent $evento): int
+    {
+        $centro = CentroComponent::instancia();
+        $limpos = $centro->modelos()->limpar()->executar($centro->relogio()->agora());
+        $this->logTask("{$limpos['rascunhos']} rascunho(s) de documento gerado apagado(s); "
+            . "{$limpos['valores']} documento(s) de pedidos no fim tiveram os valores apagados.");
 
         return Status::OK;
     }

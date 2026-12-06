@@ -6,6 +6,7 @@ namespace Firjan\Component\Centro\Site\Controller;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\EnvioDoPedido;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\PedidoDeEvento;
+use Firjan\Component\Centro\Administrator\Dominio\Modelos\FimDoPedido;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\DocumentoEnviado;
 use Firjan\Component\Centro\Site\Model\EventoModel;
@@ -19,6 +20,9 @@ use RuntimeException;
 final class EventoController extends BaseController
 {
     use ComEnvioPeloSite;
+    use ComDocumentosGerados;
+
+    private const CAMPO_DO_MODELO = 'o_evento.documentos';
 
     public function enviar(): void
     {
@@ -30,8 +34,10 @@ final class EventoController extends BaseController
         $dados = $this->dadosDoFormulario($modelo);
         $arquivos = (array) $this->input->files->get('jform', [], 'raw');
         $documentos = DocumentoEnviado::doCampo((array) ($arquivos['documentos'] ?? []));
+        $gerados = $this->documentosGerados(FimDoPedido::EVENTO);
         $erros = $modelo->errosDoFormulario($dados);
         if ($erros !== []) {
+            $this->devolverGerados(FimDoPedido::EVENTO, $gerados);
             $this->voltarAoFormulario($modelo, $dados, ['erros' => self::comAvisoDosAnexos($erros, $documentos)]);
 
             return;
@@ -39,11 +45,12 @@ final class EventoController extends BaseController
         $pedido = new PedidoDeEvento($dados);
         $resultado = CentroComponent::instancia()->pedirEvento()->executar(
             $pedido,
-            $documentos,
+            self::comGerados($documentos, $gerados, self::CAMPO_DO_MODELO),
             $this->conta($modelo),
             new EnvioDoPedido($this->chaveDoEnvio(), (int) ($dados['enviar_mesmo_assim'] ?? 0) === 1)
         );
         if ($resultado->foiEnviado()) {
+            $this->prenderGerados($gerados, (int) $resultado->id, $this->conta($modelo)?->id);
             $visitantes = $this->guardarVisitantes($resultado->id, $dados, $this->conta($modelo) !== null);
             $this->irParaAConfirmacao($modelo, $modelo->resumoDoEvento($pedido, $resultado) + $visitantes);
 
@@ -52,6 +59,7 @@ final class EventoController extends BaseController
         if ($resultado->foiBloqueado()) {
             $this->app->enqueueMessage(Text::_('COM_CENTRO_PEDIDO_BLOQUEADO'), 'warning');
         }
+        $this->devolverGerados(FimDoPedido::EVENTO, $gerados);
         $this->voltarAoFormulario($modelo, $dados, [
             'erros' => self::comAvisoDosAnexos($resultado->erros, $documentos),
             'conflitos' => $modelo->conflitosParaATela($resultado->conflitos),

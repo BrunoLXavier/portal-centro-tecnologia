@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\Infra\Modelos;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\ArquivosDosModelos;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DocumentoDoEnvio;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\AnexosEmDisco;
 use RuntimeException;
 use ZipArchive;
@@ -70,6 +71,13 @@ final class ArquivosDosModelosEmDisco implements ArquivosDosModelos
         if ($caminho !== null) {
             unlink($caminho);
         }
+    }
+
+    public function paraOEnvio(string $relativo, string $nome): ?DocumentoDoEnvio
+    {
+        $caminho = str_ends_with($relativo, '.pdf') ? $this->caminho($relativo) : null;
+
+        return $caminho === null ? null : new PdfGerado($caminho, $nome);
     }
 
     private function pastaDe(string $relativo): void

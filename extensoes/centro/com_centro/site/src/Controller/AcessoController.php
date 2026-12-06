@@ -6,6 +6,7 @@ namespace Firjan\Component\Centro\Site\Controller;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\PedidoDeAcesso;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Conta;
+use Firjan\Component\Centro\Administrator\Dominio\Modelos\FimDoPedido;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\ChaveDoEnvio;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\DocumentoEnviado;
@@ -22,6 +23,10 @@ use RuntimeException;
 /** "Pedir acesso": recebe o pedido e o de acordo, com o token CSRF do Joomla, de quem entrou ou não (RN-85). */
 final class AcessoController extends BaseController
 {
+    use ComDocumentosGerados;
+
+    private const CAMPO_DO_MODELO = 'biosseguranca.de_acordo';
+
     public function enviar(): void
     {
         $this->checkToken();
@@ -39,8 +44,11 @@ final class AcessoController extends BaseController
         $documentos = DocumentoEnviado::doCampo((array) ($arquivos['de_acordo'] ?? []));
         $pedido = new PedidoDeAcesso($dados);
         $conta = $this->conta();
-        $resultado = $pedir->executar($pedido, $documentos, $conta, $this->chaveDoEnvio());
+        $gerados = $this->documentosGerados(FimDoPedido::ACESSO);
+        $comGerados = self::comGerados($documentos, $gerados, self::CAMPO_DO_MODELO);
+        $resultado = $pedir->executar($pedido, $comGerados, $conta, $this->chaveDoEnvio());
         if ($resultado->foiEnviado()) {
+            $this->prenderGerados($gerados, (int) $resultado->id, $conta?->id);
             $this->aplicacao()->setUserState(AcessoModel::ESTADO_FORMULARIO, null);
             $this->aplicacao()->setUserState(AcessoModel::ESTADO_ENVIADO, [
                 'numero' => $resultado->id,
@@ -62,6 +70,7 @@ final class AcessoController extends BaseController
         if ($escolheu !== [] && !isset($erros['de_acordo'])) {
             $erros['de_acordo'] = Text::_('COM_CENTRO_SITE_ACESSO_ESCOLHA_DE_NOVO');
         }
+        $this->devolverGerados(FimDoPedido::ACESSO, $gerados);
         $this->aplicacao()->setUserState(AcessoModel::ESTADO_FORMULARIO, ['dados' => $dados, 'erros' => $erros]);
         $this->setRedirect(Route::_('index.php?option=com_centro&view=acesso', false));
     }

@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Extension;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\AnexarGerados;
+use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\ApagarValoresDoPedido;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\ArquivosDosModelos;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\CamposComModelo;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\ConversorDePdf;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\GerarDocumento;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\GerarRascunho;
+use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\LimparGerados;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\PreenchedorDeModelo;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\RepositorioDeGerados;
 use Firjan\Component\Centro\Administrator\Aplicacao\Modelos\RepositorioDeModelos;
@@ -72,6 +75,21 @@ final class ComposicaoDosModelos
             $this->arquivos(),
             new CifraSodium()
         );
+    }
+
+    public function anexarGerados(): AnexarGerados
+    {
+        return new AnexarGerados($this->repositorio(), $this->gerados(), $this->arquivos());
+    }
+
+    public function apagarValores(): ApagarValoresDoPedido
+    {
+        return new ApagarValoresDoPedido($this->gerados());
+    }
+
+    public function limpar(): LimparGerados
+    {
+        return new LimparGerados($this->gerados(), $this->arquivos());
     }
 
     public function preenchedor(): PreenchedorDeModelo

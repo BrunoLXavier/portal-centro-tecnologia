@@ -28,7 +28,11 @@
     if (!form || campo === '') {
       return '';
     }
+    // Na visita e no evento, o nome de quem pede é o campo "demandante" (BlocoSolicitante).
     const nomes = ['jform[' + campo + ']', 'jform[caminho][' + campo + ']'];
+    if (origem === 'solicitante.nome') {
+      nomes.push('jform[demandante]');
+    }
     const achados = [...form.elements].filter((el) => nomes.includes(el.name) && !el.matches(':disabled'));
     const el = achados.find((e) => e.type !== 'radio' || e.checked);
     if (!el || (el.type === 'checkbox' && !el.checked)) {
@@ -264,6 +268,16 @@
     anteriores.set(faixa, valores);
     mostrarGerado(faixa, resposta);
   };
+
+  // O PDF que estava no envio recusado volta ao campo (o servidor só o devolve se ainda for desta sessão).
+  const comecar = () => document.querySelectorAll('.centro-modelo[data-gerado]').forEach((faixa) => {
+    mostrarGerado(faixa, JSON.parse(faixa.dataset.gerado));
+  });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', comecar);
+  } else {
+    comecar();
+  }
 
   document.addEventListener('click', (evento) => {
     const botao = evento.target.closest('[data-modelo-preencher]');

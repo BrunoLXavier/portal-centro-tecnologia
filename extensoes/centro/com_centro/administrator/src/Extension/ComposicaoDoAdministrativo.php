@@ -88,7 +88,11 @@ final class ComposicaoDoAdministrativo
 
     public function mudarEstado(): MudarEstadoDoAdministrativo
     {
-        return new MudarEstadoDoAdministrativo(new RepositorioDeAdministrativosJoomla($this->banco), $this->relogio);
+        return new MudarEstadoDoAdministrativo(
+            new RepositorioDeAdministrativosJoomla($this->banco),
+            $this->relogio,
+            (new ComposicaoDosModelos($this->banco))->apagarValores()
+        );
     }
 
     public function guarda(): GuardaDoAdministrativo
