@@ -7,6 +7,7 @@ namespace Firjan\Component\Centro\Administrator\View\Noticiaenviada;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
+use Firjan\Component\Centro\Administrator\Helper\NavegacaoDaFicha;
 use Firjan\Component\Centro\Administrator\Infra\Noticias\AtividadesExternas;
 use Firjan\Component\Centro\Administrator\Model\NoticiaenviadaModel;
 use Joomla\CMS\Factory;
@@ -47,7 +48,7 @@ final class HtmlView extends BaseHtmlView
         $this->podeTratar = Factory::getApplication()->getIdentity()?->authorise('core.create', 'com_content')
             ?? false;
         ToolbarHelper::title($this->escape((string) $item->titulo));
-        ToolbarHelper::back('JTOOLBAR_BACK', 'index.php?option=com_centro&view=noticiasenviadas');
+        NavegacaoDaFicha::barra('noticiasenviadas', 'noticiaenviada', (int) $item->id);
         parent::display($tpl);
     }
 }

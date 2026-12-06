@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Helper\OpcoesDaTela;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\NaturezaPedido;
 use Firjan\Component\Centro\Administrator\Model\VisitasModel;
@@ -175,3 +176,4 @@ JS);
     <input type="hidden" name="boxchecked" value="0">
     <?php echo HTMLHelper::_('form.token'); ?>
 </form>
+<?php echo OpcoesDaTela::painel('visitas'); ?>

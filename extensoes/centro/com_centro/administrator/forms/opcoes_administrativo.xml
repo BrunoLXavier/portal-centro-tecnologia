@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Opções dos pedidos administrativos (RN-170): os campos das opções do com_centro, com os nomes de sempre. Dias pela ISO 8601. -->
+<form>
+    <fieldset name="avisos" label="Avisos ao financeiro"
+        description="RN-112: cada pedido novo, ou corrigido, avisa a equipe do tipo, sem nome, sem dados sensíveis e sem anexos. Equipe vazia usa o e-mail geral; os dois vazios, o pedido é gravado sem aviso.">
+        <field name="email_financeiro" type="email" validate="email" default=""
+            label="E-mail do financeiro (geral)"/>
+        <field name="email_financeiro_compras" type="email" validate="email" default=""
+            label="Abertura de SC, Cadastro de produto, Armazém e Compra direta" description="Vazio: usa o geral."/>
+        <field name="email_financeiro_pagamentos" type="email" validate="email" default=""
+            label="Pagamentos e Prestação de contas" description="Vazio: usa o geral."/>
+        <field name="email_financeiro_viagens" type="email" validate="email" default=""
+            label="Viagens" description="Vazio: usa o geral."/>
+        <field name="email_financeiro_protocolo" type="email" validate="email" default=""
+            label="Correios e Malote" description="Vazio: usa o geral."/>
+    </fieldset>
+    <fieldset name="prazo" label="Prazo para apagar">
+        <field name="administrativo_apagar_dias" type="number" min="1" filter="integer" default=""
+            label="Apagar dados sensíveis depois de (dias)"
+            description="Uma tarefa diária apaga dados bancários e documentos do viajante dos pedidos concluídos ou não atendidos há mais dias que este prazo. Vazio: nunca apaga (RN-111)."/>
+    </fieldset>
+</form>

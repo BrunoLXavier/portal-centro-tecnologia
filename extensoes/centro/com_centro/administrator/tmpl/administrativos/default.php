@@ -4,6 +4,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Helper\OpcoesDaTela;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\EstadoAdministrativo;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\TipoAdministrativo;
 use Firjan\Component\Centro\Administrator\Model\AdministrativosModel;
@@ -95,3 +96,4 @@ $selecao = function (string $nome, string $rotulo, array $opcoes, string $atual)
     </table>
     <?php echo $this->paginas?->getListFooter(); ?>
 <?php endif; ?>
+<?php echo OpcoesDaTela::painel('administrativo'); ?>
