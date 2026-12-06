@@ -184,9 +184,10 @@
       mover(botao.closest('[data-item]'), Number(botao.dataset.mover));
       return;
     }
-    const editar = evento.target.closest('[data-editar]');
-    if (editar) {
-      abrir(editar.closest('tr'));
+    // Clicar em qualquer ponto da linha abre a edição (RN-169), menos nas chaves de Aparece e Obrigatório.
+    const linhaClicada = evento.target.closest('tr[data-campo]');
+    if (linhaClicada && (evento.target.closest('[data-editar]') || !evento.target.closest('.form-check, button'))) {
+      abrir(linhaClicada);
     }
   });
   dialogo.addEventListener('input', conferir);

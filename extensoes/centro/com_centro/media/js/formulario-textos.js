@@ -128,9 +128,9 @@
   };
 
   tela.addEventListener('click', (evento) => {
-    const editarTexto = evento.target.closest('[data-editar-texto]');
-    if (editarTexto) {
-      abrirTexto(editarTexto.closest('tr'));
+    const linhaDoTexto = evento.target.closest('tr:has([data-editar-texto])');
+    if (linhaDoTexto) {
+      abrirTexto(linhaDoTexto);
       return;
     }
     const editarBloco = evento.target.closest('[data-editar-bloco]');

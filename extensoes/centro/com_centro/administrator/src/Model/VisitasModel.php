@@ -23,7 +23,8 @@ use Joomla\Database\QueryInterface;
  * Tela 9: visitas filtradas, com os conflitos de sala de cada linha (RN-16).
  *
  * @phpstan-type Filtros array{
- *     periodo: string, sala: int, estado: string, origem: string, natureza: string, conflito: int, busca: string
+ *     periodo: string, semana: string, sala: int, estado: string, origem: string, natureza: string, conflito: int,
+ *     busca: string
  * }
  */
 final class VisitasModel extends BaseDatabaseModel
@@ -34,9 +35,12 @@ final class VisitasModel extends BaseDatabaseModel
     public function filtros(): array
     {
         $periodo = (string) $this->filtro('periodo', 'semana');
+        $semana = (string) $this->filtro('semana', '');
 
         return [
             'periodo' => in_array($periodo, self::PERIODOS, true) ? $periodo : 'semana',
+            // RN-166: a segunda-feira da semana navegada; vazio é a semana de hoje.
+            'semana' => preg_match('/^\d{4}-\d{2}-\d{2}$/', $semana) === 1 ? $semana : '',
             'sala' => (int) $this->filtro('sala', 0),
             'estado' => (string) $this->filtro('estado', ''),
             'origem' => (string) $this->filtro('origem', ''),
@@ -121,7 +125,7 @@ final class VisitasModel extends BaseDatabaseModel
     private function consultaFiltrada(array $filtros): QueryInterface
     {
         $consulta = $this->consulta()->order(['v.inicio_em', 'v.id']);
-        $periodo = $this->periodo($filtros['periodo']);
+        $periodo = $this->periodo($filtros['periodo'], $filtros['semana']);
         if ($periodo !== null) {
             [$de, $ate] = $periodo;
             $consulta->where('DATE(v.inicio_em) <= :ate AND DATE(v.fim_em) >= :de')
@@ -150,11 +154,22 @@ final class VisitasModel extends BaseDatabaseModel
         return $consulta;
     }
 
-    /** @return ?array{string, string} primeiro e último dia, pelo relógio do prédio */
-    private function periodo(string $periodo): ?array
+    /** RN-166: a segunda-feira da semana mostrada, a navegada ou a de hoje. */
+    public function segundaDaSemana(string $semana): DateTimeImmutable
     {
         $hoje = CentroComponent::instancia()->relogio()->agora();
-        $segunda = $hoje->modify('monday this week');
+        $navegada = $semana === ''
+            ? false
+            : DateTimeImmutable::createFromFormat('!Y-m-d', $semana, $hoje->getTimezone());
+
+        return ($navegada === false ? $hoje : $navegada)->modify('monday this week');
+    }
+
+    /** @return ?array{string, string} primeiro e último dia, pelo relógio do prédio */
+    private function periodo(string $periodo, string $semana): ?array
+    {
+        $hoje = CentroComponent::instancia()->relogio()->agora();
+        $segunda = $this->segundaDaSemana($periodo === 'semana' ? $semana : '');
 
         return match ($periodo) {
             'semana' => self::dias($segunda, $segunda->modify('+6 days')),

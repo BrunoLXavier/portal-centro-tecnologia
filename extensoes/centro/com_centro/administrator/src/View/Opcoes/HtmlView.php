@@ -63,7 +63,7 @@ final class HtmlView extends BaseHtmlView
             $barra->unpublish('opcoes.unpublish', 'COM_CENTRO_DESATIVAR')->listCheck(true);
         }
         if (Factory::getApplication()->getIdentity()?->authorise('core.admin', 'com_centro')) {
-            ToolbarHelper::preferences('com_centro');
+            ToolbarHelper::preferences('com_centro', 550, 875, 'JCONFIG_PERMISSIONS_LABEL');
         }
     }
 }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Opções dos formulários (RN-170): os campos das opções do com_centro, com os nomes de sempre. Dias pela ISO 8601. -->
+<form>
+    <fieldset name="protecao" label="Proteção do formulário">
+        <field name="limite_envios" type="number" min="1" filter="integer" default="10"
+            label="Envios permitidos por navegador"
+            description="Pedidos de visita sem login aceitos de um mesmo navegador dentro do intervalo."/>
+        <field name="limite_intervalo_min" type="number" min="1" filter="integer" default="10"
+            label="Intervalo, em minutos"/>
+    </fieldset>
+</form>

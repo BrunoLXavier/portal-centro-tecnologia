@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\View\Manutencoes;
 
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
+use Firjan\Component\Centro\Administrator\Helper\NavegacaoDaFicha;
 use Firjan\Component\Centro\Administrator\Model\ManutencoesModel;
+use Firjan\Component\Centro\Administrator\Helper\OpcoesDaTela;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Pagination\Pagination;
@@ -36,9 +38,11 @@ final class HtmlView extends BaseHtmlView
         $this->filtros = $modelo->filtros();
         $itens = $modelo->getItems();
         $this->itens = is_array($itens) ? array_values($itens) : [];
+        NavegacaoDaFicha::guardar('manutencoes', $this->itens);
         $this->paginas = $modelo->getPagination();
         $this->unidades = CentroComponent::instancia()->unidadesDoPredio();
         ToolbarHelper::title(Text::_('COM_CENTRO_MANUTENCOES'));
+        OpcoesDaTela::botao();
         parent::display($tpl);
     }
 }

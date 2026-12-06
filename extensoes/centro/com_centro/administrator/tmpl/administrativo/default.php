@@ -2,14 +2,14 @@
 
 /**
  * RF-60, RN-109 e RN-110 (tela 10 do mockup da fase 5): o Solicitante, as respostas do caminho e os anexos, que
- * baixam com o nome "Adm-nº-campo-ordem"; e a mudança de estado, com o texto que quem pediu lê.
+ * baixam com o nome "Adm-nº-campo-ordem"; e a mudança de estado, com o texto que quem pediu lê. RN-168: em duas
+ * colunas, um grupo por bloco do caminho e as correções na linha do tempo.
  */
 
 declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\EstadoAdministrativo;
-use Firjan\Component\Centro\Administrator\Model\NoticiaenviadaModel;
-use Joomla\CMS\HTML\HTMLHelper;
+use Firjan\Component\Centro\Administrator\Helper\Ficha;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
@@ -32,59 +32,49 @@ $anexos = array_map(
         . '</span>' : ''),
     $this->anexos
 );
-$acao = Route::_('index.php?option=com_centro&id=' . (int) $item->id);
-?>
-<div class="card mb-3">
-    <div class="card-body">
-        <dl class="row mb-0">
-            <dt class="col-sm-3"><?php echo Text::_('COM_CENTRO_MANUTENCAO_ENVIADO'); ?></dt>
-            <dd class="col-sm-9">
-                <?php echo $this->escape(NoticiaenviadaModel::quando((string) $item->criado_em)); ?></dd>
-            <dt class="col-sm-3"><?php echo Text::_('COM_CENTRO_SOLICITANTE'); ?></dt>
-            <dd class="col-sm-9"><?php echo $this->escape($solicitante); ?><br>
-                <?php echo $this->escape($contato) . " ({$conta})"; ?></dd>
-            <?php if ((string) $item->coordenacao !== '') : ?>
-                <dt class="col-sm-3"><?php echo $this->nomes->bloco('o_pedido')
-                    ->rotulo('coordenacao', 'COM_CENTRO_ADMINISTRATIVO_COORDENACAO'); ?></dt>
-                <dd class="col-sm-9"><?php echo $this->escape((string) $item->coordenacao); ?></dd>
-            <?php elseif ($item->plataforma !== null) : ?>
-                <dt class="col-sm-3"><?php echo Text::_('COM_CENTRO_ADMINISTRATIVO_PLATAFORMA'); ?></dt>
-                <dd class="col-sm-9"><?php echo $this->escape((string) $item->plataforma); ?></dd>
-            <?php endif; ?>
-            <?php foreach ($this->respostas as [$rotulo, $valor]) : ?>
-                <dt class="col-sm-3"><?php echo $rotulo; ?></dt>
-                <dd class="col-sm-9" style="white-space:pre-line"><?php echo $this->escape($valor); ?></dd>
-            <?php endforeach; ?>
-            <dt class="col-sm-3"><?php echo Text::_('COM_CENTRO_ADMINISTRATIVO_ANEXOS'); ?></dt>
-            <dd class="col-sm-9"><?php echo $anexos === [] ? '—' : implode('<br>', $anexos); ?></dd>
-        </dl>
-    </div>
-</div>
-<form action="<?php echo $acao; ?>" method="post" class="card card-body" style="max-width:640px">
-    <fieldset>
-        <legend class="h5"><?php echo Text::_('COM_CENTRO_MANUTENCAO_ESTADO'); ?></legend>
-        <div class="d-flex flex-wrap gap-3 mb-3">
-            <?php foreach (EstadoAdministrativo::cases() as $caso) : ?>
-                <label class="form-check">
-                    <input class="form-check-input" type="radio" name="estado" value="<?php echo $caso->value; ?>"
-                        <?php echo $caso->value === $item->estado ? 'checked' : ''; ?> required>
-                    <?php echo $estado($caso->value); ?>
-                </label>
-            <?php endforeach; ?>
-        </div>
-    </fieldset>
-    <label class="form-label" for="texto"><?php echo Text::_('COM_CENTRO_ADMINISTRATIVO_TEXTO'); ?></label>
-    <textarea class="form-control" id="texto" name="texto" rows="3" maxlength="2000"
-        aria-describedby="texto-dica"><?php echo $this->escape((string) $item->texto_financeiro); ?></textarea>
-    <div class="form-text" id="texto-dica"><?php echo Text::_('COM_CENTRO_ADMINISTRATIVO_TEXTO_DICA'); ?></div>
-    <div class="mt-3">
-        <button type="submit" class="btn btn-primary" name="task" value="administrativo.mudar">
-            <?php echo Text::_('COM_CENTRO_MANUTENCAO_GRAVAR_ESTADO'); ?></button>
-    </div>
-    <?php echo HTMLHelper::_('form.token'); ?>
-</form>
-<?php if ($item->estado_em !== null) : ?>
-    <p class="small text-muted mt-2">
-        <?php $mudado = NoticiaenviadaModel::quando((string) $item->estado_em); ?>
-        <?php echo Text::sprintf('COM_CENTRO_MANUTENCAO_ESTADO_EM', $mudado); ?></p>
-<?php endif; ?>
+$quemPede = [[
+    Text::_('COM_CENTRO_SOLICITANTE'),
+    $this->escape($solicitante) . '<br>' . $this->escape($contato) . " ({$conta})",
+]];
+[$doTipo, $daEntrega] = $this->respostas + [[], []];
+$doTipo = array_map(
+    fn (array $linha): array => [$linha[0], '<span class="centro-texto-longo">' . $this->escape($linha[1]) . '</span>'],
+    $doTipo
+);
+$daEntrega = array_map(fn (array $linha): array => [$linha[0], $this->escape($linha[1])], $daEntrega);
+if ((string) $item->coordenacao !== '') {
+    $rotulo = $this->nomes->bloco('o_pedido')->rotulo('coordenacao', 'COM_CENTRO_ADMINISTRATIVO_COORDENACAO');
+    array_unshift($doTipo, [$rotulo, $this->escape((string) $item->coordenacao)]);
+} elseif ($item->plataforma !== null) {
+    $plataforma = $this->escape((string) $item->plataforma);
+    array_unshift($doTipo, [Text::_('COM_CENTRO_ADMINISTRATIVO_PLATAFORMA'), $plataforma]);
+}
+$estados = [];
+foreach (EstadoAdministrativo::cases() as $caso) {
+    $estados[$caso->value] = $estado($caso->value);
+}
+// RN-168: cada correção enviada entra na linha do tempo, com o comentário.
+$correcoes = array_map(static fn (object $correcao): array => [
+    (string) $correcao->criado_em,
+    htmlspecialchars(Text::sprintf('COM_CENTRO_TEMPO_CORRECAO', (int) $correcao->rodada), ENT_QUOTES, 'UTF-8')
+        . ((string) $correcao->comentario === '' ? '' : '<br><q>'
+        . htmlspecialchars((string) $correcao->comentario, ENT_QUOTES, 'UTF-8') . '</q>'),
+], $this->correcoes);
+
+echo Ficha::desenhar(
+    [
+        [Text::_('COM_CENTRO_GRUPO_QUEM_PEDE'), $quemPede],
+        [Text::_('COM_CENTRO_ADM_TIPO_' . strtoupper((string) $item->tipo)), $doTipo],
+        [Text::_('COM_CENTRO_ADM_ENTREGA_E_CONTABIL'), $daEntrega],
+        [Text::_('COM_CENTRO_GRUPO_ANEXOS'), $anexos === [] ? [] : [[Text::_('COM_CENTRO_ADMINISTRATIVO_ANEXOS'),
+            implode('<br>', $anexos)]]],
+    ],
+    Ficha::mudarEstado('administrativo.mudar', $estados, $item, [
+        'campo' => 'texto',
+        'valor' => (string) $item->texto_financeiro,
+        'rotulo' => 'COM_CENTRO_ADMINISTRATIVO_TEXTO',
+        'dica' => 'COM_CENTRO_ADMINISTRATIVO_TEXTO_DICA',
+        'limite' => 2000,
+    ]),
+    Ficha::tempo($item, $estado((string) $item->estado), $correcoes)
+);
