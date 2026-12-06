@@ -40,6 +40,18 @@
       }
     },
     {
+      "name": "com_centro.modelo-site",
+      "type": "script",
+      "uri": "com_centro/modelo-site.js",
+      "dependencies": [
+        "core",
+        "com_centro.formatos-site"
+      ],
+      "attributes": {
+        "defer": true
+      }
+    },
+    {
       "name": "com_centro.contatos",
       "type": "script",
       "uri": "com_centro/contatos.js",

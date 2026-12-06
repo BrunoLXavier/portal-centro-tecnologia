@@ -22,6 +22,7 @@ use Joomla\CMS\Language\Text;
 final class CamposDoCaminho
 {
     private string $tipo = '';
+    private string $bloco = '';
 
     private ?DesenhoDoFormulario $doBloco = null;
 
@@ -185,7 +186,9 @@ final class CamposDoCaminho
         $ajuda = $this->ajuda($campo->nome, $dica);
 
         return '<div class="control-group"><label for="' . $id . '">'
-            . $this->rotulo($campo->nome, $rotulo, $obrigatorio) . '</label><input type="file" multiple'
+            . $this->rotulo($campo->nome, $rotulo, $obrigatorio) . '</label>'
+            . ModeloDoCampo::faixa(PedidoAdministrativo::CHAVE, $this->bloco . '.' . $campo->nome)
+            . '<input type="file" multiple'
             . ' class="form-control' . ($erro === '' ? '' : ' is-invalid') . '" id="' . $id . '" name="jform[anexos]['
             . $campo->nome . '][]" aria-describedby="' . $id . '-dica"' . ($obrigatorio ? ' required' : '')
             . '><div class="form-text" id="' . $id . '-dica">' . ($ajuda === '' ? '' : $ajuda . ' ')
@@ -248,6 +251,7 @@ final class CamposDoCaminho
     {
         $outro = clone $this;
         $outro->tipo = $tipo;
+        $outro->bloco = $bloco;
         $outro->doBloco = $this->desenho?->bloco($bloco);
 
         return $outro;
