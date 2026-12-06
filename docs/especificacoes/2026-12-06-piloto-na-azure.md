@@ -1,6 +1,6 @@
 # Piloto com usuários na Azure: especificação
 
-Data: 2026-12-06 · Pedido por: Bruno Xavier · Situação: rascunho · ADR 0013
+Data: 2026-12-06 · Pedido por: Bruno Xavier · Situação: aprovada (06/12/2026) · ADR 0013
 
 ## Objetivo
 
@@ -23,7 +23,7 @@ Pôr uma cópia do site do 8081 no ar, na internet, para testes com usuários an
 - **Configuração:** `centro:configurar --producao` com `CENTRO_ENDERECO` = o nome sslip.io (HTTPS, `live_site`, SMTP, agendador pelo cron).
 - **E-mail:** SMTP do ACS (`smtp.azurecomm.net`, porta 587, TLS) com um usuário SMTP próprio do piloto, remetente `DoNotReply@….azurecomm.net`. Os e-mails podem cair no lixo eletrônico, como no Prometheus.
 - **Horário:** a VM fica ligada de segunda a sexta, das 7h às 16h. O cron das tarefas roda a cada minuto; a cópia, às 15h30.
-- **Cópias:** `ferramentas/producao/copia.sh` com o projeto `centro-piloto` e envio pelo `azcopy` ao contêiner `centro-copias` da conta `promcopias…`, com a identidade da VM; regra de ciclo de vida apaga com mais de 30 dias.
+- **Cópias:** `ferramentas/piloto/enviar-copia.sh` chama o `copia.sh` com o projeto `centro-piloto`, cifra o resultado com o `age` (chave pública no `.env.piloto`, privada com o Bruno) e envia pelo `azcopy`, com a identidade da VM, ao contêiner `copias` da conta `promcopias…`, sob `centro-piloto/`. A identidade e a regra de 30 dias do Prometheus já valem para esse contêiner: nada novo na Azure.
 
 ## Custo
 
@@ -43,5 +43,5 @@ Preços da API oficial da Azure em 06/12/2026, Brasil Sul. A VM, o disco e o IP 
 - [ ] As contagens do `restaurar.sh` batem com as da cópia do 8081, e um pedido de acesso mostra o CPF decifrado no painel.
 - [ ] Um pedido de visita feito no piloto gera o e-mail de aviso pelo ACS.
 - [ ] "Preencher no site" de um modelo gera o PDF (conversor no ar).
-- [ ] A cópia das 15h30 aparece no contêiner `centro-copias`.
+- [ ] A cópia das 15h30 aparece em `copias/centro-piloto/`, cifrada.
 - [ ] O disco do DIPPT está em HDD padrão.

@@ -1,0 +1,7 @@
+# Cron do piloto na VM do Prometheus (ADR 0013; guia em docs/piloto.md). Acrescente estas linhas ao crontab do root
+# com "crontab -e"; não substitua o crontab, que pode ter linhas de outros projetos.
+# A VM só fica ligada de segunda a sexta, das 7h às 16h: a cópia roda às 15h30.
+
+* * * * * flock -n /run/centro-agendador.lock docker exec -u www-data centro-piloto-joomla-1 php /var/www/html/cli/joomla.php scheduler:run --all > /dev/null 2>&1
+
+30 15 * * 1-5 /opt/centro/ferramentas/piloto/enviar-copia.sh >> /var/log/centro-copia.log 2>&1
