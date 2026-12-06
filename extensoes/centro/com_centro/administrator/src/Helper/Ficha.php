@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Helper;
 
+use Firjan\Component\Centro\Administrator\Dominio\Fichas\LinhaDoTempo;
 use Firjan\Component\Centro\Administrator\Model\NoticiaenviadaModel;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
@@ -58,16 +59,13 @@ final class Ficha
      */
     public static function tempo(object $item, string $nomeDoEstado, array $outros = []): array
     {
-        $momentos = [[(string) $item->criado_em, Text::_('COM_CENTRO_TEMPO_CHEGOU')]];
-        if (!empty($item->aberto_em)) {
-            $momentos[] = [(string) $item->aberto_em, Text::_('COM_CENTRO_TEMPO_ABERTO')];
-        }
-        if (!empty($item->estado_em)) {
-            $estado = Text::sprintf('COM_CENTRO_TEMPO_ESTADO', $nomeDoEstado);
-            $momentos[] = [(string) $item->estado_em, htmlspecialchars($estado, ENT_QUOTES, 'UTF-8')];
-        }
-        $momentos = [...$momentos, ...$outros];
-        usort($momentos, static fn (array $a, array $b): int => strcmp($a[0], $b[0]));
+        $estado = htmlspecialchars(Text::sprintf('COM_CENTRO_TEMPO_ESTADO', $nomeDoEstado), ENT_QUOTES, 'UTF-8');
+        $momentos = LinhaDoTempo::ordenar([
+            [(string) $item->criado_em, Text::_('COM_CENTRO_TEMPO_CHEGOU')],
+            [(string) ($item->aberto_em ?? ''), Text::_('COM_CENTRO_TEMPO_ABERTO')],
+            [(string) ($item->estado_em ?? ''), $estado],
+            ...$outros,
+        ]);
 
         return array_map(
             static fn (array $momento): array => [NoticiaenviadaModel::quando($momento[0]), $momento[1]],
