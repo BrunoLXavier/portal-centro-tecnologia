@@ -119,6 +119,30 @@ h1,h2,h3,.page-title,.card-header,legend{font-family:"Chakra Petch",sans-serif;f
 .centro-indice__cabeca h2{margin:0 0 .25rem}
 .centro-indice__cabeca p{color:var(--centro-sec);margin:0 0 .5rem}
 
+/* Configurar formulário (RN-169): a coluna das partes, um painel por vez e a busca. */
+.centro-blocos{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto}
+.centro-blocos__lista{list-style:none;margin:0;padding:0}
+.centro-blocos__item{display:grid;grid-template-columns:1.5rem minmax(0,1fr);align-items:center;position:relative}
+.centro-blocos__alca .visually-hidden-focusable:focus{position:absolute!important;left:1.75rem;z-index:2;
+  background:#fff;padding:.125rem .5rem!important;border:1px solid var(--centro-azul)}
+.centro-blocos__item[draggable="true"]{cursor:grab}
+.centro-blocos__item[draggable="false"] .centro-blocos__alca{visibility:hidden}
+.centro-blocos__alca{display:flex;justify-content:center;font-size:.75rem}
+.centro-blocos__botao{display:flex;justify-content:space-between;gap:.625rem;align-items:center;width:100%;
+  padding:.375rem .875rem .375rem .5rem;border:0;border-left:3px solid transparent;background:none;text-align:left;
+  color:var(--centro-texto)}
+.centro-blocos__botao:hover{background:var(--centro-fundo)}
+.centro-blocos__botao[aria-current]{background:var(--centro-azul-claro);border-left-color:var(--centro-azul);
+  font-weight:500}
+.centro-blocos__botao small{display:flex;gap:.375rem;align-items:center}
+.centro-formulario tr[data-campo],.centro-formulario tr:has([data-editar-texto]){cursor:pointer}
+.centro-formulario tr[data-campo]:hover>*,.centro-formulario tr:has([data-editar-texto]):hover>*{
+  background:var(--centro-fundo)}
+.centro-formulario__nome{color:var(--centro-texto);text-decoration:none;font-weight:500}
+[data-busca-resumo]:not(.visually-hidden){font-weight:500;margin-bottom:.75rem}
+::highlight(centro-busca){background:var(--centro-laranja-claro);color:var(--centro-laranja-texto)}
+@media (max-width:1099.98px){.centro-blocos{position:static;max-height:none}}
+
 /* Unidades e equipes (RN-165). */
 .centro-equipes__barra{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:1rem}
 .centro-equipes__barra>.form-control{max-width:360px}
