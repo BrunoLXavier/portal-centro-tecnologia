@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: cartão "Agora / A seguir" quando não há mais nada hoje</title>
+<style>
+@font-face{font-family:"Chakra Petch";font-weight:500;src:url("../../../extensoes/centro/tpl_centro/media/fonts/chakra-petch-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-weight:400;src:url("../../../extensoes/centro/tpl_centro/media/fonts/barlow-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;src:url("../../../extensoes/centro/tpl_centro/media/fonts/barlow-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:500;src:url("../../../extensoes/centro/tpl_centro/media/fonts/barlow-condensed-latin-500-normal.woff2") format("woff2")}
+/* Casca: igual em todo projeto. */
+:root{color-scheme:light dark;--cbg:light-dark(#f3f4f6,#0f1215);--cink:light-dark(#212529,#e9ecef);--cink2:light-dark(#505153,#aeb4bb);--cline:light-dark(#d6d9df,#2c333a);--cpan:light-dark(#fff,#171b20)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cbg);color:var(--cink);font:15px/1.5 system-ui,"Segoe UI",sans-serif}
+.casca{max-width:1480px;margin:0 auto;padding:20px max(3vw,16px) 40px}
+.casca h1{font-size:24px;margin:0 0 4px}
+.casca .sub{color:var(--cink2);margin:0 0 16px;max-width:75ch}
+.esc{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;background:var(--cpan);border:1px solid var(--cline);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.esc fieldset{border:0;margin:0;padding:0;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.esc legend{float:left;font-size:13px;color:var(--cink2);margin-right:6px}
+.seg{border:1px solid var(--cline);background:transparent;color:var(--cink);border-radius:6px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer;min-height:34px}
+.seg[aria-pressed=true]{background:var(--cink);border-color:var(--cink);color:var(--cbg);font-weight:600}
+.telas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.nota{background:var(--cpan);border:1px solid var(--cline);border-radius:10px;padding:10px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.nota .req{font-size:13px;color:var(--cink2)}
+.palco{display:flex;justify-content:center;overflow-x:auto}
+.palco.pc .fr{width:100%;min-width:980px;min-height:520px}
+.palco.cel .fr{width:360px;min-height:620px;border-radius:22px;box-shadow:0 0 0 8px #2b2f33}
+
+/* Identidade do site (tpl_centro). O site não tem modo escuro. */
+.fr{--bg:#eef2f7;--sf:#fff;--ink:#0d1a2b;--ink2:#55657a;--line:#d3dbe6;--acc:#2b3fa6;--onacc:#fff;--lar:#b85a00;--erbg:#fbe3e1;--erink:#9b1c14;--avbg:#fff4d6;--avink:#6b4a00;--noite:#0a1430;
+  background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,Arial,sans-serif;border:1px solid var(--line);overflow:hidden}
+.fr.escuro{--bg:#111417;--sf:#1a1f24;--ink:#e9ecef;--ink2:#b4bac1;--line:#2c333a;--erbg:#3d1916;--erink:#ffb4ab;--avbg:#3a2f12;--avink:#f3d58a}
+.fr .cab{display:flex;align-items:center;gap:12px;padding:0 24px;height:56px;background:var(--noite);color:#fff;font-family:"Chakra Petch",sans-serif;font-size:18px;font-weight:500}
+.fr .corpo{padding:28px 24px;max-width:760px}
+.cel .fr .corpo{padding:18px 14px}
+.fr .b{min-height:36px;padding:6px 14px;border:1px solid var(--line);background:var(--sf);color:var(--ink);font:inherit;cursor:pointer}
+.fr .painel{background:var(--sf);border:1px solid var(--line);padding:20px;color:var(--ink2)}
+.fr .painel.erro{background:var(--erbg);color:var(--erink);border-color:transparent}
+.fr .painel.aviso{background:var(--avbg);color:var(--avink);border-color:transparent}
+.fr h2{font-family:"Chakra Petch",sans-serif;font-weight:500;font-size:24px;margin:0 0 12px}
+
+/* O cartão, como no leitura.css. */
+.cartao{background:var(--sf);border:1px solid var(--acc);padding:12px 14px}
+.peq{font-size:14px;color:var(--ink2)}
+.lin{display:flex;gap:16px;margin-top:8px}
+.lin.sep{padding-top:8px;border-top:1px solid var(--line)}
+.hora{font-family:"Barlow Condensed",sans-serif;font-weight:500;font-size:20px;min-width:58px;line-height:1.1}
+.agora{color:var(--lar)}.seguir{color:var(--acc)}
+.tit{font-weight:500}
+.nada{margin:8px 0 0}
+/* Faixa do outro dia: ocupa a largura do cartão, com fundo e título próprios. */
+.dia{margin:12px -14px -12px;border-top:2px solid var(--acc)}
+.dia__tit{background:var(--bg);padding:6px 14px;font-size:14px;color:var(--ink2)}
+.dia__tit strong{color:var(--acc);font-weight:500;text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
+.dia__corpo{padding:4px 14px 12px}
+.rotulo-hoje{color:var(--ink2)}
+.rotulo-hoje strong{color:var(--ink);font-weight:500;text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
+.novo{outline:2px dashed #f28c28;outline-offset:3px}
+.leg{font-size:13px;color:var(--ink2);margin:14px 0 0}
+.leg b{color:#b85a00}
+</style>
+</head>
+<body>
+<div class="casca">
+  <h1>Cartão "Agora / A seguir": quando não há mais nada hoje</h1>
+  <p class="sub">Correção do cartão da agenda na página inicial. Hoje, depois da última visita do dia, o cartão mostra o compromisso de amanhã sob o título de hoje, só com "A seguir". Proposta: dividir o cartão em duas faixas, "HOJE" com "Nada mais na agenda hoje." e, separada por fundo e linha azul, a faixa "AMANHÃ" (ou "PRÓXIMA VISITA") com o dia por extenso. O contorno laranja tracejado marca o que muda; ele não vai para o site.</p>
+  <div class="esc">
+    <fieldset><legend>Aparelho</legend><button class="seg" data-g="aparelho" data-v="pc">Computador</button><button class="seg" data-g="aparelho" data-v="cel">Celular 360 px</button></fieldset>
+    <fieldset><legend>Tema</legend><button class="seg" data-g="tema" data-v="claro">Claro</button><button class="seg" data-g="tema" data-v="escuro">Escuro</button></fieldset>
+    <fieldset><legend>Estado</legend><button class="seg" data-g="estado" data-v="normal">Normal</button><button class="seg" data-g="estado" data-v="vazio">Vazio</button><button class="seg" data-g="estado" data-v="erro">Erro</button><button class="seg" data-g="estado" data-v="carregando">Carregando</button><button class="seg" data-g="estado" data-v="sem-permissao">Sem permissão</button></fieldset>
+  </div>
+  <nav class="telas" id="abas"></nav>
+  <div class="nota"><span id="nota-tela"></span><span class="req" id="nota-req"></span></div>
+  <div class="palco" id="palco"><div class="fr" id="fr"><div class="cab" id="fr-cab"></div><div class="corpo" id="fr-corpo"></div></div></div>
+</div>
+<script>
+const HOJE = '<div class="peq">Segunda, 7 de dezembro</div>';
+const bloco = (rot, cls, tit, det, sep, novo) =>
+  '<div class="lin' + (sep ? ' sep' : '') + '"><div class="hora ' + cls + (novo ? ' novo' : '') + '">' + rot + '</div><div><div class="tit">' + tit + '</div><div class="peq' + (novo ? ' novo' : '') + '">' + det + '</div></div></div>';
+const nada = txt => '<p class="nada novo">' + txt + '</p>';
+const HOJE2 = '<div class="peq rotulo-hoje novo"><strong>Hoje</strong>segunda, 7 de dezembro</div>';
+const outroDia = (quando, data, hora, tit, det) => '<div class="dia novo"><div class="dia__tit"><strong>' + quando + '</strong>' + data + '</div><div class="dia__corpo">' +
+  bloco(hora, 'seguir', tit, det, false, false) + '</div></div>';
+const cartao = (miolo, leg, cab) => '<h2>Agenda</h2><div class="cartao">' + (cab || HOJE) + miolo + '</div>' + (leg ? '<p class="leg">' + leg + '</p>' : '');
+const AGORA = bloco('Agora', 'agora', 'Visita técnica: Empresa Exemplo', 'Auditório, até 16h', false, false);
+
+const TELAS = [
+  {id:'antes', nome:'Como está hoje (o problema)', req:'RN-19', normal: () => cartao(
+    bloco('A seguir', 'seguir', 'Reunião: Instituto Exemplo', 'Sala 2, Terça, 8 de dezembro, 10h', false, false),
+    'Segunda às 14h30, sem mais nada no dia: o compromisso de terça aparece logo abaixo de "Segunda, 7 de dezembro", e a data fica escondida na linha pequena.')},
+  {id:'amanha', nome:'Nada mais hoje, o próximo é amanhã', req:'RN-19', normal: () => cartao(
+    nada('Nada mais na agenda hoje.') +
+    outroDia('Amanhã', 'terça, 8 de dezembro', '10h', 'Reunião: Instituto Exemplo', 'Sala 2'),
+    '<b>Muda:</b> o cartão se divide em duas faixas. Em cima, "HOJE" e a frase "Nada mais na agenda hoje."; embaixo, uma faixa com fundo e linha azul própria, "AMANHÃ, terça, 8 de dezembro", e o compromisso com a hora no lugar de "A seguir".', HOJE2)},
+  {id:'outro', nome:'Nada mais hoje, o próximo é noutro dia', req:'RN-19', normal: () => cartao(
+    nada('Nada mais na agenda hoje.') +
+    outroDia('Próxima visita', 'quinta, 10 de dezembro', '9h', 'Evento: Encontro de Inovação', 'Auditório'),
+    '<b>Muda:</b> a partir de depois de amanhã, a faixa de baixo diz "PRÓXIMA VISITA" e o dia por extenso.', HOJE2)},
+  {id:'andamento', nome:'Visita em andamento, o próximo é amanhã', req:'RN-19', normal: () => cartao(
+    AGORA + '<p class="nada peq novo">Depois desta, nada mais na agenda hoje.</p>' +
+    outroDia('Amanhã', 'terça, 8 de dezembro', '10h', 'Reunião: Instituto Exemplo', 'Sala 2'),
+    '<b>Muda:</b> "Agora" fica na faixa de hoje, com a frase "Depois desta, nada mais na agenda hoje."; o compromisso de amanhã vai para a faixa de baixo.', HOJE2)},
+  {id:'hoje', nome:'Ainda há visita hoje (sem mudança)', req:'RN-19', normal: () => cartao(
+    AGORA + bloco('A seguir', 'seguir', 'Reunião: Instituto Exemplo', 'Sala 2, 17h', true, false),
+    'Sem mudança: com o próximo compromisso ainda hoje, o cartão fica como está.')},
+];
+const PADRAO = {
+  vazio: () => cartao('<p class="nada">Nenhuma visita agora nem marcada para os próximos dias.</p>', 'Vazio já existe e não muda: nada em andamento nem marcado.'),
+  erro: () => '<div class="painel">O cartão é montado no servidor junto com a página: não tem estado de erro próprio. Se a página falha, aparece a página de erro do site.</div>',
+  carregando: () => '<div class="painel">Sem estado de carregamento: o cartão chega pronto com a página.</div>',
+  'sem-permissao': () => '<div class="painel">A agenda da página inicial é pública para os colaboradores: não há estado sem permissão.</div>',
+};
+const est = {aparelho:'pc', tema:'claro', estado:'normal', tela:'amanha'};
+function desenha() {
+  const t = TELAS.find(x => x.id === est.tela);
+  document.querySelectorAll('.seg').forEach(b => b.setAttribute('aria-pressed', est[b.dataset.g] === b.dataset.v));
+  document.querySelectorAll('#abas .seg').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === est.tela));
+  document.getElementById('palco').className = 'palco ' + est.aparelho;
+  document.getElementById('fr').className = 'fr' + (est.tema === 'escuro' ? ' escuro' : '');
+  document.getElementById('nota-tela').textContent = t.nome;
+  document.getElementById('nota-req').textContent = 'Requisitos: ' + t.req;
+  document.getElementById('fr-cab').textContent = 'Centro de Tecnologia';
+  let html = est.estado === 'normal' ? t.normal() : PADRAO[est.estado](t);
+  if (est.tema === 'escuro') html = '<div class="painel aviso" style="margin-bottom:12px">O site não tem modo escuro: o cartão abaixo só mostra o contraste nas cores escuras.</div>' + html;
+  document.getElementById('fr-corpo').innerHTML = html;
+}
+const abas = document.getElementById('abas');
+TELAS.forEach(t => { const b = document.createElement('button'); b.className = 'seg'; b.dataset.g = 'tela'; b.dataset.v = t.id; b.textContent = t.nome; abas.appendChild(b); });
+document.addEventListener('click', e => {
+  const s = e.target.closest('.seg'); if (s) { est[s.dataset.g] = s.dataset.v; desenha(); }
+});
+desenha();
+</script>
+</body>
+</html>
