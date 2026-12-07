@@ -9,7 +9,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Contas\PedidoDeEntrada;
 use Firjan\Component\Centro\Administrator\Aplicacao\Contas\SituacaoDaEntrada;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Site\Helper\EntradaNaSessao;
-use Joomla\CMS\Application\CMSApplication;
+use Joomla\CMS\Application\SiteApplication;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Log\Log;
 use Joomla\CMS\MVC\Controller\BaseController;
@@ -35,13 +35,13 @@ final class MicrosoftController extends BaseController
             return;
         }
         $pedido = PedidoDeEntrada::novo();
-        $this->app->getSession()->set(self::SESSAO, $pedido->paraSessao());
+        $this->aplicacao()->getSession()->set(self::SESSAO, $pedido->paraSessao());
         $this->setRedirect($provedor->enderecoDeEntrada($pedido, self::enderecoDeRetorno()));
     }
 
     public function retorno(): void
     {
-        $sessao = $this->app->getSession();
+        $sessao = $this->aplicacao()->getSession();
         $guardado = $sessao->get(self::SESSAO, []);
         $sessao->remove(self::SESSAO);
         $pedido = PedidoDeEntrada::daSessao(is_array($guardado) ? $guardado : []);
@@ -68,13 +68,13 @@ final class MicrosoftController extends BaseController
             return;
         }
         $abriu = $resultado->situacao === SituacaoDaEntrada::Entrou
-            && $this->app instanceof CMSApplication && EntradaNaSessao::abrir($this->app, $resultado->conta);
+            && EntradaNaSessao::abrir($this->aplicacao(), $resultado->conta);
         if (!$abriu) {
             $this->recusar('COM_CENTRO_MICROSOFT_FALHA', 'Conta do site recusada (bloqueada ou de outro oid).');
 
             return;
         }
-        $this->app->setUserState('users.login.form.data', []);
+        $this->aplicacao()->setUserState('users.login.form.data', []);
         $this->setRedirect($this->destino());
     }
 
@@ -94,10 +94,20 @@ final class MicrosoftController extends BaseController
     /** Para onde o item de menu Entrar manda depois de entrar (hoje, Minhas visitas). */
     private function destino(): string
     {
-        $item = $this->app->getMenu()->getItems('link', 'index.php?option=com_users&view=login', true);
+        $item = $this->aplicacao()->getMenu()->getItems('link', 'index.php?option=com_users&view=login', true);
         $destino = is_object($item) ? (int) $item->getParams()->get('login_redirect_menuitem', 0) : 0;
 
         return Route::_($destino > 0 ? 'index.php?Itemid=' . $destino : 'index.php', false);
+    }
+
+    /** No site, o app do controlador é sempre o SiteApplication. */
+    private function aplicacao(): SiteApplication
+    {
+        if (!$this->app instanceof SiteApplication) {
+            throw new \LogicException('Entrar com a Microsoft só existe no site.');
+        }
+
+        return $this->app;
     }
 
     private static function telaDeEntrar(): string

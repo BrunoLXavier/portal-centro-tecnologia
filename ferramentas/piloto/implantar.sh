@@ -74,7 +74,9 @@ az vm run-command create -g "$GRUPO" --vm-name "$VM" --run-command-name "$comand
         CARGA="$carga" CONTA="$conta" \
     --protected-parameters BANCO_NOME="$(valor BANCO_NOME)" BANCO_USUARIO="$(valor BANCO_USUARIO)" \
         BANCO_SENHA="$(valor BANCO_SENHA)" BANCO_SENHA_ROOT="$(valor BANCO_SENHA_ROOT)" \
-        CENTRO_CHAVE_CIFRA="$(valor CENTRO_CHAVE_CIFRA)" SMTP_SENHA="$smtp_senha" -o none
+        CENTRO_CHAVE_CIFRA="$(valor CENTRO_CHAVE_CIFRA)" SMTP_SENHA="$smtp_senha" \
+        CENTRO_ENTRA_DIRETORIO="$(valor CENTRO_ENTRA_DIRETORIO)" CENTRO_ENTRA_APLICATIVO="$(valor CENTRO_ENTRA_APLICATIVO)" \
+        CENTRO_ENTRA_SEGREDO="$(valor CENTRO_ENTRA_SEGREDO)" -o none
 unset smtp_senha
 az vm run-command show -g "$GRUPO" --vm-name "$VM" --run-command-name "$comando" --instance-view \
     --query "instanceView.[executionState, output, error]" -o tsv
