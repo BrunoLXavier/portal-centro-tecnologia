@@ -207,6 +207,7 @@ final class Configurar extends AbstractCommand
             'offset' => 'America/Sao_Paulo',
             'frontediting' => 0,
             ...CorreioDoAmbiente::opcoes(),
+            ...$this->mensagemDeManutencao(),
             ...($producao ? $this->opcoesDaProducao() : []),
         ]);
         if ($producao) {
@@ -217,6 +218,21 @@ final class Configurar extends AbstractCommand
         $estatisticas = $this->extensao(['type' => 'plugin', 'folder' => 'system', 'element' => 'stats']);
         $estatisticas->enabled = 0;
         $this->gravar($estatisticas);
+    }
+
+    /**
+     * A instalação nasce com a mensagem de site fora do ar em inglês: troca só essa, sem mexer na que a administração
+     * escreveu na Configuração global (tela de manutenção, tpl_centro/offline.php).
+     *
+     * @return array<string, string>
+     */
+    private function mensagemDeManutencao(): array
+    {
+        $classe = 'JConfig';
+        $atual = (string) ((new $classe())->offline_message ?? ''); // @phpstan-ignore class.notFound
+
+        return str_starts_with($atual, 'This site is down for maintenance') ? ['offline_message' =>
+            'O site do Centro de Tecnologia está em manutenção. Enquanto isso, fale com a recepção do prédio.'] : [];
     }
 
     /** Site e painel em pt-BR; o pacote de idioma é instalado antes pelo atualizar.ps1 (PEN-005). */

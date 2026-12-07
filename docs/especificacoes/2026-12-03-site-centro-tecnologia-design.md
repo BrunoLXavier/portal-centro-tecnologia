@@ -371,7 +371,7 @@ A página inicial é a página única. As demais telas públicas usam o estilo d
 8. **Meus envios:** para quem está logado. Lista as notícias enviadas (Em revisão, Publicada, Não publicada, com o motivo) e as visitas pedidas logado (Solicitada, Aprovada, Recusada, Cancelada).
 18. **Esqueci minha senha:** explica que a senha nova vem da administração, com o e-mail do setor, porque o site não envia e-mail (ver 6.8).
 19. **Trocar senha provisória:** aparece no primeiro acesso com senha provisória, pelo recurso nativo do Joomla que exige a troca.
-20. **Página não encontrada:** caminhos para a agenda, as notícias e as edições, e "Relatar achado" para quem entrou.
+20. **Páginas de erro e site em manutenção:** código do erro, título e texto próprios para 400, 403, 404, 500 e 503 (os outros códigos usam o texto comum), "Voltar ao início" (mais "Voltar à página anterior" no 400 e "Tentar de novo" no 500, no 503 e nos outros) e os cartões "Por onde seguir" (Agenda, Notícias, Conecta News, Pedidos e Contatos), sem item marcado no menu; "Relatar achado" para quem entrou. O site fora do ar mostra a tela de manutenção, com a mensagem da Configuração global e o login com senha. Mockup em [`mockups/2026-12-07-pagina-de-erro.html`](mockups/2026-12-07-pagina-de-erro.html) (aprovado em 07/12/2026, desde a 1.30.6).
 30. **Minha conta:** no estilo do site, com nome, usuário, e-mail e cargo e o botão "Editar"; a edição mostra só esses campos e a senha (chamado 26).
 
 Listas do site (Todas as notícias, Meus envios, Meus achados): busca por texto no topo, que procura no servidor, e "Ver mais", de 10 em 10 (chamados 28 e 38). Mockups desta rodada em [`mockups/2026-12-04-chamados-26-a-38.html`](mockups/2026-12-04-chamados-26-a-38.html).
