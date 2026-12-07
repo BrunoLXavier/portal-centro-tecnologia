@@ -278,14 +278,21 @@ Da especificação `docs/especificacoes/2026-12-06-reorganizar-painel.md` (ADR 0
 
 | ID | Regra | Seção |
 | --- | --- | --- |
-| RN-50 | Cadastro aberto desligado; contas criadas pela administração, nos grupos Contribuidor ou Administração. | 6.8 |
+| RN-50 | Cadastro aberto desligado; contas criadas pela administração, nos grupos Contribuidor ou Administração. Exceção: conta @firjan.com.br nasce na primeira entrada pela Microsoft, no grupo Registrado (RN-175). | 6.8, ADR 0014 |
 | RN-51 | Sem recuperação de senha por e-mail: a administração define senha provisória e exige a troca no próximo acesso. | 6.8 |
 | RN-52 | O site só envia os avisos de pedido novo de RN-61, RN-62, RN-92 e RN-112 e o resumo diário à recepção de RN-104 (ADR 0006). Não envia e-mail a quem pede, a visitantes nem para recuperar senha. | 3, 9, ADR 0006, form. fase 2 |
 | RF-50 | Minhas visitas e Minhas notícias, cada uma na sua página (achado 82): visitas pedidas e notícias enviadas logado, com estado e motivo. O endereço antigo "Meus envios" leva a Minhas visitas. | 6.8, 7.8 (8) |
-| RF-51 | Entrar, Esqueci minha senha, Trocar senha provisória e Página não encontrada. | 7.8 (6, 18, 19, 20) |
-| RF-52 | Minha conta no estilo do site: nome, usuário, e-mail e cargo, com "Editar"; sem as configurações técnicas do Joomla (chamado 26). Minha conta e a edição têm item de menu próprio, oculto da barra, e o título da página é "Minha conta" (achado 108, desde a 1.23.2). | 7.8 (30) |
+| RF-51 | Entrar, Esqueci minha senha, Trocar senha provisória e Página não encontrada. Entrar tem "Entrar com a conta da Firjan" (RN-173). | 7.8 (6, 18, 19, 20), ADR 0014 |
+| RF-52 | Minha conta no estilo do site: nome, usuário, e-mail e cargo, com "Editar"; sem as configurações técnicas do Joomla (chamado 26). Minha conta e a edição têm item de menu próprio, oculto da barra, e o título da página é "Minha conta" (achado 108, desde a 1.23.2). Quem entra pela Microsoft vê nome e e-mail só para leitura (RN-177). | 7.8 (30), ADR 0014 |
 | RF-54 | Favicon do site e do painel nas opções dos temas; entrada do painel sem "Precisa de ajuda?" e com o título "Acesso ao Administrador" (pedido do Bruno, 04/12/2026). | 7.8 |
 | RF-53 | Listas do site (Meus achados, Minhas visitas, Minhas notícias, Todas as notícias) têm busca por texto no servidor e "Ver mais", de 10 em 10 (chamados 28 e 38). | 7.8 (2, 8, 14) |
+| RN-173 | Com `CENTRO_ENTRA_DIRETORIO`, `CENTRO_ENTRA_APLICATIVO` e `CENTRO_ENTRA_SEGREDO` no ambiente, a tela Entrar do site mostra "Entrar com a conta da Firjan" como ação principal e o bloco "Entrar com usuário e senha" fechado, abaixo de "não é da Firjan?". Sem as três, a tela é a de antes e RN-176 não vale. | ADR 0014 |
+| RN-174 | Entra pela Microsoft só a conta do diretório da Firjan (`tid` igual a `CENTRO_ENTRA_DIRETORIO`) com e-mail terminado em `@firjan.com.br` (de `email` ou, sem ele, de `preferred_username`). Convidado de outro domínio vê "Esta conta não é da Firjan". | ADR 0014 |
+| RN-175 | Na primeira entrada, a conta do site é achada pelo `oid` do Entra e, sem ele, pelo e-mail, sem diferenciar maiúsculas: a conta que já existe se liga à Microsoft com grupos e envios. Sem conta, nasce uma com nome e e-mail da Microsoft, usuário igual ao e-mail, senha aleatória e só o grupo Registrado. Conta bloqueada, ou com o e-mail já ligado a outro `oid`, não entra. | ADR 0014 |
+| RN-176 | No site, com as variáveis de RN-173, conta com e-mail @firjan.com.br não entra com senha: volta a Entrar com "Contas da Firjan entram pelo botão…". Contas de fora do domínio entram com senha (RN-50, RN-51). O painel não muda. | ADR 0014 |
+| RN-177 | A cada entrada pela Microsoft, nome e e-mail da conta são regravados com os da Microsoft. Em Minha conta, os dois aparecem só para leitura, com a nota "vêm da sua conta da Firjan", e Editar não mostra nome, e-mail nem senha. | ADR 0014 |
+| RN-178 | Entrada cancelada, autorização negada, resposta inválida ou falha na comunicação com a Microsoft voltam a Entrar com "Não foi possível entrar com a Microsoft", sem criar nem mudar conta; o motivo vai para o registro `centro-entrada`, sem token, código nem segredo. | ADR 0014 |
+| RF-77 | Entrada pelo OpenID Connect (código com `state`, `nonce` e PKCE; troca pelo servidor com o segredo; conferência de emissor, público, diretório, validade e `nonce`), tarefas `microsoft.entrar` e `microsoft.retorno` do `com_centro`, ligação `oid` ↔ conta em `#__centro_contas_microsoft` e as variáveis de RN-173 no `compose.yaml` e no `compose.piloto.yaml`. | ADR 0014 |
 
 ## Achados (6.9)
 
