@@ -35,7 +35,7 @@ if ($favicon !== '') {
 $ativos = $this->getWebAssetManager()->useStyle('template.centro')->useScript('template.centro.ourela');
 if ($inicial) {
     $ativos->useStyle('template.centro.palco')->useScript('template.centro.palco')
-        ->useScript('template.centro.numeros');
+        ->useScript('template.centro.numeros')->useScript('template.centro.menu');
 }
 // Rodapé com o LinkedIn da unidade (RN-46, achado 75); opção vazia tira o ícone.
 $linkedinPadrao = 'https://www.linkedin.com/company/firjansenaisesitecnologia/posts/';
