@@ -29,7 +29,7 @@ body{margin:0;background:var(--cbg);color:var(--cink);font:15px/1.5 system-ui,"S
   --noite:#0a1430;--laranja:#f28c28;--laranja-texto:#b85a00;
   background:var(--bg);color:var(--ink);font:16px/1.5 "Barlow",system-ui,sans-serif;border:1px solid var(--line);overflow:hidden}
 /* O site não tem tema escuro (só o painel tem): o "Escuro" mostra o mesmo site, como o visitante vê. */
-.fr.escuro{}
+.fr{color-scheme:light}
 .fr .cab{display:none}
 .fr .corpo{padding:0}
 .fr .b{min-height:40px;padding:8px 16px;border:1px solid var(--acc);background:var(--sf);color:var(--acc);font:500 16px "Barlow",system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
@@ -52,7 +52,8 @@ body{margin:0;background:var(--cbg);color:var(--cink);font:15px/1.5 system-ui,"S
 
 /* Área de leitura com a ourela (trama de losangos) à esquerda */
 .leitura{max-width:720px;margin:0 auto;padding:22px 8px 40px 52px;position:relative}
-.ourela{position:absolute;left:8px;top:22px;width:30px;height:330px;
+/* Como no site (ourela.js), a trama vai do título até o fim do conteúdo. */
+.ourela{position:absolute;left:8px;top:22px;bottom:40px;width:30px;
   background:linear-gradient(transparent 55%,var(--noite)),
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpath d='M15 1 29 15 15 29 1 15Z' fill='none' stroke='%232b3fa6' stroke-width='1.3'/%3E%3C/svg%3E") repeat-y;opacity:.85}
 .cel .leitura{padding:18px 14px 32px 44px}
@@ -75,7 +76,7 @@ body{margin:0;background:var(--cbg);color:var(--cink);font:15px/1.5 system-ui,"S
 .fora__form{background:#fff;border:1px solid var(--line);padding:14px;display:grid;gap:10px;margin-top:8px}
 .fora__titulo{margin:0;font:500 15px "Chakra Petch",system-ui}
 .fora__form label{display:grid;gap:4px;font-size:14px}
-.fora__form input{border:1px solid var(--line);padding:8px;font:inherit}
+.fora__form input{border:1px solid var(--line);padding:8px;font:inherit;background:#fff;color:var(--ink)}
 .aviso-erro{background:var(--erbg);color:var(--erink);padding:8px 12px;margin:0 0 8px}
 .obs{font-size:13px;color:var(--ink2);border-left:3px solid var(--laranja);padding:4px 10px;margin-top:26px;background:#fff}
 </style>
