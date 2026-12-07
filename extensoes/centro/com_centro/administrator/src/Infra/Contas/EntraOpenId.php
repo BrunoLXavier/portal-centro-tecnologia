@@ -103,7 +103,8 @@ final class EntraOpenId implements ProvedorDeIdentidade
         $corpo = json_decode((string) $resposta->getBody(), true);
         if ($resposta->getStatusCode() !== 200 || !is_array($corpo) || !is_string($corpo['id_token'] ?? null)) {
             $motivo = is_array($corpo) ? (string) ($corpo['error'] ?? '') : '';
-            throw new FalhaNaEntrada('A Microsoft recusou o código (' . $resposta->getStatusCode() . ' ' . $motivo . ').');
+            $situacao = $resposta->getStatusCode() . ' ' . $motivo;
+            throw new FalhaNaEntrada('A Microsoft recusou o código (' . $situacao . ').');
         }
 
         return $corpo['id_token'];
