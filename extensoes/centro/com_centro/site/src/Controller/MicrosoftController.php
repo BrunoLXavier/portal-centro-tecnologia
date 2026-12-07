@@ -91,7 +91,7 @@ final class MicrosoftController extends BaseController
         $this->setRedirect(self::telaDeEntrar());
     }
 
-    /** Para onde o item de menu Entrar manda depois de entrar (hoje, Minhas visitas). */
+    /** Para onde o item de menu Entrar manda depois de entrar (hoje, Minha conta). */
     private function destino(): string
     {
         $item = $this->aplicacao()->getMenu()->getItems('link', 'index.php?option=com_users&view=login', true);

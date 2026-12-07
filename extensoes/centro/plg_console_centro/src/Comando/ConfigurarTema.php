@@ -51,17 +51,21 @@ trait ConfigurarTema
         }
     }
 
-    /** Depois de entrar, o contribuidor cai em "Minhas visitas" (RF-50, achado 82). */
+    /** Depois de entrar, pela senha ou pela conta da Firjan, a pessoa cai em "Minha conta" (RF-77). */
     private function criarItemEntrar(): void
     {
-        $meusEnvios = $this->modelo('com_menus', 'Item')->getTable();
-        $meusEnvios->load(['menutype' => self::MENU_DO_SITE, 'alias' => 'minhas-visitas', 'client_id' => 0]);
+        // Achado 108: sem item próprio, "Minha conta" e "Editar minha conta" herdavam o título do Início.
+        $minhaConta = $this->criarItemDeConta(
+            'Minha conta',
+            'minha-conta',
+            'profile',
+            ['menu_show' => 0],
+            self::ACESSO_REGISTRADOS
+        );
         $this->criarItemDeConta('Entrar', 'entrar', 'login', [
-            'login_redirect_menuitem' => (int) $meusEnvios->get('id'),
+            'login_redirect_menuitem' => $minhaConta,
             'logout_redirect_menuitem' => '',
         ]);
-        // Achado 108: sem item próprio, "Minha conta" e "Editar minha conta" herdavam o título do Início.
-        $this->criarItemDeConta('Minha conta', 'minha-conta', 'profile', ['menu_show' => 0], self::ACESSO_REGISTRADOS);
     }
 
     /** @param array<string, mixed> $parametros */
@@ -71,10 +75,10 @@ trait ConfigurarTema
         string $tela,
         array $parametros,
         int $acesso = self::ACESSO_PUBLICO
-    ): void {
+    ): int {
         $itens = $this->modelo('com_menus', 'Item');
         $link = 'index.php?option=com_users&view=' . $tela;
-        $this->garantir($itens, ['menutype' => self::MENU_DO_SITE, 'link' => $link, 'client_id' => 0], [
+        return $this->garantir($itens, ['menutype' => self::MENU_DO_SITE, 'link' => $link, 'client_id' => 0], [
             'menutype' => self::MENU_DO_SITE,
             'title' => $titulo,
             'alias' => $alias,
