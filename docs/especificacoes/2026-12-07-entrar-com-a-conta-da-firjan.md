@@ -1,6 +1,6 @@
 # Entrar no site com a conta da Firjan: especificação
 
-Data: 2026-12-07 · Pedido por: Bruno Xavier · Situação: rascunho
+Data: 2026-12-07 · Pedido por: Bruno Xavier · Situação: aprovada (Bruno, 07/12/2026)
 
 ## Objetivo
 
@@ -8,7 +8,7 @@ Os colaboradores da Firjan entram no site com o login corporativo da Microsoft (
 
 ## Escopo
 
-- Dentro: botão "Entrar com a conta da Firjan" na tela Entrar do site; criação automática da conta na primeira entrada; ligação das contas que já existem pelo e-mail; recusa da senha do site para contas @firjan.com.br; Minha conta com nome e e-mail só para leitura; variáveis de ambiente no 8081 e no piloto; endereço de retorno do piloto no aplicativo do Entra.
+- Dentro: botão "Entrar com a conta da Firjan" na tela Entrar do site; criação automática da conta na primeira entrada; ligação das contas que já existem pelo e-mail; recusa da senha do site para contas @firjan.com.br; Minha conta com nome e e-mail só para leitura; variáveis de ambiente no 8081 e no piloto; endereço de retorno do piloto no aplicativo do Entra; implantação no piloto da Azure (pedido do Bruno na aprovação).
 - Fora: painel (`/administrator`), que continua só com usuário e senha (3B); produção interna do ADR 0009 (6A); cargo, departamento e foto da Microsoft (4A); tela de configuração no painel; aviso à TI (7D); sair da Microsoft ao sair do site (o botão Sair encerra só a sessão do site).
 
 ## Regras de negócio

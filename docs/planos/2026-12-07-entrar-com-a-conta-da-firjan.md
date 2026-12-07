@@ -4,7 +4,7 @@ Data: 2026-12-07 · Especificação: `docs/especificacoes/2026-12-07-entrar-com-
 
 ## Implementação
 
-Tarefas em sequência, cada uma no seu ramo e PR empilhado no da anterior; verificação do Bruno no 8081 no fim, como no painel reorganizado.
+Tarefas em sequência, numa conversa só, cada uma no seu ramo e PR empilhado no da anterior; verificação do Bruno no 8081 no fim, como no painel reorganizado (exceção na seção 13 do `AGENTS.md`). A tarefa 10 leva tudo ao piloto na Azure.
 
 | # | Arquivo ou objeto | Mudança |
 | --- | --- | --- |
@@ -17,6 +17,7 @@ Tarefas em sequência, cada uma no seu ramo e PR empilhado no da anterior; verif
 | 7 | `tpl_centro/html/com_users/login/default_login.php`, `profile/default.php`, `profile/edit.php`, `language/pt-BR/tpl_centro.ini` | Telas 1 a 5 do mockup; `details`/`summary` para o bloco de senha, sem JavaScript. |
 | 8 | `compose.yaml`, `compose.piloto.yaml`, `.env.exemplo`, `.env.piloto.exemplo`, `docs/piloto.md`, `AGENTS.md`, `docs/requisitos/requisitos.md` | Variáveis da RN-173 (vazias por padrão); como criar e renovar o segredo; regras novas no catálogo; armadilhas na seção 15. |
 | 9 | Aplicativo no Entra e `.env` (PC e piloto), pelo Azure CLI no PC, com ok escrito do Bruno | Endereço de retorno exato do 8081 e do piloto; segredo novo (`az ad app credential reset --append`) gravado direto no `.env`, sem aparecer em tela, log ou mensagem. |
+| 10 | Piloto na VM da Azure (pedido do Bruno na aprovação), depois da verificação dele no 8081 e do merge, com ok escrito | Atualizar `/opt/centro` para o `main`, gravar as três variáveis no `.env.piloto` (o segredo por parâmetro protegido do `az vm run-command`, como no `implantar.sh`), recriar o contêiner `joomla`, instalar o `pkg_centro` 1.30.0 sem restaurar o banco e conferir a entrada pela Microsoft no endereço do piloto. O passo vira uma seção de `docs/piloto.md` (ou um `atualizar.sh` ao lado do `implantar.sh`, a critério do executor). |
 
 O endereço de retorno é `index.php?option=com_centro&task=microsoft.retorno` em cada site. Se o Entra recusar endereço com consulta, a tarefa 5 passa a um caminho do roteador do `com_centro` (decisão do executor, registrada na seção 15 do `AGENTS.md`).
 
@@ -35,7 +36,8 @@ O endereço de retorno é `index.php?option=com_centro&task=microsoft.retorno` e
 
 ## Andamento
 
-- [ ] Especificação e plano aprovados
+- [x] Especificação e plano aprovados (Bruno, 07/12/2026)
 - [ ] Implementado e conferido pelos checks
 - [ ] Verificado pelo Bruno
 - [ ] Merge
+- [ ] No piloto da Azure (tarefa 10)
