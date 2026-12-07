@@ -70,10 +70,11 @@ final class ContasDoSiteJoomla implements ContasDoSite
     public function atualizar(int $conta, IdentidadeMicrosoft $identidade): void
     {
         $banco = $this->banco;
+        $email = $identidade->email;
         $outra = $banco->getQuery(true)->select('COUNT(*)')->from('#__users')
             ->where('LOWER(' . $banco->quoteName('email') . ') = :email')
             ->where($banco->quoteName('id') . ' <> :conta')
-            ->bind(':email', $identidade->email)->bind(':conta', $conta, ParameterType::INTEGER);
+            ->bind(':email', $email)->bind(':conta', $conta, ParameterType::INTEGER);
         if ((int) $banco->setQuery($outra)->loadResult() > 0) {
             throw new FalhaNaEntrada('O e-mail da Microsoft já é de outra conta do site (conta ' . $conta . ').');
         }

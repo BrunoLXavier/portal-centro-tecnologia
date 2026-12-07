@@ -74,7 +74,7 @@ final class MicrosoftController extends BaseController
 
             return;
         }
-        $this->app->setUserState('users.login.form.data', []);
+        $this->aplicacao()->setUserState('users.login.form.data', []);
         $this->setRedirect($this->destino());
     }
 
