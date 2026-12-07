@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: página Entrar (layout novo)</title>
+<style>
+@font-face{font-family:"Chakra Petch";font-weight:500;src:url("../../../extensoes/centro/tpl_centro/media/fonts/chakra-petch-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-weight:400;src:url("../../../extensoes/centro/tpl_centro/media/fonts/barlow-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;src:url("../../../extensoes/centro/tpl_centro/media/fonts/barlow-latin-500-normal.woff2") format("woff2")}
+:root{--azul:#2b3fa6;--trama:#3d5bd9;--noite:#050b18;--noite-clara:#0a1430;--texto:#0d1a2b;--sec:#55657a;
+  --fundo:#eef2f7;--borda:#d3dbe6;--laranja:#f28c28;--erro:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:#dfe4eb;font-family:Barlow,Arial,sans-serif;color:var(--texto);line-height:1.5}
+.doc{max-width:1240px;margin:0 auto;padding:24px 16px 60px}
+.doc>h1{font-family:"Chakra Petch",sans-serif;font-weight:500;font-size:26px;margin:0 0 6px}
+.doc>p{max-width:760px;color:#3b4a5e;margin:0 0 8px}
+.doc h2.var{font-family:"Chakra Petch",sans-serif;font-weight:500;font-size:21px;margin:44px 0 4px}
+.doc p.leg{max-width:760px;color:#3b4a5e;margin:0 0 14px;font-size:15px}
+.linha{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.rot{font-size:13px;color:#3b4a5e;margin:0 0 6px}
+
+/* Moldura de computador (1100 px) e de celular (360 px). */
+.pc{width:1100px;max-width:100%;border:1px solid #b9c3d0;background:var(--fundo);overflow:hidden}
+.cel{width:360px;border:8px solid #03080f;border-radius:26px;overflow:hidden;background:var(--fundo);min-height:700px}
+.barra{background:var(--noite-clara);color:#fff}
+.barra__topo{display:flex;align-items:center;gap:12px;padding:14px 24px;max-width:1080px;margin:0 auto}
+.logo{width:84px;height:26px;border:1px dashed #8da0bd;color:#cfd9e6;font-size:9px;display:flex;align-items:center;justify-content:center}
+.barra__nome{font-family:"Chakra Petch",sans-serif;font-size:18px;flex:1}
+.barra a{color:#fff}
+.barra__menu{border-top:1px solid rgba(255,255,255,.08);padding:8px 24px;max-width:1080px;margin:0 auto;display:flex;gap:18px;font-size:16px}
+.cel .barra__topo{padding:10px 14px}.cel .barra__nome{font-size:14px}.cel .barra__menu{display:none}
+.cel .menu{border:1px solid #3d5bd9;padding:2px 8px;font-size:13px}
+
+.pagina{max-width:1080px;margin:0 auto;padding:34px 24px 48px;display:grid;grid-template-columns:28px 1fr;gap:22px}
+.cel .pagina{padding:20px 14px 30px;grid-template-columns:1fr;gap:0}
+.ourela{background:repeating-linear-gradient(45deg,transparent 0 9px,#7d8fc9 9px 10px),
+  repeating-linear-gradient(-45deg,transparent 0 9px,#7d8fc9 9px 10px);opacity:.55;min-height:420px}
+.cel .ourela{display:none}
+h1.t{font-family:"Chakra Petch",sans-serif;font-weight:500;font-size:28px;line-height:1.2;margin:0 0 6px}
+.cel h1.t{font-size:23px}
+.intro{color:var(--sec);margin:0 0 26px;max-width:62ch}
+.cel .intro{font-size:15px;margin-bottom:18px}
+
+.marca{display:grid;grid-template-columns:8px 8px;gap:2px;flex:none}
+.marca b{width:8px;height:8px;background:currentColor}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;font-family:"Chakra Petch",sans-serif;font-size:16px;
+  padding:13px 18px;border:0;width:100%;cursor:pointer;text-decoration:none}
+.btn--firjan{background:#fff;color:var(--azul);font-weight:500}
+.btn--firjan:hover{background:#e8ecff}
+.btn--azul{background:var(--azul);color:#fff}
+.btn--linha{background:#fff;color:var(--azul);border:1px solid var(--azul)}
+.campo{margin:0 0 14px}
+.campo label{display:block;font-size:14px;font-weight:500;margin:0 0 4px}
+.campo .in{border:1px solid #b9c5d4;background:#fff;height:42px;padding:9px 11px;font-size:15px;color:var(--sec)}
+.campo .in.erro{border-color:var(--erro)}
+.lnk{color:var(--azul);text-decoration:underline;font-size:15px}
+.nota{font-size:14px;color:var(--sec);margin:12px 0 0}
+.alerta{border-left:4px solid var(--laranja);background:#fff;padding:11px 14px;font-size:15px;margin:0 0 20px;max-width:62ch}
+.alerta.erro{border-left-color:var(--erro)}
+
+/* A: duas portas. A porta da Firjan, em azul-noite com a trama do prédio, e a outra, branca e discreta. */
+.portas{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border:1px solid var(--borda);background:#fff}
+.porta{padding:34px 36px 36px}
+.porta--firjan{position:relative;background:var(--noite-clara);color:#fff;overflow:hidden}
+.porta--firjan::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;
+  background:repeating-linear-gradient(45deg,transparent 0 23px,var(--trama) 23px 24px),
+    repeating-linear-gradient(-45deg,transparent 0 23px,var(--trama) 23px 24px);
+  -webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 100%);mask-image:linear-gradient(90deg,transparent 35%,#000 100%)}
+.porta--firjan>*{position:relative}
+.porta h2{font-family:"Chakra Petch",sans-serif;font-weight:500;font-size:21px;margin:0 0 8px;line-height:1.25}
+.porta--firjan p{color:#c9d3ea;margin:0 0 24px;max-width:40ch}
+.porta--firjan .passos{list-style:none;padding:0;margin:22px 0 0;color:#c9d3ea;font-size:14px;max-width:44ch}
+.porta--firjan .passos li{padding-left:18px;position:relative;margin:0 0 6px}
+.porta--firjan .passos li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;background:var(--laranja)}
+.porta--senha h2{font-size:18px}
+.porta--senha>p{color:var(--sec);font-size:15px;margin:0 0 20px}
+.porta--senha .acoes{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap}
+.cel .portas{grid-template-columns:1fr}
+.cel .porta{padding:22px 18px}
+.cel .porta--firjan p{margin-bottom:18px}
+.fechada{display:flex;justify-content:space-between;align-items:center;color:var(--azul);font-weight:500;font-size:15px}
+.fechada::after{content:"";width:9px;height:9px;border-right:2px solid var(--azul);border-bottom:2px solid var(--azul);transform:rotate(45deg) translate(-3px,-3px)}
+
+/* B: coluna única, estreita, com o botão principal e a senha recolhida numa linha. */
+.coluna{max-width:440px}
+.coluna .dica{font-size:14px;color:var(--sec);margin:10px 0 0}
+.sep{display:flex;align-items:center;gap:10px;color:var(--sec);font-size:14px;margin:28px 0 0}
+.sep::before,.sep::after{content:"";flex:1;border-top:1px solid var(--borda)}
+.recolhida{border-bottom:1px solid var(--borda);padding:14px 0}
+</style>
+</head>
+<body>
+<div class="doc">
+<h1>Página Entrar: duas propostas de layout</h1>
+<p>Hoje, no computador, o botão ocupa a coluna inteira (quase 1.000 px), a dica e o separador ficam com outra largura, e o bloco "Entrar com usuário e senha" vira uma caixa grande quase vazia. As duas propostas mantêm as regras aprovadas (RN-173: a conta da Firjan é a ação principal; RN-176: senha só para quem não é da Firjan) e mudam só a tela.</p>
+<p>Textos novos aparecem nas duas; os de hoje continuam onde não mudaram. Ourela (a faixa da fachada à esquerda) e barra continuam como em todas as páginas.</p>
+
+<h2 class="var">A. Duas portas (recomendada)</h2>
+<p class="leg">No computador, a página se divide em duas: à esquerda, em azul-noite com a trama do prédio, a porta da Firjan, com o botão branco e o que acontece na primeira vez; à direita, em branco, o formulário de quem não é da Firjan, aberto e sem caixa a mais. No celular, a porta da Firjan vem primeiro e a senha fica recolhida numa linha, como hoje.</p>
+<div class="linha">
+<div>
+<p class="rot">Computador</p>
+<div class="pc">
+  <div class="barra"><div class="barra__topo"><div class="logo">logo</div><div class="barra__nome">Centro de Tecnologia</div><a href="#">Entrar</a></div>
+  <div class="barra__menu"><span>Agenda</span><span>Notícias</span><span>Unidade</span><span>Contatos</span><span>Pedidos</span></div></div>
+  <div class="pagina"><div class="ourela"></div><div>
+    <h1 class="t">Entrar</h1>
+    <p class="intro">Para enviar notícias e acompanhar seus envios. Para pedir visita, não precisa entrar.</p>
+    <div class="portas">
+      <section class="porta porta--firjan">
+        <h2>Colaborador da Firjan</h2>
+        <p>Entre com o mesmo e-mail e senha do Outlook e do Teams.</p>
+        <a class="btn btn--firjan" href="#"><span class="marca" aria-hidden="true"><b></b><b></b><b></b><b></b></span>Entrar com a conta da Firjan</a>
+        <ul class="passos">
+          <li>Na primeira vez, a Microsoft pede que você autorize o site a ver seu nome e e-mail.</li>
+          <li>Se você já tinha conta no site, ela continua a mesma, com seus envios.</li>
+        </ul>
+      </section>
+      <section class="porta porta--senha">
+        <h2>Não é da Firjan?</h2>
+        <p>Parceiros e visitantes entram com o usuário e a senha que a administração da unidade criou.</p>
+        <div class="campo"><label>Usuário</label><div class="in"></div></div>
+        <div class="campo"><label>Senha</label><div class="in"></div></div>
+        <button class="btn btn--linha">Entrar com usuário e senha</button>
+        <div class="acoes"><a class="lnk" href="#">Esqueci minha senha</a></div>
+      </section>
+    </div>
+  </div></div>
+</div>
+</div>
+<div>
+<p class="rot">Celular</p>
+<div class="cel">
+  <div class="barra"><div class="barra__topo"><div class="logo">logo</div><div class="barra__nome">Centro de Tecnologia</div><span class="menu">Menu</span></div></div>
+  <div class="pagina"><div>
+    <h1 class="t">Entrar</h1>
+    <p class="intro">Para enviar notícias e acompanhar seus envios. Para pedir visita, não precisa entrar.</p>
+    <div class="portas">
+      <section class="porta porta--firjan">
+        <h2>Colaborador da Firjan</h2>
+        <p>Entre com o mesmo e-mail e senha do Outlook e do Teams.</p>
+        <a class="btn btn--firjan" href="#"><span class="marca" aria-hidden="true"><b></b><b></b><b></b><b></b></span>Entrar com a conta da Firjan</a>
+        <ul class="passos"><li>Na primeira vez, a Microsoft pede que você autorize o site a ver seu nome e e-mail.</li></ul>
+      </section>
+      <section class="porta porta--senha"><div class="fechada">Não é da Firjan? Entrar com usuário e senha</div></section>
+    </div>
+  </div></div>
+</div>
+</div>
+</div>
+
+<p class="rot" style="margin-top:26px">Computador, depois de uma recusa (RN-176: conta @firjan.com.br tentou a senha). O aviso fica acima das portas e o usuário digitado continua no campo.</p>
+<div class="pc">
+  <div class="barra"><div class="barra__topo"><div class="logo">logo</div><div class="barra__nome">Centro de Tecnologia</div><a href="#">Entrar</a></div>
+  <div class="barra__menu"><span>Agenda</span><span>Notícias</span><span>Unidade</span><span>Contatos</span><span>Pedidos</span></div></div>
+  <div class="pagina"><div class="ourela"></div><div>
+    <h1 class="t">Entrar</h1>
+    <p class="intro">Para enviar notícias e acompanhar seus envios. Para pedir visita, não precisa entrar.</p>
+    <div class="alerta">Contas da Firjan entram pelo botão “Entrar com a conta da Firjan”: seu usuário é de um e-mail @firjan.com.br, então a senha do site não vale mais.</div>
+    <div class="portas">
+      <section class="porta porta--firjan">
+        <h2>Colaborador da Firjan</h2>
+        <p>Entre com o mesmo e-mail e senha do Outlook e do Teams.</p>
+        <a class="btn btn--firjan" href="#"><span class="marca" aria-hidden="true"><b></b><b></b><b></b><b></b></span>Entrar com a conta da Firjan</a>
+      </section>
+      <section class="porta porta--senha">
+        <h2>Não é da Firjan?</h2>
+        <p>Parceiros e visitantes entram com o usuário e a senha que a administração da unidade criou.</p>
+        <div class="campo"><label>Usuário</label><div class="in" style="color:var(--texto)">pessoa@firjan.com.br</div></div>
+        <div class="campo"><label>Senha</label><div class="in"></div></div>
+        <button class="btn btn--linha">Entrar com usuário e senha</button>
+        <div class="acoes"><a class="lnk" href="#">Esqueci minha senha</a></div>
+      </section>
+    </div>
+  </div></div>
+</div>
+
+<h2 class="var">B. Coluna estreita</h2>
+<p class="leg">Mantém o desenho de hoje, mas numa coluna de 440 px: botão, dica e separador com a mesma largura, e a senha recolhida numa linha simples, sem caixa. É a mudança menor; no computador, a página fica com bastante espaço vazio à direita.</p>
+<div class="linha">
+<div>
+<p class="rot">Computador</p>
+<div class="pc">
+  <div class="barra"><div class="barra__topo"><div class="logo">logo</div><div class="barra__nome">Centro de Tecnologia</div><a href="#">Entrar</a></div>
+  <div class="barra__menu"><span>Agenda</span><span>Notícias</span><span>Unidade</span><span>Contatos</span><span>Pedidos</span></div></div>
+  <div class="pagina"><div class="ourela"></div><div>
+    <h1 class="t">Entrar</h1>
+    <p class="intro">Para enviar notícias e acompanhar seus envios. Para pedir visita, não precisa entrar.</p>
+    <div class="coluna">
+      <a class="btn btn--azul" href="#"><span class="marca" aria-hidden="true"><b></b><b></b><b></b><b></b></span>Entrar com a conta da Firjan</a>
+      <p class="dica">Use o mesmo e-mail e senha do Outlook e do Teams. Na primeira vez, a Microsoft pede que você autorize o site a ver seu nome e e-mail.</p>
+      <p class="sep">não é da Firjan?</p>
+      <div class="recolhida fechada">Entrar com usuário e senha</div>
+    </div>
+  </div></div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
