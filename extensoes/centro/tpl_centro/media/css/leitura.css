@@ -28,7 +28,11 @@
 .barra__link:hover{color:#fff}
 .barra__achados{margin-left:auto}
 /* Menu do site (RN-45, achado 72): linha abaixo da barra no computador; botão "Menu" no celular. */
-.barra__menu-celular .barra__menu{left:auto}
+/* O botão "Menu" fica à esquerda, junto do logo: preso à direita dele, a lista saía pela borda esquerda da tela.
+   Ela se prende à barra inteira, alinhada ao logo. */
+.barra__conteudo{position:relative}
+.barra__area.barra__menu-celular{position:static}
+.barra__menu-celular .barra__menu{left:16px;right:auto}
 .barra__area summary{white-space:nowrap}
 /* No celular, com Menu, Relatar achado e Minha área, o logo basta como marca. */
 @media (max-width:479px){.barra__nome{display:none}}
