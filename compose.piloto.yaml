@@ -47,6 +47,10 @@ services:
       CENTRO_CONVERSOR_URL: ${CENTRO_CONVERSOR_URL-http://conversor:3000}
       # A mesma chave do 8081: sem ela, CPF e dados bancários copiados ficam ilegíveis (ADR 0007).
       CENTRO_CHAVE_CIFRA: ${CENTRO_CHAVE_CIFRA:?preencha CENTRO_CHAVE_CIFRA no .env.piloto}
+      # RN-173, ADR 0014: entrar com a conta da Firjan. Vazias, a tela Entrar é só usuário e senha.
+      CENTRO_ENTRA_DIRETORIO: ${CENTRO_ENTRA_DIRETORIO-}
+      CENTRO_ENTRA_APLICATIVO: ${CENTRO_ENTRA_APLICATIVO-}
+      CENTRO_ENTRA_SEGREDO: ${CENTRO_ENTRA_SEGREDO-}
       TZ: America/Sao_Paulo
     networks:
       default:
