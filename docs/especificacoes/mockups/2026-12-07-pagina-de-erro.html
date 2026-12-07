@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Centro de Tecnologia: página de erro (404) no visual atual</title>
+<title>Centro de Tecnologia: páginas de erro no visual atual</title>
 <style>
 /* Casca: igual em todo projeto. Só a identidade da moldura (.fr) e a lista TELAS mudam. */
 :root{color-scheme:light dark;--cbg:light-dark(#f3f4f6,#0f1215);--cink:light-dark(#212529,#e9ecef);--cink2:light-dark(#505153,#aeb4bb);--cline:light-dark(#d6d9df,#2c333a);--cpan:light-dark(#fff,#171b20)}
@@ -69,13 +69,21 @@ body{margin:0;background:var(--cbg);color:var(--cink);font:15px/1.5 system-ui,"S
 .cartao span{font-size:14px;color:var(--ink2);line-height:1.35}
 .cartao:hover{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
 .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.fora{min-height:640px;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--noite)}
+.fora__cartao{background:var(--bg);max-width:460px;width:100%;padding:28px 26px;border-top:4px solid var(--laranja)}
+.fora__logo{display:inline-block;color:var(--noite);margin-bottom:18px}
+.fora__form{background:#fff;border:1px solid var(--line);padding:14px;display:grid;gap:10px;margin-top:8px}
+.fora__titulo{margin:0;font:500 15px "Chakra Petch",system-ui}
+.fora__form label{display:grid;gap:4px;font-size:14px}
+.fora__form input{border:1px solid var(--line);padding:8px;font:inherit}
+.aviso-erro{background:var(--erbg);color:var(--erink);padding:8px 12px;margin:0 0 8px}
 .obs{font-size:13px;color:var(--ink2);border-left:3px solid var(--laranja);padding:4px 10px;margin-top:26px;background:#fff}
 </style>
 </head>
 <body>
 <div class="casca">
-  <h1>Centro de Tecnologia: página de erro no visual atual</h1>
-  <p class="sub">Alta fidelidade da página que aparece quando o endereço não existe (404), quando falta permissão (403) e nos outros erros. Troque o aparelho e o estado. Os cartões seguem os da página Pedidos; o menu não marca mais "Agenda" como a página atual.</p>
+  <h1>Centro de Tecnologia: páginas de erro no visual atual</h1>
+  <p class="sub">Alta fidelidade das páginas de erro do site (404, 403, 400, 500, 503 e outros códigos) e da tela de site em manutenção. Escolha a tela nas abas e troque o aparelho e o estado. Os cartões seguem os da página Pedidos; o menu não marca mais "Agenda" como a página atual.</p>
   <div class="esc">
     <fieldset><legend>Aparelho</legend><button class="seg" data-g="aparelho" data-v="pc">Computador</button><button class="seg" data-g="aparelho" data-v="cel">Celular 360 px</button></fieldset>
     <fieldset><legend>Tema</legend><button class="seg" data-g="tema" data-v="claro">Claro</button><button class="seg" data-g="tema" data-v="escuro">Escuro</button></fieldset>
@@ -103,17 +111,42 @@ const pagina = (codigo, titulo, texto, extra) => barra() + '<main class="leitura
   + caminhos() + '</main>';
 const explica = txt => barra() + '<main class="leitura"><div class="ourela" aria-hidden="true"></div><div class="painel">' + txt + '</div></main>';
 
+const req = 'Tela 20 da especificação (tpl_centro/error.php); RN-45 (menu), RN-83 (teclado)';
+const anterior = '<a class="b" href="#">Voltar à página anterior</a>';
+const denovo = '<a class="b" href="#">Tentar de novo</a>';
+const comuns = {
+  vazio: () => explica('As páginas de erro não têm estado vazio: os cinco caminhos são fixos e sempre aparecem.'),
+  carregando: () => explica('As páginas de erro não têm estado "carregando": o servidor as entrega prontas.'),
+  semPermissao: () => explica('As páginas de erro abrem para todos, com ou sem login. O erro 403 tem a sua própria tela.'),
+  erro: () => explica('Se a própria página de erro falhar, o Joomla mostra a página mínima dele, sem o tema. Não há como desenhá-la.'),
+};
+const erroDe = (id, nome, codigo, titulo, texto, extra) => Object.assign({id, nome, req}, comuns,
+  {normal: () => pagina('Erro ' + codigo, titulo, texto, extra)});
+const manutencao = erroMsg => '<div class="fora"><div class="fora__cartao"><span class="barra__logo fora__logo">Firjan<br>SENAI SESI</span>'
+  + '<p class="codigo">Site em manutenção</p><h1>Voltamos em breve</h1>'
+  + '<p class="lead">O site do Centro de Tecnologia está em manutenção. Enquanto isso, fale com a recepção do prédio.</p>'
+  + (erroMsg ? '<p class="aviso-erro">Usuário ou senha incorretos.</p>' : '')
+  + '<form class="fora__form"><p class="fora__titulo">Entrar (só administração)</p>'
+  + '<label>Usuário<input type="text"></label><label>Senha<input type="password"></label>'
+  + '<button class="b p" type="button">Entrar</button></form></div></div>';
 const TELAS = [
-  {id:'erro', nome:'Página de erro (tela 20)', req:'Tela 20 da especificação; RN-45 (menu), RN-83 (teclado); erro do Joomla em tpl_centro/error.php',
-    normal: () => pagina('Erro 404', 'Página não encontrada',
-      'O endereço pode ter mudado, ou a página saiu do ar. Escolha um caminho abaixo.'),
-    semPermissao: () => pagina('Erro 403', 'Você não tem acesso a esta página',
-      'Ela é de uma equipe ou da administração. Se você precisa dela, fale com a administração da unidade.'),
-    erro: () => pagina('Erro 500', 'Não foi possível abrir esta página',
-      'Tente de novo em instantes. Se continuar, avise a administração da unidade e informe o erro 500.',
-      '<a class="b" href="#">Tentar de novo</a>'),
-    vazio: () => explica('A página de erro não tem estado vazio: os cinco caminhos são fixos e sempre aparecem.'),
-    carregando: () => explica('A página de erro não tem estado "carregando": o servidor a entrega pronta, sem buscar dados depois.')},
+  erroDe('e404', '404 Não encontrada', 404, 'Página não encontrada',
+    'O endereço pode ter mudado, ou a página saiu do ar. Escolha um caminho abaixo.'),
+  erroDe('e403', '403 Sem acesso', 403, 'Você não tem acesso a esta página',
+    'Ela é de uma equipe ou da administração. Se você precisa dela, fale com a administração da unidade.'),
+  erroDe('e400', '400 Pedido inválido', 400, 'O site não entendeu este pedido',
+    'O endereço ou o formulário chegou incompleto. Volte à página anterior e tente de novo.', anterior),
+  erroDe('e500', '500 Erro interno', 500, 'Não foi possível abrir esta página',
+    'Algo falhou do nosso lado. Tente de novo em instantes; se continuar, avise a administração da unidade e informe o erro 500.', denovo),
+  erroDe('e503', '503 Fora do ar', 503, 'O site está fora do ar por um momento',
+    'Um serviço do site parou ou está sobrecarregado. Tente de novo em alguns minutos.', denovo),
+  erroDe('outro', 'Outros códigos', 405, 'Não foi possível abrir esta página',
+    'Tente de novo em instantes. Se continuar, avise a administração da unidade e informe o erro 405.', denovo),
+  Object.assign({id:'fora', nome:'Site em manutenção', req:'Modo "site fora do ar" da configuração global do Joomla (tpl_centro/offline.php, novo)'}, comuns, {
+    normal: () => manutencao(false),
+    erro: () => manutencao(true),
+    semPermissao: () => '<div class="fora"><div class="fora__cartao"><div class="painel">A tela de manutenção abre para todos. Quem não é da administração vê a mesma tela, e o login só deixa passar quem pode ver o site fora do ar.</div></div></div>',
+  }),
 ];
 const PADRAO = {
   vazio: t => '<div class="painel">Nenhum registro em "' + t.nome + '" ainda.</div>',
