@@ -73,6 +73,11 @@ docker exec "$proxy" caddy reload --config /etc/caddy/Caddyfile
 echo "== Cron do piloto"
 { crontab -l 2>/dev/null | grep -v 'centro-piloto\|centro-copia' || true; grep -v '^#' ferramentas/piloto/crontab | grep .; } | crontab -
 
+echo "== Atualização a cada vez que a VM liga (centro-atualizar.service)"
+install -m 644 ferramentas/piloto/centro-atualizar.service /etc/systemd/system/centro-atualizar.service
+systemctl daemon-reload
+systemctl enable -q centro-atualizar.service
+
 echo "== Conferência"
 sleep 20
 curl -s -o /dev/null -w "https://${ENDERECO}/ -> %{http_code}\n" "https://${ENDERECO}/" || true

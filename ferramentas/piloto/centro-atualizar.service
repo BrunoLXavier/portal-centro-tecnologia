@@ -1,0 +1,17 @@
+# Atualiza o código do piloto toda vez que a VM liga (ferramentas/piloto/atualizar-vm.sh; docs/piloto.md, seção 5).
+# O preparar-vm.sh e o próprio atualizar-vm.sh o copiam para /etc/systemd/system e o ligam.
+[Unit]
+Description=Atualizar o piloto do Centro de Tecnologia
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/centro/ferramentas/piloto/atualizar-vm.sh
+StandardOutput=append:/var/log/centro-atualizacao.log
+StandardError=append:/var/log/centro-atualizacao.log
+TimeoutStartSec=1800
+
+[Install]
+WantedBy=multi-user.target

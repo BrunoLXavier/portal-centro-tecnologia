@@ -36,3 +36,14 @@ O aplicativo "Site Centro de Tecnologia" fica no Entra da Firjan, só para conta
 2. Para o piloto, com a VM ligada: `ferramentas/piloto/implantar.sh` (seção 2). Ele leva as três variáveis do `.env` ao `.env.piloto`, junto com a cópia do 8081, que substitui banco e arquivos do piloto.
 3. Renovar o segredo: rodar o passo 1 antes de vencer (o anterior continua valendo até a data dele) e depois o passo 2. Segredo vencido: a entrada falha com "Não foi possível entrar com a Microsoft" e o motivo no registro `centro-entrada`.
 4. Desligar: apagar as três linhas do `.env` (ou do `.env.piloto`) e recriar o contêiner `joomla`; a tela Entrar volta a ser só usuário e senha, para todos.
+
+## 5. Atualizar o código sem trocar os dados
+
+Respostas do Bruno de 07/12/2026: 1A (puxa o main), 2B (falha só registra), 3A (cópia antes de instalar).
+
+- Toda vez que a VM liga, o serviço `centro-atualizar` (`ferramentas/piloto/centro-atualizar.service`) roda o `ferramentas/piloto/atualizar-vm.sh`. Ele puxa o main e compara as versões de `extensoes/*/VERSAO` com as instaladas (`/var/lib/centro-piloto/versao-instalada`). Se forem iguais, não faz nada. Se mudarem, manda a cópia cifrada ao blob (`enviar-copia.sh`), empacota com a imagem `composer:2`, instala os pacotes, renova a versão dos arquivos de mídia e roda `centro:configurar --producao`. Banco, arquivos e `.env.piloto` ficam como estão; tabelas novas entram pelos arquivos de atualização SQL.
+- O que vai ao main com o ok do Bruno chega ao piloto na próxima vez que a VM ligar (seg-sex, 7h).
+- Falha: o script para na etapa em que falhou, o site fica como estava e a próxima partida tenta de novo. Registro em `/var/log/centro-atualizacao.log` na VM.
+- Atualizar agora, sem esperar a VM religar: no PC, no Git Bash, na raiz do repositório, `ferramentas/piloto/atualizar.sh` (pede "ATUALIZAR"). Se a VM estiver desligada, ele liga e desliga no fim. A primeira vez também instala o serviço; o `preparar-vm.sh` o instala nas VMs novas.
+- Voltar atrás: restaurar a cópia do blob (seção 3) e reinstalar o pacote da versão anterior.
+- `implantar.sh` (seção 2) continua servindo para trocar os dados do piloto pelos do 8081, o que apaga o que os usuários cadastraram lá.
