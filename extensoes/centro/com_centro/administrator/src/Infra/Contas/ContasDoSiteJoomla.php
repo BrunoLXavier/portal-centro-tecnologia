@@ -63,17 +63,22 @@ final class ContasDoSiteJoomla implements ContasDoSite
         return (int) $usuario->id;
     }
 
+    /**
+     * Grava direto na tabela: o User::save() de quem ainda não entrou recusa mexer em conta de superusuário, e a
+     * conta de superusuário com e-mail @firjan.com.br ficaria sem entrar no site (RN-176).
+     */
     public function atualizar(int $conta, IdentidadeMicrosoft $identidade): void
     {
-        $usuario = new User($conta);
-        if ($usuario->name === $identidade->nome && $usuario->email === $identidade->email) {
-            return;
+        $banco = $this->banco;
+        $outra = $banco->getQuery(true)->select('COUNT(*)')->from('#__users')
+            ->where('LOWER(' . $banco->quoteName('email') . ') = :email')
+            ->where($banco->quoteName('id') . ' <> :conta')
+            ->bind(':email', $identidade->email)->bind(':conta', $conta, ParameterType::INTEGER);
+        if ((int) $banco->setQuery($outra)->loadResult() > 0) {
+            throw new FalhaNaEntrada('O e-mail da Microsoft já é de outra conta do site (conta ' . $conta . ').');
         }
-        $usuario->name = $identidade->nome;
-        $usuario->email = $identidade->email;
-        if (!$usuario->save(true)) {
-            throw new FalhaNaEntrada('Não foi possível atualizar a conta ' . $conta . ': ' . $usuario->getError());
-        }
+        $linha = (object) ['id' => $conta, 'name' => $identidade->nome, 'email' => $identidade->email];
+        $banco->updateObject('#__users', $linha, 'id');
     }
 
     /** RN-177: a conta entra pela Microsoft, e nome e e-mail vêm de lá. */
