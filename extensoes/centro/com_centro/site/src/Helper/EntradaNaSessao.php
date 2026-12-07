@@ -31,7 +31,6 @@ final class EntradaNaSessao
         }
         class_exists(Authentication::class, true);
         $resposta = new AuthenticationResponse();
-        $resposta->status = Authentication::STATUS_SUCCESS;
         $resposta->type = self::TIPO;
         $resposta->username = $usuario->username;
         $resposta->fullname = $usuario->name;
