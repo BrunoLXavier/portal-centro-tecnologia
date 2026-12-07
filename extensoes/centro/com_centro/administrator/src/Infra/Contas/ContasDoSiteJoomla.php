@@ -76,6 +76,16 @@ final class ContasDoSiteJoomla implements ContasDoSite
         }
     }
 
+    /** RN-177: a conta entra pela Microsoft, e nome e e-mail vêm de lá. */
+    public function ligada(int $conta): bool
+    {
+        $banco = $this->banco;
+        $consulta = $banco->getQuery(true)->select('COUNT(*)')->from('#__centro_contas_microsoft')
+            ->where($banco->quoteName('user_id') . ' = :conta')->bind(':conta', $conta, ParameterType::INTEGER);
+
+        return (int) $banco->setQuery($consulta)->loadResult() > 0;
+    }
+
     private function uma(string $coluna, string $valor): ?ContaDoSite
     {
         $banco = $this->banco;

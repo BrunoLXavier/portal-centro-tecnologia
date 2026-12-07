@@ -238,6 +238,11 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
     }
 
     /** Formulários, fase 4: visitantes dos pedidos e lista da recepção (RN-98 a RN-104). */
+    public function contas(): ComposicaoDasContas
+    {
+        return new ComposicaoDasContas(Factory::getContainer()->get(DatabaseInterface::class));
+    }
+
     public function visitantes(): ComposicaoDosVisitantes
     {
         return new ComposicaoDosVisitantes(Factory::getContainer()->get(DatabaseInterface::class), $this->relogio);
