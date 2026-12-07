@@ -203,3 +203,10 @@
 .centro-contatos__filtros{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
 .centro-contatos__filtros input[type=search]{flex:1 1 100%}
 .centro-contatos__filtros select{flex:1 1 150px;width:auto}
+/* Entrar com a conta da Firjan (RN-173, ADR 0014, mockup 2026-12-07-entrar-com-a-microsoft) */
+.centro-entrar__firjan{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600}
+.centro-entrar__marca{display:grid;grid-template-columns:7px 7px;gap:1px;flex:none}
+.centro-entrar__marca i{width:7px;height:7px;background:currentColor}
+.centro-entrar__ou{display:flex;align-items:center;gap:8px;color:var(--texto-secundario);font-size:14px;margin:18px 0 10px}
+.centro-entrar__ou::before,.centro-entrar__ou::after{content:"";flex:1;border-top:1px solid var(--borda)}
+.centro-entrar__senha summary{cursor:pointer;color:var(--azul);font-weight:500}

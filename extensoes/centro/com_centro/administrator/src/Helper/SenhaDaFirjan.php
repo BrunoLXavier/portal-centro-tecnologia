@@ -27,10 +27,15 @@ final class SenhaDaFirjan
             !$aplicacao->isClient('site') || $entrada->getMethod() !== 'POST'
             || $entrada->getCmd('option', '') !== 'com_users' || $entrada->getCmd('task', '') !== 'user.login'
             || !CentroComponent::instancia()->contas()->provedor()->configurado()
-            || !ContaDaFirjan::eEmailDaFirjan(self::emailDoUsuario($entrada->post->get('username', '', 'USERNAME')))
         ) {
             return;
         }
+        $usuario = (string) $entrada->post->get('username', '', 'USERNAME');
+        if (!ContaDaFirjan::eEmailDaFirjan(self::emailDoUsuario($usuario))) {
+            return;
+        }
+        // A tela Entrar volta com o bloco de senha aberto e o usuário preenchido (mockup, tela 3).
+        $aplicacao->setUserState('users.login.form.data', ['username' => $usuario]);
         $aplicacao->getLanguage()->load('com_centro', JPATH_SITE . '/components/com_centro');
         $aplicacao->enqueueMessage(Text::_('COM_CENTRO_MICROSOFT_SENHA'), 'warning');
         $aplicacao->redirect(Route::_('index.php?option=com_users&view=login', false));

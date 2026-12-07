@@ -3,11 +3,13 @@
 /**
  * Editar "Minha conta" (tela 30, chamado 26, RN-95, RN-144): só nome, e-mail, unidade, coordenação, cargo e senha
  * nova. Com senha provisória (tela 19, recurso nativo "exigir troca de senha"), só a senha nova. Os demais campos
- * seguem ocultos no formulário, para o salvar nativo manter os valores e passar na validação.
+ * seguem ocultos no formulário, para o salvar nativo manter os valores e passar na validação. Quem entra pela
+ * Microsoft (RN-177) não edita nome nem e-mail, que vêm da conta da Firjan, e não tem senha do site.
  */
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -31,6 +33,10 @@ $rotulos = $trocaObrigatoria
         'password1' => 'TPL_CENTRO_CONTA_SENHA_NOVA',
         'password2' => 'TPL_CENTRO_CONTA_SENHA_REPETIR',
     ];
+$daFirjan = CentroComponent::instancia()->contas()->contas()->ligada((int) $this->data->id);
+if ($daFirjan) {
+    unset($rotulos['name'], $rotulos['email1'], $rotulos['password1'], $rotulos['password2']);
+}
 $this->getDocument()->getWebAssetManager()->addInlineScript(<<<'JS'
 document.addEventListener('DOMContentLoaded', () => {
     const lista = document.querySelector('[name="jform[com_fields][unidade]"]');
@@ -57,6 +63,9 @@ foreach ($this->form->getFieldsets() as $grupo => $conjunto) {
     <h1><?php echo Text::_($trocaObrigatoria ? 'TPL_CENTRO_TROCAR_TITULO' : 'TPL_CENTRO_CONTA_EDITAR_TITULO'); ?></h1>
     <?php if ($trocaObrigatoria) : ?>
         <div class="card card-body centro-conta__aviso"><?php echo Text::_('TPL_CENTRO_TROCAR_AVISO'); ?></div>
+    <?php endif; ?>
+    <?php if ($daFirjan) : ?>
+        <p class="form-text"><?php echo Text::_('TPL_CENTRO_CONTA_DA_FIRJAN'); ?></p>
     <?php endif; ?>
     <form id="member-profile" action="<?php echo Route::_('index.php'); ?>" method="post" class="form-validate">
         <?php foreach ($rotulos as $nome => $rotulo) : ?>
