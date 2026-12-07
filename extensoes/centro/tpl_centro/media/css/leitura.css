@@ -243,3 +243,10 @@
   .centro-entrar__senha summary{display:none}
   .centro-entrar__senha h2{display:block;font-size:1.125rem}
 }
+/* Cartão "Agora / A seguir" sem mais nada hoje: o próximo vai numa faixa própria, com o dia dele (RN-19). */
+.centro-agenda__hoje strong,.centro-agenda__outro-dia-titulo strong{font-weight:500;text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
+.centro-agenda__hoje strong{color:var(--texto)}
+.centro-agenda__outro-dia{margin:12px -14px -12px;border-top:2px solid var(--azul)}
+.centro-agenda__outro-dia-titulo{background:var(--fundo-leitura);padding:6px 14px}
+.centro-agenda__outro-dia-titulo strong{color:var(--azul)}
+.centro-agenda__outro-dia>.d-flex{padding:4px 14px 12px}
