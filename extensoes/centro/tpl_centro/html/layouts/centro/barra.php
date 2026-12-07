@@ -21,7 +21,7 @@ use Joomla\CMS\Uri\Uri;
 
 \defined('_JEXEC') or die;
 
-/** @var array{logo?: string, logoAlt?: string, nome?: string} $displayData */
+/** @var array{logo?: string, logoAlt?: string, nome?: string, semAtual?: bool} $displayData */
 
 $usuario = Factory::getApplication()->getIdentity();
 $entrou = $usuario !== null && !$usuario->guest;
@@ -55,7 +55,8 @@ $inicio = $menuDoSite->getItems(['menutype', 'alias'], ['mainmenu', 'inicio'], t
 $menu = [];
 if (is_object($inicio) && ComponentHelper::isEnabled('com_centro')) {
     // Na página inicial, o servidor não vê a âncora: o primeiro bloco fica marcado.
-    $naInicial = (int) $inicio->id === (int) $menuDoSite->getActive()?->id;
+    // Na página de erro, o item ativo é o Início, mas nenhum bloco está na tela.
+    $naInicial = empty($displayData['semAtual']) && (int) $inicio->id === (int) $menuDoSite->getActive()?->id;
     foreach (BlocosDaInicial::doMenu() as $posicao => $bloco) {
         $menu[] = ['texto' => $bloco['titulo'],
             'link' => Route::_('index.php?Itemid=' . (int) $inicio->id) . '#' . $bloco['ancora'],

@@ -250,3 +250,14 @@
 .centro-agenda__outro-dia-titulo{background:var(--fundo-leitura);padding:6px 14px}
 .centro-agenda__outro-dia-titulo strong{color:var(--azul)}
 .centro-agenda__outro-dia>.d-flex{padding:4px 14px 12px}
+/* Páginas de erro (tela 20) e site em manutenção (mockup 2026-12-07-pagina-de-erro). */
+.erro__codigo{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:500;font-size:13px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--laranja-texto);margin:0 0 2px}
+.erro__acoes{display:flex;flex-wrap:wrap;gap:10px}
+.fora{background:var(--noite-clara);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.fora__conteudo{max-width:460px;width:100%}
+.fora__logo{height:36px;width:auto;max-width:180px;object-fit:contain;margin-bottom:16px}
+.fora__cartao{background:var(--fundo-leitura);padding:28px 26px;border-top:4px solid var(--laranja)}
+.fora__form{background:#fff;border:1px solid var(--borda);padding:14px;display:grid;gap:6px;margin-top:8px}
+.fora__form .btn{margin-top:8px}
+.fora__titulo{margin:0 0 4px;font-family:"Chakra Petch",sans-serif;font-weight:500}
