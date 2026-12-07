@@ -25,3 +25,14 @@ Ele pede "PILOTO" e então: cria o usuário SMTP do piloto no ACS do Prometheus 
 - Liberar memória na hora: `docker compose -p centro-piloto down` (os dados ficam nos volumes).
 - Tirar o endereço: apagar `/opt/prometheus-sites/centro.caddy` e recarregar o Caddy.
 - Fim do piloto, com o ok do Bruno: `docker compose -p centro-piloto down -v`, tirar as linhas do cron, apagar `centro-piloto/` do contêiner `copias` e o usuário SMTP do piloto.
+
+## 4. Entrar com a conta da Firjan
+
+ADR 0014 · Especificação `docs/especificacoes/2026-12-07-entrar-com-a-conta-da-firjan.md`
+
+O aplicativo "Site Centro de Tecnologia" fica no Entra da Firjan, só para contas do diretório, e pede só nome e e-mail. Nada aqui roda sem o ok escrito do Bruno.
+
+1. No PC, no Git Bash, na raiz do repositório, com `az login` no diretório da Firjan: `ferramentas/entra/configurar.sh`. Ele pede "ENTRA" e então cadastra os endereços de retorno do 8081 e do piloto, cria um segredo de 2 anos e grava `CENTRO_ENTRA_DIRETORIO`, `CENTRO_ENTRA_APLICATIVO` e `CENTRO_ENTRA_SEGREDO` no `.env`, sem mostrá-los, e recria o contêiner `joomla` do 8081.
+2. Para o piloto, com a VM ligada: `ferramentas/piloto/implantar.sh` (seção 2). Ele leva as três variáveis do `.env` ao `.env.piloto`, junto com a cópia do 8081, que substitui banco e arquivos do piloto.
+3. Renovar o segredo: rodar o passo 1 antes de vencer (o anterior continua valendo até a data dele) e depois o passo 2. Segredo vencido: a entrada falha com "Não foi possível entrar com a Microsoft" e o motivo no registro `centro-entrada`.
+4. Desligar: apagar as três linhas do `.env` (ou do `.env.piloto`) e recriar o contêiner `joomla`; a tela Entrar volta a ser só usuário e senha, para todos.
