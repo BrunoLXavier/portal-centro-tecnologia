@@ -6,6 +6,7 @@ namespace Firjan\Plugin\System\Centro\Extension;
 
 use Firjan\Component\Centro\Administrator\Helper\MenuDoSuperusuario;
 use Firjan\Component\Centro\Administrator\Helper\PermissoesDasTelas;
+use Firjan\Component\Centro\Administrator\Helper\SenhaDaFirjan;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Event\Model\BeforeSaveEvent;
@@ -28,7 +29,7 @@ use Joomla\Registry\Registry;
  * O grupo que fica sem item o próprio Joomla tira (RN-162). Quem abre o painel cai na página Início do Centro
  * (RN-163, ADR 0012). O superusuário vê um menu por vez, o do Centro ou o do Joomla, com o botão para trocar
  * (RN-162, chamado 117). As Opções do Joomla para o Centro têm só as permissões (RN-170): salvar ali mantém as
- * opções de cada tela.
+ * opções de cada tela. No site, com a entrada pela Microsoft ligada, recusa a senha de conta @firjan.com.br (RN-176).
  */
 final class MenuDoPainel extends CMSPlugin implements SubscriberInterface
 {
@@ -37,7 +38,7 @@ final class MenuDoPainel extends CMSPlugin implements SubscriberInterface
     {
         return [
             'onPreprocessMenuItems' => 'filtrar',
-            'onAfterRoute' => 'levarAoInicio',
+            'onAfterRoute' => 'depoisDaRota',
             'onExtensionBeforeSave' => 'manterOpcoes',
             'onAfterModuleList' => 'umMenuSo',
         ];
@@ -130,7 +131,16 @@ final class MenuDoPainel extends CMSPlugin implements SubscriberInterface
      * O painel sem componente, ou o painel padrão do Joomla, leva à página Início de quem entra no Centro. O
      * superusuário vai só com o menu do Centro escolhido e só na primeira vez da sessão.
      */
-    public function levarAoInicio(): void
+    public function depoisDaRota(): void
+    {
+        $aplicacao = $this->getApplication();
+        if ($aplicacao instanceof CMSApplication) {
+            SenhaDaFirjan::recusarSeFor($aplicacao);
+        }
+        $this->levarAoInicio();
+    }
+
+    private function levarAoInicio(): void
     {
         $aplicacao = $this->getApplication();
         if (!$aplicacao instanceof CMSApplication || !$aplicacao->isClient('administrator')) {
