@@ -203,10 +203,39 @@
 .centro-contatos__filtros{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
 .centro-contatos__filtros input[type=search]{flex:1 1 100%}
 .centro-contatos__filtros select{flex:1 1 150px;width:auto}
-/* Entrar com a conta da Firjan (RN-173, ADR 0014, mockup 2026-12-07-entrar-com-a-microsoft) */
-.centro-entrar__firjan{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600}
-.centro-entrar__marca{display:grid;grid-template-columns:7px 7px;gap:1px;flex:none}
-.centro-entrar__marca i{width:7px;height:7px;background:currentColor}
-.centro-entrar__ou{display:flex;align-items:center;gap:8px;color:var(--texto-secundario);font-size:14px;margin:18px 0 10px}
-.centro-entrar__ou::before,.centro-entrar__ou::after{content:"";flex:1;border-top:1px solid var(--borda)}
-.centro-entrar__senha summary{cursor:pointer;color:var(--azul);font-weight:500}
+/* Entrar com a conta da Firjan (RN-173, ADR 0014): duas portas, a da Firjan em azul-noite com a trama do prédio e a
+   de usuário e senha em branco (mockup 2026-12-07-pagina-entrar). No celular, empilhadas e a segunda recolhida. */
+.centro-entrar{display:grid;grid-template-columns:1fr;border:1px solid var(--borda);background:#fff;margin-top:8px}
+.centro-entrar h2{font-size:1.25rem;margin:0 0 6px;line-height:1.25}
+.centro-entrar__firjan{position:relative;overflow:hidden;background:var(--noite-clara);color:#fff;padding:22px 18px}
+.centro-entrar__firjan::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;
+  background:repeating-linear-gradient(45deg,transparent 0 23px,var(--azul-trama) 23px 24px),
+    repeating-linear-gradient(-45deg,transparent 0 23px,var(--azul-trama) 23px 24px);
+  -webkit-mask-image:linear-gradient(90deg,transparent 35%,#000);mask-image:linear-gradient(90deg,transparent 35%,#000)}
+.centro-entrar__firjan>*{position:relative}
+.centro-entrar__firjan h2{color:#fff}
+.centro-entrar__firjan p{color:#c9d3ea;margin:0 0 18px;max-width:42ch}
+.centro-entrar__botao{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;background:#fff;
+  color:var(--azul);border:0;font-size:16px;padding:13px 18px;text-decoration:none}
+.centro-entrar__botao:hover,.centro-entrar__botao:focus-visible{background:#e8ecff;color:var(--azul)}
+.centro-entrar__firjan :focus-visible{outline-color:#fff}
+.centro-entrar__marca{display:grid;grid-template-columns:8px 8px;gap:2px;flex:none}
+.centro-entrar__marca i{width:8px;height:8px;background:currentColor}
+.centro-entrar__avisos{list-style:none;padding:0;margin:18px 0 0;color:#c9d3ea;font-size:14px;max-width:44ch}
+.centro-entrar__avisos li{position:relative;padding-left:18px;margin:0 0 6px}
+.centro-entrar__avisos li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;
+  background:var(--laranja)}
+.centro-entrar__so-computador{display:none}
+.centro-entrar__senha{padding:0 18px}
+.centro-entrar__senha summary{cursor:pointer;color:var(--azul);font-weight:500;padding:16px 0}
+.centro-entrar__senha h2{display:none}
+.centro-entrar__quem{color:var(--texto-secundario);font-size:15px}
+.centro-entrar__senha[open]{padding-bottom:18px}
+@media (min-width:768px){
+  .centro-entrar{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .centro-entrar__firjan{padding:34px 36px 36px}
+  .centro-entrar__so-computador{display:list-item}
+  .centro-entrar__senha{padding:34px 36px 30px}
+  .centro-entrar__senha summary{display:none}
+  .centro-entrar__senha h2{display:block;font-size:1.125rem}
+}
