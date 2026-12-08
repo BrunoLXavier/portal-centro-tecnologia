@@ -127,11 +127,11 @@ final class PedirVisitaTest extends TestCase
         self::assertNull($this->repositorio->dados[$anonimo]->registradoPor);
     }
 
-    #[TestDox('RN-04, RN-05: organizações da lista e digitadas, uma por linha, sem vazias nem repetidas')]
+    #[TestDox('RN-05, RN-181: da lista e, com "Outra", digitadas, uma por linha, sem vazias nem repetidas')]
     public function testNaoEstaNaLista(): void
     {
         $id = (int) $this->enviar([
-            'organizacoes' => ['11', '12', '11', '0'],
+            'organizacoes' => ['11', '12', '11', '0', 'outro'],
             'organizacoes_texto' => "  Empresa nova de energia \n\nStartup de sensores\nStartup de sensores",
             'objetivo_id' => '5',
             'objetivo_texto' => 'ignorado porque escolheu uma opção',
@@ -148,7 +148,7 @@ final class PedirVisitaTest extends TestCase
     {
         $sem = $this->enviar(['organizacoes' => [], 'organizacoes_texto' => ' ']);
         $longo = $this->enviar(['objetivo_id' => '-1', 'objetivo_texto' => str_repeat('x', 151)]);
-        $organizacaoLonga = $this->enviar(['organizacoes_texto' => str_repeat('x', 151)]);
+        $organizacaoLonga = $this->enviar(['organizacoes' => ['outro'], 'organizacoes_texto' => str_repeat('x', 151)]);
         self::assertArrayHasKey('organizacoes', $sem->erros);
         self::assertArrayHasKey('organizacoes_texto', $organizacaoLonga->erros);
         self::assertArrayHasKey('objetivo_texto', $longo->erros);
