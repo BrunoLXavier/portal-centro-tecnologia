@@ -1,6 +1,6 @@
 # Painel no visual do site: especificação
 
-Data: 2026-12-08 · Pedido por: Bruno Xavier (achado 122) · Situação: rascunho
+Data: 2026-12-08 · Pedido por: Bruno Xavier (achado 122) · Situação: aprovada (08/12/2026, "de acordo")
 
 ## Objetivo
 

@@ -1,6 +1,6 @@
 # Registro de decisão de arquitetura (ADR) 0015: painel no visual do site, sobre o Atum
 
-Data: 2026-12-08 · Situação: Proposto · Decidido por: Bruno Xavier (respostas 1A, 2A e 7A do achado 122)
+Data: 2026-12-08 · Situação: Aceito · Decidido por: Bruno Xavier (respostas 1A, 2A e 7A do achado 122)
 
 ## Contexto
 
