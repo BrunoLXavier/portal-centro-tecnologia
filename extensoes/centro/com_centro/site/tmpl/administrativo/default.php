@@ -9,6 +9,7 @@
 declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\PedidoAdministrativo;
+use Firjan\Component\Centro\Site\Helper\AjudaNoCampo;
 use Firjan\Component\Centro\Site\Helper\BlocoSolicitante;
 use Firjan\Component\Centro\Site\Helper\Escolha;
 use Firjan\Component\Centro\Site\Helper\FormularioDoSite;
@@ -59,10 +60,11 @@ $tipos = Escolha::emCartoes(
     $erro('tipo')
 );
 $ajudaDoTipo = $desenho->ajuda('tipo', '');
-$tipos .= $ajudaDoTipo === '' ? '' : '<div class="form-text">' . $ajudaDoTipo . '</div>';
+// RN-185: a ajuda entre o rótulo e os cartões.
+$tipos = $ajudaDoTipo === '' ? $tipos : AjudaNoCampo::por($tipos, '<div class="form-text">' . $ajudaDoTipo . '</div>');
 if ($this->coordenacoes !== []) {
-    $blocoDaCoordenacao = '<div data-coordenacoes>' . $coordenacao
-        . ($ajudaDaCoordenacao === '' ? '' : '<div class="form-text">' . $ajudaDaCoordenacao . '</div>') . '</div>';
+    $blocoDaCoordenacao = '<div data-coordenacoes>' . ($ajudaDaCoordenacao === '' ? $coordenacao
+        : AjudaNoCampo::por($coordenacao, '<div class="form-text">' . $ajudaDaCoordenacao . '</div>')) . '</div>';
 }
 // Chamado 114: a coordenação que veio da conta, sem erro, fica escondida com o Solicitante até "Corrigir" (RN-144).
 if ($nomeDaCoordenacao !== '' && !isset($this->erros['coordenacao'])) {

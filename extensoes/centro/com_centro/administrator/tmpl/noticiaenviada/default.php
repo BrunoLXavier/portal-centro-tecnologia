@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Helper\Ficha;
 use Firjan\Component\Centro\Administrator\Helper\NomesDaFicha;
+use Firjan\Component\Centro\Administrator\Helper\OutrosDaFicha;
 use Firjan\Component\Centro\Administrator\Model\NoticiaenviadaModel;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
@@ -22,15 +23,16 @@ use Joomla\CMS\Uri\Uri;
 $item = $this->item;
 $conta = Text::_((int) $item->conta_id > 0 ? 'COM_CENTRO_NOTICIA_COM_CONTA' : 'COM_CENTRO_NOTICIA_SEM_CONTA');
 $autorizacao = ['sem-pessoas' => 'COM_CENTRO_NOTICIA_SEM_PESSOAS', 'autorizada' => 'COM_CENTRO_NOTICIA_AUTORIZADA'];
+// RF-78: o texto do "Outro" de cada lista vai junto do campo.
+$outros = OutrosDaFicha::de('noticia', (int) $item->id);
 // RN-119: o nome atual de cada campo; o desligado que o envio preencheu vem com a marca.
 $quemPede = [
-    'solicitante' => ['COM_CENTRO_SOLICITANTE', $this->escape(implode(', ', array_filter([
+    'solicitante' => ['COM_CENTRO_SOLICITANTE', $outros->junto('cargo_id', $this->escape(implode(', ', array_filter([
         $item->nome,
         (string) $item->unidade,
         (string) $item->cargo,
-        $item->email,
-        (string) $item->telefone,
-    ])) . ' (' . $conta . ')')],
+    ])))) . ', ' . $this->escape(implode(', ', array_filter([$item->email, (string) $item->telefone])))
+        . ' (' . $conta . ')'],
 ];
 $linhas = [
     'sobre' => ['COM_CENTRO_ENVIADA_SOBRE', Text::_('COM_CENTRO_ENVIADA_SOBRE_' . strtoupper((string) $item->sobre))],
@@ -61,11 +63,11 @@ if ($atividade !== null) {
         ],
         'atividade_formato_id' => [
             'COM_CENTRO_ENVIADA_ATIVIDADE_FORMATO',
-            $this->escape((string) $atividade->formato),
+            $outros->junto('atividade_formato_id', $this->escape((string) $atividade->formato)),
         ],
         'atividade_participacao_id' => [
             'COM_CENTRO_ENVIADA_ATIVIDADE_PARTICIPACAO',
-            $this->escape((string) $atividade->participacao),
+            $outros->junto('atividade_participacao_id', $this->escape((string) $atividade->participacao)),
         ],
         'atividade_contatos' => ['COM_CENTRO_ENVIADA_ATIVIDADE_CONTATOS', (string) (int) $atividade->contatos],
         'atividade_empresas' => [

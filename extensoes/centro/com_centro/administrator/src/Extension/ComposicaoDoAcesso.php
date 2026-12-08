@@ -36,7 +36,8 @@ final class ComposicaoDoAcesso
             $this->limitador,
             $this->relogio,
             ComposicaoDosAvisos::seguranca(),
-            (new ComposicaoDosFormularios($this->banco))->consultar()
+            (new ComposicaoDosFormularios($this->banco))->consultar(),
+            ComposicaoDosOutros::respostas()
         );
     }
 

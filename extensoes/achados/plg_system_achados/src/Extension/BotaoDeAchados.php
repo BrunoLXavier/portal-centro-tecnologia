@@ -76,12 +76,13 @@ final class BotaoDeAchados extends CMSPlugin implements SubscriberInterface
             ->addInlineScript(self::COLETOR_DE_ERROS, ['position' => 'before'], [], [])
             ->registerAndUseStyle('achados', 'com_achados/achados.css')
             ->registerAndUseScript('achados.html2canvas', 'com_achados/html2canvas.min.js', [], ['defer' => true])
+            ->registerAndUseScript('achados.copia', 'com_achados/captura-copia.js', [], ['defer' => true])
             ->registerAndUseScript(
                 'achados.captura',
                 'com_achados/captura.js',
                 [],
                 ['defer' => true],
-                ['core', 'messages', 'achados.html2canvas']
+                ['core', 'messages', 'achados.html2canvas', 'achados.copia']
             );
     }
 

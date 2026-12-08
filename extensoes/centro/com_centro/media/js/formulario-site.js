@@ -214,10 +214,36 @@
     }
   };
 
+  // RN-179: o texto do "Outro" abre só com "Outro" escolhido num controle ligado (o caminho desligado do pedido
+  // administrativo não conta); fechado, fica desligado e não vai no envio. Depois dos ouvintes que ligam os blocos.
+  const escolheuOutro = (campo) => !campo.matches(':disabled') && (campo.tagName === 'SELECT'
+    ? [...campo.selectedOptions].some((opcao) => opcao.value === 'outro')
+    : campo.checked && campo.value === 'outro');
+  const ligarOutros = () => {
+    const caixas = [...document.querySelectorAll('[data-outro]')];
+    const atualizar = () => caixas.forEach((caixa) => {
+      const nome = caixa.dataset.outro;
+      const raiz = caixa.closest('form') || document;
+      const campos = [...raiz.querySelectorAll(`[name="${nome}"], [name="${nome.slice(0, -1)}][]"]`)];
+      const aberto = campos.some(escolheuOutro);
+      caixa.hidden = !aberto;
+      caixa.querySelectorAll('input[name], textarea[name]').forEach((campo) => {
+        campo.disabled = !aberto;
+        campo.required = aberto;
+        campo.classList.toggle('required', aberto);
+      });
+    });
+    if (caixas.length > 0) {
+      document.addEventListener('change', () => setTimeout(atualizar));
+      atualizar();
+    }
+  };
+
   const comecar = () => {
     document.querySelectorAll('form[data-indice]').forEach(iniciar);
     document.querySelectorAll('form[data-indice]').forEach(ligarBuscas);
     document.querySelectorAll('[data-descricao-de]').forEach(descrever);
+    ligarOutros();
   };
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', comecar);
