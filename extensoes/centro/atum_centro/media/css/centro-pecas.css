@@ -138,17 +138,33 @@ joomla-tab>joomla-tab-element{background:var(--centro-superficie);border:1px sol
 /* Etiquetas retas. */
 .badge{font-weight:500}
 
-/* Avisos do sistema: filete à esquerda. */
-joomla-alert,.alert{border:0;border-left:3px solid currentColor}
-joomla-alert[type=success],.alert-success{--alert-bg:var(--centro-ok-fundo);background:var(--centro-ok-fundo);
+/* Avisos do sistema: filete à esquerda. O CSS do joomla-alert pode chegar depois deste: daí o :root:root. */
+:root:root joomla-alert,.alert{border:0;border-left:3px solid currentColor}
+:root:root joomla-alert[type=success],.alert-success{--alert-bg:var(--centro-ok-fundo);background:var(--centro-ok-fundo);
   color:var(--centro-ok)}
-joomla-alert[type=danger],.alert-danger{--alert-bg:var(--centro-erro-fundo);background:var(--centro-erro-fundo);
+:root:root joomla-alert[type=danger],.alert-danger{--alert-bg:var(--centro-erro-fundo);background:var(--centro-erro-fundo);
   color:var(--centro-erro)}
-joomla-alert[type=warning],.alert-warning{background:var(--centro-laranja-claro);color:var(--centro-aviso-texto);
+:root:root joomla-alert[type=warning],.alert-warning{background:var(--centro-laranja-claro);color:var(--centro-aviso-texto);
   border-left-color:var(--centro-laranja)}
-joomla-alert[type=info],.alert-info{background:var(--centro-azul-claro);color:var(--centro-texto);
+:root:root joomla-alert[type=info],.alert-info{background:var(--centro-azul-claro);color:var(--centro-texto);
   border-left-color:var(--centro-azul)}
 joomla-alert .alert-heading,joomla-alert .alert-message{color:inherit}
+/* As mensagens do Joomla (#system-message-container) se pintam por variáveis próprias, com o id no seletor. */
+:root #system-message-container joomla-alert{border:0;border-left:3px solid var(--alert-accent-color);border-radius:0;
+  --alert-border:transparent;--alert-heading-bg:transparent;--alert-heading-text:var(--alert-accent-color);
+  --alert-close-button:var(--alert-accent-color)}
+/* O ícone do Joomla tem cor fixa (some no fundo claro): fica só o filete, e o nome do tipo continua para o leitor. */
+:root #system-message-container joomla-alert .alert-heading{padding:0}
+:root #system-message-container joomla-alert .alert-heading span::before{display:none}
+:root #system-message-container joomla-alert .joomla-alert--close{color:var(--alert-accent-color)}
+:root #system-message-container joomla-alert:is([type=success],[type=message]){--alert-accent-color:var(--centro-ok);
+  --alert-bg-color:var(--centro-ok-fundo)}
+:root #system-message-container joomla-alert:is([type=info],[type=notice]){--alert-accent-color:var(--centro-texto);
+  --alert-bg-color:var(--centro-azul-claro)}
+:root #system-message-container joomla-alert[type=warning]{--alert-accent-color:var(--centro-aviso-texto);
+  --alert-bg-color:var(--centro-laranja-claro)}
+:root #system-message-container joomla-alert:is([type=error],[type=danger]){--alert-accent-color:var(--centro-erro);
+  --alert-bg-color:var(--centro-erro-fundo)}
 
 /* Paginação: blocos colados. */
 .pagination{--pagination-border-radius:0;gap:0}

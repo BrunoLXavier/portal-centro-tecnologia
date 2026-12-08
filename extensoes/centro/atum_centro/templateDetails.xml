@@ -13,6 +13,7 @@
         <filename>favicon.php</filename>
         <filename>index.php</filename>
         <filename>login.php</filename>
+        <filename>preparar.php</filename>
         <filename>templateDetails.xml</filename>
         <folder>html</folder>
     </files>

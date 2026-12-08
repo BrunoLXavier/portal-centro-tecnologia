@@ -115,3 +115,23 @@
   .container-main>.content{padding:.5rem 1rem 2rem}
   .centro-titulo .page-title{font-size:1.375rem}
 }
+
+/* Entrada do painel (RN-195): fundo azul-noite com a trama do palco e o cartão no meio. */
+.centro-entrada{min-height:100vh;display:flex;flex-direction:column;background:var(--centro-noite)}
+.centro-entrada .centro-entrada__fundo{flex:1;display:grid;place-items:center;padding:2.5rem 1rem;background:var(--centro-noite) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 0L56 28L28 56L0 28Z' fill='none' stroke='%233d5bd9' stroke-opacity='.55' stroke-dasharray='4 3'/%3E%3C/svg%3E")}
+.centro-entrada__coluna{width:min(400px,100%)}
+.centro-entrada .centro-entrada__cartao{width:auto;max-width:none;margin:0;padding:1.625rem 1.5rem;border-radius:0;
+  background:var(--centro-superficie);color:var(--centro-texto);border:1px solid var(--centro-borda);box-shadow:none}
+.centro-entrada__cartao h1{font:600 1.5rem var(--centro-fonte-titulo);margin:0 0 .25rem;color:var(--centro-texto)}
+.centro-entrada__sub{color:var(--centro-sec);margin:0 0 1.125rem}
+.centro-entrada__cartao fieldset{margin:0;padding:0;border:0}
+.centro-entrada__cartao .form-group{margin-bottom:.875rem}
+.centro-entrada__cartao label{display:block;margin-bottom:.25rem;font-weight:600}
+/* Um só idioma no painel: o seletor não serve. */
+.centro-entrada__cartao .form-group:has(#lang){display:none}
+.centro-entrada__cartao .mt-4{margin-top:.5rem!important}
+.centro-entrada__cartao .text-center{text-align:left!important;margin-top:.875rem}
+.centro-entrada .centro-entrada__cartao .login_message{margin:0}
+.centro-entrada__cartao joomla-alert{margin:0 0 .875rem}
+.centro-entrada__voltar{display:block;margin-top:1rem;color:#cfd9e6;text-align:center}
+.centro-entrada__voltar:hover{color:#fff}
