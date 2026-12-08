@@ -12,6 +12,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Acesso\EstadoAcesso;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Helper\Ficha;
 use Firjan\Component\Centro\Administrator\Helper\NomesDaFicha;
+use Firjan\Component\Centro\Administrator\Helper\Subtitulo;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -72,6 +73,7 @@ $decisao = $this->podeMudar ? Ficha::mudarEstado(
     $item
 ) : '';
 
+echo Subtitulo::de((string) $item->nome, (string) $item->contratacao);
 echo Ficha::desenhar(
     [
         [Text::_('COM_CENTRO_GRUPO_QUEM_PEDE'), $quemPede],

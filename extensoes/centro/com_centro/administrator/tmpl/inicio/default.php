@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Helper\Subtitulo;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
@@ -16,6 +17,7 @@ use Joomla\CMS\Router\Route;
 
 $destaques = ['visitas' => 'COM_CENTRO_INICIO_CONFLITOS', 'manutencoes' => 'COM_CENTRO_INICIO_URGENTES'];
 ?>
+<?php echo Subtitulo::de(Text::_('COM_CENTRO_INICIO_SUB')); ?>
 <div class="centro-inicio">
     <?php if ($this->pendencias !== [] || $this->atalhos !== []) : ?>
     <section aria-labelledby="centro-esperando">

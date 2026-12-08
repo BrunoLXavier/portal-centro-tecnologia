@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Helper\Ficha;
 use Firjan\Component\Centro\Administrator\Helper\NomesDaFicha;
+use Firjan\Component\Centro\Administrator\Helper\Subtitulo;
 use Firjan\Component\Centro\Administrator\Model\NoticiaenviadaModel;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
@@ -92,6 +93,11 @@ $anexos = [
 // A decisão: Transformar em notícia e Descartar com o motivo; depois dela, a situação.
 $decisao = $this->loadTemplate('decisao');
 
+echo Subtitulo::de(Text::sprintf(
+    'COM_CENTRO_NOTICIA_SUB_ENVIADA',
+    (string) $item->nome,
+    NoticiaenviadaModel::quando((string) $item->criada_em)
+));
 echo Ficha::desenhar(
     [
         [Text::_('COM_CENTRO_GRUPO_QUEM_PEDE'), $nomes->linhas($quemPede)],

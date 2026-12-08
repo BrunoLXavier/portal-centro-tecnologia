@@ -10,6 +10,7 @@ declare(strict_types=1);
 use Firjan\Component\Centro\Administrator\Dominio\Manutencao\EstadoManutencao;
 use Firjan\Component\Centro\Administrator\Helper\Ficha;
 use Firjan\Component\Centro\Administrator\Helper\NomesDaFicha;
+use Firjan\Component\Centro\Administrator\Helper\Subtitulo;
 use Joomla\CMS\Language\Text;
 
 \defined('_JEXEC') or die;
@@ -52,6 +53,7 @@ $decisao = Ficha::mudarEstado(
     $item
 );
 
+echo Subtitulo::de(mb_strimwidth((string) $item->descricao, 0, 90, '…'));
 echo Ficha::desenhar(
     [[Text::_('COM_CENTRO_GRUPO_QUEM_PEDE'), $quemPede], [Text::_('COM_CENTRO_GRUPO_PEDIDO'), $pedido]],
     $decisao,

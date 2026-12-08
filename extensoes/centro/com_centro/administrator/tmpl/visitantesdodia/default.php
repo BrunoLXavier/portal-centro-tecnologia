@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Helper\OpcoesDaTela;
+use Firjan\Component\Centro\Administrator\Helper\Subtitulo;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 
@@ -17,6 +18,7 @@ use Joomla\CMS\Router\Route;
 
 $avulso = Route::_('index.php?option=com_centro&view=visitanteavulso&dia=' . $this->dia->format('Y-m-d'));
 ?>
+<?php echo Subtitulo::de(Text::_('COM_CENTRO_VISITANTES_DIA_SUB')); ?>
 <div class="d-flex flex-wrap gap-2 mb-3">
     <a class="btn btn-outline-secondary" href="<?php echo Route::_($this->endereco($this->dia->modify('-1 day'))); ?>">
         <?php echo Text::_('COM_CENTRO_VISITANTES_ANTERIOR'); ?></a>

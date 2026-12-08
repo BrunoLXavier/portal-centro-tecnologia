@@ -36,12 +36,12 @@
 .centro-fila li:first-child,.centro-hoje li:first-child{border-top:0}
 .centro-fila strong,.centro-hoje strong{font-weight:500}
 .centro-fila small,.centro-hoje small{display:block;color:var(--centro-sec);font-size:.875rem}
-.centro-fila__n{font:500 1.375rem "Chakra Petch",sans-serif;min-width:2.125rem;text-align:right}
+.centro-fila__n{font:500 1.75rem/1 var(--centro-fonte-num);min-width:2.125rem;text-align:right;color:var(--centro-azul)}
 .centro-fila__n--zero{color:var(--centro-sec)}
 .centro-atalhos{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.875rem}
 .centro-hoje li{display:grid;grid-template-columns:4.25rem 1fr;gap:.625rem;padding:.625rem 1rem;
   border-top:1px solid var(--centro-borda)}
-.centro-hoje time{font-weight:500;color:var(--centro-azul)}
+.centro-hoje time{font:500 1.0625rem var(--centro-fonte-num);color:var(--centro-azul)}
 .centro-hoje__vazio{display:block!important;color:var(--centro-sec)}
 
 /* Coluna de listas (RN-164). */
@@ -51,7 +51,7 @@
 .centro-indice__coluna a{display:flex;justify-content:space-between;gap:.625rem;align-items:center;
   padding:.375rem .875rem .375rem .6875rem;color:var(--centro-texto);border-left:3px solid transparent;text-decoration:none}
 .centro-indice__coluna a:hover{background:var(--centro-fundo)}
-.centro-indice__coluna a.ativa{background:var(--centro-azul-claro);border-left-color:var(--centro-azul);font-weight:500}
+.centro-indice__coluna a.ativa{background:var(--centro-azul-claro);border-left-color:var(--centro-laranja);font-weight:500}
 .centro-indice__coluna small{color:var(--centro-sec);font-size:.8125rem;white-space:nowrap}
 .centro-indice__cabeca{padding:1rem 1rem .25rem}
 .centro-indice__cabeca h2{margin:0 0 .25rem}
@@ -92,7 +92,7 @@
 .centro-equipe>summary small{color:var(--centro-sec)}
 /* Chamado 119: o summary em flex perde o triângulo do navegador; a seta mostra que o cartão abre e fecha. */
 .centro-equipe>summary::-webkit-details-marker{display:none}
-.centro-equipe__seta{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border:1px solid var(--centro-borda);
+.centro-equipe__seta{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border:0;
   color:var(--centro-azul);font-size:.75rem;transition:transform .15s}
 .centro-equipe[open]>summary>.centro-equipe__seta{transform:rotate(90deg)}
 @media (prefers-reduced-motion:reduce){.centro-equipe__seta{transition:none}}
@@ -130,7 +130,7 @@ form[data-equipes]>.centro-equipe{margin-bottom:.625rem}
 .centro-dia__tabela>thead>tr>:nth-child(3){width:6rem}
 .centro-dia__tabela>thead>tr>:nth-child(5){width:12%}
 .centro-dia__tabela>thead>tr>:nth-child(6){width:14%}
-.centro-dia__tabela>thead>tr>:nth-child(7){width:7.5rem}
+.centro-dia__tabela>thead>tr>:nth-child(7){width:8.75rem}
 .centro-dia__tabela>thead>tr>:nth-child(8){width:7rem}
 .centro-dia__tabela td,.centro-dia__tabela th{vertical-align:middle}
 .centro-dia__nome{font-weight:400}
@@ -177,11 +177,12 @@ form[data-equipes]>.centro-equipe{margin-bottom:.625rem}
 .centro-grupo__dados dd{margin:0;overflow-wrap:anywhere}
 @media (max-width:575.98px){.centro-grupo__dados{grid-template-columns:minmax(0,1fr)}.centro-grupo__dados dd{margin-bottom:.5rem}}
 .centro-decisao .centro-grupo__titulo{margin-top:1.25rem}
-.centro-tempo{list-style:none;padding:0 0 0 1rem;margin:0;border-left:2px solid var(--centro-borda);font-size:.875rem}
-.centro-tempo li{position:relative;padding:0 0 .625rem}
-.centro-tempo li::before{content:"";position:absolute;left:-1.3125rem;top:.375rem;width:.5rem;height:.5rem;
-  border-radius:50%;background:var(--centro-azul)}
-.centro-tempo time{display:block;font-weight:600;color:var(--centro-azul)}
+/* RN-193: a linha do tempo marca cada momento com o losango da trama. */
+.centro-tempo{list-style:none;padding:0;margin:0;font-size:.875rem;color:var(--centro-sec)}
+.centro-tempo li{position:relative;padding:0 0 .625rem 1rem}
+.centro-tempo li::before{content:"";position:absolute;left:.125rem;top:.4375rem;width:.375rem;height:.375rem;
+  background:var(--centro-trama);transform:rotate(45deg)}
+.centro-tempo time{display:block;font:500 1rem var(--centro-fonte-num);color:var(--centro-azul)}
 .centro-texto-longo{white-space:pre-line}
 .centro-ficha__foto{max-width:240px}
 .centro-ficha__miniatura{width:120px;margin:0}
@@ -199,3 +200,18 @@ form[data-equipes]>.centro-equipe{margin-bottom:.625rem}
 .centro-opcoes .control-label{width:auto;padding:0 0 .25rem}
 .centro-opcoes .controls{margin:0}
 .centro-opcoes__rodape{display:flex;gap:.5rem;padding:.875rem 1.25rem;border-top:1px solid var(--centro-borda)}
+
+/* RN-190 e RN-193: números e horas em Barlow Condensed; subtítulo abaixo do título da tela. */
+.centro-num{font-family:var(--centro-fonte-num);font-weight:500;font-size:1.0625rem;font-variant-numeric:tabular-nums}
+.centro-subtitulo{color:var(--centro-sec);margin:0 0 1.125rem 1.25rem}
+.content:has(.centro-subtitulo) .centro-titulo .page-title{margin-bottom:.25rem}
+.centro-dia__tabela td{word-break:normal;overflow-wrap:break-word}
+/* Celular: a semana das visitas fica com seleção, horário, evento e estado, como no mockup. */
+@media (max-width:767.98px){
+  .centro-dia__tabela{table-layout:auto}
+  .centro-dia__tabela>*>tr>:is(:nth-child(3),:nth-child(5),:nth-child(6),:nth-child(7)){display:none}
+  .centro-dia__tabela>*>tr>:is(:nth-child(1),:nth-child(2),:nth-child(8)){width:auto}
+  /* O horário perde o text-nowrap (com !important no Bootstrap) para caber. */
+  .centro-dia__tabela td.centro-num,.centro-dia__tabela th{white-space:normal!important}
+  .centro-dia__tabela>*>tr>*{padding:.5rem .375rem}
+}

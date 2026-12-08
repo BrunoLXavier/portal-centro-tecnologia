@@ -45,7 +45,7 @@ $editar = static fn (object $linha): string => Route::_('index.php?option=com_ce
         <tr<?php echo $novo ? ' class="centro-linha--nova"' : ''; ?>>
             <td><?php echo $this->podeGerir
                 ? HTMLHelper::_('grid.id', $i, $linha->id, false, 'cid', 'cb', $nome) : ''; ?></td>
-            <td class="text-nowrap"><?php echo $this->escape(HtmlView::horario($linha)); ?></td>
+            <td class="text-nowrap centro-num"><?php echo $this->escape(HtmlView::horario($linha)); ?></td>
             <td><?php echo Text::_('COM_CENTRO_NATUREZA_' . strtoupper($linha->natureza)); ?></td>
             <th scope="row" class="centro-dia__nome">
                 <?php if ($this->podeGerir) : ?>

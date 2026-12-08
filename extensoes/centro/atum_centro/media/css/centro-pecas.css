@@ -125,7 +125,7 @@ joomla-tab>joomla-tab-element{background:var(--centro-superficie);border:1px sol
 /* Tabelas largas (RN-171, chamados 118 e 120): rolam de lado dentro da própria caixa, sem empurrar a página. Os itens
    em flex do Atum aceitam encolher; quem segura a tabela rola. O título fica parado ao rolar. */
 .wrapper>.container-main,.row>[class*="col-"]{min-width:0}
-:is(div,form,section):has(>table.table){position:relative;overflow-x:auto;max-width:100%}
+:is(div,form,section,main):has(>table.table){position:relative;overflow-x:auto;max-width:100%}
 .table :is(th,td),.table :is(th,td) *{word-break:normal;overflow-wrap:break-word}
 .table>thead>tr>th,.table>tbody>tr>td.text-center,.table .btn,.table time{white-space:nowrap}
 .table:has(.centro-coluna-titulo)>tbody>tr>th[scope="row"],.table>thead>tr>th.centro-coluna-titulo{min-width:16rem;
