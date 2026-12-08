@@ -123,11 +123,17 @@ final class AvisoPeloJoomla implements AvisoPorEmail
             (int) $pedido->contratacaoId,
             (int) $pedido->areaRestritaId,
         ]);
-        $juntar = static fn (array $ids): string => implode(', ', array_map(
+        // RF-78: o texto do "Outro" vai junto dos nomes escolhidos, para a Segurança avaliar.
+        $comOutro = static fn (string $campo, array $nomesDoCampo): string => implode(', ', array_filter(
+            [...$nomesDoCampo, $pedido->outros->texto($campo) === '' ? ''
+                : Text::sprintf('COM_CENTRO_SITE_AVISO_OUTRO', $pedido->outros->texto($campo))],
+            static fn (string $nome): bool => $nome !== ''
+        ));
+        $juntar = static fn (string $campo, array $ids): string => $comOutro($campo, array_map(
             static fn (int $id): string => $nomes[$id] ?? '',
             $ids
         ));
-        $area = $nomes[(int) $pedido->areaRestritaId] ?? '';
+        $area = $juntar('area_restrita_id', [(int) $pedido->areaRestritaId]);
         $dataDoTreinamento = $pedido->treinamento === '' ? ''
             : (new DateTimeImmutable($pedido->treinamento))->format('d/m/Y');
         $treinamento = $dataDoTreinamento === ''
@@ -143,9 +149,9 @@ final class AvisoPeloJoomla implements AvisoPorEmail
                 'COM_CENTRO_SITE_ACESSO_CPF' => $pedido->cpf?->formatado()
                     ?? Text::_('COM_CENTRO_SITE_AVISO_ACESSO_SEM_CPF'),
                 'COM_CENTRO_SITE_ACESSO_CRACHA' => $pedido->cracha,
-                'COM_CENTRO_SITE_ACESSO_CONTRATACAO' => $nomes[(int) $pedido->contratacaoId] ?? '',
-                'COM_CENTRO_SITE_ACESSO_HUB' => $juntar($pedido->hub),
-                'COM_CENTRO_SITE_ACESSO_COMUNS' => $juntar($pedido->comuns),
+                'COM_CENTRO_SITE_ACESSO_CONTRATACAO' => $juntar('contratacao_id', [(int) $pedido->contratacaoId]),
+                'COM_CENTRO_SITE_ACESSO_HUB' => $juntar('hub', $pedido->hub),
+                'COM_CENTRO_SITE_ACESSO_COMUNS' => $juntar('comuns', $pedido->comuns),
                 'COM_CENTRO_SITE_AVISO_ACESSO_AREA' => $area . $treinamento,
                 'COM_CENTRO_SITE_SOLICITANTE' => $solicitante->nome . ', ' . $this->unidade($solicitante),
                 'COM_CENTRO_SITE_AVISO_ENVIADO' => (string) HTMLHelper::_('date', 'now', 'd/m/Y, H:i'),

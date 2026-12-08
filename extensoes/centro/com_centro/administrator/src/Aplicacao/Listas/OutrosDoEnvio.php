@@ -51,6 +51,12 @@ final readonly class OutrosDoEnvio
         return isset($this->respostas[$campo]);
     }
 
+    /** O texto do "Outro" do campo, vazio quando não houve. */
+    public function texto(string $campo): string
+    {
+        return isset($this->respostas[$campo]) ? $this->respostas[$campo]->texto() : '';
+    }
+
     /** @param array<string, string> $erros recebe "<campo>_outro" quando o "Outro" veio sem texto ou longo */
     public function conferir(array &$erros): void
     {

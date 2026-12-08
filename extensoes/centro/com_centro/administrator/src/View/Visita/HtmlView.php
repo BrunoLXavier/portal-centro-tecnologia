@@ -7,6 +7,7 @@ namespace Firjan\Component\Centro\Administrator\View\Visita;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DocumentoGuardado;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Helper\NomesDaFicha;
+use Firjan\Component\Centro\Administrator\Helper\OutrosDaFicha;
 use Firjan\Component\Centro\Administrator\Model\VisitaModel;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
@@ -36,6 +37,9 @@ final class HtmlView extends BaseHtmlView
     /** @var list<DocumentoGuardado> documentos do evento (RN-49, RF-13) */
     public array $documentos = [];
 
+    /** RF-78: o texto do "Outro" de cada lista, pelo nome do campo no site. */
+    public OutrosDaFicha $outros;
+
     public function display($tpl = null): void
     {
         $modelo = $this->getModel();
@@ -51,6 +55,10 @@ final class HtmlView extends BaseHtmlView
         NomesDaFicha::de(($item->natureza ?? 'visita') === 'evento' ? 'evento' : 'visita')
             ->noFormulario($this->form, ['nome' => 'demandante', 'tipo_id' => 'tipo_solicitacao_id']);
         $this->item = $item;
+        $this->outros = OutrosDaFicha::de(
+            ($item->natureza ?? 'visita') === 'evento' ? 'evento' : 'visita',
+            (int) ($item->id ?? 0)
+        );
         $this->conflitos = $modelo->conflitos($this->form->getData()->toArray());
         $this->pedeConfirmacao = $this->lerEApagarConfirmacao() && $this->conflitos !== [];
         if (!empty($item->id)) {

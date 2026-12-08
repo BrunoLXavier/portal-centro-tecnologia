@@ -12,6 +12,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Acesso\EstadoAcesso;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Helper\Ficha;
 use Firjan\Component\Centro\Administrator\Helper\NomesDaFicha;
+use Firjan\Component\Centro\Administrator\Helper\OutrosDaFicha;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -23,7 +24,11 @@ use Joomla\CMS\Session\Session;
 
 $item = $this->item;
 $estado = static fn (string $valor): string => Text::_('COM_CENTRO_ACESSO_ESTADO_' . strtoupper($valor));
-$solicitante = implode(', ', array_filter([(string) $item->nome, (string) $item->unidade, (string) $item->cargo]));
+// RF-78: o texto do "Outro" de cada lista vai junto do campo.
+$outros = OutrosDaFicha::de('acesso', (int) $item->id);
+$solicitante = $outros->junto('cargo_id', $this->escape(
+    implode(', ', array_filter([(string) $item->nome, (string) $item->unidade, (string) $item->cargo]))
+));
 $contato = implode(' · ', array_filter([(string) $item->email, (string) $item->telefone]));
 $conta = Text::_((int) $item->conta_id > 0 ? 'COM_CENTRO_NOTICIA_COM_CONTA' : 'COM_CENTRO_NOTICIA_SEM_CONTA');
 $juntar = fn (string $lista): string => $this->escape(implode(', ', $this->escolhas[$lista] ?? []));
@@ -38,7 +43,7 @@ $nomes = NomesDaFicha::de('acesso');
 $quemPede = $nomes->linhas([
     'solicitante' => [
         'COM_CENTRO_SOLICITANTE',
-        $this->escape($solicitante) . '<br>' . $this->escape($contato) . " ({$conta})",
+        $solicitante . '<br>' . $this->escape($contato) . " ({$conta})",
     ],
     'recebe_nome' => ['COM_CENTRO_ACESSO_QUEM_RECEBE', $this->escape((string) $item->recebe_nome) . ' · '
         . $this->escape((string) $item->recebe_telefone)],
@@ -46,10 +51,16 @@ $quemPede = $nomes->linhas([
 $pedido = [
     'cpf' => ['COM_CENTRO_ACESSO_CPF', $this->escape($this->cpf)],
     'cracha' => ['COM_CENTRO_ACESSO_CRACHA', $this->escape((string) $item->cracha)],
-    'contratacao_id' => ['COM_CENTRO_ACESSO_CONTRATACAO', $this->escape((string) $item->contratacao)],
-    'hub' => ['COM_CENTRO_ACESSO_HUB', $juntar(Lista::AcessosHub->value)],
-    'comuns' => ['COM_CENTRO_ACESSO_COMUNS', $juntar(Lista::AcessosComuns->value)],
-    'area_restrita_id' => ['COM_CENTRO_ACESSO_AREA', $this->escape((string) $item->area)],
+    'contratacao_id' => ['COM_CENTRO_ACESSO_CONTRATACAO', $outros->junto(
+        'contratacao_id',
+        $this->escape((string) $item->contratacao)
+    )],
+    'hub' => ['COM_CENTRO_ACESSO_HUB', $outros->junto('hub', $juntar(Lista::AcessosHub->value))],
+    'comuns' => ['COM_CENTRO_ACESSO_COMUNS', $outros->junto('comuns', $juntar(Lista::AcessosComuns->value))],
+    'area_restrita_id' => [
+        'COM_CENTRO_ACESSO_AREA',
+        $outros->junto('area_restrita_id', $this->escape((string) $item->area)),
+    ],
     'treinamento' => ['COM_CENTRO_ACESSO_TREINAMENTO', $item->treinamento_em === null ? ''
         : HTMLHelper::_('date', $item->treinamento_em, 'd/m/Y', null)],
 ];
