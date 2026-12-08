@@ -55,7 +55,8 @@ $solicitante = new BlocoSolicitante(
 $ajudaDe = static fn (string $nome): string => ($ajuda = $desenho->ajuda($nome, '')) === ''
     ? '' : '<div class="form-text">' . $ajuda . '</div>';
 $opcional = fn (string $nome, string $chave, string $extra): string => '<div class="control-group">'
-    . $rotulo($nome, $chave) . $ajudaDe($nome) . '<input class="' . $classe($nome, 'form-control') . '" type="text" id="jform_'
+    . $rotulo($nome, $chave) . $ajudaDe($nome)
+    . '<input class="' . $classe($nome, 'form-control') . '" type="text" id="jform_'
     . $nome . '" name="jform[' . $nome . ']" value="' . $valor($nome) . '" ' . $desenho->atributos($nome, $extra) . '>'
     . $erro($nome) . '</div>';
 // O título do botão vai antes do primeiro dos dois campos dele.
