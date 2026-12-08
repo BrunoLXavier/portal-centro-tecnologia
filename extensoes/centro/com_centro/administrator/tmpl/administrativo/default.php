@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\EstadoAdministrativo;
 use Firjan\Component\Centro\Administrator\Helper\Ficha;
+use Firjan\Component\Centro\Administrator\Helper\OutrosDaFicha;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
@@ -20,7 +21,10 @@ use Joomla\CMS\Session\Session;
 
 $item = $this->item;
 $estado = static fn (string $valor): string => Text::_('COM_CENTRO_ADMINISTRATIVO_ESTADO_' . strtoupper($valor));
-$solicitante = implode(', ', array_filter([(string) $item->nome, (string) $item->unidade, (string) $item->cargo]));
+// RF-78: o texto do "Outro" do cargo vai junto do Solicitante.
+$solicitante = OutrosDaFicha::de('administrativo', (int) $item->id)->junto('cargo_id', $this->escape(
+    implode(', ', array_filter([(string) $item->nome, (string) $item->unidade, (string) $item->cargo]))
+));
 $contato = implode(' · ', array_filter([(string) $item->email, (string) $item->telefone]));
 $conta = Text::_((int) $item->conta_id > 0 ? 'COM_CENTRO_NOTICIA_COM_CONTA' : 'COM_CENTRO_NOTICIA_SEM_CONTA');
 // RN-147: o nome do documento antes de cada arquivo.
@@ -34,7 +38,7 @@ $anexos = array_map(
 );
 $quemPede = [[
     Text::_('COM_CENTRO_SOLICITANTE'),
-    $this->escape($solicitante) . '<br>' . $this->escape($contato) . " ({$conta})",
+    $solicitante . '<br>' . $this->escape($contato) . " ({$conta})",
 ]];
 [$doTipo, $daEntrega] = $this->respostas + [[], []];
 $doTipo = array_map(
