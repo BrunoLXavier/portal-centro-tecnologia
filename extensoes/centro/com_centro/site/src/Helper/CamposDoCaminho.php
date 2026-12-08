@@ -125,7 +125,7 @@ final class CamposDoCaminho
             . '><option value="">' . Text::_('COM_CENTRO_ESCOLHA') . '</option>';
         $opcoes = $this->listas[$lista->value] ?? [];
         if ($comOutro) {
-            $opcoes[] = ['valor' => 'outro', 'texto' => Text::_('COM_CENTRO_ADM_OUTRO')];
+            $opcoes[] = OpcaoOutro::linha();
         }
         foreach ($opcoes as $opcao) {
             $html .= Escolha::opcaoDaSelecao($opcao, $atual);

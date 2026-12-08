@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
     conferir();
 });
 
-// Objetivo em linhas (chamado 64): o texto só aparece com "Não está na lista" (RN-04).
+// Objetivo em linhas (chamado 64): o texto só aparece com "Outro" (RN-04, RN-179).
 document.addEventListener('DOMContentLoaded', () => {
     const texto = document.getElementById('jform_objetivo_texto')?.closest('.control-group');
     const opcoes = [...document.querySelectorAll('input[name="jform[objetivo_id]"]')];

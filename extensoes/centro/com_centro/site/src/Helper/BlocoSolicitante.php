@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Site\Helper;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\RespostaOutro;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\WebAsset\WebAssetManager;
@@ -72,7 +74,7 @@ final class BlocoSolicitante
             'unidade_nome' => fn (): string => '<div class="centro-pedido__revela" data-unidade-outra'
                 . ($outra ? '' : ' hidden') . '>'
                 . $this->texto('unidade_nome', 'COM_CENTRO_SITE_UNIDADE_QUAL', true, 'maxlength="150"') . '</div>',
-            'cargo_id' => fn (): string => $this->escolha('cargo_id', 'COM_CENTRO_PEDIDO_CARGO', $cargos),
+            'cargo_id' => fn (): string => $this->cargo($cargos),
             'email' => fn (): string
                 => $this->texto('email', 'COM_CENTRO_PEDIDO_EMAIL', true, 'type="email" maxlength="150"'),
             'telefone' => fn (): string
@@ -177,6 +179,25 @@ final class BlocoSolicitante
         $vazio = $this->desenho?->vazio($nome, '') ?? '';
 
         return Escolha::campo($nome, $texto, $opcoes, $this->valores[$nome] ?? '', $vazio, $this->erro($nome));
+    }
+
+    /**
+     * RN-179: o cargo termina com "Outro", que abre "Qual cargo?".
+     *
+     * @param list<array{valor: string, texto: string, definicao?: ?string}> $cargos
+     */
+    private function cargo(array $cargos): string
+    {
+        $outro = new TextoDoOutro(
+            $this->valores['cargo_id_outro'] ?? '',
+            $this->erro('cargo_id_outro'),
+            ($this->valores['cargo_id'] ?? '') === RespostaOutro::VALOR
+        );
+
+        return AjudaNoCampo::por(
+            $this->escolha('cargo_id', 'COM_CENTRO_PEDIDO_CARGO', [...$cargos, OpcaoOutro::linha()]),
+            OpcaoOutro::texto('jform[cargo_id]', Lista::Cargos, $outro)
+        );
     }
 
     private function erro(string $nome): string

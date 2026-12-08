@@ -26,6 +26,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Visitas\Visita;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 use Testes\Centro\Apoio\AvisosEmMemoria;
+use Testes\Centro\Apoio\RespostasOutroEmMemoria;
 
 final class PedirEventoTest extends TestCase
 {
@@ -52,7 +53,8 @@ final class PedirEventoTest extends TestCase
                 new EnderecosDosAvisos('', '', 'administracao@exemplo.invalid'),
                 $this->repositorio
             ),
-            $this->anexos
+            $this->anexos,
+            new RespostasOutroEmMemoria()
         );
     }
 

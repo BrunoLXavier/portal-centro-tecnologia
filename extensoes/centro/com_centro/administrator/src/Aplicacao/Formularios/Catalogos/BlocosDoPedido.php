@@ -28,11 +28,16 @@ final class BlocosDoPedido
         );
     }
 
+    /** RN-184: a data, as horas de início e fim e, quando termina noutro dia, a data do fim. */
     public static function quando(): BlocoDoCatalogo
     {
         return new BlocoDoCatalogo('quando', 'COM_CENTRO_PEDIDO_QUANDO', [
-            Campos::data('inicio_em', 'COM_CENTRO_PEDIDO_COMECA')->comTrava(self::TRAVA),
-            Campos::data('fim_em', 'COM_CENTRO_PEDIDO_TERMINA')->comTrava(self::TRAVA),
+            Campos::data('data', 'COM_CENTRO_PEDIDO_DATA')->comTrava(self::TRAVA),
+            Campos::escolha('hora_inicio', 'COM_CENTRO_PEDIDO_COMECA', true)->comTrava(self::TRAVA),
+            Campos::escolha('hora_fim', 'COM_CENTRO_PEDIDO_TERMINA', true)->comTrava(self::TRAVA),
+            Campos::marcar('outro_dia', 'COM_CENTRO_PEDIDO_OUTRO_DIA', false)->comTrava(self::TRAVA),
+            Campos::data('data_fim', 'COM_CENTRO_PEDIDO_DATA_FIM')->comTrava(self::TRAVA)
+                ->dependenteDe('outro_dia', ['1']),
         ]);
     }
 
@@ -42,14 +47,32 @@ final class BlocosDoPedido
     }
 
     /**
+     * RN-183: "Pessoas previstas" fica no começo do bloco Visitantes, que é comum (RN-116); este bloco só guarda a
+     * configuração do campo, e o leiaute dos visitantes o desenha. A ordem dele entre os blocos não muda a tela.
+     */
+    public static function previstos(): BlocoDoCatalogo
+    {
+        return new BlocoDoCatalogo('previstos', 'COM_CENTRO_PEDIDO_PESSOAS', [
+            Campos::numero('pessoas', 'COM_CENTRO_PEDIDO_PESSOAS', new Limites(minimo: 1, maximo: 65535), true),
+        ]);
+    }
+
+    /** RN-183: a sala e, na visita, os laboratórios. */
+    public static function espaco(CampoDoCatalogo ...$depois): BlocoDoCatalogo
+    {
+        return new BlocoDoCatalogo('espaco', 'COM_CENTRO_PEDIDO_ESPACO', [
+            Campos::escolha('sala_id', 'COM_CENTRO_PEDIDO_SALA')->comTrava(self::TRAVA),
+            ...array_values($depois),
+        ]);
+    }
+
+    /**
      * RN-28: placas só com estacionamento. Os três dados contábeis (RN-137) dependem da alimentação, uma lista
      * editável: o caso de uso os fecha quando a escolhida não os pede.
      */
     public static function apoio(): BlocoDoCatalogo
     {
         return new BlocoDoCatalogo('apoio', 'COM_CENTRO_PEDIDO_APOIO', [
-            Campos::escolha('sala_id', 'COM_CENTRO_PEDIDO_SALA')->comTrava(self::TRAVA),
-            Campos::numero('pessoas', 'COM_CENTRO_PEDIDO_PESSOAS', new Limites(minimo: 1, maximo: 65535), true),
             Campos::simNao('estacionamento', 'COM_CENTRO_PEDIDO_ESTACIONAMENTO'),
             Campos::textoLongo('placas', 'COM_CENTRO_PEDIDO_PLACAS', true)->comAjuda('COM_CENTRO_PEDIDO_PLACAS_DICA')
                 ->dependenteDe('estacionamento', ['1']),

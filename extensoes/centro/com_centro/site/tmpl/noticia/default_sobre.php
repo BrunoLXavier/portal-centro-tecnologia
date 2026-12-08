@@ -9,7 +9,11 @@ declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\AtividadeExterna;
 use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\NoticiaEnviada;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\RespostaOutro;
+use Firjan\Component\Centro\Site\Helper\AjudaNoCampo;
 use Firjan\Component\Centro\Site\Helper\Escolha;
+use Firjan\Component\Centro\Site\Helper\OpcaoOutro;
+use Firjan\Component\Centro\Site\Helper\TextoDoOutro;
 use Joomla\CMS\Language\Text;
 
 \defined('_JEXEC') or die;
@@ -51,12 +55,21 @@ $nomes = $desenho->renomeado('atividade_nome') ? [] : [
     'visita' => Text::_('COM_CENTRO_NOTICIA_ATIVIDADE_INSTITUICAO'),
     'evento' => Text::_('COM_CENTRO_NOTICIA_ATIVIDADE_EVENTO_NOME'),
 ];
+// RN-179: as duas listas terminam com "Outro", que abre o texto dele.
+$comOutro = fn (string $nome, string $rotulo, array $opcoes): string => AjudaNoCampo::por(
+    $lista($nome, $rotulo, [...$opcoes, OpcaoOutro::linha()]),
+    OpcaoOutro::texto('jform[' . $nome . ']', AtividadeExterna::OUTROS[$nome], new TextoDoOutro(
+        $valor($nome . '_outro'),
+        $erro($nome . '_outro'),
+        $valor($nome) === RespostaOutro::VALOR
+    ))
+);
 // Formato e participação abrem juntos, só no evento: vão no lugar do primeiro dos dois que aparece.
 $doEvento = fn (): string => '<div data-sobre-evento>' . $desenho->campos('a_noticia', [
     'atividade_formato_id' => fn (): string
-        => $lista('atividade_formato_id', 'COM_CENTRO_NOTICIA_ATIVIDADE_FORMATO', $this->formatos),
+        => $comOutro('atividade_formato_id', 'COM_CENTRO_NOTICIA_ATIVIDADE_FORMATO', $this->formatos),
     'atividade_participacao_id' => fn (): string
-        => $lista('atividade_participacao_id', 'COM_CENTRO_NOTICIA_ATIVIDADE_PARTICIPACAO', $this->participacoes),
+        => $comOutro('atividade_participacao_id', 'COM_CENTRO_NOTICIA_ATIVIDADE_PARTICIPACAO', $this->participacoes),
 ]) . '</div>';
 $empresas = fn (): string => '<div class="control-group"><label for="jform_atividade_empresas">'
     . $desenho->rotulo('atividade_empresas', 'COM_CENTRO_NOTICIA_ATIVIDADE_EMPRESAS')
@@ -69,7 +82,11 @@ $tipos = [
     ['valor' => AtividadeExterna::EVENTO, 'texto' => Text::_('COM_CENTRO_NOTICIA_ATIVIDADE_EVENTO')],
 ];
 ?>
-<?php echo $lista('sobre', 'COM_CENTRO_NOTICIA_SOBRE', $opcoesDoSobre); ?>
+<?php // RN-185: os blocos de cada assunto trazem ajudas próprias; a do "Sobre o quê?" entra na escolha. ?>
+<?php echo AjudaNoCampo::por(
+    $lista('sobre', 'COM_CENTRO_NOTICIA_SOBRE', $opcoesDoSobre),
+    '<div class="form-text">' . $desenho->ajuda('sobre', '') . '</div>'
+); ?>
 <?php if ($this->entrou) : ?>
     <div class="centro-pedido__revela" data-sobre="<?php echo NoticiaEnviada::SOBRE_PEDIDO; ?>">
         <?php echo $this->pedidos === []

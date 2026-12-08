@@ -1,8 +1,8 @@
 <?php
 
 /**
- * Tela 21: sugestões de "Não está na lista" e do "Outro" dos dados contábeis (RN-04, RN-148), com as opções parecidas
- * para associar num clique (4B) e o link para o pedido de origem.
+ * Tela 21: sugestões do "Outro" das listas (RN-04, RN-179), com as opções parecidas para associar num clique (4B) e o
+ * link para o pedido de origem (RF-78).
  */
 
 declare(strict_types=1);
@@ -19,11 +19,22 @@ use Joomla\CMS\Router\Route;
 $acao = Route::_('index.php?option=com_centro');
 $formato = 'd/m H\hi';
 $iso = 'Y-m-d H:i:s';
-// RN-148: a sugestão vem de uma visita ou, no "Outro" dos dados contábeis, de um Pedido administrativo.
-$origem = static function (Sugestao $sugestao): string {
-    [$endereco, $texto, $numero] = $sugestao->visitaId !== null
-        ? ['task=visita.edit&id=', 'COM_CENTRO_SUGESTAO_DA_VISITA', $sugestao->visitaId]
-        : ['view=administrativo&id=', 'COM_CENTRO_SUGESTAO_DO_ADMINISTRATIVO', (int) $sugestao->administrativoId];
+// RF-78: a origem diz o formulário e o número do pedido; as de antes têm só a visita ou o administrativo.
+$destinos = [
+    'visita' => ['task=visita.edit&id=', 'COM_CENTRO_SUGESTAO_DA_VISITA'],
+    'evento' => ['task=visita.edit&id=', 'COM_CENTRO_SUGESTAO_DO_EVENTO'],
+    'administrativo' => ['view=administrativo&id=', 'COM_CENTRO_SUGESTAO_DO_ADMINISTRATIVO'],
+    'acesso' => ['view=acesso&id=', 'COM_CENTRO_SUGESTAO_DO_ACESSO'],
+    'manutencao' => ['view=manutencao&id=', 'COM_CENTRO_SUGESTAO_DA_MANUTENCAO'],
+    'noticia' => ['view=noticiaenviada&id=', 'COM_CENTRO_SUGESTAO_DA_NOTICIA'],
+];
+$origem = static function (Sugestao $sugestao) use ($destinos): string {
+    [$formulario, $numero] = match (true) {
+        $sugestao->origem !== null => [$sugestao->origem->formulario, $sugestao->origem->pedidoId],
+        $sugestao->visitaId !== null => ['visita', $sugestao->visitaId],
+        default => ['administrativo', (int) $sugestao->administrativoId],
+    };
+    [$endereco, $texto] = $destinos[$formulario] ?? $destinos['visita'];
 
     return '<a href="' . Route::_('index.php?option=com_centro&' . $endereco . $numero) . '">'
         . Text::sprintf($texto, $numero) . '</a>';

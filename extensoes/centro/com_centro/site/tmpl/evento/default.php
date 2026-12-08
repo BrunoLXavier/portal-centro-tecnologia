@@ -94,6 +94,7 @@ $oEvento = function () use ($tela, $desenho, $iniciativas, $aceitos): string {
             'quando' => fn (): string => $incluir('default_periodo.php'),
             'o_evento' => fn (): string => $oEvento(),
             'visitantes' => fn (): string => $incluir('default_visitantes.php'),
+            'espaco' => fn (): string => $incluir('default_espaco.php'),
             'apoio' => fn (): string => $incluir('default_apoio.php'),
             'ciencia' => fn (): string => $incluir('default_ciencia.php'),
         ]); ?>

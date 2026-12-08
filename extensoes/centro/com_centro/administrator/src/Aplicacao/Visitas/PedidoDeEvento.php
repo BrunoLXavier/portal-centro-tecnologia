@@ -4,13 +4,23 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Listas\OutrosDoEnvio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\NaturezaPedido;
 
 /** Os campos do formulário "Pedir evento" (tela 5 do mockup dos formulários, RN-27) como vêm do site. */
 final readonly class PedidoDeEvento
 {
+    /** RN-179: as listas do evento que terminam com "Outro", fora o Cargo (no Solicitante). */
+    public const OUTROS = [
+        'publicos' => Lista::PublicosEvento,
+        'necessidades' => Lista::NecessidadesEvento,
+        'sala_id' => Lista::Salas,
+        'alimentacao_id' => Lista::Alimentacao,
+    ];
+
     public string $inicioEm;
     public string $fimEm;
     public ?int $salaId;
@@ -28,6 +38,7 @@ final readonly class PedidoDeEvento
     public ApoioDoPredio $apoio;
     public bool $ciente;
     public bool $caiuNaArmadilha;
+    public OutrosDoEnvio $outros;
 
     /** @var array<string, mixed> os campos como vieram, para a conferência pela configuração (RN-120) */
     public array $campos;
@@ -51,6 +62,7 @@ final readonly class PedidoDeEvento
         $this->apoio = new ApoioDoPredio($campos);
         $this->ciente = CamposDoFormulario::texto($campos, 'ciente') === PedidoDeVisita::SIM;
         $this->caiuNaArmadilha = CamposDoFormulario::texto($campos, PedidoDeVisita::ARMADILHA) !== '';
+        $this->outros = OutrosDoEnvio::ler($campos, self::OUTROS);
     }
 
     /**
