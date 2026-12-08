@@ -1,0 +1,176 @@
+/*
+ * Peças do painel no visual do site (RN-192): retas, sem sombra, com as fontes do site. Valem para as telas do Centro
+ * e do Joomla, sobre as classes do Atum e do Bootstrap. As únicas sombras ficam no painel de Opções e nas listas
+ * suspensas. Cores só por --centro-* (user.css), que têm a versão escura (RN-194).
+ */
+
+/* Formas: cantos zero e nenhuma sombra nas peças que o Atum desenha com valores fixos. */
+.btn,.form-control,.form-select,.input-group>*,.input-group-text,.card,.card-header,.card-footer,.badge,.alert,
+joomla-alert,.list-group,.list-group-item,.pagination .page-link,.nav-tabs .nav-link,.accordion,.accordion-item,
+.accordion-button,.modal-content,.toast,.progress,.popover,.tooltip-inner,.choices__inner,.choices__list--dropdown,
+.choices__item,.table,.subhead,joomla-tab>div[role=tablist],joomla-tab>joomla-tab-element,joomla-tab button[role=tab],
+.form-check-input:not([type=radio]),.quickicon a,.switcher .toggle-outside,.js-stools .btn{border-radius:0!important}
+.card,.subhead,.quickicons-for .quickicon a,.btn:not(:focus-visible),.form-control:not(:focus),
+.form-select:not(:focus),joomla-tab>div[role=tablist],joomla-tab>joomla-tab-element,joomla-tab button[role=tab],
+.choices__inner{box-shadow:none!important}
+
+/* Texto e títulos. */
+body{font-family:var(--centro-fonte)}
+h1,h2,h3,.page-title,.card-header,legend{font-family:var(--centro-fonte-titulo);font-weight:500}
+.page-title{font-size:1.5rem}
+.page-title [class^="icon-"]{display:none}
+:focus-visible{outline:3px solid var(--centro-azul);outline-offset:2px}
+
+/* Cartões: superfície com borda de 1 px. */
+.card{--card-border-color:var(--centro-borda);border:1px solid var(--centro-borda);background:var(--centro-superficie);
+  color:var(--centro-texto)}
+.card-header{background:var(--centro-superficie);border-bottom:1px solid var(--centro-borda);font-size:1.125rem}
+
+/* Botões em Chakra Petch: principal azul cheio, secundário com contorno azul, neutro com contorno cinza. */
+.btn{font-family:var(--centro-fonte-titulo);font-weight:500}
+.btn-primary{--btn-bg:var(--centro-botao);--btn-border-color:var(--centro-botao);--btn-color:#fff;
+  --btn-hover-bg:var(--centro-botao-hover);--btn-hover-border-color:var(--centro-botao-hover);--btn-hover-color:#fff;
+  --btn-active-bg:var(--centro-botao-hover);--btn-active-border-color:var(--centro-botao-hover);
+  background-color:var(--btn-bg);border-color:var(--btn-border-color);color:#fff}
+.btn-primary:hover,.btn-primary:focus-visible{background-color:var(--centro-botao-hover);
+  border-color:var(--centro-botao-hover);color:#fff}
+.btn-outline-primary,.btn-action{
+  --btn-color:var(--centro-azul);--btn-border-color:var(--centro-botao);--btn-hover-bg:var(--centro-azul-claro);
+  --btn-hover-color:var(--centro-azul);--btn-hover-border-color:var(--centro-botao);
+  background:var(--centro-superficie);color:var(--centro-azul);border:1px solid var(--centro-botao)}
+[data-color-scheme="dark"] :is(.btn-outline-primary,.btn-action){border-color:var(--centro-azul)}
+/* Barra de ações: todas com contorno azul; Salvar e Novo em azul cheio. A classe repetida vence as variantes do Atum
+   (.subhead .btn.btn-success:not([disabled])) sem !important. */
+.subhead .btn.btn.btn{--subhead-btn-bg:var(--centro-superficie);--subhead-btn-bg-hvr:var(--centro-azul-claro);
+  --subhead-btn-border:1px solid var(--centro-botao);--subhead-btn-icon:var(--centro-azul);
+  --subhead-btn-icon-hover:var(--centro-azul);color:var(--centro-azul);font-family:var(--centro-fonte-titulo)}
+.subhead .btn.btn.btn:not([disabled]):is(:hover,:focus){color:var(--centro-azul)}
+.subhead .btn.btn.btn:is(.button-apply,.button-new,.btn-primary){--subhead-btn-bg:var(--centro-botao);
+  --subhead-btn-bg-hvr:var(--centro-botao-hover);--subhead-btn-icon:#fff;--subhead-btn-icon-hover:#fff;color:#fff}
+.subhead .btn.btn.btn:is(.button-apply,.button-new,.btn-primary):not([disabled]):is(:hover,:focus){color:#fff}
+[data-color-scheme="dark"] .subhead .btn.btn.btn:not(.button-apply,.button-new,.btn-primary){
+  --subhead-btn-border:1px solid var(--centro-azul)}
+.btn-secondary,.btn-outline-secondary,.btn-light{--btn-color:var(--centro-texto);--btn-bg:var(--centro-superficie);
+  --btn-border-color:var(--centro-campo);--btn-hover-bg:var(--centro-faixa);--btn-hover-color:var(--centro-texto);
+  --btn-hover-border-color:var(--centro-campo);background:var(--centro-superficie);color:var(--centro-texto);
+  border:1px solid var(--centro-campo)}
+.subhead .btn [class^="icon-"],.subhead .btn [class*=" icon-"]{color:inherit}
+
+/* Campos: rótulo acima, borda #b9c5d4, ajuda a 14 px; campos na largura do conteúdo. */
+.form-control,.form-select,.choices__inner{border:1px solid var(--centro-campo);background-color:var(--centro-superficie);
+  color:var(--centro-texto);font-family:var(--centro-fonte)}
+.form-control:focus,.form-select:focus{border-color:var(--centro-botao);
+  box-shadow:0 0 0 1px var(--centro-botao)!important}
+.control-group{display:block;margin-bottom:1rem}
+.control-group>.control-label{width:auto;max-width:none;padding:0 0 .375rem;text-align:start;float:none}
+.control-group>.controls{margin:0;min-width:0}
+.control-label label{font-weight:500}
+.form-text,.small.text-muted,small.text-muted,.text-body-secondary,.control-group .form-text{
+  font-size:.875rem;color:var(--centro-sec)}
+.controls .form-control,.controls .form-select,td>.form-control,.centro-campo .form-control{width:100%;max-width:none}
+.input-group-text{background:var(--centro-faixa);border-color:var(--centro-campo);color:var(--centro-texto)}
+
+/* Sim e Não (switcher): blocos colados, o escolhido em azul cheio. */
+.switcher{display:inline-flex;width:auto;height:auto;position:relative}
+.switcher input{position:absolute;inset:0 auto auto 0;width:1px;height:1px;opacity:0}
+.switcher label{position:static;display:block;opacity:1!important;z-index:auto!important;margin:0 0 0 -1px;
+  min-width:4.5rem;height:auto;padding:0 .875rem;line-height:2.375rem;text-align:center;cursor:pointer;
+  border:1px solid var(--centro-campo);background:var(--centro-superficie);color:var(--centro-texto)}
+.switcher label:first-of-type{margin-left:0}
+.switcher input:checked+label{background:var(--centro-botao);border-color:var(--centro-botao);color:#fff;
+  position:relative;z-index:1!important}
+.switcher input:focus-visible+label{outline:3px solid var(--centro-azul);outline-offset:2px}
+.switcher .toggle-outside{display:none}
+
+/* Chaves (form-switch): retas, com o botão quadrado. */
+.form-switch .form-check-input{--form-switch-bg:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3crect x='-3' y='-3' width='6' height='6' fill='%234a5a70'/%3e%3c/svg%3e");
+  border-color:var(--centro-campo)}
+.form-switch .form-check-input:checked{--form-switch-bg:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3crect x='-3' y='-3' width='6' height='6' fill='%23fff'/%3e%3c/svg%3e");
+  background-color:var(--centro-botao);border-color:var(--centro-botao)}
+.form-check-input:checked{background-color:var(--centro-botao);border-color:var(--centro-botao)}
+
+/* Abas: a escolhida com o traço laranja embaixo. */
+joomla-tab>div[role=tablist]{background:var(--centro-superficie);border:1px solid var(--centro-borda);
+  border-bottom:1px solid var(--centro-borda)}
+joomla-tab button[role=tab]{font-family:var(--centro-fonte-titulo);font-weight:500;color:var(--centro-sec);
+  background:none!important;box-shadow:none}
+joomla-tab button[role=tab]:hover{color:var(--centro-texto)}
+joomla-tab button[role=tab][aria-selected=true],joomla-tab button[role=tab][aria-expanded=true]{
+  color:var(--centro-texto);background:none!important}
+joomla-tab button[role=tab][aria-selected=true]::after,joomla-tab button[role=tab][aria-expanded=true]::after{
+  height:3px;bottom:0;background-color:var(--centro-laranja);opacity:1}
+joomla-tab>joomla-tab-element{background:var(--centro-superficie);border:1px solid var(--centro-borda);border-top:0}
+.nav-tabs .nav-link.active{border-bottom:3px solid var(--centro-laranja)}
+
+/* Tabelas: cabeçalho em Barlow Condensed maiúsculo. */
+.table{--table-bg:var(--centro-superficie);--table-color:var(--centro-texto);--table-border-color:var(--centro-borda);
+  border:1px solid var(--centro-borda)}
+.table>thead>tr>th,.table>thead>tr>td{font-family:var(--centro-fonte-num);font-weight:500;text-transform:uppercase;
+  letter-spacing:.05em;color:var(--centro-sec);border-bottom:2px solid var(--centro-borda)}
+.table>thead>tr>th a{color:inherit}
+/* Linhas destacadas no modo escuro: o Atum mantém o fundo claro das linhas .table-primary (pedido ainda não aberto)
+   e .table-warning (mudado) com o texto claro do modo escuro. Aqui elas ganham fundo escuro com texto claro. */
+[data-color-scheme="dark"] .table-primary{--table-bg:var(--centro-azul-claro);--table-color:var(--centro-texto);
+  --table-border-color:var(--centro-borda);--table-striped-bg:#243063;--table-striped-color:var(--centro-texto);
+  --table-hover-bg:#28366e;--table-hover-color:var(--centro-texto);--table-active-bg:#28366e;
+  --table-active-color:var(--centro-texto)}
+[data-color-scheme="dark"] .table-warning{--table-bg:var(--centro-laranja-claro);--table-color:var(--centro-texto);
+  --table-border-color:var(--centro-borda);--table-striped-bg:#43301a;--table-striped-color:var(--centro-texto);
+  --table-hover-bg:#4a351c;--table-hover-color:var(--centro-texto);--table-active-bg:#4a351c;
+  --table-active-color:var(--centro-texto)}
+[data-color-scheme="dark"] :is(.table-primary,.table-warning)>*{color:var(--centro-texto)}
+[data-color-scheme="dark"] :is(.table-primary,.table-warning) a:not(.btn){color:var(--centro-azul)}
+[data-color-scheme="dark"] :is(.table-primary,.table-warning) .text-muted{color:var(--centro-sec)!important}
+[data-color-scheme="dark"] :is(.table-primary,.table-warning) .text-danger{color:var(--centro-erro)!important}
+/* Tabelas largas (RN-171, chamados 118 e 120): rolam de lado dentro da própria caixa, sem empurrar a página. Os itens
+   em flex do Atum aceitam encolher; quem segura a tabela rola. O título fica parado ao rolar. */
+.wrapper>.container-main,.row>[class*="col-"]{min-width:0}
+:is(div,form,section):has(>table.table){position:relative;overflow-x:auto;max-width:100%}
+.table :is(th,td),.table :is(th,td) *{word-break:normal;overflow-wrap:break-word}
+.table>thead>tr>th,.table>tbody>tr>td.text-center,.table .btn,.table time{white-space:nowrap}
+.table:has(.centro-coluna-titulo)>tbody>tr>th[scope="row"],.table>thead>tr>th.centro-coluna-titulo{min-width:16rem;
+  position:sticky;left:0;z-index:1;
+  background-color:var(--body-bg);box-shadow:inset -1px 0 0 var(--centro-borda)}
+
+/* Números: horas, datas e contagens. */
+.centro-num{font-family:var(--centro-fonte-num);font-weight:500}
+
+/* Etiquetas retas. */
+.badge{font-weight:500}
+
+/* Avisos do sistema: filete à esquerda. */
+joomla-alert,.alert{border:0;border-left:3px solid currentColor}
+joomla-alert[type=success],.alert-success{--alert-bg:var(--centro-ok-fundo);background:var(--centro-ok-fundo);
+  color:var(--centro-ok)}
+joomla-alert[type=danger],.alert-danger{--alert-bg:var(--centro-erro-fundo);background:var(--centro-erro-fundo);
+  color:var(--centro-erro)}
+joomla-alert[type=warning],.alert-warning{background:var(--centro-laranja-claro);color:var(--centro-aviso-texto);
+  border-left-color:var(--centro-laranja)}
+joomla-alert[type=info],.alert-info{background:var(--centro-azul-claro);color:var(--centro-texto);
+  border-left-color:var(--centro-azul)}
+joomla-alert .alert-heading,joomla-alert .alert-message{color:inherit}
+
+/* Paginação: blocos colados. */
+.pagination{--pagination-border-radius:0;gap:0}
+.pagination .page-link{margin-left:-1px;border:1px solid var(--centro-borda);background:var(--centro-superficie);
+  color:var(--centro-azul);min-width:2.5rem;text-align:center}
+.pagination .page-item.active .page-link,.pagination .page-link[aria-current]{background:var(--centro-botao);
+  border-color:var(--centro-botao);color:#fff}
+
+/* Seleção com busca (Choices.js): a mesma seta das seleções; itens escolhidos como etiquetas retas azul-claras. */
+:root:root .choices:is([data-type*=select-one],[data-type*=select-multiple]) .choices__inner{
+  background:var(--form-select-background)}
+.choices{border-radius:0}
+.choices__list--multiple .choices__item{background:var(--centro-azul-claro)!important;color:var(--centro-azul)!important;
+  border:1px solid var(--centro-botao)!important;font-weight:500}
+.choices__list--dropdown{border:1px solid var(--centro-campo);background:var(--centro-superficie);color:var(--centro-texto)}
+
+/* Janelas (joomla-dialog) e o painel de Opções: as únicas com sombra, além das listas suspensas. */
+joomla-dialog dialog,.joomla-dialog-container{border-radius:0;border:1px solid var(--centro-borda)}
+
+/* Editor TinyMCE: a barra fica fora do quadro do texto, na faixa. */
+.tox.tox-tinymce{border:1px solid var(--centro-campo)!important;border-radius:0!important}
+.tox .tox-editor-header,.tox .tox-toolbar,.tox .tox-toolbar__primary,.tox .tox-menubar{
+  background:var(--centro-faixa)!important}
+.tox .tox-editor-header{border-bottom:1px solid var(--centro-campo)!important;box-shadow:none!important}
+.tox .tox-tbtn{border-radius:0!important}

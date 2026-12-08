@@ -30,8 +30,10 @@
             "@lint",
             "@tipos",
             "@arquitetura",
+            "@contraste",
             "@testes"
         ],
+        "contraste": "php ferramentas/contraste.php",
         "pacotes": "php ferramentas/empacotar.php"
     },
     "config": {
