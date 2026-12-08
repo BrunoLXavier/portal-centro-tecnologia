@@ -9,16 +9,22 @@ namespace Firjan\Component\Centro\Site\Helper;
 /**
  * Onde a ajuda do campo entra no HTML (RN-185): dentro do invólucro do campo (`control-group` ou `fieldset.escolha`),
  * no mesmo pai do rótulo, para o CSS do tema a pôr logo abaixo dele. Um invólucro de fora (campo que se revela,
- * coluna da grade) é atravessado até o campo (chamado 116). Sem invólucro conhecido, a ajuda vai depois, como antes.
+ * coluna da grade) é atravessado até o campo (chamado 116), e o cabeçalho do bloco antes dele fica de fora. Sem
+ * invólucro conhecido, a ajuda vai depois, como antes.
  */
 final class AjudaNoCampo
 {
     private const ATRAVESSA = '/^<div class="(?:centro-pedido__revela|col-)[^"]*"[^>]*>/';
+    private const CABECALHO = '#^<(h2|p)\b[^>]*>.*?</\1>#s';
     private const CAMPO = '/^<(div) class="control-group[^"]*"[^>]*>|^<(fieldset) class="escolha[^"]*"[^>]*>/';
 
     public static function por(string $html, string $ajuda): string
     {
         $limpo = trim($html);
+        // O título e a introdução do bloco que o trecho traz antes do campo (Pedir acesso) ficam fora da conta.
+        if (preg_match(self::CABECALHO, $limpo, $cabecalho) === 1) {
+            return $cabecalho[0] . self::por(substr($limpo, strlen($cabecalho[0])), $ajuda);
+        }
         if (preg_match(self::ATRAVESSA, $limpo, $abertura) === 1 && self::fechaNoFim($limpo, 'div')) {
             $dentro = substr($limpo, strlen($abertura[0]), -strlen('</div>'));
             $junto = self::noCampo($dentro, $ajuda) ?? $dentro . $ajuda;
@@ -35,7 +41,7 @@ final class AjudaNoCampo
         if (preg_match(self::CAMPO, $limpo, $abertura) !== 1) {
             return null;
         }
-        $tag = ($abertura[1] ?? '') !== '' ? $abertura[1] : ($abertura[2] ?? 'div');
+        $tag = $abertura[1] !== '' ? $abertura[1] : ($abertura[2] ?? 'div');
         if (!self::fechaNoFim($limpo, $tag)) {
             return null;
         }
