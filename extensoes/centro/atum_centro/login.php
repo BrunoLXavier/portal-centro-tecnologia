@@ -20,6 +20,17 @@ use Joomla\CMS\Uri\Uri;
 
 require __DIR__ . '/preparar.php';
 
+/**
+ * Variáveis que o preparar.php define (o phpstan não as acompanha pelo require).
+ *
+ * @var string $option
+ * @var string $view
+ * @var string $layout
+ * @var string $task
+ * @var string $themeModeAttr
+ * @var array<int, string> $a11yClasses
+ */
+
 Text::script('JGLOBAL_WARNCOOKIES');
 HTMLHelper::_('bootstrap.dropdown');
 
