@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Acesso;
 
 use DateTimeImmutable;
+use Firjan\Component\Centro\Administrator\Aplicacao\Listas\OutrosDoEnvio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\CamposDoFormulario;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DadosDaVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Formatos\Telefone;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Pessoas\Cpf;
 
 /**
@@ -19,6 +21,14 @@ final readonly class PedidoDeAcesso
 {
     /** Nome do campo escondido que só robôs preenchem (RN-23). */
     public const ARMADILHA = 'site_web';
+
+    /** RN-179: as listas do acesso que terminam com "Outro"; o texto vai à Segurança como pedido a avaliar (RN-180). */
+    public const OUTROS = [
+        'contratacao_id' => Lista::TiposContratacao,
+        'hub' => Lista::AcessosHub,
+        'comuns' => Lista::AcessosComuns,
+        'area_restrita_id' => Lista::AreasRestritas,
+    ];
 
     private const TAMANHO_MAXIMO = 150;
     private const CRACHA_MAXIMO = 30;
@@ -41,6 +51,7 @@ final readonly class PedidoDeAcesso
     /** aaaa-mm-dd, ou '' quando não veio ou não se lê. */
     public string $treinamento;
     public bool $caiuNaArmadilha;
+    public OutrosDoEnvio $outros;
 
     /** @param array<string, mixed> $campos com os nomes dos campos do formulário */
     public function __construct(public array $campos)
@@ -62,6 +73,7 @@ final readonly class PedidoDeAcesso
         $this->areaRestritaId = CamposDoFormulario::id($campos, 'area_restrita_id');
         $this->treinamento = self::data(CamposDoFormulario::texto($campos, 'treinamento'));
         $this->caiuNaArmadilha = CamposDoFormulario::texto($campos, self::ARMADILHA) !== '';
+        $this->outros = OutrosDoEnvio::ler($campos, self::OUTROS);
     }
 
     /** @return array<string, string> mensagem por nome de campo, sem os arquivos */
@@ -71,15 +83,19 @@ final readonly class PedidoDeAcesso
         $grupos = ['hub' => [$this->hub, $opcoes->hub], 'comuns' => [$this->comuns, $opcoes->comuns]];
         foreach ($grupos as $campo => [$marcadas, $validas]) {
             $erro = self::erroDoGrupo($marcadas, $validas, $opcoes);
-            if ($erro !== null) {
+            // RN-180: só "Outro" marcado satisfaz o grupo.
+            if ($erro !== null && !($marcadas === [] && $this->outros->escolheu($campo))) {
                 $erros[$campo] = $erro;
             }
         }
-        if (!in_array($this->areaRestritaId, $opcoes->areasRestritas, true)) {
+        // RN-180: a área "Outro" a Segurança avalia pelo texto, sem a biossegurança das áreas da lista.
+        $areaOutra = $this->outros->escolheu('area_restrita_id');
+        if (!$areaOutra && !in_array($this->areaRestritaId, $opcoes->areasRestritas, true)) {
             $erros['area_restrita_id'] = 'Escolha a área restrita, ou Nenhum.';
-        } elseif ($opcoes->pedeBiosseguranca($this->areaRestritaId) && $this->treinamento === '') {
+        } elseif (!$areaOutra && $opcoes->pedeBiosseguranca($this->areaRestritaId) && $this->treinamento === '') {
             $erros['treinamento'] = 'Informe a data do treinamento de biossegurança.';
         }
+        $this->outros->conferir($erros);
 
         return $erros;
     }
@@ -103,7 +119,8 @@ final readonly class PedidoDeAcesso
         if ($this->cracha === '' || mb_strlen($this->cracha) > self::CRACHA_MAXIMO) {
             $erros['cracha'] = 'Informe o número do crachá, que fica no verso dele.';
         }
-        if (!in_array($this->contratacaoId, $opcoes->contratacoes, true)) {
+        $contratacaoOutra = $this->outros->escolheu('contratacao_id');
+        if (!$contratacaoOutra && !in_array($this->contratacaoId, $opcoes->contratacoes, true)) {
             $erros['contratacao_id'] = 'Escolha o tipo de contratação.';
         }
 

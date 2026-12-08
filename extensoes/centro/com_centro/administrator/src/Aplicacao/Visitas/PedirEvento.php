@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarAdministracao;
+use Firjan\Component\Centro\Administrator\Aplicacao\Listas\RespostasOutro;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\OrigemDaSugestao;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\OrigemVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\RegraDosDocumentos;
 
@@ -26,6 +28,7 @@ final class PedirEvento
         OpcoesDoPedido $opcoes,
         private readonly AvisarAdministracao $aviso,
         private readonly AnexosDoPedido $anexos,
+        private readonly RespostasOutro $outros,
     ) {
         $this->passos = new PassosDoEnvio($repositorio, $limitador);
         $this->conferencias = new ConferenciasDoPedido($opcoes);
@@ -61,9 +64,15 @@ final class PedirEvento
         if ($parado !== null) {
             return $parado;
         }
-        $pelaLista = $this->conferencias->contabeisPelaLista($pedido->apoio->alimentacaoId);
+        $pelaLista = $this->conferencias->contabeisPelaLista($pedido->apoio);
         $dados = $pedido->paraDados($conta, $this->passos->cienteEm($agora), $pelaLista);
         $id = $this->repositorio->registrar($dados, OrigemVisita::Site);
+        // RN-179: o texto de cada "Outro" fica com o pedido e vira sugestão.
+        $this->outros->guardar(
+            new OrigemDaSugestao('evento', $id),
+            [...$pedido->quem->outros->respostas(), ...$pedido->outros->respostas()],
+            $agora
+        );
         foreach ($enviados as $documento) {
             $this->anexos->guardar($id, $documento);
         }
@@ -86,9 +95,10 @@ final class PedirEvento
         if ($pedido->cronograma === '') {
             $erros['evento_cronograma'] = 'Informe o cronograma.';
         }
-        if ($pedido->publicos === []) {
+        if ($pedido->publicos === [] && !$pedido->outros->escolheu('publicos')) {
             $erros['publicos'] = 'Marque ao menos um público.';
         }
+        $pedido->outros->conferir($erros);
         $this->conferencias->projetoEIniciativa($pedido->deProjeto, $pedido->projeto, $pedido->iniciativa, $erros);
         $this->conferencias->quemPede($pedido->quem, $erros);
         $this->conferencias->apoio($pedido->apoio, $pedido->quem->unidadeId, $erros);

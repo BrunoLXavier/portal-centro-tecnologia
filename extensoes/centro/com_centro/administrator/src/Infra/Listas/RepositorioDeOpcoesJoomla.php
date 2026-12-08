@@ -10,6 +10,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Listas\RepositorioDeOpcoes;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\AcaoSugestao;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\OrigemDaSugestao;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Sugestao;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\OrganizacoesDaVisita;
 use Joomla\Database\DatabaseInterface;
@@ -129,7 +130,8 @@ final class RepositorioDeOpcoesJoomla implements RepositorioDeOpcoes
     public function sugestoesPendentes(): array
     {
         $consulta = $this->banco->getQuery(true)
-            ->select(['id', 'lista', 'texto', 'visita_id', 'administrativo_id', 'recebida_em'])
+            ->select(['id', 'lista', 'texto', 'visita_id', 'administrativo_id', 'formulario', 'pedido_id'])
+            ->select('recebida_em')
             ->from($this->banco->quoteName(self::SUGESTOES))
             ->where("situacao = 'pendente'")
             ->order(['recebida_em', 'id']);
@@ -147,6 +149,8 @@ final class RepositorioDeOpcoesJoomla implements RepositorioDeOpcoes
             'lista' => $lista->value,
             'texto' => $texto,
             'administrativo_id' => $administrativoId,
+            'formulario' => 'administrativo',
+            'pedido_id' => $administrativoId,
             'recebida_em' => $quando->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d H:i:s'),
         ];
         $this->banco->insertObject(self::SUGESTOES, $sugestao);
@@ -256,6 +260,8 @@ final class RepositorioDeOpcoesJoomla implements RepositorioDeOpcoes
             $linha->visita_id === null ? null : (int) $linha->visita_id,
             new DateTimeImmutable((string) $linha->recebida_em, new DateTimeZone('UTC')),
             $linha->administrativo_id === null ? null : (int) $linha->administrativo_id,
+            $linha->formulario === null || $linha->pedido_id === null
+                ? null : new OrigemDaSugestao((string) $linha->formulario, (int) $linha->pedido_id),
         );
     }
 }

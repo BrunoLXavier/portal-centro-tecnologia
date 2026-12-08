@@ -57,7 +57,8 @@ final class ComposicaoDoAdministrativo
             $this->limitador,
             $this->relogio,
             ComposicaoDosAvisos::financeiro(),
-            (new ComposicaoDosFormularios($this->banco))->consultar()
+            (new ComposicaoDosFormularios($this->banco))->consultar(),
+            ComposicaoDosOutros::respostas()
         );
     }
 

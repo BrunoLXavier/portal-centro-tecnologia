@@ -21,6 +21,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Visitas\Visita;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 use Testes\Centro\Apoio\AvisosEmMemoria;
+use Testes\Centro\Apoio\RespostasOutroEmMemoria;
 
 final class PedirVisitaTest extends TestCase
 {
@@ -45,7 +46,8 @@ final class PedirVisitaTest extends TestCase
             new LimitadorDeEnvios($this->envios, 10, 10),
             $this->relogio,
             new OpcoesDoPedido(new GradeDeHorarios('08:00', '18:00', [1, 2, 3, 4, 5])),
-            new AvisarAdministracao(new AvisosEmMemoria(), new EnderecosDosAvisos('', '', ''), $this->repositorio)
+            new AvisarAdministracao(new AvisosEmMemoria(), new EnderecosDosAvisos('', '', ''), $this->repositorio),
+            new RespostasOutroEmMemoria()
         );
         $this->repositorio->guardar($this->gravada(self::APROVADA, '14:30', '17:00', EstadoVisita::Aprovada));
         $this->repositorio->organizacoes[self::APROVADA] = 'Laboratório parceiro';
@@ -125,11 +127,11 @@ final class PedirVisitaTest extends TestCase
         self::assertNull($this->repositorio->dados[$anonimo]->registradoPor);
     }
 
-    #[TestDox('RN-04, RN-05: organizações da lista e digitadas, uma por linha, sem vazias nem repetidas')]
+    #[TestDox('RN-05, RN-181: da lista e, com "Outra", digitadas, uma por linha, sem vazias nem repetidas')]
     public function testNaoEstaNaLista(): void
     {
         $id = (int) $this->enviar([
-            'organizacoes' => ['11', '12', '11', '0'],
+            'organizacoes' => ['11', '12', '11', '0', 'outro'],
             'organizacoes_texto' => "  Empresa nova de energia \n\nStartup de sensores\nStartup de sensores",
             'objetivo_id' => '5',
             'objetivo_texto' => 'ignorado porque escolheu uma opção',
@@ -146,7 +148,7 @@ final class PedirVisitaTest extends TestCase
     {
         $sem = $this->enviar(['organizacoes' => [], 'organizacoes_texto' => ' ']);
         $longo = $this->enviar(['objetivo_id' => '-1', 'objetivo_texto' => str_repeat('x', 151)]);
-        $organizacaoLonga = $this->enviar(['organizacoes_texto' => str_repeat('x', 151)]);
+        $organizacaoLonga = $this->enviar(['organizacoes' => ['outro'], 'organizacoes_texto' => str_repeat('x', 151)]);
         self::assertArrayHasKey('organizacoes', $sem->erros);
         self::assertArrayHasKey('organizacoes_texto', $organizacaoLonga->erros);
         self::assertArrayHasKey('objetivo_texto', $longo->erros);

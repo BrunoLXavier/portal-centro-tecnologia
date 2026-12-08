@@ -16,7 +16,8 @@ use Firjan\Component\Centro\Administrator\Infra\Listas\DetalhesDoAcesso;
 /**
  * Parte do centro:configurar dos formulários, fase 1 (RN-29): as listas novas nascem com as opções do Microsoft
  * Forms só quando estão vazias; depois, quem manda é a administração. "Vaga no estacionamento" não entra nas
- * necessidades do evento, porque o apoio do prédio já pergunta (RN-28).
+ * necessidades do evento, porque o apoio do prédio já pergunta (RN-28). Nenhuma nasce com "Outro": o site o põe no
+ * fim de cada lista (RN-179).
  */
 trait ConfigurarListasDoForms
 {
@@ -30,7 +31,6 @@ trait ConfigurarListasDoForms
             ['Comércio varejista', null], ['Confecção, têxtil e fibras', null], ['Educação', null],
             ['Fabricação de material medicinal e odontológico', null], ['Óleo e gás', null],
             ['Papel e celulose', null], ['Perfumaria e cosméticos', null], ['Saúde', null], ['Materiais', null],
-            ['Outra', null],
         ],
         'Laboratorios' => [
             ['Inspeção e Integridade', 'Térreo'], ['Sistemas Virtuais', 'Térreo'],
@@ -45,21 +45,19 @@ trait ConfigurarListasDoForms
         'PublicosEvento' => [
             ['Colaboradores Firjan', 'De outras unidades da Firjan.'], ['Clientes', 'Empresas atendidas pela unidade.'],
             ['Agentes públicos', 'Governo e órgãos públicos.'], ['Parceiros externos', 'Instituições parceiras.'],
-            ['Colaboradores internos', 'Quem trabalha no prédio.'], ['Outro', 'Conte na descrição do evento.'],
+            ['Colaboradores internos', 'Quem trabalha no prédio.'],
         ],
         'NecessidadesEvento' => [
             ['Transmissão', 'Ao vivo pela internet.'], ['Peça de divulgação', 'Convite, cartaz ou post.'],
             ['Tradução simultânea', null], ['Cobertura jornalística', 'Fotos e texto para notícia.'],
             ['Papelaria', null], ['Microfone', 'Para falas ao público.'],
-            ['Outra', 'Conte na descrição do evento.'],
         ],
         'FormatosEventoExterno' => [
             ['Feiras e exibições', null], ['Rodadas de negócios', null], ['Seminário técnico', null],
-            ['Outro', null],
         ],
         'Participacoes' => [
             ['Expositor', 'Com estande ou mesa.'], ['Organizador', 'A unidade fez o evento.'],
-            ['Palestrante', 'Alguém da unidade falou.'], ['Visitante', 'A unidade assistiu.'], ['Outra', null],
+            ['Palestrante', 'Alguém da unidade falou.'], ['Visitante', 'A unidade assistiu.'],
         ],
         // Formulários, fase 3 (RN-88): as listas do acesso, com as opções do Forms.
         'TiposContratacao' => [

@@ -8,10 +8,12 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarManutencao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\AjusteDoEnvio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\Catalogos\SolicitarManutencao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\ConsultarConfiguracao;
+use Firjan\Component\Centro\Administrator\Aplicacao\Listas\RespostasOutro;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Conta;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\LimitadorDeEnvios;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ResultadoDoPedido;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\OrigemDaSugestao;
 
 /**
  * "Pedir manutenção" (RN-57 a RN-59): aberto a todos, com a armadilha e o limite de envios sem login de RN-23,
@@ -26,6 +28,7 @@ final class PedirManutencao
         private readonly Relogio $relogio,
         private readonly AvisarManutencao $aviso,
         private readonly ?ConsultarConfiguracao $configuracao = null,
+        private readonly ?RespostasOutro $outros = null,
     ) {
     }
 
@@ -46,6 +49,9 @@ final class PedirManutencao
             return ResultadoDoPedido::invalido($erros);
         }
         $numero = $this->repositorio->gravar($pedido, $conta?->id, $agora);
+        // RN-179: o cargo "Outro" fica com o pedido e vira sugestão.
+        $origem = new OrigemDaSugestao(SolicitarManutencao::CHAVE, $numero);
+        $this->outros?->guardar($origem, $pedido->solicitante->outros->respostas(), $agora);
         if ($conta === null) {
             $this->limitador->registrar($chaveDoEnvio, $agora);
         }
