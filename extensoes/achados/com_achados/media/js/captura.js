@@ -79,7 +79,30 @@
           }
           campo.querySelectorAll('*').forEach((filho) => { filho.style.visibility = 'hidden'; });
         });
+        corrigirParaACaptura(copia);
       },
+    });
+  }
+
+  // O html2canvas 1.4.1 erra dois desenhos comuns no site, e a captura saía diferente da tela (achados 125, 126 e
+  // 130): pinta a sombra interna como fundo cheio e perde o texto solto do item escolhido numa seleção com busca.
+  // Os ajustes valem só na cópia que ele desenha; a página não muda.
+  function corrigirParaACaptura(copia) {
+    const janela = copia.defaultView;
+    copia.body.querySelectorAll('*').forEach((no) => {
+      const sombra = janela.getComputedStyle(no).boxShadow;
+      if (!sombra.includes('inset')) {
+        return;
+      }
+      const faixa = /(rgba?\([^)]*\)|#\w+)\s+(-?[\d.]+)px\s+0px/.exec(sombra);
+      no.style.boxShadow = 'none';
+      const largura = faixa ? Number(faixa[2]) : 0;
+      if (largura !== 0) {
+        no.style[largura > 0 ? 'borderLeft' : 'borderRight'] = Math.abs(largura) + 'px solid ' + faixa[1];
+      }
+    });
+    copia.querySelectorAll('.choices__list--single .choices__item').forEach((item) => {
+      Object.assign(item.style, { display: 'inline-flex', alignItems: 'center', gap: '4px', width: 'auto' });
     });
   }
 

@@ -278,6 +278,7 @@ Ao fim de cada mudança, registre aqui uma linha com o aprendizado durável (com
 - Cartão "Agora / A seguir" (1.30.5, RN-19): sem mais nada hoje, o próximo vai na faixa `.centro-agenda__outro-dia` ("Amanhã" ou "Próxima visita"), decidida só no leiaute `default_hoje.php` do `mod_centro_agenda`. Para ver no 8081, abra `/#agenda`: a primeira tela é o palco.
 - Item marcado do menu da página inicial (1.30.4): o servidor só marca o primeiro bloco; o `menu-atual.js` (só na inicial) move o `aria-current` para o bloco no primeiro terço da tela, e no fim da página para o último. Ao testar rolagem, use `behavior: "instant"`: o site tem `scroll-behavior: smooth`.
 - Páginas de erro e manutenção (1.30.6): `tpl_centro/error.php` (texto por código em `TPL_CENTRO_ERRO_<código>_*`; a barra recebe `semAtual`, porque no erro o item ativo é o Início) e `tpl_centro/offline.php`. O `centro:configurar` troca só a mensagem de manutenção em inglês da instalação. Para ver códigos que o Joomla quase não gera, copie para o contêiner um `error.php` que leia o código de `?c=`, e reinstale depois (com o `chown`); para a manutenção, `config:set offline=true` e volte com `false`.
+- Captura dos achados (`pkg_achados` 0.3.4): o html2canvas 1.4.1 pinta `box-shadow` interna como fundo cheio e perde o texto solto do item escolhido do Choices de escolha única; o `captura.js` corrige só na cópia (`corrigirParaACaptura`, no `onclone`). Teste de captura: rode o `html2canvas` da página com as opções do `captura.js` e compare com o print do navegador.
 
 ## 16. Nunca
 
