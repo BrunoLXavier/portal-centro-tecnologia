@@ -78,15 +78,21 @@ final class CartaoDaAgenda
 
     /**
      * RN-187: em cima, o dia da semana abreviado e a data ("Ter 08/12/26"); embaixo, "início às fim" ("9h às 11h30").
-     * O pedido de mais de um dia acrescenta "até Sex 11/12".
+     * No pedido de mais de um dia, o primeiro dia acrescenta "até Sex 11/12"; os seguintes mostram só "até 12h" no
+     * último dia, porque a marca "Nº dia de N" já diz que o pedido continua.
      *
      * @return array{string, list<string>} a data e as linhas de baixo
      */
     private static function colunaDaHora(PedacoDoDia $pedaco, VisitaPublica $visita): array
     {
-        $inicio = $visita->intervalo->inicio;
         $fim = $visita->intervalo->fim;
-        $horas = [Formato::horario($inicio->format('H:i'), $fim->format('H:i'))];
+        $data = Formato::diaCurto($pedaco->dia->format('Y-m-d')) . ' ' . $pedaco->dia->format('d/m/y');
+        if (!$pedaco->ehPrimeiro()) {
+            $ate = Text::sprintf('COM_CENTRO_AGENDA_ATE', self::hora($fim));
+
+            return [$data, $pedaco->ehUltimo() ? [$ate] : []];
+        }
+        $horas = [Formato::horario($visita->intervalo->inicio->format('H:i'), $fim->format('H:i'))];
         if ($pedaco->totalDeDias > 1) {
             $horas[] = Text::sprintf(
                 'COM_CENTRO_AGENDA_ATE',
@@ -94,7 +100,7 @@ final class CartaoDaAgenda
             );
         }
 
-        return [Formato::diaCurto($pedaco->dia->format('Y-m-d')) . ' ' . $pedaco->dia->format('d/m/y'), $horas];
+        return [$data, $horas];
     }
 
     private static function marcaDosDias(VisitaPublica $visita, PedacoDoDia $pedaco): string

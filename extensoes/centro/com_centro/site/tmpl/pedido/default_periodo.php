@@ -39,8 +39,22 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!data || !comeca || !termina || !inicio || !fim) {
         return;
     }
+    // A Data do fim é obrigatória só quando aparece; fechada, o revela a desliga e ela não vai no envio.
+    const rotuloFim = document.querySelector('label[for="jform_data_fim"]');
+    const marcarDataFim = (obrigatoria) => {
+        if (!dataFim) {
+            return;
+        }
+        dataFim.required = obrigatoria;
+        dataFim.classList.toggle('required', obrigatoria);
+        rotuloFim?.querySelector('.star')?.remove();
+        if (obrigatoria) {
+            rotuloFim?.insertAdjacentHTML('beforeend', '<span class="star" aria-hidden="true">&#160;*</span>');
+        }
+    };
     const atualizar = () => {
         const mesmoDia = !outroDia?.checked;
+        marcarDataFim(!mesmoDia);
         [...termina.options].forEach((opcao) => {
             opcao.disabled = mesmoDia && opcao.value !== '' && comeca.value !== '' && opcao.value <= comeca.value;
         });
