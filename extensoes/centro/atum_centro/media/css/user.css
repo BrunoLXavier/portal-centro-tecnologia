@@ -2,12 +2,10 @@
  * Tema do painel no visual do site (RN-188 a RN-194; ADR 0012 e 0015): só as fontes e as variáveis.
  * O Atum carrega este arquivo (asset "template.user") depois do CSS dele. As cores do Atum vêm de um estilo em
  * linha em :root, por isso as variáveis aqui usam :root:root, que vence pela especificidade sem depender da ordem.
- * As peças ficam em centro-pecas.css e as telas do Centro em centro-telas.css.
+ * As peças ficam em centro-pecas.css, a barra e o menu em centro-moldura.css e as telas do Centro em centro-telas.css,
+ * registrados pelo index.php do tema depois deste.
  * O ferramentas/contraste.php lê as --centro-* daqui e confere os pares de texto nos dois modos (RN-194).
  */
-@import url("centro-pecas.css");
-@import url("centro-telas.css");
-
 @font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;
   src:url("../fonts/barlow-latin-400-normal.woff2") format("woff2")}
 @font-face{font-family:"Barlow";font-weight:500;font-style:normal;font-display:swap;
