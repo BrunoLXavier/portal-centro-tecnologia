@@ -9,6 +9,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\AjusteDoEnvio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\Catalogos\PedidoAdministrativo as Catalogo;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\Catalogos\Solicitante as BlocoSolicitante;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\ConsultarConfiguracao;
+use Firjan\Component\Centro\Administrator\Aplicacao\Listas\RespostasOutro;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Conta;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DocumentoDoEnvio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\LimitadorDeEnvios;
@@ -21,6 +22,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Administrativo\RegraDosAnexos;
 use Firjan\Component\Centro\Administrator\Dominio\Formatos\ConferenciaDeDatas;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\ConfiguracaoEfetiva;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\OrigemDaSugestao;
 
 /**
  * "Pedido administrativo" (RN-105 a RN-109): aberto a todos, com a armadilha e o limite sem login de RN-23; grava o
@@ -43,6 +45,7 @@ final class PedirAdministrativo
         private readonly Relogio $relogio,
         private readonly AvisarFinanceiro $aviso,
         private readonly ?ConsultarConfiguracao $configuracao = null,
+        private readonly ?RespostasOutro $outros = null,
     ) {
     }
 
@@ -99,7 +102,7 @@ final class PedirAdministrativo
                 $this->guarda->arquivos->guardar($numero, $campo->nome, 0, $documento);
             }
         }
-        $this->sugerirContabeis($pedido, $numero, $agora);
+        $this->sugerirOutros($pedido, $numero, $agora);
         if ($conta === null) {
             $this->limitador->registrar($chaveDoEnvio, $agora);
         }
@@ -111,11 +114,17 @@ final class PedirAdministrativo
         return ResultadoDoPedido::enviado($numero, []);
     }
 
-    /** RN-148: o texto do "Outro" de cada dado contábil vira sugestão pendente da lista (RN-04). */
-    private function sugerirContabeis(PedidoAdministrativo $pedido, int $numero, \DateTimeImmutable $agora): void
+    /**
+     * RN-148, RN-179: o texto do "Outro" de cada lista do caminho vira sugestão pendente da lista (RN-04); o do
+     * cargo fica também com o pedido, porque as respostas do caminho não o guardam.
+     */
+    private function sugerirOutros(PedidoAdministrativo $pedido, int $numero, \DateTimeImmutable $agora): void
     {
+        $origem = new OrigemDaSugestao(Catalogo::CHAVE, $numero);
+        $this->outros?->guardar($origem, $pedido->solicitante->outros->respostas(), $agora);
         $valores = $pedido->respostas->valores;
-        foreach (EntregaEContabil::CONTABEIS as $nome => $lista) {
+        $listas = EntregaEContabil::CONTABEIS + ['rubrica' => Lista::Rubricas, 'local_entrega' => Lista::LocaisEntrega];
+        foreach ($listas as $nome => $lista) {
             if (($valores[$nome] ?? '') === Leitura::OUTRO && ($valores[$nome . '_outro'] ?? '') !== '') {
                 $this->guarda->opcoes->sugerirDoAdministrativo($lista, $valores[$nome . '_outro'], $numero, $agora);
             }

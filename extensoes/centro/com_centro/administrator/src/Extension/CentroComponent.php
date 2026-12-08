@@ -138,7 +138,13 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
     {
         $configuracao = $this->formularios()->consultar();
 
-        return new EnviarNoticia($this->noticiasEnviadas, $this->limitadorDeEnvios(), $this->relogio, $configuracao);
+        return new EnviarNoticia(
+            $this->noticiasEnviadas,
+            $this->limitadorDeEnvios(),
+            $this->relogio,
+            $configuracao,
+            ComposicaoDosOutros::respostas()
+        );
     }
 
     public function ligarPredio(RepositorioDoPredio $predio): void

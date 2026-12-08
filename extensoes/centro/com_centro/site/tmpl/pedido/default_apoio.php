@@ -41,11 +41,11 @@ $outro = OpcaoOutro::linha();
 $contabeis = static fn (string $campo): string
     => '<div class="centro-pedido__revela" data-contabeis="' . $pedemContabeis . '">' . $campo . '</div>';
 // RN-148: a lista com "Outro" e o texto dele logo abaixo; com a lista vazia, o texto digitado (RN-137).
-$contabil = function (string $campo, string $rotulo, array $opcoes) use ($tela): string {
+$contabil = function (string $campo, string $rotulo, array $opcoes) use ($tela, $outro): string {
     if ($opcoes === []) {
         return $tela->campo($campo);
     }
-    $opcoes[] = ['valor' => 'outro', 'texto' => Text::_('COM_CENTRO_ADM_OUTRO')];
+    $opcoes[] = $outro;
 
     return Escolha::emSelecao(
         $campo,
