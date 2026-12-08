@@ -22,6 +22,8 @@ CREATE TABLE IF NOT EXISTS `#__centro_sugestoes` (
   `texto` VARCHAR(150) NOT NULL,
   `visita_id` INT UNSIGNED NULL DEFAULT NULL,
   `administrativo_id` INT UNSIGNED NULL DEFAULT NULL,
+  `formulario` VARCHAR(40) NULL DEFAULT NULL,
+  `pedido_id` INT UNSIGNED NULL DEFAULT NULL,
   `recebida_em` DATETIME NOT NULL,
   `situacao` VARCHAR(20) NOT NULL DEFAULT 'pendente',
   `opcao_id` INT UNSIGNED NULL DEFAULT NULL,
@@ -488,4 +490,17 @@ CREATE TABLE IF NOT EXISTS `#__centro_contas_microsoft` (
   `ligada_em` DATETIME NOT NULL,
   PRIMARY KEY (`user_id`),
   UNIQUE KEY `idx_oid` (`oid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
+
+-- Achados 123 a 130 (RN-179, RF-78): o texto do "Outro" de cada lista, com o pedido; um item por linha.
+CREATE TABLE IF NOT EXISTS `#__centro_respostas_outro` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `formulario` VARCHAR(40) NOT NULL,
+  `pedido_id` INT UNSIGNED NOT NULL,
+  `campo` VARCHAR(100) NOT NULL,
+  `lista` VARCHAR(40) NOT NULL,
+  `texto` VARCHAR(150) NOT NULL,
+  `ordem` INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  KEY `idx_pedido` (`formulario`, `pedido_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;

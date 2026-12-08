@@ -11,7 +11,7 @@ use Firjan\Component\Centro\Site\Helper\BlocoSolicitante;
 /** @var \Firjan\Component\Centro\Site\View\Pedido\HtmlView $this */
 
 $tela = $this->tela;
-$campos = ['demandante', 'unidade_id', 'unidade_nome', 'cargo_id', 'email', 'telefone'];
+$campos = ['demandante', 'unidade_id', 'unidade_nome', 'cargo_id', 'cargo_id_outro', 'email', 'telefone'];
 $cargos = array_map(
     static fn ($cargo): array
         => ['valor' => (string) $cargo->id, 'texto' => $cargo->nome, 'definicao' => $cargo->complemento],

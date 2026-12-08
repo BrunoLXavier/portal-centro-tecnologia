@@ -18,7 +18,10 @@ use Joomla\CMS\Router\Route;
 $this->getDocument()->getWebAssetManager()->useScript('keepalive')->useScript('form.validate')
     ->registerAndUseScript('com_centro.visita-edicao', 'com_centro/visita-edicao.js', [], ['defer' => true]);
 $item = $this->item;
-$campo = fn (string $nome): string => $this->form->renderField($nome);
+// RF-78: o texto do "Outro" abaixo do campo; o caso de uso o guardou com o nome do campo no site.
+$doSite = ['tipo_solicitacao_id' => 'tipo_id'];
+$campo = fn (string $nome): string => $this->form->renderField($nome)
+    . $this->outros->nota($doSite[$nome] ?? $nome);
 $campos = fn (string ...$nomes): string => implode('', array_map($campo, $nomes));
 $aba = static fn (string $nome): string => HTMLHelper::_(
     'uitab.addTab',
@@ -28,7 +31,7 @@ $aba = static fn (string $nome): string => HTMLHelper::_(
 );
 $fimDaAba = HTMLHelper::_('uitab.endTab');
 $sugestoes = Route::_('index.php?option=com_centro&view=sugestoes');
-// Texto digitado em "Não está na lista" (RN-04), com o caminho para a tela de sugestões.
+// Texto digitado no "Outro" do Objetivo (RN-04, RN-179), com o caminho para a tela de sugestões.
 $veioDaSugestao = fn (?string $texto): string => empty($texto) ? '' : '<p class="small text-muted">'
     . Text::sprintf('COM_CENTRO_VEIO_DE_NAO_ESTA_NA_LISTA', $this->escape($texto))
     . ' <a href="' . $sugestoes . '">' . Text::_('COM_CENTRO_TRANSFORMAR_EM_OPCAO') . '</a></p>';
@@ -72,6 +75,9 @@ $contabil = static fn (string $escolha, string $texto): string => '<div class="c
             <?php if (!empty($item->ciente_em)) : ?>
                 <?php $ciente = HTMLHelper::_('date', $item->ciente_em, Text::_('COM_CENTRO_FORMATO_DATA_HORA')); ?>
                 <p class="small text-muted"><?php echo Text::sprintf('COM_CENTRO_VISITA_CIENTE_EM', $ciente); ?></p>
+            <?php endif; ?>
+            <?php if ($this->visitantes !== []) : ?>
+                <?php echo $fimDaAba . $aba('visitantes') . $this->loadTemplate('visitantes'); ?>
             <?php endif; ?>
             <?php echo $fimDaAba . $aba('contabil'); ?>
             <?php echo $contabil($campo('centro_custo_id'), $campo('centro_custo_texto'))
