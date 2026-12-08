@@ -130,7 +130,8 @@ final class RepositorioDeOpcoesJoomla implements RepositorioDeOpcoes
     public function sugestoesPendentes(): array
     {
         $consulta = $this->banco->getQuery(true)
-            ->select(['id', 'lista', 'texto', 'visita_id', 'administrativo_id', 'formulario', 'pedido_id', 'recebida_em'])
+            ->select(['id', 'lista', 'texto', 'visita_id', 'administrativo_id', 'formulario', 'pedido_id'])
+            ->select('recebida_em')
             ->from($this->banco->quoteName(self::SUGESTOES))
             ->where("situacao = 'pendente'")
             ->order(['recebida_em', 'id']);
