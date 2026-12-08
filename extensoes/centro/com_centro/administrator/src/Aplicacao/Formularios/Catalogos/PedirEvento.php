@@ -20,7 +20,9 @@ final class PedirEvento
             BlocosDoPedido::solicitante(),
             BlocosDoPedido::quando(),
             self::oEvento(),
+            BlocosDoPedido::previstos(),
             BlocosDoPedido::visitantes(),
+            BlocosDoPedido::espaco(),
             BlocosDoPedido::apoio(),
             BlocosDoPedido::ciencia(),
         ], 'index.php?option=com_centro&view=evento', [

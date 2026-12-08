@@ -20,7 +20,7 @@ use Joomla\CMS\Language\Text;
         <?php endif; ?>
         <?php foreach ($itens as $item) : ?>
             <?php if ($item->pedaco !== null) : ?>
-                <?php echo CartaoDaAgenda::html($item, $item->pedaco, $this->hoje); ?>
+                <?php echo CartaoDaAgenda::html($item, $item->pedaco); ?>
             <?php endif; ?>
         <?php endforeach; ?>
     </section>
