@@ -17,3 +17,6 @@ parameters:
         analyseAndScan:
             - */tmpl/*
             - */html/*
+            # O Joomla mínimo dos testes repete classes que o phpstan lê de /joomla.
+            - testes/Centro/Apoio/JoomlaMinimo/ParameterType.php
+            - testes/Centro/Apoio/JoomlaMinimo/Registry.php

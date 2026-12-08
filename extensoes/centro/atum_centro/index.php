@@ -19,6 +19,18 @@ use Joomla\CMS\Layout\LayoutHelper;
 
 require __DIR__ . '/preparar.php';
 
+/**
+ * Variáveis que o preparar.php define (o phpstan não as acompanha pelo require).
+ *
+ * @var \Joomla\Input\Input $input
+ * @var string $option
+ * @var string $view
+ * @var string $layout
+ * @var string $task
+ * @var string $themeModeAttr
+ * @var array<int, string> $a11yClasses
+ */
+
 $cpanel       = $option === 'com_cpanel' || ($option === 'com_admin' && $view === 'help');
 $hiddenMenu   = $input->get('hidemainmenu');
 // RN-191: sem "Recolher menu", o menu fica sempre aberto; o estado recolhido gravado antes não vale mais.
@@ -64,8 +76,7 @@ $statusModules = LayoutHelper::render('status', ['modules' => 'status']);
             <div id="sidebarmenu" class="sidebar-sticky">
                 <div class="sidebar-toggle item item-level-1">
                     <a id="menu-collapse" href="#" aria-label="<?php echo Text::_('JTOGGLE_SIDEBAR_MENU'); ?>">
-                        <span id="menu-collapse-icon" class="<?php echo $sidebarState === 'closed'
-                            ? 'icon-toggle-on' : 'icon-toggle-off'; ?> icon-fw" aria-hidden="true"></span>
+                        <span id="menu-collapse-icon" class="icon-toggle-off icon-fw" aria-hidden="true"></span>
                         <span class="sidebar-item-title"><?php echo Text::_('JTOGGLE_SIDEBAR_MENU'); ?></span>
                     </a>
                 </div>
