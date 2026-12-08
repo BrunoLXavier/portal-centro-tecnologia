@@ -42,7 +42,11 @@ $textoDoOutro = fn (string $nome, Lista $lista): string => OpcaoOutro::texto(
         in_array(RespostaOutro::VALOR, (array) ($this->dados[$nome] ?? []), true)
     )
 );
-$caixas = function (string $nome, string $rotulo, Lista $lista) use (
+$caixas = function (
+    string $nome,
+    string $rotulo,
+    Lista $lista
+) use (
     $marcas,
     $erro,
     $marcadas,

@@ -83,6 +83,17 @@ final class TelaDoPedido
         return $this->desenho?->rotulo($nome, $chave) ?? Text::_($chave);
     }
 
+    private static function caixaDoOutro(string $nome, bool $marcada): string
+    {
+        $outro = OpcaoOutro::linha();
+
+        return '<label class="escolha__item"><input type="checkbox" name="jform[' . $nome . '][]" value="'
+            . $outro['valor'] . '"' . ($marcada ? ' checked' : '')
+            . '><span class="escolha__texto">' . htmlspecialchars($outro['texto'])
+            . '<small class="escolha__definicao">' . htmlspecialchars($outro['definicao'])
+            . '</small></span></label>';
+    }
+
     /**
      * Caixas de marcar para uma lista de várias escolhas.
      *
@@ -102,14 +113,7 @@ final class TelaDoPedido
         }
         // RN-179: as listas de várias do pedido terminam com "Outro", que abre o texto de um item por linha.
         $lista = DetalhesDoPedido::LISTAS_MULTIPLAS[$nome] ?? null;
-        if ($lista !== null) {
-            $outro = OpcaoOutro::linha();
-            $html .= '<label class="escolha__item"><input type="checkbox" name="jform[' . $nome . '][]" value="'
-                . $outro['valor'] . '"' . (in_array($outro['valor'], $escolhidas, true) ? ' checked' : '')
-                . '><span class="escolha__texto">' . htmlspecialchars($outro['texto'])
-                . '<small class="escolha__definicao">' . htmlspecialchars($outro['definicao'])
-                . '</small></span></label>';
-        }
+        $html .= $lista === null ? '' : self::caixaDoOutro($nome, in_array(RespostaOutro::VALOR, $escolhidas, true));
         $dica = $dica === '' ? '' : '<div class="form-text">'
             . ($this->desenho?->ajuda($nome, $dica) ?? Text::_($dica)) . '</div>';
 
