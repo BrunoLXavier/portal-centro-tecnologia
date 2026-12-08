@@ -117,22 +117,7 @@ final class AvisoPeloJoomla implements AvisoPorEmail
 
     public function pedidoDeAcesso(int $numero, PedidoDeAcesso $pedido, string $para): void
     {
-        $nomes = $this->nomesDasOpcoes([
-            ...$pedido->hub,
-            ...$pedido->comuns,
-            (int) $pedido->contratacaoId,
-            (int) $pedido->areaRestritaId,
-        ]);
-        // RF-78: o texto do "Outro" vai junto dos nomes escolhidos, para a Segurança avaliar.
-        $comOutro = static fn (string $campo, array $nomesDoCampo): string => implode(', ', array_filter(
-            [...$nomesDoCampo, $pedido->outros->texto($campo) === '' ? ''
-                : Text::sprintf('COM_CENTRO_SITE_AVISO_OUTRO', $pedido->outros->texto($campo))],
-            static fn (string $nome): bool => $nome !== ''
-        ));
-        $juntar = static fn (string $campo, array $ids): string => $comOutro($campo, array_map(
-            static fn (int $id): string => $nomes[$id] ?? '',
-            $ids
-        ));
+        $juntar = $this->nomesDoAcesso($pedido);
         $area = $juntar('area_restrita_id', [(int) $pedido->areaRestritaId]);
         $dataDoTreinamento = $pedido->treinamento === '' ? ''
             : (new DateTimeImmutable($pedido->treinamento))->format('d/m/Y');
@@ -162,6 +147,31 @@ final class AvisoPeloJoomla implements AvisoPorEmail
             'quem_recebe' => $pedido->recebeNome,
             'area' => $area,
         ]));
+    }
+
+    /**
+     * Os nomes das opções escolhidas num campo do acesso, com o texto do "Outro" junto, para a Segurança avaliar
+     * (RF-78).
+     *
+     * @return \Closure(string, list<int>): string
+     */
+    private function nomesDoAcesso(PedidoDeAcesso $pedido): \Closure
+    {
+        $nomes = $this->nomesDasOpcoes([
+            ...$pedido->hub,
+            ...$pedido->comuns,
+            (int) $pedido->contratacaoId,
+            (int) $pedido->areaRestritaId,
+        ]);
+
+        return static fn (string $campo, array $ids): string => implode(', ', array_filter(
+            [
+                ...array_map(static fn (int $id): string => $nomes[$id] ?? '', $ids),
+                $pedido->outros->texto($campo) === ''
+                    ? '' : Text::sprintf('COM_CENTRO_SITE_AVISO_OUTRO', $pedido->outros->texto($campo)),
+            ],
+            static fn (string $nome): bool => $nome !== ''
+        ));
     }
 
     /**
