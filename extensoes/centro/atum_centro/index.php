@@ -28,7 +28,8 @@ $layout       = $input->get('layout', 'default');
 $task         = $input->get('task', 'display');
 $cpanel       = $option === 'com_cpanel' || ($option === 'com_admin' && $view === 'help');
 $hiddenMenu   = $input->get('hidemainmenu');
-$sidebarState = $input->cookie->get('atumSidebarState', '');
+// RN-191: sem "Recolher menu", o menu fica sempre aberto; o estado recolhido gravado antes não vale mais.
+$sidebarState = '';
 $usuario      = $app->getIdentity();
 
 $this->addHeadLink(HTMLHelper::_('image', 'joomla-favicon.svg', '', [], true, 1), 'icon', 'rel', [

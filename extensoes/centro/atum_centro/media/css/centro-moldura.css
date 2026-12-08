@@ -1,6 +1,6 @@
 /*
  * Moldura do painel no visual do site (RN-189 a RN-191, RN-193): a barra do site, a faixa de trama, o título com o
- * losango e a barra de ações. O menu lateral entra aqui na tarefa 3. Cores só por --centro-* (user.css).
+ * losango, a barra de ações e o menu lateral. Cores só por --centro-* (user.css).
  */
 
 /* Barra: a mesma do site, azul-noite, com o texto claro nos dois modos. */
@@ -53,6 +53,51 @@
 .container-main{padding-top:0}
 .container-main>.content{padding:.5rem 1.5rem 2rem}
 
+/* Menu lateral (RN-191): azul-noite, texto reto sem ícones, traço laranja no atual, contagens laranja retas. Fica
+   sempre aberto: no computador não há "Recolher menu", e o estado recolhido do Atum (ícones sozinhos) não volta. */
+.sidebar-wrapper,.wrapper.closed .sidebar-wrapper{flex:0 0 236px;max-inline-size:236px;inline-size:236px;
+  background:var(--centro-noite);box-shadow:none;padding:.75rem 0 1.5rem;overflow:visible}
+[data-color-scheme="dark"] .sidebar-wrapper{border-right:1px solid var(--centro-borda)}
+.sidebar-toggle,.main-nav .icon-fw,.main-nav .menu-dashboard,.main-nav .divider{display:none!important}
+.wrapper.closed .sidebar-item-title,.wrapper.closed .main-nav>li>ul{display:revert;visibility:visible;block-size:auto}
+.wrapper.closed .main-nav,.wrapper.closed .main-nav li{max-inline-size:none}
+.sidebar-wrapper .main-nav,.sidebar-wrapper .main-nav ul,.sidebar-wrapper .main-nav li{background:none!important}
+.sidebar-wrapper .main-nav a{display:flex;align-items:center;gap:.5rem;padding:.4375rem 1.125rem;min-height:0;
+  color:var(--centro-lado-texto);font-size:.9375rem;background:none;box-shadow:none;border:0}
+.sidebar-wrapper .main-nav .item-level-3>a{padding-left:2rem}
+.sidebar-wrapper .main-nav a:hover,.sidebar-wrapper .main-nav a:focus-visible{background:var(--centro-noite-2)!important;
+  color:#fff}
+.sidebar-wrapper .main-nav a[aria-current="page"],.sidebar-wrapper .main-nav li.mm-active>a.no-dropdown{
+  background:var(--centro-noite-2)!important;box-shadow:inset 3px 0 0 var(--centro-laranja);color:#fff}
+.sidebar-wrapper .main-nav .has-arrow::after{border-color:var(--centro-lado-grupo)}
+.sidebar-wrapper .menuitem-group{padding:.625rem 1.125rem .125rem;color:var(--centro-lado-grupo);font-size:.8125rem}
+.sidebar-wrapper .menu-quicktask a{color:var(--centro-lado-grupo);background:none!important}
+.sidebar-wrapper .main-nav{inline-size:100%}
+.sidebar-wrapper .menu-badge{margin-left:auto;padding-left:.5rem}
+.sidebar-wrapper .menu-badge .badge{background:var(--centro-laranja)!important;color:#1a0d00!important;
+  font:500 .8125rem/1.25rem var(--centro-fonte-num);padding:0 .4375rem;margin:0}
+/* Contagem dos Pedidos (RN-162): com zero, nenhuma marca. */
+.sidebar-wrapper .menu-badge .icon-check{display:none}
+
+/* Menu do Centro (de quem não é superusuário, ou do superusuário que o escolheu): os grupos são títulos em Barlow
+   Condensed maiúsculo, sempre abertos. O menu do Joomla continua com os grupos que abrem e fecham. */
+#sidebarmenu:not(:has(.centro-menus--joomla)) .main-nav>li.parent>a.has-arrow{pointer-events:none;
+  padding:.875rem 1.125rem .25rem;font:500 .8125rem var(--centro-fonte-num);text-transform:uppercase;
+  letter-spacing:.06em;color:var(--centro-lado-grupo);background:none!important;box-shadow:none}
+#sidebarmenu:not(:has(.centro-menus--joomla)) .main-nav>li.parent>a.has-arrow::after{display:none}
+#sidebarmenu:not(:has(.centro-menus--joomla)) .main-nav>li.parent>ul{display:block!important;block-size:auto!important;
+  visibility:visible}
+
+/* Botão "Centro | Joomla" do superusuário no alto do menu (RN-162, chamado 117): o ativo em laranja. */
+.sidebar-wrapper .centro-menus{display:grid;grid-template-columns:1fr 1fr;margin:.25rem .875rem .875rem;padding:0;
+  border:1px solid #2c3a66}
+.centro-menus__opcao{display:flex;align-items:center;justify-content:center;padding:.4375rem 0;color:var(--centro-lado-texto);
+  text-decoration:none;font:500 .875rem var(--centro-fonte-titulo)}
+.centro-menus a.centro-menus__opcao:hover,.centro-menus a.centro-menus__opcao:focus-visible{
+  background:var(--centro-noite-2);color:#fff}
+.centro-menus__opcao[aria-current]{background:var(--centro-laranja);color:#1a0d00}
+.centro-menus .sidebar-item-title{display:inline!important}
+
 /* Celular (abaixo de 576 px, como o Atum): "Menu" à esquerda e só o logo; o menu abre por cima da tela. */
 @media (max-width:575.98px){
   .centro-barra{padding:0 .75rem;gap:.625rem}
@@ -60,7 +105,7 @@
   .centro-barra__nome,.centro-barra__site,.centro-barra .header-items{display:none}
   .centro-barra__marca:not(:has(img))::before{content:"";width:12px;height:12px;background:var(--centro-laranja);
     transform:rotate(45deg)}
-  .sidebar-menu.show,.sidebar-menu.collapsing{top:62px;bottom:0;max-height:none}
+  .sidebar-menu.show,.sidebar-menu.collapsing{top:62px;bottom:0;max-height:none;inline-size:100%;max-inline-size:none}
   .subhead{padding:.5rem 1rem}
   /* A barra de ações fica à vista, com os botões lado a lado, sem o botão redondo do Atum por cima da barra. */
   .toggler-toolbar{display:none!important}

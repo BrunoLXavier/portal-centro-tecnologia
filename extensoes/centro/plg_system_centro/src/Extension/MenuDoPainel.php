@@ -19,6 +19,7 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Table\Extension;
 use Joomla\CMS\User\User;
 use Joomla\Event\SubscriberInterface;
+use Joomla\Input\Input;
 use Joomla\Registry\Registry;
 
 \defined('_JEXEC') or die;
@@ -33,6 +34,17 @@ use Joomla\Registry\Registry;
  */
 final class MenuDoPainel extends CMSPlugin implements SubscriberInterface
 {
+    /** Ficha (componente.tela) e a lista de onde ela abre, no endereço do item de menu. */
+    private const LISTA_DA_FICHA = [
+        'com_centro.manutencao' => 'com_centro&view=manutencoes',
+        'com_centro.acesso' => 'com_centro&view=acessos',
+        'com_centro.administrativo' => 'com_centro&view=administrativos',
+        'com_centro.noticiaenviada' => 'com_centro&view=noticiasenviadas',
+        'com_centro.formulario' => 'com_centro&view=formularios',
+        'com_centro.modelo' => 'com_centro&view=modelos',
+        'com_achados.achado' => 'com_achados&view=achados',
+    ];
+
     /** @return array<string, string> */
     public static function getSubscribedEvents(): array
     {
@@ -124,7 +136,31 @@ final class MenuDoPainel extends CMSPlugin implements SubscriberInterface
                 $item->getParent()->removeChild($item);
             }
         }
+        self::marcarListaDaFicha($visiveis, $this->getApplication()?->getInput());
         $evento->setArgument('subject', $visiveis);
+    }
+
+    /**
+     * RN-191: numa ficha, o menu marca a lista de onde ela abre. O Joomla marca só o item cujo endereço começa o da
+     * tela; o da ficha (view=manutencao&id=…) não começa pelo da lista (view=manutencoes).
+     *
+     * @param list<MenuItem> $itens
+     */
+    private static function marcarListaDaFicha(array $itens, ?Input $entrada): void
+    {
+        $tela = ($entrada?->getCmd('option', '') ?? '') . '.' . ($entrada?->getCmd('view', '') ?? '');
+        $lista = self::LISTA_DA_FICHA[$tela] ?? null;
+        if ($lista === null) {
+            return;
+        }
+        foreach ($itens as $item) {
+            if ($item instanceof AdministratorMenuItem && $item->link === 'index.php?option=' . $lista) {
+                for ($no = $item; $no instanceof AdministratorMenuItem; $no = $no->getParent()) {
+                    // O CssMenu do Joomla lê esta propriedade dinâmica, a mesma que ele próprio grava.
+                    $no->active = true; // @phpstan-ignore property.notFound
+                }
+            }
+        }
     }
 
     /**

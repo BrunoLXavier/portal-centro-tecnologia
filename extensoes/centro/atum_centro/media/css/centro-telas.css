@@ -3,13 +3,6 @@
  * que têm a versão escura em user.css (RN-194); cantos retos (RN-192).
  */
 
-/* Menu lateral (RN-162): item atual com o traço laranja e contagens. Sai daqui para centro-moldura.css. */
-.sidebar-wrapper .main-nav a[aria-current="page"],.sidebar-wrapper .main-nav li.mm-active>a{
-  box-shadow:inset 3px 0 0 var(--centro-laranja);background:var(--centro-noite-2)}
-.sidebar-wrapper .menu-badge{margin-left:auto;padding-left:.5rem}
-.sidebar-wrapper .menu-badge .badge{background:var(--centro-laranja)!important;color:#1a0d00!important;
-  font-weight:500}
-
 /* Marcadores de estado e de mudança, comuns às telas do Centro. */
 .centro-marcador{display:inline-block;font-size:.8125rem;font-weight:500;padding:0 .5rem;
   white-space:nowrap;line-height:1.5}
@@ -32,9 +25,6 @@
 /* Coluna de índice à esquerda (RN-164, RN-169). */
 .centro-indice{display:grid;grid-template-columns:270px minmax(0,1fr);gap:1.125rem;align-items:start}
 @media (max-width:1099.98px){.centro-indice{grid-template-columns:minmax(0,1fr)}}
-
-/* Contagem dos Pedidos no menu (RN-162): com zero, nenhuma marca. */
-.sidebar-wrapper .menu-badge .icon-check{display:none}
 
 /* Página Início (RN-163): o que espera à esquerda, o dia à direita; uma coluna abaixo de 1.100 px. */
 .centro-inicio{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.125rem;align-items:start}
@@ -209,13 +199,3 @@ form[data-equipes]>.centro-equipe{margin-bottom:.625rem}
 .centro-opcoes .control-label{width:auto;padding:0 0 .25rem}
 .centro-opcoes .controls{margin:0}
 .centro-opcoes__rodape{display:flex;gap:.5rem;padding:.875rem 1.25rem;border-top:1px solid var(--centro-borda)}
-
-/* Botão "Centro | Joomla" do superusuário no alto do menu (RN-162, chamado 117). Recolhido, só o ícone do outro. */
-.centro-menus{display:flex;gap:.25rem;margin:.5rem .75rem;padding:.25rem;border:1px solid rgba(255,255,255,.2)}
-.centro-menus__opcao{flex:1;display:flex;align-items:center;justify-content:center;gap:.375rem;padding:.375rem .5rem;
-  color:#fff;text-decoration:none;font-size:.875rem}
-.centro-menus a.centro-menus__opcao:hover,.centro-menus a.centro-menus__opcao:focus-visible{background:rgba(255,255,255,.12);
-  color:#fff}
-.centro-menus__opcao[aria-current]{background:var(--centro-laranja);color:var(--centro-noite);font-weight:500}
-.wrapper.closed .centro-menus{margin:.5rem .25rem;border:0;padding:0}
-.wrapper.closed .centro-menus__opcao[aria-current],.wrapper.closed .centro-menus .sidebar-item-title{display:none}
