@@ -138,7 +138,6 @@ joomla-tab>joomla-tab-element{background:var(--centro-superficie);border:1px sol
   background-color:var(--body-bg);box-shadow:inset -1px 0 0 var(--centro-borda)}
 
 /* Números: horas, datas e contagens. */
-.centro-num{font-family:var(--centro-fonte-num);font-weight:500}
 
 /* Etiquetas retas. */
 .badge{font-weight:500}

@@ -59,7 +59,7 @@ $statusModules = LayoutHelper::render('status', ['modules' => 'status']);
             </div>
             <jdoc:include type="component" />
         </div>
-        <a class="centro-entrada__voltar" href="<?php echo Uri::root(); ?>">
+        <a class="centro-entrada__voltar" href="<?php echo htmlspecialchars(Uri::root(), ENT_QUOTES, 'UTF-8'); ?>">
             <?php echo Text::_('TPL_ATUM_CENTRO_VOLTAR_SITE'); ?></a>
     </main>
 </div>

@@ -76,7 +76,7 @@ Detalhe da RN-192:
 ## Critérios de aceite
 
 - [ ] `RN-188`: cada tela do menu do Centro, a lista e a ficha dos Achados e, do Joomla, Artigos, Editar artigo, Módulos do site, Usuários, Editar usuário, Configuração global e Sistema aparecem no visual do mockup, nos dois modos. Salvar, filtrar e as demais ações fazem o mesmo que antes.
-- [ ] `RN-189`: a barra tem o logo, "Centro de Tecnologia · Administração", "Relatar achado", "Ver o site ↗" e "Minha área" (Editar conta e Sair funcionam). Tour, versão e mensagens não aparecem. A 360 px, a barra tem só "Menu", o logo e "Minha área", sem rolagem lateral.
+- [ ] `RN-189`: a barra tem o logo, "Centro de Tecnologia · Administração", "Relatar achado", "Ver o site ↗" e "Minha área" (Editar conta e Sair funcionam). Tour, versão e mensagens não aparecem. A 360 px, a barra tem só "Menu", o logo, "Relatar achado" e "Minha área", sem rolagem lateral.
 - [ ] `RN-190`: o título de cada tela aparece no conteúdo, com o losango, e não aparece mais na barra.
 - [ ] `RN-191`: o item da tela aberta tem o traço laranja, inclusive numa ficha, onde fica marcado o item da lista de origem. As contagens aparecem em laranja. O botão Centro \| Joomla troca o menu como hoje. No celular, "Menu" abre e fecha o menu.
 - [ ] `RN-192`: nenhuma peça arredondada ou com sombra fora das duas exceções. Os rótulos ficam acima dos campos nas telas do Centro e do Joomla, e as abas mostram o traço laranja.

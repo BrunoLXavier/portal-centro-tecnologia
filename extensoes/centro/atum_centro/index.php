@@ -53,6 +53,7 @@ $statusModules = LayoutHelper::render('status', ['modules' => 'status']);
     'semSaida'   => (bool) $hiddenMenu,
     'comMenu'    => !$hiddenMenu,
     'status'     => $statusModules,
+    'semLink'    => $cpanel,
 ]); ?>
 <div class="centro-trama" aria-hidden="true"></div>
 

@@ -19,13 +19,17 @@ use Joomla\Registry\Registry;
 
 \defined('_JEXEC') or die;
 
-/** @var array{params: Registry, semSaida: bool, comMenu: bool, status: string} $displayData */
+/** @var array{params: Registry, semSaida: bool, comMenu: bool, status: string, semLink?: bool} $displayData */
 
 $usuario = Factory::getApplication()->getIdentity();
 $opcoes = $displayData['params'];
 $semSaida = $displayData['semSaida'];
 $logo = (string) $opcoes->get('logoBrandSmall', '');
-$imagem = $logo === '' ? '' : Uri::root(true) . '/' . ltrim(HTMLHelper::_('cleanImageURL', $logo)->url, '/');
+$imagem = $logo === '' ? '' : HTMLHelper::_('cleanImageURL', $logo)->url;
+// Arquivo do site vem relativo à raiz; endereço com esquema (https:, data:) fica como está.
+if ($imagem !== '' && !preg_match('~^[a-z][a-z0-9+.-]*:~i', $imagem)) {
+    $imagem = Uri::root(true) . '/' . ltrim($imagem, '/');
+}
 $alt = htmlspecialchars((string) $opcoes->get('logoBrandSmallAlt', ''), ENT_COMPAT, 'UTF-8');
 $conta = 'index.php?option=com_users&task=user.edit&id=' . (int) $usuario->id
     . '&return=' . base64_encode((string) Uri::getInstance()) . '#attrib-user_details';
@@ -44,7 +48,8 @@ if ($imagem !== '') {
     <?php endif; ?>
     <?php // .header-title e .header-items (no status) são lidos pelo template.js do Atum, que para sem eles. ?>
     <div class="header-title centro-barra__titulo">
-        <?php if ($semSaida) : ?>
+        <?php // Como no Atum, sem link para a própria página no painel de controle (acessibilidade). ?>
+        <?php if ($semSaida || !empty($displayData['semLink'])) : ?>
             <span class="centro-barra__marca"><?php echo $marca; ?></span>
         <?php else : ?>
             <a class="centro-barra__marca" href="<?php echo Route::_('index.php'); ?>"><?php echo $marca; ?></a>
@@ -55,7 +60,8 @@ if ($imagem !== '') {
         <?php // Lugar do botão "Relatar achado" do plg_system_achados. ?>
         <span class="centro-barra__achados" data-achados-lugar></span>
         <?php if (!$semSaida) : ?>
-            <a class="centro-barra__site" href="<?php echo Uri::root(); ?>" target="_blank" rel="noopener">
+            <a class="centro-barra__site" href="<?php echo htmlspecialchars(Uri::root(), ENT_QUOTES, 'UTF-8'); ?>"
+                target="_blank" rel="noopener">
                 <?php echo Text::_('TPL_ATUM_CENTRO_VER_SITE'); ?></a>
             <details class="centro-barra__area">
                 <summary><?php echo Text::_('TPL_ATUM_CENTRO_MINHA_AREA'); ?></summary>
