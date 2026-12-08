@@ -70,14 +70,14 @@ final class ConfiguracaoEfetivaTest extends TestCase
     {
         $catalogo = PedirVisita::catalogo();
         $ajustes = [
-            self::ajuste('quando', 'inicio_em', aparece: false),
+            self::ajuste('quando', 'data', aparece: false),
             self::ajuste('a_visita', 'tipo_id', obrigatorio: false),
         ];
         $erros = ConferenciaDosAjustes::erros($catalogo, $ajustes, self::teto());
-        self::assertArrayHasKey('quando.inicio_em', $erros);
+        self::assertArrayHasKey('quando.data', $erros);
         self::assertArrayHasKey('a_visita.tipo_id', $erros);
         $efetiva = self::efetiva($catalogo, $ajustes);
-        self::assertTrue($efetiva->campo('inicio_em')?->aparece);
+        self::assertTrue($efetiva->campo('data')?->aparece);
         self::assertTrue($efetiva->campo('tipo_id')?->obrigatorio);
     }
 
