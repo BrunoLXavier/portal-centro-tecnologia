@@ -19,7 +19,7 @@ use Joomla\CMS\Language\Text;
  */
 final class CartaoDaAgenda
 {
-    public static function html(ItemDaAgenda $item, PedacoDoDia $pedaco, string $hoje): string
+    public static function html(ItemDaAgenda $item, PedacoDoDia $pedaco): string
     {
         $visita = $item->visita;
         $realizada = $item->realizada ? ' centro-agenda__realizada' : '';
@@ -31,10 +31,16 @@ final class CartaoDaAgenda
             . ($item->conflitoAs === null ? '' : '<div class="small mt-1 centro-agenda__conflito">'
                 . self::e(Text::sprintf('COM_CENTRO_AGENDA_CONFLITO', Formato::hora($item->conflitoAs))) . '</div>');
 
+        [$data, $horas] = self::colunaDaHora($pedaco, $visita);
+        $embaixo = implode('', array_map(
+            static fn (string $linha): string => '<span>' . self::e($linha) . '</span>',
+            $horas
+        ));
+
         return '<details class="card card-body mb-2 centro-agenda__visita' . $realizada . '">'
-            . '<summary class="d-flex gap-3"><div class="centro-agenda__hora fs-5">'
-            . implode('<br>', array_map(self::e(...), self::colunaDaHora($pedaco, $hoje))) . '</div><div>'
-            . $resumo . '</div></summary>' . self::detalhes($visita) . '</details>';
+            . '<summary class="d-flex gap-3"><div class="centro-agenda__hora centro-agenda__quando">'
+            . '<strong>' . self::e($data) . '</strong>' . $embaixo . '</div><div>' . $resumo . '</div></summary>'
+            . self::detalhes($visita) . '</details>';
     }
 
     /** RN-17: o evento mostra "Evento" ao lado da sala. */
@@ -71,25 +77,30 @@ final class CartaoDaAgenda
     }
 
     /**
-     * RN-20: coluna da esquerda. Pedido de um dia: início e fim hoje, ou dia e início; de vários dias: dia e início,
-     * "dia todo" ou "até 12h".
+     * RN-187: em cima, o dia da semana abreviado e a data ("Ter 08/12/26"); embaixo, "início às fim" ("9h às 11h30").
+     * No pedido de mais de um dia, o primeiro dia acrescenta "até Sex 11/12"; os seguintes mostram só "até 12h" no
+     * último dia, porque a marca "Nº dia de N" já diz que o pedido continua.
      *
-     * @return list<string>
+     * @return array{string, list<string>} a data e as linhas de baixo
      */
-    private static function colunaDaHora(PedacoDoDia $pedaco, string $hoje): array
+    private static function colunaDaHora(PedacoDoDia $pedaco, VisitaPublica $visita): array
     {
-        $dia = $pedaco->dia->format('Y-m-d');
-        if ($pedaco->totalDeDias === 1) {
-            return $dia === $hoje ? [self::hora($pedaco->inicio), self::hora($pedaco->fim)]
-                : [Formato::diaCurto($dia), self::hora($pedaco->inicio)];
-        }
-        $segunda = match (true) {
-            $pedaco->ehPrimeiro() => self::hora($pedaco->inicio),
-            $pedaco->ehUltimo() => Text::sprintf('COM_CENTRO_AGENDA_ATE', self::hora($pedaco->fim)),
-            default => Text::_('COM_CENTRO_AGENDA_DIA_TODO'),
-        };
+        $fim = $visita->intervalo->fim;
+        $data = Formato::diaCurto($pedaco->dia->format('Y-m-d')) . ' ' . $pedaco->dia->format('d/m/y');
+        if (!$pedaco->ehPrimeiro()) {
+            $ate = Text::sprintf('COM_CENTRO_AGENDA_ATE', self::hora($fim));
 
-        return [Formato::diaCurto($dia), $segunda];
+            return [$data, $pedaco->ehUltimo() ? [$ate] : []];
+        }
+        $horas = [Formato::horario($visita->intervalo->inicio->format('H:i'), $fim->format('H:i'))];
+        if ($pedaco->totalDeDias > 1) {
+            $horas[] = Text::sprintf(
+                'COM_CENTRO_AGENDA_ATE',
+                Formato::diaCurto($fim->format('Y-m-d')) . ' ' . $fim->format('d/m')
+            );
+        }
+
+        return [$data, $horas];
     }
 
     private static function marcaDosDias(VisitaPublica $visita, PedacoDoDia $pedaco): string
