@@ -38,10 +38,10 @@ final class AjudaNoCampo
     private static function noCampo(string $html, string $ajuda): ?string
     {
         $limpo = trim($html);
-        if (preg_match(self::CAMPO, $limpo, $abertura) !== 1) {
+        if (preg_match(self::CAMPO, $limpo, $abertura, PREG_UNMATCHED_AS_NULL) !== 1) {
             return null;
         }
-        $tag = $abertura[1] !== '' ? $abertura[1] : ($abertura[2] ?? 'div');
+        $tag = $abertura[1] ?? $abertura[2] ?? 'div';
         if (!self::fechaNoFim($limpo, $tag)) {
             return null;
         }
