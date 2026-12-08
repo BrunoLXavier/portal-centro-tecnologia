@@ -56,6 +56,8 @@ fieldset{border:0;padding:0;margin:0 0 18px}
   vertical-align:middle;font-family:"Barlow"}
 .marca{outline:2px dashed var(--laranja);outline-offset:6px}
 .visitante{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:6px}
+.visitante4{display:grid;grid-template-columns:1.2fr 1.2fr 1fr auto;gap:8px;margin-bottom:6px;align-items:center}
+.visitante4 .cab{font-size:13px;color:var(--sec)}
 .btn{display:inline-block;border:1px solid var(--azul);color:var(--azul);background:#fff;padding:6px 14px;font-size:15px}
 .dupla{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:24px 32px 32px}
 /* agenda */
@@ -85,7 +87,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 
 <!-- TELA 1 -->
 <section class="tela">
-  <div class="tela__nome"><b>Tela 1.</b> Pedir visita com 8 blocos (7A), ajuda abaixo do rótulo (4A), "Outro" nas listas (2A) e item escolhido em pílula (3A)</div>
+  <div class="tela__nome"><b>Tela 1.</b> Pedir visita com 8 blocos (7A), organizações no padrão "Outra" e visitante ligado à organização (mensagem de 08/12), ajuda abaixo do rótulo (4A), "Outro" nas listas (2A) e item escolhido em pílula (3A)</div>
   <div class="barra">Centro de Tecnologia <span>Agenda</span><span>Notícias</span><span>Unidade</span><span>Contatos</span><span>Pedidos</span></div>
   <div class="corpo">
     <nav class="indice" aria-label="Blocos do formulário">
@@ -154,15 +156,16 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 
       <h2>4. Organizações <span class="chamada">129</span></h2>
       <p class="intro">De onde vêm os visitantes.</p>
-      <div class="campo">
-        <label>Organizações visitantes *</label>
-        <span class="ajuda">Escolha uma ou mais. Se não achar, escreva no campo de baixo.</span>
-        <div class="caixa-busca"><span class="pilula">Petrobras <b aria-hidden="true">×</b></span><span class="pilula">Senai Cetiqt <b aria-hidden="true">×</b></span></div>
-      </div>
-      <div class="campo">
-        <label>Organizações que não estão na lista</label>
-        <span class="ajuda">Uma por linha. Viram sugestão para a administração.</span>
-        <textarea class="entrada" rows="2">Ternium</textarea>
+      <div class="campo marca">
+        <label>Organizações visitantes * <span class="chamada">123</span></label>
+        <span class="ajuda">Escolha uma ou mais. Não achou? Escolha "Outra" no fim da lista.</span>
+        <div class="caixa-busca"><span class="pilula">Petrobras <b aria-hidden="true">×</b></span><span class="pilula">Senai Cetiqt <b aria-hidden="true">×</b></span><span class="pilula">Outra <b aria-hidden="true">×</b></span></div>
+        <div class="revela">
+          <label>Quais organizações? *</label>
+          <span class="ajuda">Uma por linha. A administração decide se elas entram na lista.</span>
+          <textarea class="entrada" rows="2">Ternium</textarea>
+        </div>
+        <p class="nota">Mesmo padrão das outras listas: "Outra" no fim abre o campo. O campo solto "Organizações que não estão na lista" deixa de existir; os pedidos antigos continuam com o texto que tinham.</p>
       </div>
       <fieldset class="campo">
         <legend>Nacional ou internacional? *</legend>
@@ -177,11 +180,15 @@ fieldset{border:0;padding:0;margin:0 0 18px}
         <span class="ajuda">Total de visitantes, sem contar quem recebe.</span>
         <input class="entrada curta" value="6">
       </div>
-      <div class="campo">
-        <label>Nomes e e-mails</label>
-        <span class="ajuda">Pode completar depois, até a véspera.</span>
-        <div class="visitante"><input class="entrada" value="Nome da pessoa"><input class="entrada" value="pessoa@exemplo.invalid"><span class="btn">Tirar</span></div>
+      <div class="campo marca">
+        <label>Nomes, e-mails e organização <span class="chamada">novo</span></label>
+        <span class="ajuda">Pode completar depois, até a véspera. A organização sai das escolhidas no bloco 4.</span>
+        <div class="visitante4"><span class="cab">Nome</span><span class="cab">E-mail</span><span class="cab">Organização</span><span></span></div>
+        <div class="visitante4"><input class="entrada" value="Pessoa fictícia A"><input class="entrada" value="a@exemplo.invalid"><select class="entrada"><option>Petrobras</option></select><span class="btn">Tirar</span></div>
+        <div class="visitante4"><input class="entrada" value="Pessoa fictícia B"><input class="entrada" value="b@exemplo.invalid"><select class="entrada"><option>Ternium</option></select><span class="btn">Tirar</span></div>
+        <div class="visitante4"><input class="entrada" value="Pessoa fictícia C"><input class="entrada" value="c@exemplo.invalid"><select class="entrada"><option>Senai Cetiqt</option></select><span class="btn">Tirar</span></div>
         <span class="btn">Adicionar visitante</span> <span class="btn">Colar lista</span>
+        <p class="legenda">A lista da Organização traz as escolhidas no bloco 4 e as digitadas em "Quais organizações?". Com uma organização só, ela já vem marcada em todos. Na lista colada, cada linha fica "nome; e-mail; organização", e a organização pode faltar. A lista da recepção e a ficha do painel agrupam os visitantes por organização.</p>
       </div>
 
       <h2>6. Espaço</h2>
