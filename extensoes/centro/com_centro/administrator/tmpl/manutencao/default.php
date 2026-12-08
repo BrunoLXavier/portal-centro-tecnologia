@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Dominio\Manutencao\EstadoManutencao;
 use Firjan\Component\Centro\Administrator\Helper\Ficha;
+use Firjan\Component\Centro\Administrator\Helper\OutrosDaFicha;
 use Firjan\Component\Centro\Administrator\Helper\NomesDaFicha;
 use Firjan\Component\Centro\Administrator\Helper\Subtitulo;
 use Joomla\CMS\Language\Text;
@@ -19,7 +20,10 @@ use Joomla\CMS\Language\Text;
 
 $item = $this->item;
 $texto = static fn (string $prefixo, string $valor): string => Text::_($prefixo . strtoupper($valor));
-$solicitante = implode(', ', array_filter([(string) $item->nome, (string) $item->unidade, (string) $item->cargo]));
+// RF-78: o texto do "Outro" do cargo vai junto do Solicitante.
+$solicitante = OutrosDaFicha::de('manutencao', (int) $item->id)->junto('cargo_id', $this->escape(
+    implode(', ', array_filter([(string) $item->nome, (string) $item->unidade, (string) $item->cargo]))
+));
 $contato = implode(' · ', array_filter([(string) $item->email, (string) $item->telefone]));
 $conta = Text::_((int) $item->conta_id > 0 ? 'COM_CENTRO_NOTICIA_COM_CONTA' : 'COM_CENTRO_NOTICIA_SEM_CONTA');
 // RN-119: o nome atual de cada campo; o desligado que o pedido preencheu vem com a marca.
@@ -27,7 +31,7 @@ $nomes = NomesDaFicha::de('manutencao');
 $quemPede = $nomes->linhas([
     'solicitante' => [
         'COM_CENTRO_SOLICITANTE',
-        $this->escape($solicitante) . '<br>' . $this->escape($contato) . " ({$conta})",
+        $solicitante . '<br>' . $this->escape($contato) . " ({$conta})",
     ],
 ]);
 $pedido = $nomes->linhas([

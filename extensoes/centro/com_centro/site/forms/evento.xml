@@ -8,10 +8,12 @@
             label="COM_CENTRO_EVENTO_DESCRICAO" hint="COM_CENTRO_EVENTO_DESCRICAO_DICA"/>
         <field name="evento_cronograma" type="textarea" rows="4" filter="string" required="true"
             label="COM_CENTRO_EVENTO_CRONOGRAMA" hint="COM_CENTRO_EVENTO_CRONOGRAMA_DICA"/>
-        <field name="publicos" type="listacentro" lista="PublicosEvento" multiple="true" filter="array"
+        <field name="publicos" type="listacentro" outro="true" lista="PublicosEvento" multiple="true" filter="array"
             validate="options" label="COM_CENTRO_EVENTO_PUBLICO"/>
-        <field name="necessidades" type="listacentro" lista="NecessidadesEvento" multiple="true" filter="array"
+        <field name="publicos_outro" type="textarea" filter="string" label="COM_CENTRO_SITE_OUTRO"/>
+        <field name="necessidades" type="listacentro" outro="true" lista="NecessidadesEvento" multiple="true" filter="array"
             validate="options" label="COM_CENTRO_EVENTO_NECESSIDADES"/>
+        <field name="necessidades_outro" type="textarea" filter="string" label="COM_CENTRO_SITE_OUTRO"/>
         <field name="de_projeto" type="radio" filter="string" label="COM_CENTRO_PEDIDO_DE_PROJETO">
             <option value="1">COM_CENTRO_PEDIDO_SIM</option>
             <option value="0">COM_CENTRO_PEDIDO_NAO</option>

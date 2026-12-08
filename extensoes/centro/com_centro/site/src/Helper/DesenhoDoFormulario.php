@@ -240,13 +240,7 @@ final class DesenhoDoFormulario
             return $html;
         }
 
-        $ajuda = '<div class="form-text">' . $texto . '</div>';
-        // Campo que só aparece com outra resposta, ou numa coluna da grade: a ajuda vai dentro do invólucro, para
-        // sumir junto com o campo e ficar sob ele (chamado 116), sem virar uma linha a mais na grade.
-        $envolvido = preg_match('/^<div class="(centro-pedido__revela|col-)/', $html) === 1
-            && str_ends_with($html, '</div>');
-
-        return $envolvido ? substr($html, 0, -6) . $ajuda . '</div>' : $html . $ajuda;
+        return AjudaNoCampo::por($html, '<div class="form-text">' . $texto . '</div>');
     }
 
     private function obrigatorioMudado(?CampoEfetivo $efetivo): ?bool

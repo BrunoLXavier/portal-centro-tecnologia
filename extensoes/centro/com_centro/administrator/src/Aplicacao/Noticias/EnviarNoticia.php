@@ -7,9 +7,11 @@ namespace Firjan\Component\Centro\Administrator\Aplicacao\Noticias;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\AjusteDoEnvio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\Catalogos\EnviarNoticia as Catalogo;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\ConsultarConfiguracao;
+use Firjan\Component\Centro\Administrator\Aplicacao\Listas\RespostasOutro;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Conta;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\LimitadorDeEnvios;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\OrigemDaSugestao;
 
 /**
  * Tela 7: qualquer pessoa envia notícia (RN-30). O envio vira notícia enviada, que a administração transforma ou
@@ -31,6 +33,7 @@ final class EnviarNoticia
         private readonly LimitadorDeEnvios $limitador,
         private readonly Relogio $relogio,
         private readonly ?ConsultarConfiguracao $configuracao = null,
+        private readonly ?RespostasOutro $outros = null,
     ) {
     }
 
@@ -60,6 +63,11 @@ final class EnviarNoticia
             return ResultadoDoEnvio::invalido($erros);
         }
         $id = $this->repositorio->registrar($noticia, $this->gravar($noticia, $fotos), $conta?->id, $agora);
+        // RN-179: o texto de cada "Outro" fica com a notícia enviada e vira sugestão.
+        $this->outros?->guardar(new OrigemDaSugestao(Catalogo::CHAVE, $id), [
+            ...$noticia->solicitante->outros->respostas(),
+            ...($noticia->atividade?->outros->respostas() ?? []),
+        ], $agora);
         if ($conta === null) {
             $this->limitador->registrar($chave, $agora);
         }

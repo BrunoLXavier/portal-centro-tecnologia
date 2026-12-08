@@ -28,6 +28,8 @@ final readonly class ApoioDoPredio
     public ?bool $estacionamento;
     public string $placas;
     public ?int $alimentacaoId;
+    /** RN-180: a alimentação "Outro", que pede os dados contábeis como as opções com custo. */
+    public bool $alimentacaoOutra;
     /** @var array<string, string> o valor de cada dado contábil, por campo */
     public array $contabeis;
     /** @var array<string, string> o texto do "Outro" de cada dado contábil, por campo */
@@ -41,6 +43,7 @@ final readonly class ApoioDoPredio
         $placas = $this->estacionamento === true ? CamposDoFormulario::texto($campos, 'placas') : '';
         $this->placas = Placa::linhas($placas) ?? $placas;
         $this->alimentacaoId = CamposDoFormulario::id($campos, 'alimentacao_id');
+        $this->alimentacaoOutra = CamposDoFormulario::texto($campos, 'alimentacao_id') === self::OUTRO;
         $contabeis = [];
         $outros = [];
         foreach (array_keys(self::CONTABEIS) as $campo) {

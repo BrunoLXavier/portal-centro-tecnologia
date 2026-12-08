@@ -187,6 +187,8 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
                 'lista' => $lista,
                 'texto' => $texto,
                 'visita_id' => $visitaId,
+                'formulario' => $dados->natureza->value,
+                'pedido_id' => $visitaId,
                 'recebida_em' => $agora,
             ];
             $this->banco->insertObject(self::SUGESTOES, $sugestao);

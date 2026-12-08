@@ -7,6 +7,7 @@ namespace Firjan\Component\Centro\Administrator\Field;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\PedidoDeVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\RespostaOutro;
 use Firjan\Component\Centro\Administrator\Dominio\Predio\CargoDeGestor;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Joomla\CMS\Factory;
@@ -55,7 +56,22 @@ final class ListacentroField extends ListField
             $opcoes
         );
 
-        return array_merge($this->opcoesFixas(), $html, $this->naoEstaNaLista($lista));
+        return array_merge($this->opcoesFixas(), $html, $this->naoEstaNaLista($lista), $this->outro($lista));
+    }
+
+    /**
+     * RN-179: com outro="true", o "Outro" que o site põe no fim da lista, para a validação "options" do envio
+     * aceitar o valor.
+     *
+     * @return array<object>
+     */
+    private function outro(Lista $lista): array
+    {
+        if ((string) $this->element['outro'] !== 'true' || !$lista->aceitaOutro()) {
+            return [];
+        }
+
+        return [HTMLHelper::_('select.option', RespostaOutro::VALOR, Text::_('COM_CENTRO_SITE_OUTRO'))];
     }
 
     /** @return array<object> */
