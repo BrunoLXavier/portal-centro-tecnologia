@@ -185,6 +185,8 @@ h2,.h4{font-size:1.375rem;margin:2.1rem 0 .75rem}
    dos escolhidos e o estado no canto. A ordem visual vem do flex; o campo nativo fica no lugar, para o teclado. */
 .leitura form .cartao-arquivo{position:relative;display:flex;flex-direction:column;background:#fff;
   border:1px solid var(--borda);border-left:4px solid var(--azul);padding:14px 16px;margin:0 0 16px}
+/* RN-185: o que o cartão não ordena (as linhas e o botão das fotos da notícia) vem depois da ajuda. */
+.cartao-arquivo > *{order:3}
 .cartao-arquivo > label,.cartao-arquivo > legend{order:0;font-weight:500!important;padding-right:110px;float:none}
 .cartao-arquivo > .form-text{order:1;margin:0 0 10px!important}
 .cartao-arquivo > .centro-modelo{order:2;margin:0 0 8px}
