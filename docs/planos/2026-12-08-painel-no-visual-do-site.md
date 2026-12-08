@@ -59,5 +59,5 @@ Cada PR tem limite de ~400 linhas. As tarefas 1 e 6 podem se dividir em duas par
 - [x] Especificação e plano aprovados (08/12/2026)
 - [x] Implementado e conferido pelos checks (tarefas 1 a 7 nos PRs 205 e 208 a 213, pacote 1.32.0; checks e capturas no site descartável da nuvem)
 - [ ] Verificado pelo Bruno (8081 e piloto)
-- [ ] Merge
-- [x] Mesclado no `main` (08/12/2026, ok do Bruno) e testes automatizados de RN-189 e RN-194
+- [x] Merge (08/12/2026, com ok do Bruno)
+- [x] Testes automatizados (RN-189, RN-194)
