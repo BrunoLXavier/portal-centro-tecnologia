@@ -8,6 +8,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\ListaDeVisitantes
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\CamposDoFormulario;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Conta;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\PedidoDeVisita;
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\PeriodoDoFormulario;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\ChaveDoEnvio;
 use Firjan\Component\Centro\Site\Model\PedidoModel;
@@ -30,7 +31,7 @@ trait ComEnvioPeloSite
     private function dadosDoFormulario(PedidoModel $modelo): array
     {
         $bruto = $this->input->post->get('jform', [], 'array');
-        $dados = $modelo->filtrar(is_array($bruto) ? $bruto : []);
+        $dados = PeriodoDoFormulario::juntar($modelo->filtrar(is_array($bruto) ? $bruto : []));
         foreach (['inicio_em', 'fim_em'] as $campo) {
             $dados[$campo] = CamposDoFormulario::instante(trim((string) ($dados[$campo] ?? '')));
         }

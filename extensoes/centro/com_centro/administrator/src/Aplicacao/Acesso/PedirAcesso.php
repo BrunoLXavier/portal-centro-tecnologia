@@ -8,12 +8,14 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarSeguranca;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\AjusteDoEnvio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\Catalogos\PedirAcesso as Catalogo;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\ConsultarConfiguracao;
+use Firjan\Component\Centro\Administrator\Aplicacao\Listas\RespostasOutro;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Conta;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DocumentoDoEnvio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\LimitadorDeEnvios;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\Relogio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ResultadoDoPedido;
 use Firjan\Component\Centro\Administrator\Dominio\Acesso\RegraDoDeAcordo;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\OrigemDaSugestao;
 
 /**
  * "Pedir acesso" (RN-85 a RN-91): aberto a todos, com a armadilha e o limite de envios sem login de RN-23, grava o
@@ -28,6 +30,7 @@ final class PedirAcesso
         private readonly Relogio $relogio,
         private readonly AvisarSeguranca $aviso,
         private readonly ?ConsultarConfiguracao $configuracao = null,
+        private readonly ?RespostasOutro $outros = null,
     ) {
     }
 
@@ -69,6 +72,11 @@ final class PedirAcesso
         }
         $guardar = $pede ? $enviados : [];
         $numero = $this->guarda->gravar($pedido, $guardar, $conta?->id, $agora);
+        // RN-179: o texto de cada "Outro" fica com o pedido e vira sugestão.
+        $this->outros?->guardar(new OrigemDaSugestao(Catalogo::CHAVE, $numero), [
+            ...$pedido->solicitante->outros->respostas(),
+            ...$pedido->outros->respostas(),
+        ], $agora);
         if ($conta === null) {
             $this->limitador->registrar($chaveDoEnvio, $agora);
         }
