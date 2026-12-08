@@ -58,29 +58,35 @@
   /* ---------- Captura ---------- */
 
   async function capturar() {
-    return window.html2canvas(document.body, {
-      x: window.scrollX,
-      y: window.scrollY,
-      width: window.innerWidth,
-      height: window.innerHeight,
-      windowWidth: window.innerWidth,
-      windowHeight: window.innerHeight,
-      // Sem zerar a rolagem da cópia, o html2canvas recorta x/y a partir do topo e a captura sai com o topo da
-      // página, não com o que está à vista (achado 8).
-      scrollX: 0,
-      scrollY: 0,
-      logging: false,
-      ignoreElements: (no) => no.id === 'achados-dialogo' || no.hasAttribute?.('data-achados-botao'),
-      onclone: (copia) => {
-        copia.querySelectorAll('input[type="password"], [data-captura="ocultar"]').forEach((campo) => {
-          Object.assign(campo.style, { background: '#000', color: '#000', borderColor: '#000', textShadow: 'none' });
-          if ('value' in campo) {
-            campo.value = '';
-          }
-          campo.querySelectorAll('*').forEach((filho) => { filho.style.visibility = 'hidden'; });
-        });
-      },
-    });
+    window.AchadosCopia.marcar();
+    try {
+      return await window.html2canvas(document.body, {
+        x: window.scrollX,
+        y: window.scrollY,
+        width: window.innerWidth,
+        height: window.innerHeight,
+        windowWidth: window.innerWidth,
+        windowHeight: window.innerHeight,
+        // Sem zerar a rolagem da cópia, o html2canvas recorta x/y a partir do topo e a captura sai com o topo da
+        // página, não com o que está à vista (achado 8).
+        scrollX: 0,
+        scrollY: 0,
+        logging: false,
+        ignoreElements: (no) => no.id === 'achados-dialogo' || no.hasAttribute?.('data-achados-botao'),
+        onclone: (copia) => {
+          copia.querySelectorAll('input[type="password"], [data-captura="ocultar"]').forEach((campo) => {
+            Object.assign(campo.style, { background: '#000', color: '#000', borderColor: '#000', textShadow: 'none' });
+            if ('value' in campo) {
+              campo.value = '';
+            }
+            campo.querySelectorAll('*').forEach((filho) => { filho.style.visibility = 'hidden'; });
+          });
+          window.AchadosCopia.corrigir(copia);
+        },
+      });
+    } finally {
+      window.AchadosCopia.desmarcar();
+    }
   }
 
   async function iniciar() {

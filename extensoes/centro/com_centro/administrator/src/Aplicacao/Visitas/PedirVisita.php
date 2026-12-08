@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarAdministracao;
+use Firjan\Component\Centro\Administrator\Aplicacao\Listas\RespostasOutro;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\OrigemDaSugestao;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\OrigemVisita;
 
 /**
@@ -26,6 +28,7 @@ final class PedirVisita
         private readonly Relogio $relogio,
         OpcoesDoPedido $opcoes,
         private readonly AvisarAdministracao $aviso,
+        private readonly RespostasOutro $outros,
     ) {
         $this->passos = new PassosDoEnvio($repositorio, $limitador);
         $this->conferencias = new ConferenciasDoPedido($opcoes);
@@ -54,9 +57,15 @@ final class PedirVisita
         if ($parado !== null) {
             return $parado;
         }
-        $pelaLista = $this->conferencias->contabeisPelaLista($pedido->apoio->alimentacaoId);
+        $pelaLista = $this->conferencias->contabeisPelaLista($pedido->apoio);
         $dados = $pedido->paraDados($pedido->tipoId, $conta, $this->passos->cienteEm($agora), $pelaLista);
         $id = $this->repositorio->registrar($dados, OrigemVisita::Site);
+        // RN-179: o texto de cada "Outro" fica com o pedido e vira sugestão.
+        $this->outros->guardar(
+            new OrigemDaSugestao('visita', $id),
+            [...$pedido->quem->outros->respostas(), ...$pedido->outros->respostas()],
+            $agora
+        );
         $this->passos->registrarEnvio($conta, $chaveDoEnvio, $agora);
         // RN-62: o pedido do site avisa a administração.
         $this->aviso->avisar($id);
@@ -70,9 +79,10 @@ final class PedirVisita
         $this->conferirOrganizacoes($pedido, $erros);
         $this->conferirLista($pedido->objetivoId, $pedido->objetivoTexto, 'objetivo', $erros);
         $this->conferirOForms($pedido, $erros);
-        if ($pedido->tipoId === null) {
+        if ($pedido->tipoId === null && !$pedido->outros->escolheu('tipo_id')) {
             $erros['tipo_id'] = 'Preencha este campo.';
         }
+        $pedido->outros->conferir($erros);
         $this->conferencias->quemPede($pedido->quem, $erros);
         $this->conferencias->apoio($pedido->apoio, $pedido->quem->unidadeId, $erros);
         $this->conferencias->ciencia($pedido->ciente, $erros);
@@ -88,21 +98,24 @@ final class PedirVisita
         if (!in_array($pedido->procedencia, self::PROCEDENCIAS, true)) {
             $erros['procedencia'] = 'Escolha Nacional ou Internacional.';
         }
-        if ($pedido->areaInteresseId === null) {
+        if ($pedido->areaInteresseId === null && !$pedido->outros->escolheu('area_interesse_id')) {
             $erros['area_interesse_id'] = 'Escolha a área de interesse.';
         }
         $this->conferencias->projetoEIniciativa($pedido->deProjeto, $pedido->projeto, $pedido->iniciativa, $erros);
     }
 
     /**
-     * RN-05: ao menos uma organização, da lista ou digitada; cada nome digitado com até 150 caracteres.
+     * RN-05: ao menos uma organização, da lista ou digitada; cada nome digitado com até 150 caracteres. RN-181: com
+     * "Outra", "Quais organizações?" é obrigatório.
      *
      * @param array<string, string> $erros
      */
     private function conferirOrganizacoes(PedidoDeVisita $pedido, array &$erros): void
     {
-        if ($pedido->organizacoes === [] && $pedido->organizacoesTexto === []) {
-            $erros['organizacoes'] = 'Inclua ao menos uma organização, da lista ou digitada.';
+        if ($pedido->organizacaoOutra && $pedido->organizacoesTexto === []) {
+            $erros['organizacoes_texto'] = 'Diga quais, uma por linha.';
+        } elseif ($pedido->organizacoes === [] && $pedido->organizacoesTexto === []) {
+            $erros['organizacoes'] = 'Escolha ao menos uma organização ou "Outra".';
         }
         foreach ($pedido->organizacoesTexto as $texto) {
             if (mb_strlen($texto) > self::TAMANHO_MAXIMO) {

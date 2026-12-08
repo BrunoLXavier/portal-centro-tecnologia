@@ -1,10 +1,10 @@
 <?php
 
 /**
- * Tela 4: pedir visita (RF-12, RN-26), na ordem da configuração dos formulários (RN-116): quem pede, quando, a
- * visita, visitantes, apoio do prédio e ciência. Seleção para tudo, exceto nome, e-mail, telefone e os textos que a
- * lista não prevê (RN-01). Os blocos ficam em default_quem, default_periodo, default_visita, default_visitantes,
- * default_apoio e default_ciencia; os scripts, em default_script.
+ * Tela 4: pedir visita (RF-12, RN-26), na ordem da configuração dos formulários (RN-116, RN-183): quem pede,
+ * quando, a visita, organizações, visitantes, espaço, apoio do prédio e ciência. Seleção para tudo, exceto nome,
+ * e-mail, telefone e os textos que a lista não prevê (RN-01). Cada bloco fica no seu default_*; os scripts, em
+ * default_script. "Pessoas previstas" (bloco previstos) vai no começo de Visitantes.
  */
 
 declare(strict_types=1);
@@ -32,7 +32,9 @@ $textos = $this->desenho->textos();
             'solicitante' => fn (): string => $this->loadTemplate('quem'),
             'quando' => fn (): string => $this->loadTemplate('periodo'),
             'a_visita' => fn (): string => $this->loadTemplate('visita'),
+            'organizacoes' => fn (): string => $this->loadTemplate('organizacoes'),
             'visitantes' => fn (): string => $this->loadTemplate('visitantes'),
+            'espaco' => fn (): string => $this->loadTemplate('espaco'),
             'apoio' => fn (): string => $this->loadTemplate('apoio'),
             'ciencia' => fn (): string => $this->loadTemplate('ciencia'),
         ]); ?>

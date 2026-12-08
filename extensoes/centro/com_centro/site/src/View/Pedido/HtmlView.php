@@ -103,6 +103,9 @@ class HtmlView extends BaseHtmlView
     /** RN-48: dias entre hoje e o início escolhido; nulo sem início. */
     public ?int $diasAteInicio = null;
 
+    /** @var list<string> RN-184: os horários de Começa e Termina, de HH:MM em HH:MM, pela grade das opções */
+    public array $horarios = [];
+
     public TelaDoPedido $tela;
 
     /** A ordem, os nomes e os atributos pela configuração dos formulários (ADR 0008). */
@@ -154,6 +157,7 @@ class HtmlView extends BaseHtmlView
         $this->laboratorios = $opcoes->ativas(Lista::Laboratorios);
         $this->alimentacoes = $opcoes->ativas(Lista::Alimentacao);
         $this->prepararContabeis();
+        $this->horarios = CentroComponent::instancia()->opcoesDoPedido()->grade->opcoes();
         $this->prepararPrazo();
         $this->detalhesDasSalas = (new DetalhesDaSala(Factory::getContainer()->get(DatabaseInterface::class)))->todas();
         $usuario = Factory::getApplication()->getIdentity();

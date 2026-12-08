@@ -75,12 +75,18 @@ final class ConferenciaDoSobre
     private function doEvento(AtividadeExterna $atividade): array
     {
         $erros = [];
-        if (!in_array($atividade->formatoId, $this->repositorio->opcoesAceitas(Lista::FormatosEventoExterno), true)) {
+        $outros = $atividade->outros;
+        $formatos = $this->repositorio->opcoesAceitas(Lista::FormatosEventoExterno);
+        if (!$outros->escolheu('atividade_formato_id') && !in_array($atividade->formatoId, $formatos, true)) {
             $erros['atividade_formato_id'] = 'Escolha o formato do evento.';
         }
-        if (!in_array($atividade->participacaoId, $this->repositorio->opcoesAceitas(Lista::Participacoes), true)) {
+        $participacoes = $this->repositorio->opcoesAceitas(Lista::Participacoes);
+        $participacao = $atividade->participacaoId;
+        if (!$outros->escolheu('atividade_participacao_id') && !in_array($participacao, $participacoes, true)) {
             $erros['atividade_participacao_id'] = 'Escolha a participação.';
         }
+        // RN-179: escolhido o "Outro", o texto dele.
+        $outros->conferir($erros);
 
         return $erros;
     }

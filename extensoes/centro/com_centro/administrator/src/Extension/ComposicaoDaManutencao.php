@@ -32,7 +32,8 @@ final class ComposicaoDaManutencao
             $this->limitador,
             $this->relogio,
             ComposicaoDosAvisos::manutencao(),
-            (new ComposicaoDosFormularios($this->banco))->consultar()
+            (new ComposicaoDosFormularios($this->banco))->consultar(),
+            ComposicaoDosOutros::respostas()
         );
     }
 
