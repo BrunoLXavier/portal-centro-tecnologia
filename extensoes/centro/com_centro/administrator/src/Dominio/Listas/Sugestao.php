@@ -7,8 +7,9 @@ namespace Firjan\Component\Centro\Administrator\Dominio\Listas;
 use DateTimeImmutable;
 
 /**
- * Texto digitado em "Não está na lista" numa visita ou no "Outro" dos dados contábeis, também do Pedido administrativo
- * (RN-148), à espera da decisão da administração (RN-04).
+ * Texto digitado no "Outro" de uma lista num pedido (RN-179, RN-148) ou em "Não está na lista" numa visita de antes, à
+ * espera da decisão da administração (RN-04). A origem diz de que pedido veio (RF-78); visitaId fica para a decisão
+ * apontar a visita para a opção, como antes.
  */
 final class Sugestao
 {
@@ -19,6 +20,7 @@ final class Sugestao
         public readonly ?int $visitaId,
         public readonly DateTimeImmutable $recebidaEm,
         public readonly ?int $administrativoId = null,
+        public readonly ?OrigemDaSugestao $origem = null,
     ) {
     }
 }

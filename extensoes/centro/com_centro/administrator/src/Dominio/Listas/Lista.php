@@ -71,6 +71,19 @@ enum Lista: string
         ];
     }
 
+    /**
+     * RN-179 e RN-181: as listas que terminam com "Outro" nos formulários do site. Ficam de fora as que só o painel
+     * usa (motivos, seções da Conecta News) e Plataformas, que só lê pedidos antigos.
+     */
+    public function aceitaOutro(): bool
+    {
+        return !in_array(
+            $this,
+            [self::MotivosRecusaCancelamento, self::MotivosNaoPublicacao, self::SecoesConecta, self::Plataformas],
+            true
+        );
+    }
+
     /** RN-04: só onde a lista não prevê tudo o formulário oferece "Não está na lista". */
     public function aceitaNaoEstaNaLista(): bool
     {
