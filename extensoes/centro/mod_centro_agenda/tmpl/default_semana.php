@@ -30,5 +30,5 @@ use Joomla\CMS\Language\Text;
         <?php if ($pedaco === null) {
             continue;
         } ?>
-        <?php echo CartaoDaAgenda::html($item, $pedaco, $hoje); ?>
+        <?php echo CartaoDaAgenda::html($item, $pedaco); ?>
     <?php endforeach; ?>

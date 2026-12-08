@@ -47,3 +47,11 @@ UPDATE `#__centro_formularios_ajustes`
 UPDATE `#__centro_formularios_ajustes`
   SET bloco = 'previstos', ordem = NULL
   WHERE formulario IN ('visita', 'evento') AND bloco = 'apoio' AND campo = 'pessoas';
+
+-- RN-184: o que a administração mudou em "Começa" e "Termina" passa para as horas novas do bloco Quando.
+UPDATE `#__centro_formularios_ajustes`
+  SET campo = 'hora_inicio'
+  WHERE formulario IN ('visita', 'evento') AND bloco = 'quando' AND campo = 'inicio_em';
+UPDATE `#__centro_formularios_ajustes`
+  SET campo = 'hora_fim'
+  WHERE formulario IN ('visita', 'evento') AND bloco = 'quando' AND campo = 'fim_em';
