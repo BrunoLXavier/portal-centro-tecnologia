@@ -58,52 +58,35 @@
   /* ---------- Captura ---------- */
 
   async function capturar() {
-    return window.html2canvas(document.body, {
-      x: window.scrollX,
-      y: window.scrollY,
-      width: window.innerWidth,
-      height: window.innerHeight,
-      windowWidth: window.innerWidth,
-      windowHeight: window.innerHeight,
-      // Sem zerar a rolagem da cópia, o html2canvas recorta x/y a partir do topo e a captura sai com o topo da
-      // página, não com o que está à vista (achado 8).
-      scrollX: 0,
-      scrollY: 0,
-      logging: false,
-      ignoreElements: (no) => no.id === 'achados-dialogo' || no.hasAttribute?.('data-achados-botao'),
-      onclone: (copia) => {
-        copia.querySelectorAll('input[type="password"], [data-captura="ocultar"]').forEach((campo) => {
-          Object.assign(campo.style, { background: '#000', color: '#000', borderColor: '#000', textShadow: 'none' });
-          if ('value' in campo) {
-            campo.value = '';
-          }
-          campo.querySelectorAll('*').forEach((filho) => { filho.style.visibility = 'hidden'; });
-        });
-        corrigirParaACaptura(copia);
-      },
-    });
-  }
-
-  // O html2canvas 1.4.1 erra dois desenhos comuns no site, e a captura saía diferente da tela (achados 125, 126 e
-  // 130): pinta a sombra interna como fundo cheio e perde o texto solto do item escolhido numa seleção com busca.
-  // Os ajustes valem só na cópia que ele desenha; a página não muda.
-  function corrigirParaACaptura(copia) {
-    const janela = copia.defaultView;
-    copia.body.querySelectorAll('*').forEach((no) => {
-      const sombra = janela.getComputedStyle(no).boxShadow;
-      if (!sombra.includes('inset')) {
-        return;
-      }
-      const faixa = /(rgba?\([^)]*\)|#\w+)\s+(-?[\d.]+)px\s+0px/.exec(sombra);
-      no.style.boxShadow = 'none';
-      const largura = faixa ? Number(faixa[2]) : 0;
-      if (largura !== 0) {
-        no.style[largura > 0 ? 'borderLeft' : 'borderRight'] = Math.abs(largura) + 'px solid ' + faixa[1];
-      }
-    });
-    copia.querySelectorAll('.choices__list--single .choices__item').forEach((item) => {
-      Object.assign(item.style, { display: 'inline-flex', alignItems: 'center', gap: '4px', width: 'auto' });
-    });
+    window.AchadosCopia.marcar();
+    try {
+      return await window.html2canvas(document.body, {
+        x: window.scrollX,
+        y: window.scrollY,
+        width: window.innerWidth,
+        height: window.innerHeight,
+        windowWidth: window.innerWidth,
+        windowHeight: window.innerHeight,
+        // Sem zerar a rolagem da cópia, o html2canvas recorta x/y a partir do topo e a captura sai com o topo da
+        // página, não com o que está à vista (achado 8).
+        scrollX: 0,
+        scrollY: 0,
+        logging: false,
+        ignoreElements: (no) => no.id === 'achados-dialogo' || no.hasAttribute?.('data-achados-botao'),
+        onclone: (copia) => {
+          copia.querySelectorAll('input[type="password"], [data-captura="ocultar"]').forEach((campo) => {
+            Object.assign(campo.style, { background: '#000', color: '#000', borderColor: '#000', textShadow: 'none' });
+            if ('value' in campo) {
+              campo.value = '';
+            }
+            campo.querySelectorAll('*').forEach((filho) => { filho.style.visibility = 'hidden'; });
+          });
+          window.AchadosCopia.corrigir(copia);
+        },
+      });
+    } finally {
+      window.AchadosCopia.desmarcar();
+    }
   }
 
   async function iniciar() {
