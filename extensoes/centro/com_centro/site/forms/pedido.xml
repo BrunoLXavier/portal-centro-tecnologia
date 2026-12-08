@@ -4,8 +4,9 @@
 <form addfieldprefix="Firjan\Component\Centro\Administrator\Field">
     <fieldset name="visita">
         <!-- Tipo aparece como escolha única na tela (chamado 20); aqui fica para a validação. -->
-        <field name="tipo_id" type="listacentro" lista="TiposSolicitacao" filter="string" required="true"
+        <field name="tipo_id" type="listacentro" outro="true" lista="TiposSolicitacao" filter="string" required="true"
             validate="options" label="COM_CENTRO_PEDIDO_TIPO"/>
+        <field name="tipo_id_outro" type="textarea" filter="string" label="COM_CENTRO_SITE_OUTRO"/>
         <!-- Várias organizações (RN-05, chamado 58): da lista, com "Incluir", e digitadas, uma por linha. -->
         <field name="organizacoes" type="listacentro" lista="OrganizacoesVisitantes" multiple="true" filter="array"
             validate="options" label="COM_CENTRO_PEDIDO_ORGANIZACOES"/>
@@ -14,14 +15,16 @@
             <option value="nacional">COM_CENTRO_PEDIDO_NACIONAL</option>
             <option value="internacional">COM_CENTRO_PEDIDO_INTERNACIONAL</option>
         </field>
-        <field name="area_interesse_id" type="listacentro" lista="AreasInteresse" filter="string" required="true"
+        <field name="area_interesse_id" type="listacentro" outro="true" lista="AreasInteresse" filter="string" required="true"
             validate="options" label="COM_CENTRO_PEDIDO_AREA_INTERESSE"/>
+        <field name="area_interesse_id_outro" type="textarea" filter="string" label="COM_CENTRO_SITE_OUTRO"/>
         <field name="objetivo_id" type="listacentro" lista="ObjetivosVisita" naoestanalista="true"
             filter="string" required="true" validate="options" label="COM_CENTRO_PEDIDO_OBJETIVO"/>
         <field name="objetivo_texto" type="text" maxlength="150" filter="string"
             label="COM_CENTRO_PEDIDO_OBJETIVO_TEXTO"/>
-        <field name="laboratorios" type="listacentro" lista="Laboratorios" multiple="true" filter="array"
+        <field name="laboratorios" type="listacentro" outro="true" lista="Laboratorios" multiple="true" filter="array"
             validate="options" label="COM_CENTRO_PEDIDO_LABORATORIOS"/>
+        <field name="laboratorios_outro" type="textarea" filter="string" label="COM_CENTRO_SITE_OUTRO"/>
         <field name="de_projeto" type="radio" filter="string" label="COM_CENTRO_PEDIDO_DE_PROJETO">
             <option value="1">COM_CENTRO_PEDIDO_SIM</option>
             <option value="0">COM_CENTRO_PEDIDO_NAO</option>

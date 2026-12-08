@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Listas\OutrosDoEnvio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
 
 /**
  * Os campos do formulário "Pedir visita" (tela 4 e telas 1 a 3 e 6 do mockup dos formulários) como vêm do site.
  * Organizações: as escolhidas na lista e as digitadas, uma por linha (RN-05). Objetivo vale NAO_ESTA_NA_LISTA quando
- * a pessoa digita o texto (RN-04). Os campos que só aparecem com Sim ficam vazios com Não.
+ * a pessoa escolhe "Outro" e digita o texto (RN-04, RN-179). As demais listas terminam com "Outro" (OUTROS). Os
+ * campos que só aparecem com Sim ficam vazios com Não.
  */
 final readonly class PedidoDeVisita
 {
@@ -20,6 +23,15 @@ final readonly class PedidoDeVisita
     public const ARMADILHA = 'site_web';
 
     public const SIM = '1';
+
+    /** RN-179: as listas do pedido que terminam com "Outro", fora o Objetivo e o Cargo (no Solicitante). */
+    public const OUTROS = [
+        'tipo_id' => Lista::TiposSolicitacao,
+        'area_interesse_id' => Lista::AreasInteresse,
+        'laboratorios' => Lista::Laboratorios,
+        'sala_id' => Lista::Salas,
+        'alimentacao_id' => Lista::Alimentacao,
+    ];
 
     public string $inicioEm;
     public string $fimEm;
@@ -42,6 +54,7 @@ final readonly class PedidoDeVisita
     public ApoioDoPredio $apoio;
     public bool $ciente;
     public bool $caiuNaArmadilha;
+    public OutrosDoEnvio $outros;
 
     /** @var array<string, mixed> os campos como vieram, para a conferência pela configuração (RN-120) */
     public array $campos;
@@ -68,6 +81,7 @@ final readonly class PedidoDeVisita
         $this->apoio = new ApoioDoPredio($campos);
         $this->ciente = CamposDoFormulario::texto($campos, 'ciente') === self::SIM;
         $this->caiuNaArmadilha = CamposDoFormulario::texto($campos, self::ARMADILHA) !== '';
+        $this->outros = OutrosDoEnvio::ler($campos, self::OUTROS);
     }
 
     /**

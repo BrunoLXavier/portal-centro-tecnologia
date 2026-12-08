@@ -182,7 +182,8 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
             $this->limitadorDeEnvios(),
             $this->relogio,
             $this->opcoesDoPedido(),
-            ComposicaoDosAvisos::administracao($this->repositorioDeVisitas)
+            ComposicaoDosAvisos::administracao($this->repositorioDeVisitas),
+            ComposicaoDosOutros::respostas()
         );
     }
 
@@ -195,7 +196,8 @@ final class CentroComponent extends MVCComponent implements RouterServiceInterfa
             $this->relogio,
             $this->opcoesDoPedido(),
             ComposicaoDosAvisos::administracao($this->repositorioDeVisitas),
-            $this->anexosDoPedido()
+            $this->anexosDoPedido(),
+            ComposicaoDosOutros::respostas()
         );
     }
 

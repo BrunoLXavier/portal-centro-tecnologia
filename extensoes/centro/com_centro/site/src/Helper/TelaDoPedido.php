@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\Helper;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DetalhesDoPedido;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\RespostaOutro;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Language\Text;
 
@@ -62,6 +65,19 @@ final class TelaDoPedido
         return $html . $this->erro($nome) . '</fieldset>';
     }
 
+    /** RN-179: o texto do "Outro" do campo, com o valor e o erro da volta do envio. */
+    public function outro(string $nome, Lista $lista): string
+    {
+        $valor = $this->form->getValue($nome);
+        $escolhido = is_array($valor) ? in_array(RespostaOutro::VALOR, $valor, true) : $valor === RespostaOutro::VALOR;
+
+        return OpcaoOutro::texto(
+            'jform[' . $nome . ']',
+            $lista,
+            new TextoDoOutro($this->valor($nome . '_outro'), $this->erro($nome . '_outro'), $escolhido)
+        );
+    }
+
     private function rotulo(string $nome, string $chave): string
     {
         return $this->desenho?->rotulo($nome, $chave) ?? Text::_($chave);
@@ -74,7 +90,8 @@ final class TelaDoPedido
      */
     public function varias(string $nome, string $rotulo, array $opcoes, string $dica = ''): string
     {
-        $marcadas = array_map('intval', (array) $this->form->getValue($nome, null, []));
+        $escolhidas = (array) $this->form->getValue($nome, null, []);
+        $marcadas = array_map('intval', $escolhidas);
         $html = '<fieldset class="escolha" id="jform_' . $nome . '"><legend>'
             . $this->rotulo($nome, $rotulo) . '</legend>';
         foreach ($opcoes as $opcao) {
@@ -83,9 +100,21 @@ final class TelaDoPedido
                 . (int) $opcao->id . '"' . (in_array((int) $opcao->id, $marcadas, true) ? ' checked' : '')
                 . '><span class="escolha__texto">' . htmlspecialchars($texto) . '</span></label>';
         }
+        // RN-179: as listas de várias do pedido terminam com "Outro", que abre o texto de um item por linha.
+        $lista = DetalhesDoPedido::LISTAS_MULTIPLAS[$nome] ?? null;
+        if ($lista !== null) {
+            $outro = OpcaoOutro::linha();
+            $html .= '<label class="escolha__item"><input type="checkbox" name="jform[' . $nome . '][]" value="'
+                . $outro['valor'] . '"' . (in_array($outro['valor'], $escolhidas, true) ? ' checked' : '')
+                . '><span class="escolha__texto">' . htmlspecialchars($outro['texto'])
+                . '<small class="escolha__definicao">' . htmlspecialchars($outro['definicao'])
+                . '</small></span></label>';
+        }
         $dica = $dica === '' ? '' : '<div class="form-text">'
             . ($this->desenho?->ajuda($nome, $dica) ?? Text::_($dica)) . '</div>';
 
-        return $html . $dica . $this->erro($nome) . '</fieldset>';
+        $texto = $lista === null ? '' : $this->outro($nome, $lista);
+
+        return $html . $dica . $this->erro($nome) . $texto . '</fieldset>';
     }
 }

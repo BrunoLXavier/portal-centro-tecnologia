@@ -16,7 +16,7 @@ final readonly class RespostaOutro
     /** Cabe na coluna `texto` das sugestões. */
     public const TAMANHO = 150;
 
-    /** @param list<string> $itens sem vazios nem repetidos, cada um com até TAMANHO caracteres */
+    /** @param list<string> $itens sem vazios nem repetidos */
     private function __construct(public Lista $lista, public string $campo, public array $itens)
     {
     }
@@ -33,7 +33,7 @@ final readonly class RespostaOutro
     {
         $limpos = [];
         foreach ($itens as $item) {
-            $item = mb_substr(trim((string) preg_replace('/\s+/u', ' ', $item)), 0, self::TAMANHO);
+            $item = trim((string) preg_replace('/\s+/u', ' ', $item));
             if ($item !== '' && !in_array($item, $limpos, true)) {
                 $limpos[] = $item;
             }
@@ -46,6 +46,18 @@ final readonly class RespostaOutro
     public function vazia(): bool
     {
         return $this->itens === [];
+    }
+
+    /** Cada item cabe numa sugestão. */
+    public function cabe(): bool
+    {
+        foreach ($this->itens as $item) {
+            if (mb_strlen($item) > self::TAMANHO) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /** Para mostrar na ficha e no e-mail (RF-78): os itens separados por vírgula. */

@@ -7,8 +7,12 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\RespostaOutro;
+use Firjan\Component\Centro\Site\Helper\AjudaNoCampo;
 use Firjan\Component\Centro\Site\Helper\Escolha;
+use Firjan\Component\Centro\Site\Helper\OpcaoOutro;
 use Joomla\CMS\Language\Text;
 
 \defined('_JEXEC') or die;
@@ -31,7 +35,9 @@ $fichaDaSala = function (int $sala): string {
 };
 $rotuloDaSala = static fn (Opcao $sala): string
     => $sala->complemento === null ? $sala->nome : "{$sala->nome}, {$sala->complemento}";
-$pedemContabeis = $this->escape((string) json_encode($this->alimentacoesComContabeis));
+// RN-180: a alimentação "Outro" também pede os dados contábeis.
+$pedemContabeis = $this->escape((string) json_encode([...$this->alimentacoesComContabeis, RespostaOutro::VALOR]));
+$outro = OpcaoOutro::linha();
 $contabeis = static fn (string $campo): string
     => '<div class="centro-pedido__revela" data-contabeis="' . $pedemContabeis . '">' . $campo . '</div>';
 // RN-148: a lista com "Outro" e o texto dele logo abaixo; com a lista vazia, o texto digitado (RN-137).
@@ -76,8 +82,16 @@ $alimentacoes = array_map(
             <span class="escolha__ocupada"></span>
         </label>
         <?php endforeach; ?>
+        <?php // RN-180: "Outro" é um local fora da lista, sem ficha e sem conferência de conflito. ?>
+    <label class="escolha__item">
+        <input type="radio" name="jform[sala_id]" value="<?php echo $outro['valor']; ?>"
+            <?php echo $marcado($outro['valor']); ?>>
+        <span class="escolha__texto escolha__nome"><?php echo $this->escape($outro['texto']); ?>
+            <small class="escolha__definicao"><?php echo $this->escape($outro['definicao']); ?></small></span>
+        <span class="escolha__ocupada"></span>
+    </label>
     <p class="escolha__aviso" id="aviso-sala" aria-live="polite"></p>
-        <?php echo $tela->erro('sala_id'); ?>
+        <?php echo $tela->erro('sala_id') . $tela->outro('sala_id', Lista::Salas); ?>
 </fieldset>
         <?php if ($this->conflitos !== []) : ?>
     <div class="alert alert-warning" role="alert">
@@ -101,14 +115,14 @@ $alimentacoes = array_map(
     'placas' => fn (): string => '<div class="centro-pedido__revela" data-revela="estacionamento">'
         . $tela->campo('placas') . '<p class="form-text mt-0">'
         . $this->desenho->ajuda('placas', 'COM_CENTRO_PEDIDO_PLACAS_DICA') . '</p></div>',
-    'alimentacao_id' => fn (): string => Escolha::campo(
+    'alimentacao_id' => fn (): string => AjudaNoCampo::por(Escolha::campo(
         'alimentacao_id',
         $this->desenho->texto('alimentacao_id', 'COM_CENTRO_PEDIDO_ALIMENTACAO'),
-        $alimentacoes,
+        [...$alimentacoes, $outro],
         $tela->valor('alimentacao_id'),
         $this->desenho->vazio('alimentacao_id', Text::_('COM_CENTRO_PEDIDO_SEM_ALIMENTACAO')),
         $tela->erro('alimentacao_id')
-    ),
+    ), $tela->outro('alimentacao_id', Lista::Alimentacao)),
     // RN-137, RN-148: os três dados contábeis abrem com a alimentação que os pede, um abaixo do outro.
     'centro_custo' => fn (): string => $contabeis(($this->centrosDeCusto === [] ? $tela->campo('centro_custo')
         : '<div data-centros-de-custo>'

@@ -84,6 +84,19 @@ enum Lista: string
         );
     }
 
+    /** RN-179: lista de várias escolhas, em que o "Outro" pede um item por linha. */
+    public function deVarias(): bool
+    {
+        return in_array(
+            $this,
+            [
+                self::Laboratorios, self::PublicosEvento, self::NecessidadesEvento, self::AcessosHub,
+                self::AcessosComuns, self::OrganizacoesVisitantes,
+            ],
+            true
+        );
+    }
+
     /** RN-04: só onde a lista não prevê tudo o formulário oferece "Não está na lista". */
     public function aceitaNaoEstaNaLista(): bool
     {

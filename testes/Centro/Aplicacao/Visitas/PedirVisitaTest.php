@@ -21,6 +21,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Visitas\Visita;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 use Testes\Centro\Apoio\AvisosEmMemoria;
+use Testes\Centro\Apoio\RespostasOutroEmMemoria;
 
 final class PedirVisitaTest extends TestCase
 {
@@ -45,7 +46,8 @@ final class PedirVisitaTest extends TestCase
             new LimitadorDeEnvios($this->envios, 10, 10),
             $this->relogio,
             new OpcoesDoPedido(new GradeDeHorarios('08:00', '18:00', [1, 2, 3, 4, 5])),
-            new AvisarAdministracao(new AvisosEmMemoria(), new EnderecosDosAvisos('', '', ''), $this->repositorio)
+            new AvisarAdministracao(new AvisosEmMemoria(), new EnderecosDosAvisos('', '', ''), $this->repositorio),
+            new RespostasOutroEmMemoria()
         );
         $this->repositorio->guardar($this->gravada(self::APROVADA, '14:30', '17:00', EstadoVisita::Aprovada));
         $this->repositorio->organizacoes[self::APROVADA] = 'Laboratório parceiro';

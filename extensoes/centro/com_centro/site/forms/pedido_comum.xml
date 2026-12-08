@@ -5,8 +5,9 @@
     <fieldset name="quem">
         <field name="demandante" type="text" maxlength="150" filter="string" required="true"
             autocomplete="name" label="COM_CENTRO_PEDIDO_NOME"/>
-        <field name="cargo_id" type="listacentro" lista="Cargos" filter="string" required="true"
+        <field name="cargo_id" type="listacentro" outro="true" lista="Cargos" filter="string" required="true"
             validate="options" label="COM_CENTRO_PEDIDO_CARGO"/>
+        <field name="cargo_id_outro" type="textarea" filter="string" label="COM_CENTRO_SITE_OUTRO"/>
         <field name="telefone" type="tel" maxlength="30" filter="string" autocomplete="tel"
             label="COM_CENTRO_PEDIDO_TELEFONE"/>
         <field name="email" type="email" maxlength="150" filter="string" required="true" validate="email"
@@ -25,10 +26,11 @@
             filter="raw"/>
     </fieldset>
     <fieldset name="apoio">
-        <field name="sala_id" type="listacentro" lista="Salas" filter="string" validate="options"
+        <field name="sala_id" type="listacentro" outro="true" lista="Salas" filter="string" validate="options"
             label="COM_CENTRO_PEDIDO_SALA" description="COM_CENTRO_PEDIDO_SALA_DICA">
             <option value="">COM_CENTRO_SEM_PREFERENCIA</option>
         </field>
+        <field name="sala_id_outro" type="textarea" filter="string" label="COM_CENTRO_SITE_OUTRO"/>
         <field name="pessoas" type="number" min="1" filter="string" required="true"
             label="COM_CENTRO_PEDIDO_PESSOAS"/>
         <field name="estacionamento" type="radio" filter="string" label="COM_CENTRO_PEDIDO_ESTACIONAMENTO">
@@ -37,10 +39,11 @@
         </field>
         <field name="placas" type="textarea" filter="string" rows="3" label="COM_CENTRO_PEDIDO_PLACAS"
             data-formato="placas"/>
-        <field name="alimentacao_id" type="listacentro" lista="Alimentacao" filter="string" validate="options"
+        <field name="alimentacao_id" type="listacentro" outro="true" lista="Alimentacao" filter="string" validate="options"
             label="COM_CENTRO_PEDIDO_ALIMENTACAO">
             <option value="">COM_CENTRO_PEDIDO_SEM_ALIMENTACAO</option>
         </field>
+        <field name="alimentacao_id_outro" type="textarea" filter="string" label="COM_CENTRO_SITE_OUTRO"/>
         <!-- RN-137, RN-148: os dados contábeis são desenhados no leiaute (seleção com "Outro" ou, com a lista vazia,
             texto); o texto do "Outro" vem logo abaixo de cada um. -->
         <field name="centro_custo" type="text" filter="string" maxlength="100"
