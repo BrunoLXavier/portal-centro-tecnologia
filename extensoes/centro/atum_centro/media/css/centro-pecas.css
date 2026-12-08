@@ -28,12 +28,17 @@ h1,h2,h3,.page-title,.card-header,legend{font-family:var(--centro-fonte-titulo);
 
 /* Botões em Chakra Petch: principal azul cheio, secundário com contorno azul, neutro com contorno cinza. */
 .btn{font-family:var(--centro-fonte-titulo);font-weight:500}
-.btn-primary{--btn-bg:var(--centro-botao);--btn-border-color:var(--centro-botao);--btn-color:#fff;
+/* O site tem um botão cheio só: o verde de ação do Joomla (Instalar, Enviar) vira o azul. */
+.btn-primary,.btn-success{--btn-bg:var(--centro-botao);--btn-border-color:var(--centro-botao);--btn-color:#fff;
   --btn-hover-bg:var(--centro-botao-hover);--btn-hover-border-color:var(--centro-botao-hover);--btn-hover-color:#fff;
   --btn-active-bg:var(--centro-botao-hover);--btn-active-border-color:var(--centro-botao-hover);
   background-color:var(--btn-bg);border-color:var(--btn-border-color);color:#fff}
-.btn-primary:hover,.btn-primary:focus-visible{background-color:var(--centro-botao-hover);
-  border-color:var(--centro-botao-hover);color:#fff}
+.btn-primary:hover,.btn-primary:focus-visible,.btn-success:hover,.btn-success:focus-visible{
+  background-color:var(--centro-botao-hover);border-color:var(--centro-botao-hover);color:#fff}
+/* Desligado (por exemplo, "Limpar" sem filtro): contorno apagado em vez do cinza do Atum. */
+:root :is(.btn-primary,.btn-success){--btn-disabled-bg:var(--centro-superficie);
+  --btn-disabled-border-color:var(--centro-campo);--btn-disabled-color:var(--centro-sec);--btn-disabled-opacity:1}
+.js-stools-container-bar .btn-toolbar .js-stools-btn-clear[disabled]{opacity:1}
 .btn-outline-primary,.btn-action{
   --btn-color:var(--centro-azul);--btn-border-color:var(--centro-botao);--btn-hover-bg:var(--centro-azul-claro);
   --btn-hover-color:var(--centro-azul);--btn-hover-border-color:var(--centro-botao);
@@ -190,3 +195,6 @@ joomla-dialog dialog,.joomla-dialog-container{border-radius:0;border:1px solid v
   background:var(--centro-faixa)!important}
 .tox .tox-editor-header{border-bottom:1px solid var(--centro-campo)!important;box-shadow:none!important}
 .tox .tox-tbtn{border-radius:0!important}
+
+/* Painel de controle do Joomla no celular: a coluna dos cartões cabe na tela (o 1fr do Atum crescia com os atalhos). */
+@media (max-width:767.98px){.card-columns{grid-template-columns:minmax(0,1fr)}}

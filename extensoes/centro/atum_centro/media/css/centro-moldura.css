@@ -109,6 +109,8 @@
   .subhead{padding:.5rem 1rem}
   /* A barra de ações fica à vista, com os botões lado a lado, sem o botão redondo do Atum por cima da barra. */
   .toggler-toolbar{display:none!important}
+  /* O template.js do Atum põe "collapse" na barra de ações no celular; sem o botão redondo, ela fica sempre à vista. */
+  .subhead.collapse:has(#toolbar>*){display:block!important}
   .subhead #toolbar{display:flex;flex-wrap:wrap;gap:.375rem}
   .subhead joomla-toolbar-button,.subhead .btn-group,.subhead .btn{inline-size:auto;margin:0}
   .centro-barra__direita{gap:.625rem;font-size:.8125rem}
