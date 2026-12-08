@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Pedidos;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Listas\OutrosDoEnvio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\CamposDoFormulario;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Formatos\Telefone;
 
 /**
  * O bloco "Solicitante", igual em todos os formulários do site (RN-55): nome, unidade solicitante, cargo e e-mail,
- * obrigatórios, e telefone, opcional. A unidade "Outra" pede o nome digitado (RN-56).
+ * obrigatórios, e telefone, opcional. A unidade "Outra" pede o nome digitado (RN-56); o cargo "Outro", o texto dele
+ * (RN-179).
  */
 final readonly class Solicitante
 {
@@ -26,6 +29,7 @@ final readonly class Solicitante
     /** Só com "Outra": o que a pessoa digitou em "Qual unidade?" ('' quando deixou vazio). */
     public ?string $unidadeNome;
     public ?int $cargoId;
+    public OutrosDoEnvio $outros;
     public string $email;
     public string $telefone;
 
@@ -40,6 +44,7 @@ final readonly class Solicitante
         $this->unidadeId = $outra ? null : CamposDoFormulario::id($campos, 'unidade_id');
         $this->unidadeNome = $outra ? CamposDoFormulario::texto($campos, 'unidade_nome') : null;
         $this->cargoId = CamposDoFormulario::id($campos, 'cargo_id');
+        $this->outros = OutrosDoEnvio::ler($campos, ['cargo_id' => Lista::Cargos]);
         $this->email = CamposDoFormulario::texto($campos, 'email');
         $this->telefone = self::telefone(CamposDoFormulario::texto($campos, 'telefone'));
     }
@@ -69,9 +74,10 @@ final readonly class Solicitante
         if ($this->unidadeNome !== null && ($this->unidadeNome === '' || mb_strlen($this->unidadeNome) > 150)) {
             $erros['unidade_nome'] = 'Diga qual unidade, com até 150 caracteres.';
         }
-        if ($this->cargoId === null) {
+        if ($this->cargoId === null && !$this->outros->escolheu('cargo_id')) {
             $erros['cargo_id'] = 'Escolha o cargo na lista.';
         }
+        $this->outros->conferir($erros);
         // RN-24: a administração responde por este e-mail.
         $email = $this->email;
         if (mb_strlen($email) > self::TAMANHO_MAXIMO || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {

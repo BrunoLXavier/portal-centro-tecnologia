@@ -46,7 +46,7 @@ $lista = fn (string $nome, string $rotulo, array $opcoes, string $vazio = ''): s
     $desenho->vazio($nome, $vazio === '' ? '' : Text::_($vazio)),
     $erro($nome)
 );
-$campos = ['nome', 'unidade_id', 'unidade_nome', 'cargo_id', 'email', 'telefone'];
+$campos = ['nome', 'unidade_id', 'unidade_nome', 'cargo_id', 'cargo_id_outro', 'email', 'telefone'];
 $solicitante = new BlocoSolicitante(
     array_map(fn (string $nome): string => (string) ($this->dados[$nome] ?? ''), array_combine($campos, $campos)),
     $this->erros

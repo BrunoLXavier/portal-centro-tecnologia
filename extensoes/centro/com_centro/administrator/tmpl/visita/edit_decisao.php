@@ -17,7 +17,7 @@ use Joomla\CMS\Language\Text;
 /** @var \Firjan\Component\Centro\Administrator\View\Visita\HtmlView $this */
 
 $item = $this->item;
-$campo = fn (string $nome): string => $this->form->renderField($nome);
+$campo = fn (string $nome): string => $this->form->renderField($nome) . $this->outros->nota($nome);
 $quando = static fn (string $utc): string => HTMLHelper::_('date', $utc, Text::_('COM_CENTRO_FORMATO_DATA_HORA'));
 $origem = match (true) {
     empty($item->id) => Text::_('COM_CENTRO_ORIGEM_ADMINISTRACAO_LONGA'),
