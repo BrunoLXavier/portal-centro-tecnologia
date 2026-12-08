@@ -7,6 +7,7 @@ namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 use Firjan\Component\Centro\Administrator\Aplicacao\Listas\OutrosDoEnvio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
+use Firjan\Component\Centro\Administrator\Dominio\Listas\RespostaOutro;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
 
 /**
@@ -41,6 +42,7 @@ final readonly class PedidoDeVisita
     public array $organizacoes;
     /** @var list<string> */
     public array $organizacoesTexto;
+    public bool $organizacaoOutra;
     public int $objetivoId;
     public string $objetivoTexto;
     public Solicitante $quem;
@@ -68,7 +70,11 @@ final readonly class PedidoDeVisita
         $this->salaId = CamposDoFormulario::id($campos, 'sala_id');
         $this->tipoId = CamposDoFormulario::id($campos, 'tipo_id');
         $this->organizacoes = DadosDaVisita::ids($campos['organizacoes'] ?? []);
-        $this->organizacoesTexto = DadosDaVisita::linhas($campos['organizacoes_texto'] ?? '');
+        // RN-181: "Quais organizações?" vale só com "Outra" escolhida na lista.
+        $this->organizacaoOutra = in_array(RespostaOutro::VALOR, (array) ($campos['organizacoes'] ?? []), true);
+        $this->organizacoesTexto = $this->organizacaoOutra
+            ? DadosDaVisita::linhas($campos['organizacoes_texto'] ?? '')
+            : [];
         $this->objetivoId = CamposDoFormulario::inteiro($campos, 'objetivo_id');
         $this->objetivoTexto = CamposDoFormulario::texto($campos, 'objetivo_texto');
         $this->quem = new Solicitante($campos, 'demandante');

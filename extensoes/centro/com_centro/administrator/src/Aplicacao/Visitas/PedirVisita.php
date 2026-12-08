@@ -105,14 +105,17 @@ final class PedirVisita
     }
 
     /**
-     * RN-05: ao menos uma organização, da lista ou digitada; cada nome digitado com até 150 caracteres.
+     * RN-05: ao menos uma organização, da lista ou digitada; cada nome digitado com até 150 caracteres. RN-181: com
+     * "Outra", "Quais organizações?" é obrigatório.
      *
      * @param array<string, string> $erros
      */
     private function conferirOrganizacoes(PedidoDeVisita $pedido, array &$erros): void
     {
-        if ($pedido->organizacoes === [] && $pedido->organizacoesTexto === []) {
-            $erros['organizacoes'] = 'Inclua ao menos uma organização, da lista ou digitada.';
+        if ($pedido->organizacaoOutra && $pedido->organizacoesTexto === []) {
+            $erros['organizacoes_texto'] = 'Diga quais, uma por linha.';
+        } elseif ($pedido->organizacoes === [] && $pedido->organizacoesTexto === []) {
+            $erros['organizacoes'] = 'Escolha ao menos uma organização ou "Outra".';
         }
         foreach ($pedido->organizacoesTexto as $texto) {
             if (mb_strlen($texto) > self::TAMANHO_MAXIMO) {
