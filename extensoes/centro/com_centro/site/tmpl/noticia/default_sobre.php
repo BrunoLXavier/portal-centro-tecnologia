@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\AtividadeExterna;
 use Firjan\Component\Centro\Administrator\Aplicacao\Noticias\NoticiaEnviada;
+use Firjan\Component\Centro\Site\Helper\AjudaNoCampo;
 use Firjan\Component\Centro\Site\Helper\Escolha;
 use Joomla\CMS\Language\Text;
 
@@ -69,7 +70,11 @@ $tipos = [
     ['valor' => AtividadeExterna::EVENTO, 'texto' => Text::_('COM_CENTRO_NOTICIA_ATIVIDADE_EVENTO')],
 ];
 ?>
-<?php echo $lista('sobre', 'COM_CENTRO_NOTICIA_SOBRE', $opcoesDoSobre); ?>
+<?php // RN-185: os blocos de cada assunto trazem ajudas próprias; a do "Sobre o quê?" entra na escolha. ?>
+<?php echo AjudaNoCampo::por(
+    $lista('sobre', 'COM_CENTRO_NOTICIA_SOBRE', $opcoesDoSobre),
+    '<div class="form-text">' . $desenho->ajuda('sobre', '') . '</div>'
+); ?>
 <?php if ($this->entrou) : ?>
     <div class="centro-pedido__revela" data-sobre="<?php echo NoticiaEnviada::SOBRE_PEDIDO; ?>">
         <?php echo $this->pedidos === []

@@ -51,8 +51,12 @@ $solicitante = new BlocoSolicitante(
     array_map(fn (string $nome): string => (string) ($this->dados[$nome] ?? ''), array_combine($campos, $campos)),
     $this->erros
 );
+// RN-185: a ajuda vem do catálogo, entre o rótulo e o campo (o título do botão, antes, escondia a de Texto).
+$ajudaDe = static fn (string $nome): string => ($ajuda = $desenho->ajuda($nome, '')) === ''
+    ? '' : '<div class="form-text">' . $ajuda . '</div>';
 $opcional = fn (string $nome, string $chave, string $extra): string => '<div class="control-group">'
-    . $rotulo($nome, $chave) . '<input class="' . $classe($nome, 'form-control') . '" type="text" id="jform_'
+    . $rotulo($nome, $chave) . $ajudaDe($nome)
+    . '<input class="' . $classe($nome, 'form-control') . '" type="text" id="jform_'
     . $nome . '" name="jform[' . $nome . ']" value="' . $valor($nome) . '" ' . $desenho->atributos($nome, $extra) . '>'
     . $erro($nome) . '</div>';
 // O título do botão vai antes do primeiro dos dois campos dele.
