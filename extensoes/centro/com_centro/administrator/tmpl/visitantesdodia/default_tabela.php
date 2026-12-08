@@ -1,9 +1,10 @@
 <?php
 
-/** RN-102: a tabela da lista da recepção, a mesma na tela e na folha impressa. */
+/** RN-102: a tabela da lista da recepção, a mesma na tela e na folha impressa, agrupada por organização (RN-182). */
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\PorOrganizacao;
 use Firjan\Component\Centro\Site\Helper\Formato;
 use Joomla\CMS\Language\Text;
 
@@ -35,8 +36,13 @@ $ouTraco = fn (string $texto): string => $texto === '' ? '—' : $this->escape($
                 <th scope="col"><?php echo Text::_('COM_CENTRO_VISITANTES_PRIMEIRA_VEZ'); ?></th>
             </tr>
         </thead>
+        <?php foreach (PorOrganizacao::agrupar($this->visitantes) as [$organizacao, $doGrupo]) : ?>
         <tbody>
-            <?php foreach ($this->visitantes as $visitante) : ?>
+            <tr class="centro-visitantes__grupo">
+                <th scope="colgroup" colspan="8"><?php echo $organizacao === ''
+                    ? Text::_('COM_CENTRO_VISITANTES_SEM_ORGANIZACAO') : $this->escape($organizacao); ?></th>
+            </tr>
+            <?php foreach ($doGrupo as $visitante) : ?>
                 <tr>
                     <td><?php echo Formato::hora($visitante->inicio->format('H:i')); ?></td>
                     <th scope="row"><?php echo $this->escape($visitante->nome); ?>
@@ -52,5 +58,6 @@ $ouTraco = fn (string $texto): string => $texto === '' ? '—' : $this->escape($
                 </tr>
             <?php endforeach; ?>
         </tbody>
+        <?php endforeach; ?>
     </table>
 <?php endif; ?>

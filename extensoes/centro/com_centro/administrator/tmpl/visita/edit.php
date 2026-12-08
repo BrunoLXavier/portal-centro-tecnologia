@@ -76,6 +76,9 @@ $contabil = static fn (string $escolha, string $texto): string => '<div class="c
                 <?php $ciente = HTMLHelper::_('date', $item->ciente_em, Text::_('COM_CENTRO_FORMATO_DATA_HORA')); ?>
                 <p class="small text-muted"><?php echo Text::sprintf('COM_CENTRO_VISITA_CIENTE_EM', $ciente); ?></p>
             <?php endif; ?>
+            <?php if ($this->visitantes !== []) : ?>
+                <?php echo $fimDaAba . $aba('visitantes') . $this->loadTemplate('visitantes'); ?>
+            <?php endif; ?>
             <?php echo $fimDaAba . $aba('contabil'); ?>
             <?php echo $contabil($campo('centro_custo_id'), $campo('centro_custo_texto'))
                 . $contabil($campo('item_contabil_id'), $campo('item_contabil'))
