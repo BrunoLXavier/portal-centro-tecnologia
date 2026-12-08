@@ -25,9 +25,16 @@ $organizacoes = function () use ($tela, $desenho): string {
     Text::script('JGLOBAL_SELECT_NO_RESULTS_MATCH');
     Text::script('JGLOBAL_SELECT_PRESS_TO_SELECT');
     $this->getDocument()->getWebAssetManager()->usePreset('choicesjs')->useScript('webcomponent.field-fancy-select');
-    $opcoes = array_map(static fn ($organizacao): array
-        => ['valor' => (string) (int) $organizacao->id, 'texto' => (string) $organizacao->nome], $this->organizacoes);
-    $opcoes[] = ['valor' => RespostaOutro::VALOR, 'texto' => Text::_('COM_CENTRO_SITE_UNIDADE_OUTRA')];
+    $opcoes = array_map(static fn ($organizacao): array => [
+        'valor' => (string) (int) $organizacao->id,
+        'texto' => (string) $organizacao->nome,
+        'definicao' => '',
+    ], $this->organizacoes);
+    $opcoes[] = [
+        'valor' => RespostaOutro::VALOR,
+        'texto' => Text::_('COM_CENTRO_SITE_UNIDADE_OUTRA'),
+        'definicao' => Text::_('COM_CENTRO_SITE_OUTRO_DEFINICAO'),
+    ];
     ob_start(); ?>
         <div class="control-group organizacoes">
             <label for="jform_organizacoes"><?php
@@ -37,7 +44,9 @@ $organizacoes = function () use ($tela, $desenho): string {
                 <select class="form-select" id="jform_organizacoes" name="jform[organizacoes][]" multiple>
                     <?php foreach ($opcoes as $opcao) : ?>
                         <?php $marcada = in_array($opcao['valor'], $escolhidas, true) ? ' selected' : ''; ?>
-                        <option value="<?php echo $opcao['valor']; ?>"<?php echo $marcada; ?>>
+                        <?php $descricao = $opcao['definicao'] === '' ? ''
+                            : ' data-label-description="' . $this->escape($opcao['definicao']) . '"'; ?>
+                        <option value="<?php echo $opcao['valor']; ?>"<?php echo $marcada . $descricao; ?>>
                             <?php echo $this->escape($opcao['texto']); ?></option>
                     <?php endforeach; ?>
                 </select>
