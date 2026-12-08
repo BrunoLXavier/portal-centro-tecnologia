@@ -7,9 +7,9 @@
         <field name="tipo_id" type="listacentro" outro="true" lista="TiposSolicitacao" filter="string" required="true"
             validate="options" label="COM_CENTRO_PEDIDO_TIPO"/>
         <field name="tipo_id_outro" type="textarea" filter="string" label="COM_CENTRO_SITE_OUTRO"/>
-        <!-- Várias organizações (RN-05, chamado 58): da lista, com "Incluir", e digitadas, uma por linha. -->
+        <!-- Várias organizações (RN-05, RN-181): da lista e, com "Outra", digitadas, uma por linha. -->
         <field name="organizacoes" type="listacentro" lista="OrganizacoesVisitantes" multiple="true" filter="array"
-            validate="options" label="COM_CENTRO_PEDIDO_ORGANIZACOES"/>
+            validate="options" outro="true" label="COM_CENTRO_PEDIDO_ORGANIZACOES"/>
         <field name="organizacoes_texto" type="textarea" filter="string" label="COM_CENTRO_PEDIDO_ORGANIZACOES_TEXTO"/>
         <field name="procedencia" type="radio" filter="string" required="true" label="COM_CENTRO_PEDIDO_PROCEDENCIA">
             <option value="nacional">COM_CENTRO_PEDIDO_NACIONAL</option>

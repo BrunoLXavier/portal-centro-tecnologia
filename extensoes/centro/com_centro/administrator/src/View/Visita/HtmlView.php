@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\View\Visita;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\VisitanteGravado;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\DocumentoGuardado;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Helper\NomesDaFicha;
@@ -37,6 +38,9 @@ final class HtmlView extends BaseHtmlView
     /** @var list<DocumentoGuardado> documentos do evento (RN-49, RF-13) */
     public array $documentos = [];
 
+    /** @var list<VisitanteGravado> os visitantes do pedido, para a aba Visitantes (RN-182) */
+    public array $visitantes = [];
+
     /** RF-78: o texto do "Outro" de cada lista, pelo nome do campo no site. */
     public OutrosDaFicha $outros;
 
@@ -64,6 +68,7 @@ final class HtmlView extends BaseHtmlView
         if (!empty($item->id)) {
             $modelo->marcarAberta((int) $item->id);
             $this->documentos = CentroComponent::instancia()->anexosDoPedido()->daVisita((int) $item->id);
+            $this->visitantes = CentroComponent::instancia()->visitantes()->repositorio()->daVisita((int) $item->id);
         }
         if (!empty($item->registrado_por)) {
             $this->registradoPor = Factory::getContainer()->get(UserFactoryInterface::class)

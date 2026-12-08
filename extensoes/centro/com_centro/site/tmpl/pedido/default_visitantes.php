@@ -24,15 +24,27 @@ $texto = static fn (array $cartao, string $campo): string
 // A configuração do bloco comum (RN-116); "Corrigir visitantes" desenha o bloco sem ela, como hoje.
 $desenho = ($this->desenho ?? null)?->comum('visitantes');
 $cartao = function (string $indice, array $valores) use ($erro, $texto, $desenho): string {
-    $campo = function (string $nome, string $rotulo, string $extra) use ($indice, $valores, $erro, $texto, $desenho) {
+    // $depois entra no grupo, depois do campo, como a seleção da organização (RN-182).
+    $campo = function (
+        string $nome,
+        string $rotulo,
+        string $extra,
+        string $depois = ''
+    ) use (
+        $indice,
+        $valores,
+        $erro,
+        $texto,
+        $desenho
+    ) {
         $id = "jform_visitantes_{$indice}_{$nome}";
         $extra = $desenho?->atributos($nome, $extra) ?? $extra;
 
-        return '<div class="control-group"><label for="' . $id . '">'
+        return '<div class="control-group"' . ($depois === '' ? '' : ' data-organizacao') . '><label for="' . $id . '">'
             . ($desenho?->rotulo($nome, $rotulo) ?? Text::_($rotulo))
             . (str_contains($extra, 'required') ? ' *' : '') . '</label><input class="form-control" id="' . $id
             . '" name="jform[visitantes][' . $indice . '][' . $nome . ']" value="' . $texto($valores, $nome) . '" '
-            . $extra . '>' . $erro("visitantes.{$indice}.{$nome}") . '</div>';
+            . $extra . '>' . $depois . $erro("visitantes.{$indice}.{$nome}") . '</div>';
     };
     $primeira = $texto($valores, 'primeira_vez');
     $simNao = '';
@@ -48,7 +60,14 @@ $cartao = function (string $indice, array $valores) use ($erro, $texto, $desenho
             'COM_CENTRO_VISITANTE_EMAIL',
             'type="email" maxlength="150" required'
         ),
-        'empresa' => fn (): string => $campo('empresa', 'COM_CENTRO_VISITANTE_EMPRESA', 'maxlength="150"'),
+        // RN-182: a organização; o script troca o texto pela seleção das organizações do pedido, quando há.
+        'empresa' => fn (): string => $campo(
+            'empresa',
+            'COM_CENTRO_VISITANTE_EMPRESA',
+            'maxlength="150"',
+            '<select class="form-select" id="jform_visitantes_' . $indice . '_empresa_escolha"'
+                . ' name="jform[visitantes][' . $indice . '][empresa]" disabled hidden></select>'
+        ),
         'cargo' => fn (): string => $campo('cargo', 'COM_CENTRO_VISITANTE_CARGO', 'maxlength="150"'),
         'telefone' => fn (): string => $campo(
             'telefone',
@@ -77,8 +96,10 @@ $cartao = function (string $indice, array $valores) use ($erro, $texto, $desenho
 ?>
 <h2><?php echo $desenho === null ? Text::_('COM_CENTRO_VISITANTES')
     : $desenho->tituloDoBloco('visitantes', Text::_('COM_CENTRO_VISITANTES')); ?></h2>
-<?php echo $desenho?->introducaoDoBloco('visitantes'); ?><p class="form-text"><?php
-    echo Text::_('COM_CENTRO_VISITANTES_DICA'); ?></p>
+<?php echo $desenho?->introducaoDoBloco('visitantes'); ?><?php
+// RN-183: "Pessoas previstas" abre o bloco no pedido; "Corrigir visitantes" não tem o campo.
+echo ($this->desenho ?? null)?->campos('previstos', ['pessoas' => fn (): string => $this->tela->campo('pessoas')]);
+?><p class="form-text"><?php echo Text::_('COM_CENTRO_VISITANTES_DICA'); ?></p>
 <div data-visitantes data-proximo="<?php echo count($this->visitantes); ?>">
     <?php foreach ($this->visitantes as $indice => $valores) : ?>
         <?php echo $cartao((string) $indice, $valores); ?>
