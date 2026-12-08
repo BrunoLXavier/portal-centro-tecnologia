@@ -136,6 +136,22 @@ Da especificação `docs/especificacoes/2026-12-06-reorganizar-painel.md` (ADR 0
 | RF-76 | Telas `view=inicio` e `view=equipes` no `com_centro`; saem `cadastros`, `unidades`, `coordenacoes` e `coordenadores` (endereços antigos levam a `equipes`; `cadastros` a `opcoes`); menu do painel do ADR 0012; tarefa `opcoesdatela.salvar` e campos das opções em `forms/opcoes_*.xml` (RN-170). Substitui RF-72. | painel |
 
 
+## Painel no visual do site (08/12/2026)
+
+Da especificação `docs/especificacoes/2026-12-08-painel-no-visual-do-site.md` (ADR 0015, achado 122). Alteram RN-171 e RN-172.
+
+| ID | Regra | Seção |
+| --- | --- | --- |
+| RN-188 | Todo o painel segue o visual do site: as telas do Centro, dos Achados e do Joomla. O desenho vem do tema filho do Atum (CSS e leiautes). Funções, filtros, colunas, ações e textos das telas não mudam. | painel |
+| RN-189 | A barra do painel é a barra do site: faixa azul-noite com o logo e "Centro de Tecnologia · Administração". À direita ficam "Relatar achado", "Ver o site ↗" e "Minha área" (nome, Editar conta e Sair). Abaixo da barra corre uma faixa de trama de 10 px. Saem da barra o tour guiado, a versão do Joomla, as mensagens pós-instalação, as mensagens privadas e o "Ver o site" em pílula; os módulos continuam instalados, só despublicados. No celular, a barra tem o botão "Menu" à esquerda e só o logo. | painel |
+| RN-190 | O título da tela fica no conteúdo, abaixo da barra de ações, em Chakra Petch e com o losango laranja à esquerda. Telas com subtítulo (Início, fichas) o mostram abaixo do título em cinza. | painel |
+| RN-191 | O menu lateral é azul-noite, com texto reto e sem ícones. Os títulos dos grupos ficam em Barlow Condensed maiúsculo. O item atual tem um traço laranja de 3 px à esquerda e fundo mais claro. As contagens são etiquetas laranja retas, e o botão Centro \| Joomla mostra o ativo em laranja. No celular, o menu abre pelo botão "Menu" da barra, por cima da tela. | painel |
+| RN-192 | As peças são retas como as do site. Valem para os dois menus e para todas as telas, inclusive as do Joomla. Cantos zero e nenhuma sombra (exceto o painel lateral de Opções e as listas suspensas); cartões brancos com borda de 1 px; botões em Chakra Petch (principal azul cheio, secundário com contorno azul, neutro com contorno cinza); campos com o rótulo acima e borda #b9c5d4; Sim e Não em blocos colados e chaves retas; cabeçalho de tabela em Barlow Condensed maiúsculo; horas, datas e contagens em Barlow Condensed; etiquetas de estado retas; aba escolhida com traço laranja embaixo; avisos do sistema com filete à esquerda; paginação em blocos colados. | painel |
+| RN-193 | Marcas do site no painel: o losango laranja fica nos títulos e nos pedidos ainda não abertos (traço laranja à esquerda da linha). A linha do tempo das fichas usa losangos pequenos. A trama aparece só na faixa sob a barra e no fundo da tela de entrar. A ourela não aparece no painel. | painel |
+| RN-194 | O modo escuro segue o sistema ou o perfil, como hoje, com as cores do palco: fundo #070e1f, cartões #0f1830, texto #e6ebf3, links #9fb0ff, botão #3d5bd9 e o mesmo laranja. O texto tem contraste de pelo menos 4,5:1 nos dois modos (RN-83). Nenhuma cor clara do site é forçada no modo escuro. | painel |
+| RN-195 | A tela de entrar do painel tem a mesma barra, sem "Minha área", sobre o fundo azul-noite com a trama do palco. O cartão traz "Entrar no painel", usuário, senha, o botão Entrar e "Esqueceu a senha?", e "← Voltar ao site" fica abaixo do cartão. A entrada continua só por usuário e senha. | painel |
+| RF-79 | O tema `atum_centro` ganha `index.php` e `login.php` próprios, feitos a partir dos do Atum 6.2.2, e o CSS dividido em arquivos de até 300 linhas. O `centro:configurar` despublica os módulos da posição `status` do painel que saem da barra (RN-189). | painel |
+
 ## Agenda de visitas (6.1)
 
 | ID | Regra | Seção |
