@@ -39,22 +39,22 @@ final class ConfiguracaoEfetivaTest extends TestCase
         self::assertFalse($efetiva->campo('laboratorios')?->mudado);
     }
 
-    #[TestDox('RN-114: renomear e subir "Laboratórios" duas posições muda nome e lugar; o resto segue')]
+    #[TestDox('RN-114: renomear e subir "Iniciativa" para junto do objetivo muda nome e lugar; o resto segue')]
     public function testRenomearEOrdenar(): void
     {
         $catalogo = PedirVisita::catalogo();
         $antes = self::chavesDoBloco($catalogo, 'a_visita');
-        // A ordem é a posição no catálogo: 3 põe "Laboratórios" logo depois da procedência, acima da área de
-        // interesse e do objetivo (que leva consigo o texto do "não está na lista").
+        // A ordem é a posição no catálogo: 1 põe "Iniciativa" logo depois do objetivo (que leva consigo o texto do
+        // "Outro"), acima da área de interesse.
         $efetiva = self::efetiva($catalogo, [
-            self::ajuste('a_visita', 'laboratorios', rotulo: 'Laboratórios do roteiro', ordem: 3),
+            self::ajuste('a_visita', 'iniciativa', rotulo: 'Iniciativa da visita', ordem: 1),
         ]);
         $depois = self::chavesEfetivasDoBloco($efetiva, 'a_visita');
-        $esperado = array_values(array_diff($antes, ['laboratorios']));
-        array_splice($esperado, array_search('procedencia', $esperado, true) + 1, 0, ['laboratorios']);
+        $esperado = array_values(array_diff($antes, ['iniciativa']));
+        array_splice($esperado, array_search('objetivo_texto', $esperado, true) + 1, 0, ['iniciativa']);
         self::assertSame($esperado, $depois);
-        self::assertSame('Laboratórios do roteiro', $efetiva->campo('laboratorios')?->rotuloDigitado);
-        self::assertTrue($efetiva->campo('laboratorios')->mudado);
+        self::assertSame('Iniciativa da visita', $efetiva->campo('iniciativa')?->rotuloDigitado);
+        self::assertTrue($efetiva->campo('iniciativa')->mudado);
     }
 
     #[TestDox('RN-114: desligar "Dados contábeis" na visita não mexe no evento')]

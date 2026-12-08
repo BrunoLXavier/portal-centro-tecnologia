@@ -32,3 +32,18 @@ UPDATE `#__centro_opcoes`
   WHERE ativa = 1
     AND LOWER(TRIM(nome)) IN ('outro', 'outra', 'outros', 'outras')
     AND lista NOT IN ('MotivosRecusaCancelamento', 'MotivosNaoPublicacao', 'SecoesConecta', 'Plataformas');
+
+-- RN-183: os campos movidos de bloco levam o que a administração já mudou neles (nome, ajuda, aparece, obrigatório,
+-- limites); a ordem dentro do bloco volta ao padrão do catálogo, porque o bloco de destino é outro.
+UPDATE `#__centro_formularios_ajustes`
+  SET bloco = 'organizacoes', ordem = NULL
+  WHERE formulario = 'visita' AND bloco = 'a_visita' AND campo IN ('organizacoes', 'organizacoes_texto', 'procedencia');
+UPDATE `#__centro_formularios_ajustes`
+  SET bloco = 'espaco', ordem = NULL
+  WHERE formulario = 'visita' AND bloco = 'a_visita' AND campo = 'laboratorios';
+UPDATE `#__centro_formularios_ajustes`
+  SET bloco = 'espaco', ordem = NULL
+  WHERE formulario IN ('visita', 'evento') AND bloco = 'apoio' AND campo = 'sala_id';
+UPDATE `#__centro_formularios_ajustes`
+  SET bloco = 'previstos', ordem = NULL
+  WHERE formulario IN ('visita', 'evento') AND bloco = 'apoio' AND campo = 'pessoas';
