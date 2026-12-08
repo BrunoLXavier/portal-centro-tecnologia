@@ -86,7 +86,7 @@ final class ConferenciasDoPedido
         } elseif ($apoio->estacionamento === true && Placa::linhas($apoio->placas) === null) {
             $erros['placas'] = Placa::MENSAGEM;
         }
-        if ($this->opcoes->pedeContabeis($apoio->alimentacaoId)) {
+        if ($this->pedeContabeis($apoio)) {
             $this->contabeis($apoio, $unidadeId, $erros);
         }
     }
@@ -97,9 +97,15 @@ final class ConferenciasDoPedido
      *
      * @return ?array<string, bool>
      */
-    public function contabeisPelaLista(?int $alimentacaoId): ?array
+    public function contabeisPelaLista(ApoioDoPredio $apoio): ?array
     {
-        return $this->opcoes->pedeContabeis($alimentacaoId) ? $this->opcoes->contabeisPelaLista() : null;
+        return $this->pedeContabeis($apoio) ? $this->opcoes->contabeisPelaLista() : null;
+    }
+
+    /** RN-28 e RN-180: a alimentação marcada na lista ou a "Outro". */
+    private function pedeContabeis(ApoioDoPredio $apoio): bool
+    {
+        return $apoio->alimentacaoOutra || $this->opcoes->pedeContabeis($apoio->alimentacaoId);
     }
 
     /**
@@ -156,8 +162,7 @@ final class ConferenciasDoPedido
      */
     public function ajustar(string $formulario, array $campos, array &$erros, array $arquivos = []): void
     {
-        $fechados = $this->opcoes->pedeContabeis(CamposDoFormulario::id($campos, 'alimentacao_id'))
-            ? [] : array_keys(self::CONTABEIS);
+        $fechados = $this->pedeContabeis(new ApoioDoPredio($campos)) ? [] : array_keys(self::CONTABEIS);
         $erros = $this->ajuste($formulario)->erros($erros, $campos, $arquivos, $fechados);
     }
 
