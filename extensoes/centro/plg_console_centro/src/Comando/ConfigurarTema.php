@@ -32,8 +32,8 @@ trait ConfigurarTema
     }
 
     /**
-     * Entrada do painel (pedido do Bruno, 04/12/2026): sem o bloco "Precisa de ajuda?" e com o título
-     * "Acesso ao Administrador", por substituição de texto do idioma, que vale também depois de atualizar o Joomla.
+     * Entrada do painel (pedido do Bruno, 04/12/2026): sem o bloco "Precisa de ajuda?" e com o título "Entrar no
+     * painel" (RN-195), por substituição de texto do idioma, que vale também depois de atualizar o Joomla.
      */
     private function prepararEntradaDoPainel(): void
     {
@@ -45,7 +45,7 @@ trait ConfigurarTema
         }
         $arquivo = JPATH_ADMINISTRATOR . '/language/overrides/pt-BR.override.ini';
         $textos = is_file($arquivo) ? LanguageHelper::parseIniFile($arquivo) : [];
-        $textos['TPL_ATUM_BACKEND_LOGIN'] = 'Acesso ao Administrador';
+        $textos['TPL_ATUM_BACKEND_LOGIN'] = 'Entrar no painel';
         if (!LanguageHelper::saveToIniFile($arquivo, $textos)) {
             throw new RuntimeException('Falha ao gravar a substituição de texto do painel.');
         }

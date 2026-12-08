@@ -44,7 +44,7 @@ $ouTraco = fn (string $texto): string => $texto === '' ? '—' : $this->escape($
             </tr>
             <?php foreach ($doGrupo as $visitante) : ?>
                 <tr>
-                    <td><?php echo Formato::hora($visitante->inicio->format('H:i')); ?></td>
+                    <td class="centro-num"><?php echo Formato::hora($visitante->inicio->format('H:i')); ?></td>
                     <th scope="row"><?php echo $this->escape($visitante->nome); ?>
                         <div class="small text-muted fw-normal"><?php echo $visitante->email === ''
                             ? Text::_('COM_CENTRO_VISITANTES_SEM_EMAIL') : $this->escape($visitante->email); ?></div>

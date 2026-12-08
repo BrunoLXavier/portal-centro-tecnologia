@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel no visual do site</title>
+<meta name="claude:search" content="Mockup clicável do painel de administração de um site interno no mesmo visual do site público: barra azul-noite, cantos retos, losango laranja nos títulos. Mostra a entrada, o início, uma lista por dia, a edição de uma visita, uma lista de artigos e um painel do sistema, no computador e no celular, nos temas claro e escuro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500&family=Chakra+Petch:wght@500&display=swap">
+<style>
+/* Casca: igual em todo projeto. Só a identidade da moldura (.fr) e a lista TELAS mudam. */
+:root{color-scheme:light dark;--cbg:light-dark(#f3f4f6,#0f1215);--cink:light-dark(#212529,#e9ecef);--cink2:light-dark(#505153,#aeb4bb);--cline:light-dark(#d6d9df,#2c333a);--cpan:light-dark(#fff,#171b20)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cbg);color:var(--cink);font:15px/1.5 system-ui,"Segoe UI",sans-serif}
+.casca{max-width:1480px;margin:0 auto;padding:20px max(3vw,16px) 40px}
+.casca h1{font-size:24px;margin:0 0 4px}
+.casca .sub{color:var(--cink2);margin:0 0 16px;max-width:75ch}
+.esc{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;background:var(--cpan);border:1px solid var(--cline);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.esc fieldset{border:0;margin:0;padding:0;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.esc legend{float:left;font-size:13px;color:var(--cink2);margin-right:6px}
+.seg{border:1px solid var(--cline);background:transparent;color:var(--cink);border-radius:6px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer;min-height:34px}
+.seg[aria-pressed=true]{background:var(--cink);border-color:var(--cink);color:var(--cbg);font-weight:600}
+.telas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.nota{background:var(--cpan);border:1px solid var(--cline);border-radius:10px;padding:10px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.nota .req{font-size:13px;color:var(--cink2)}
+.palco{display:flex;justify-content:center;overflow-x:auto}
+.palco.pc .fr{width:100%;min-width:980px;min-height:640px}
+.palco.cel .fr{width:360px;min-height:700px;border-radius:22px;box-shadow:0 0 0 8px #2b2f33}
+
+/* Identidade do projeto: as cores, fontes e marcas do site (tpl_centro: base.css, leitura.css, palco).
+   Escuro: o mesmo desenho à noite, com as cores do palco. */
+.fr{--bg:#eef2f7;--sf:#fff;--ink:#0d1a2b;--ink2:#55657a;--line:#d3dbe6;--campo:#b9c5d4;--faixa:#e4e9f1;
+  --acc:#2b3fa6;--acc-h:#22328a;--onacc:#fff;--link:#2b3fa6;--azul-cl:#e6eaf8;
+  --lar:#f28c28;--lartx:#b85a00;--larcl:#fdf0e2;--ok:#1f6b3a;--okbg:#e3f2e8;--no:#9b2d1c;--nobg:#f7e3df;
+  --noite:#0a1430;--noite2:#16224a;--lado-tx:#d7deeb;--lado-gr:#8e9cc0;--trama:#7d8fb3;
+  --erbg:#f7e3df;--erink:#9b2d1c;--avbg:#fdf0e2;--avink:#7a3d00;
+  background:var(--bg);color:var(--ink);font:15px/1.5 "Barlow",system-ui,sans-serif;border:1px solid var(--line);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.fr.escuro{--bg:#070e1f;--sf:#0f1830;--ink:#e6ebf3;--ink2:#aab5c5;--line:#26324f;--campo:#3a4868;--faixa:#141f3a;
+  --acc:#3d5bd9;--acc-h:#5f7cf0;--onacc:#fff;--link:#9fb0ff;--azul-cl:#1f2a55;
+  --lartx:#ffb46b;--larcl:#3a2914;--ok:#8fdcaa;--okbg:#14321f;--no:#ffb4a6;--nobg:#3d1916;
+  --noite:#050b18;--noite2:#122046;--trama:#3d5bd9;--erbg:#3d1916;--erink:#ffb4a6;--avbg:#3a2914;--avink:#ffcf9a}
+.fr h1,.fr h2,.fr h3,.fr .chk{font-family:"Chakra Petch",sans-serif;font-weight:500}
+.fr .cond{font-family:"Barlow Condensed",sans-serif;font-weight:500}
+.fr a{color:var(--link)}
+.fr :focus-visible{outline:3px solid var(--link);outline-offset:2px}
+/* Barra: a mesma do site. */
+.fr .cab{display:flex;align-items:center;gap:14px;padding:0 18px;min-height:52px;background:var(--noite);color:#fff;border-bottom:1px solid #1d2a4d}
+.fr .marca{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.fr .logo{width:26px;height:26px;flex:none}
+.fr .nome{font-family:"Chakra Petch",sans-serif;font-size:15px;white-space:nowrap}
+.fr .nome span{color:#9fb0d9}
+.fr .dir{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:14px}
+.fr .dir a{color:#cfd9e6}
+.fr .area{white-space:nowrap;border:1px solid var(--acc);padding:4px 10px;color:#fff;background:none;font:inherit;font-size:14px;cursor:pointer}
+.fr .area::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border-right:1.5px solid #cfd9e6;border-bottom:1.5px solid #cfd9e6;transform:translateY(-3px) rotate(45deg)}
+.fr .bmenu{border:1px solid var(--acc);padding:4px 10px;color:#fff;background:none;font:inherit;font-size:14px;cursor:pointer}
+.fr .trama{height:10px;background:var(--noite) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M10 0L20 5L10 10L0 5Z' fill='none' stroke='%233d5bd9' stroke-dasharray='2 1.5'/%3E%3C/svg%3E") repeat-x}
+.fr .corpo{flex:1;display:flex;flex-direction:column}
+/* Menu lateral: azul-noite, texto reto, traço laranja no atual (3A). */
+.fr .app{flex:1;display:grid;grid-template-columns:236px minmax(0,1fr)}
+.fr .lado{background:var(--noite);color:var(--lado-tx);padding:12px 0 24px;font-size:15px}
+.fr .troca{display:grid;grid-template-columns:1fr 1fr;margin:4px 14px 14px;border:1px solid #2c3a66}
+.fr .troca button{background:none;border:0;color:var(--lado-tx);font:500 14px "Chakra Petch",sans-serif;padding:7px 0;cursor:pointer}
+.fr .troca button[aria-pressed=true]{background:var(--lar);color:#1a0d00}
+.fr .grupo{font:500 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--lado-gr);padding:14px 18px 4px}
+.fr .lado a{display:flex;align-items:center;gap:8px;padding:7px 18px;color:var(--lado-tx);text-decoration:none}
+.fr .lado a:hover{background:var(--noite2)}
+.fr .lado a[aria-current]{background:var(--noite2);box-shadow:inset 3px 0 0 var(--lar);color:#fff}
+.fr .lado a.sub::after{content:"›";margin-left:auto;color:var(--lado-gr)}
+.fr .cont{margin-left:auto;background:var(--lar);color:#1a0d00;font:500 13px "Barlow Condensed",sans-serif;padding:0 7px;line-height:20px}
+/* Conteúdo: barra de ações, título com o losango, cartões retos. */
+.fr .principal{padding:0 0 32px}
+.fr .acoes{display:flex;flex-wrap:wrap;gap:8px;padding:12px 24px;background:var(--sf);border-bottom:1px solid var(--line)}
+.fr .miolo{padding:18px 24px 0}
+.fr .tit{display:flex;align-items:center;gap:10px;font-size:26px;line-height:1.15;margin:0 0 4px}
+.fr .tit::before{content:"";width:10px;height:10px;background:var(--lar);transform:rotate(45deg);flex:none}
+.fr .lead{color:var(--ink2);margin:0 0 18px 20px}
+.fr .b{min-height:40px;padding:8px 14px;border-radius:0;border:1px solid var(--acc);background:var(--sf);color:var(--link);font:500 15px "Chakra Petch",sans-serif;cursor:pointer;white-space:nowrap}
+.fr.escuro .b{border-color:var(--link)}
+.fr .b.p{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.fr .b.p:hover{background:var(--acc-h)}
+.fr .b.q{border-color:var(--line);color:var(--ink)}
+.fr .b.min{min-height:32px;padding:3px 10px;font-size:14px}
+.fr .cartao{background:var(--sf);border:1px solid var(--line)}
+.fr h2{font-size:19px;margin:0 0 10px}
+.fr .marc{display:inline-block;font:500 13px "Barlow",sans-serif;padding:0 7px;line-height:22px;white-space:nowrap;border:1px solid transparent}
+.fr .m-sol{background:var(--azul-cl);color:var(--link)}
+.fr .m-apr{background:var(--okbg);color:var(--ok)}
+.fr .m-rec{background:var(--nobg);color:var(--no)}
+.fr .m-neu{background:var(--faixa);color:var(--ink2)}
+.fr .m-con{background:var(--larcl);color:var(--lartx);border-color:var(--lar)}
+.fr .losango{display:inline-block;width:8px;height:8px;background:var(--lar);transform:rotate(45deg);margin-right:4px}
+/* Início */
+.fr .duas{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+.fr .fila{list-style:none;margin:0;padding:0}
+.fr .fila li{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.fr .fila li:first-child{border-top:0}
+.fr .fila small,.fr small{display:block;color:var(--ink2);font-size:14px}
+.fr .num{font-size:28px;line-height:1;color:var(--link)}
+.fr .num.zero{color:var(--ink2)}
+.fr .agenda li{grid-template-columns:62px 1fr}
+.fr .hora{font-size:22px;line-height:1.1;color:var(--link)}
+.fr .dia{font:500 14px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);padding:10px 16px;background:var(--faixa);border-bottom:1px solid var(--line)}
+.fr .dia b{color:var(--ink);font-weight:500}
+/* Filtros e tabelas */
+.fr .filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.fr .busca{display:flex;flex:1 1 280px}
+.fr input,.fr select,.fr textarea{font:16px "Barlow",sans-serif;color:var(--ink);background:var(--sf);border:1px solid var(--campo);border-radius:0;padding:8px 10px;min-height:42px;width:100%}
+.fr select{width:auto}
+.fr .busca .b{border-left:0}
+.fr .busca input{flex:1;width:auto}
+.fr table{width:100%;border-collapse:collapse;background:var(--sf);border:1px solid var(--line);font-size:15px}
+.fr th{font:500 14px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);text-align:left;padding:9px 12px;border-bottom:2px solid var(--line);white-space:nowrap}
+.fr td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.fr td.dia{padding:8px 12px}
+.fr tr.novo td:first-child{box-shadow:inset 3px 0 0 var(--lar)}
+.fr .pag{display:flex;gap:0;margin-top:12px}
+.fr .pag button{min-width:40px;min-height:38px;border:1px solid var(--line);margin-left:-1px;background:var(--sf);color:var(--link);font:inherit;cursor:pointer}
+.fr .pag button[aria-current]{background:var(--acc);color:#fff;border-color:var(--acc)}
+/* Edição */
+.fr .abas{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);background:var(--sf)}
+.fr .abas button{border:0;background:none;padding:11px 16px;font:500 15px "Chakra Petch",sans-serif;color:var(--ink2);cursor:pointer;box-shadow:inset 0 -3px 0 transparent}
+.fr .abas button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--lar)}
+.fr .ed{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+.fr .campos{padding:18px}
+.fr .campo{margin:0 0 16px}
+.fr .campo label,.fr .rot{display:block;margin:0 0 6px}
+.fr .ajuda{display:block;margin-top:4px;color:var(--ink2);font-size:14px}
+.fr .escolhas{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fr .escolhas label{display:flex;gap:8px;align-items:center;border:1px solid var(--campo);padding:8px 10px;margin:0;cursor:pointer;background:var(--sf)}
+.fr .escolhas label:has(input:checked){border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--azul-cl)}
+.fr .escolhas input{width:auto;min-height:0}
+.fr .decisao{padding:16px}
+.fr .tempo{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.fr .tempo li{padding-left:16px;position:relative;margin-bottom:4px}
+.fr .tempo li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;background:var(--trama);transform:rotate(45deg)}
+/* Sistema do Joomla */
+.fr .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.fr .grade h2{font-size:17px;padding:12px 16px;margin:0;border-bottom:1px solid var(--line)}
+.fr .grade ul{list-style:none;margin:0;padding:6px 0}
+.fr .grade li a{display:block;padding:6px 16px;text-decoration:none}
+/* Entrar */
+.fr .entrar{flex:1;display:grid;place-items:center;padding:40px 16px;background:var(--noite) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 0L56 28L28 56L0 28Z' fill='none' stroke='%233d5bd9' stroke-opacity='.55' stroke-dasharray='4 3'/%3E%3C/svg%3E")}
+.fr .entrar .cartao{width:min(400px,100%);padding:26px 24px}
+.fr .entrar h1{font-size:24px;margin:0 0 4px}
+.fr .entrar .b{width:100%}
+.fr .voltar{display:block;margin-top:16px;color:#cfd9e6;text-align:center}
+/* Estados (casca) com a cara do site */
+.fr .painel{background:var(--sf);border:1px solid var(--line);padding:24px;text-align:center;color:var(--ink2)}
+.fr .painel.erro{background:var(--erbg);color:var(--erink);border-color:transparent;text-align:left}
+.fr .painel.aviso{background:var(--avbg);color:var(--avink);border-color:transparent;border-left:3px solid var(--lar);text-align:left}
+.fr .esqueleto{height:14px;background:var(--line);margin:10px 0;animation:pulsa 1.2s ease-in-out infinite}
+@keyframes pulsa{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.fr .esqueleto{animation:none}}
+.fr .achado{position:absolute;right:14px;bottom:14px}
+
+/* Telas acrescentadas: fichas, índice à esquerda, árvore, painel lateral, editor, avisos. */
+.fr .dados{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 16px;margin:0 0 20px}
+.fr .dados dt{color:var(--ink2)}
+.fr .dados dd{margin:0}
+.fr .campos h2{font-size:17px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.fr .indice{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
+.fr .ind{padding-bottom:8px}
+.fr .grupo-ind{font:500 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);padding:10px 14px 2px}
+.fr .ind a{display:flex;gap:8px;align-items:center;padding:6px 14px;color:var(--ink);text-decoration:none}
+.fr .ind a:hover{background:var(--faixa)}
+.fr .ind a[aria-current]{box-shadow:inset 3px 0 0 var(--lar);background:var(--azul-cl);color:var(--link)}
+.fr .qt{margin-left:auto;color:var(--ink2);font:500 15px "Barlow Condensed",sans-serif}
+.fr .ind .cont{margin-left:0}
+.fr .arv{margin-bottom:10px}
+.fr .arv summary,.fr .arv2 summary{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;cursor:pointer;list-style:none}
+.fr .arv summary::before,.fr .arv2 summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--link);border-bottom:2px solid var(--link);transform:rotate(-45deg);flex:none;transition:transform .15s}
+.fr details[open]>summary::before{transform:rotate(45deg)}
+.fr .arv summary>span,.fr .arv2 summary>span{margin-right:auto}
+.fr .nivel{padding:0 16px 14px 36px;border-top:1px solid var(--line)}
+.fr .arv2{border-left:2px solid var(--line);margin-top:8px}
+.fr .arv2 summary{padding:8px 12px}
+.fr .arv2 .nivel{padding:0 12px 10px 28px;border-top:0}
+.fr .linha{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.fr .acs{display:flex;gap:6px;flex-wrap:wrap}
+.fr .chave{display:inline-block;width:38px;height:22px;border:1px solid var(--campo);background:var(--faixa);position:relative;vertical-align:middle}
+.fr .chave::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;background:var(--ink2)}
+.fr .chave.on{background:var(--acc);border-color:var(--acc)}
+.fr .chave.on::after{left:18px;background:#fff}
+.fr .chave.fixa{opacity:.55}
+.fr .principal{position:relative}
+.fr .gaveta{position:absolute;top:0;right:0;bottom:0;width:400px;max-width:100%;background:var(--sf);border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(5,11,24,.18);padding:16px 18px;overflow:auto;z-index:3}
+.fr .gaveta header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.fr .gaveta h3{font-size:16px;margin:18px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.fr .dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fr .segs{display:flex;flex-wrap:wrap}
+.fr .segs button{border:1px solid var(--campo);margin-left:-1px;background:var(--sf);color:var(--ink);font:inherit;padding:6px 11px;min-height:38px;cursor:pointer}
+.fr .segs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.fr .editor{border:1px solid var(--campo)}
+.fr .barra-ed{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--campo);background:var(--faixa)}
+.fr .barra-ed button{border:0;border-right:1px solid var(--campo);background:none;color:var(--ink);font:500 14px "Barlow",sans-serif;padding:7px 11px;cursor:pointer}
+.fr .texto-ed{min-height:200px;padding:14px;background:var(--sf)}
+.fr .alerta{padding:10px 14px;margin:0 0 14px;border-left:3px solid}
+.fr .alerta.ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.fr .alerta.aviso{background:var(--avbg);color:var(--avink);border-color:var(--lar)}
+.fr .foto{display:block;width:220px;height:124px;background:repeating-linear-gradient(135deg,var(--faixa) 0 10px,var(--line) 10px 20px);border:1px solid var(--line)}
+.palco.cel .fr .indice{grid-template-columns:minmax(0,1fr)}
+.palco.cel .fr .dados{grid-template-columns:minmax(0,1fr);gap:0}
+.palco.cel .fr .dados dd{margin-bottom:8px}
+.palco.cel .fr .gaveta{width:100%}
+.palco.cel .fr .arv summary,.palco.cel .fr .arv2 summary,.palco.cel .fr .linha{flex-wrap:wrap}
+.palco.cel .fr .nivel{padding-left:16px}
+.palco.cel .fr .arv2 .nivel{padding-left:12px}
+/* Celular (RN-172): o menu vira um botão; as colunas se empilham. */
+.palco.pc .fr .so-cel{display:none}
+.palco.cel .fr .so-pc{display:none}
+.palco.cel .fr .cab{padding:0 12px;gap:10px}
+.palco.cel .fr .app{grid-template-columns:minmax(0,1fr)}
+.palco.cel .fr .lado{display:none}
+.palco.cel .fr.menu-aberto .lado{display:block;position:absolute;top:63px;left:0;right:0;bottom:0;z-index:5;overflow:auto}
+.palco.cel .fr .duas,.palco.cel .fr .ed{grid-template-columns:minmax(0,1fr)}
+.palco.cel .fr .ed .decisao-col{order:-1}
+.palco.cel .fr .acoes,.palco.cel .fr .miolo{padding-left:14px;padding-right:14px}
+.palco.cel .fr .tit{font-size:22px}
+.palco.cel .fr .esconde-cel{display:none}
+.palco.cel .fr .escolhas{grid-template-columns:1fr}
+.palco.cel .fr .tabela{overflow-x:auto}
+.palco.cel .fr .nome{display:none}
+.palco.cel .fr td .so-cel{display:block;margin-top:4px}
+.fr.escuro .lado{border-right:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="casca">
+  <h1>Painel da administração no visual do site (achado 122)</h1>
+  <p class="sub">Alta fidelidade para validar as respostas 1A a 7A. Todo o painel, inclusive as telas do Joomla, ganha a barra, as cores, as fontes, os cantos retos e o losango do site; o escuro usa as cores do palco. A organização das telas (menu, abas, colunas) é a aprovada em 06/12 e não muda. Troque o aparelho, o tema e o estado; clique nas abas, nos botões e no "Centro | Joomla".</p>
+  <div class="esc">
+    <fieldset><legend>Aparelho</legend><button class="seg" data-g="aparelho" data-v="pc">Computador</button><button class="seg" data-g="aparelho" data-v="cel">Celular 360 px</button></fieldset>
+    <fieldset><legend>Tema</legend><button class="seg" data-g="tema" data-v="claro">Claro</button><button class="seg" data-g="tema" data-v="escuro">Escuro</button></fieldset>
+    <fieldset><legend>Estado</legend><button class="seg" data-g="estado" data-v="normal">Normal</button><button class="seg" data-g="estado" data-v="vazio">Vazio</button><button class="seg" data-g="estado" data-v="erro">Erro</button><button class="seg" data-g="estado" data-v="carregando">Carregando</button><button class="seg" data-g="estado" data-v="sem-permissao">Sem permissão</button></fieldset>
+  </div>
+  <nav class="telas" id="abas"></nav>
+  <div class="nota"><span id="nota-tela"></span><span class="req" id="nota-req"></span></div>
+  <div class="palco" id="palco"><div class="fr" id="fr"><div class="cab" id="fr-cab"></div><div class="trama"></div><div class="corpo" id="fr-corpo"></div></div></div>
+</div>
+<script>
+{
+const LOGO = '<svg class="logo" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 1L25 13L13 25L1 13Z" fill="none" stroke="#5f7cf0" stroke-width="2"/><path d="M13 8L18 13L13 18L8 13Z" fill="#f28c28"/></svg>';
+let menu = 'centro', aba = 'pedido';
+const CENTRO = [
+  ['', [['inicio','Início']]],
+  ['Pedidos', [['visitas','Visitas e eventos',3],['visitantes','Visitantes do dia'],['manutencoes','Manutenção',1],['acessos','Acesso ao Parque',1],['administrativos','Administrativo',1],['noticiasenviadas','Notícias enviadas',1],['achados','Achados do site']]],
+  ['Cadastros', [['opcoes','Listas de opções'],['equipes','Unidades e equipes'],['sugestoes','Sugestões pendentes',2]]],
+  ['Configurações', [['formularios','Formulários'],['tipos','Tipos administrativos'],['modelos','Modelos de documentos']]],
+  ['Site', [['artigos','Notícias e páginas'],['inicial','Página inicial'],['usuarios','Usuários']]],
+];
+const JOOMLA = [['', [['','Painel'],['artigos','Conteúdo',0,1],['','Menus',0,1],['','Componentes',0,1],['usuarios','Usuários',0,1],['sistema','Sistema'],['','Ajuda']]]];
+const lado = atual => '<nav class="lado" aria-label="Menu do painel"><div class="troca"><button data-menu-de="centro" aria-pressed="' + (menu === 'centro') + '">Centro</button><button data-menu-de="joomla" aria-pressed="' + (menu === 'joomla') + '">Joomla</button></div>' +
+  (menu === 'centro' ? CENTRO : JOOMLA).map(([g, itens]) => (g ? '<div class="grupo">' + g + '</div>' : '') + itens.map(([id, n, c, sub]) =>
+    '<a href="#" ' + (id ? 'data-ir="' + id + '"' : '') + (id === atual ? ' aria-current="page"' : '') + (sub ? ' class="sub"' : '') + '>' + n + (c ? '<span class="cont">' + c + '</span>' : '') + '</a>').join('')).join('') + '</nav>';
+const barra = t => '<button class="bmenu so-cel" data-abre-menu' + (t.id === 'entrar' ? ' hidden' : '') + '>Menu</button><a class="marca" href="#">' + LOGO + '<span class="nome">Centro de Tecnologia<span class="so-pc"> · Administração</span></span></a>' +
+  '<div class="dir">' + (t.id === 'entrar' ? '' : '<a href="#" class="so-pc">Relatar achado</a><a href="#" class="so-pc">Ver o site ↗</a><button class="area">Minha área</button>') + '</div>';
+const app = (t, acoes, miolo) => '<div class="app">' + lado(t.pai || t.id) + '<main class="principal">' + (acoes ? '<div class="acoes">' + acoes + '</div>' : '') +
+  '<div class="miolo"><h1 class="tit">' + t.titulo + '</h1>' + (t.lead ? '<p class="lead">' + t.lead + '</p>' : '') + miolo + '</div></main></div>';
+const fila = [['Visitas e eventos solicitados','O mais antigo chegou hoje às 9h40. 1 com conflito de sala.',3],['Pedidos de manutenção recebidos','O mais antigo chegou hoje às 9h40. 1 urgente.',1],['Pedidos de acesso recebidos','O mais antigo chegou hoje às 9h40.',1],['Pedidos administrativos recebidos','O mais antigo chegou hoje às 9h40.',1],['Notícias enviadas para avaliar','O mais antigo chegou hoje às 9h40.',1],['Sugestões de opção','Nada esperando.',0]];
+const hoje = [['9h','Secretaria estadual de ciência','Sala GRT','<span class="marc m-sol">Solicitada</span>'],['10h','Visitante avulso: Empresa Exemplo','Recepção · ponto focal: Recepção',''],['14h','Empresa do setor de energia','Sala Conecta, 5º andar','<span class="marc m-apr">Aprovada</span>']];
+const dias = [['Ter','08/12',[['9h às 11h','Secretaria estadual de ciência','Visita técnica','Sala GRT','m-sol','Solicitada',1,1],['14h às 16h','Empresa do setor de energia','Reunião de projeto','Sala Conecta','m-apr','Aprovada',0,0]]],
+  ['Qua','09/12',[['10h às 12h','Empresa do setor têxtil','Visita técnica','Sala Conecta','m-apr','Aprovada',0,0],['10h às 11h30','Secretaria estadual de ciência','Apresentação institucional','Sala GRT','m-sol','Solicitada',1,1]]],
+  ['Qui','10/12',[['9h às 17h','Encontro fictício de inovação','Evento','Inovateca','m-apr','Aprovado',0,0],['15h','Laboratório universitário parceiro','Visita técnica','Sala do Conselho','m-rec','Recusada',0,0]]]];
+const campo = (r, c, a) => '<div class="campo"><label>' + r + '</label>' + c + (a ? '<span class="ajuda">' + a + '</span>' : '') + '</div>';
+const ABAS = {
+  pedido: campo('Natureza *', '<select style="width:100%"><option>Visita</option></select>') + campo('Tipo de solicitação *', '<select style="width:100%"><option>Visita técnica</option></select>', 'Grupo de fora que vem conhecer a infraestrutura e as competências.') + campo('Organizações', '<input value="Laboratório universitário parceiro">', 'Procure pelo nome; a que não está na lista vai em "Organizações que não estão na lista".') + campo('Objetivo', '<select style="width:100%"><option>Reunião de projeto</option></select>') + campo('Projeto em andamento', '<input>', 'Vazio quando não é de um projeto.'),
+  solicitante: campo('Nome *', '<input value="Pessoa Exemplo">') + campo('E-mail *', '<input value="pessoa@exemplo.invalid">') + campo('Unidade solicitante *', '<select style="width:100%"><option>Instituto SENAI de Inovação em Sistemas Virtuais de Produção</option></select>'),
+  apoio: campo('Café e água', '<div class="escolhas"><label><input type="radio" name="cafe" checked> Sim</label><label><input type="radio" name="cafe"> Não</label></div>') + campo('Estacionamento', '<input value="2 vagas">', 'Placas na aba Visitantes.'),
+  contabil: campo('Centro de custo', '<select style="width:100%"><option>9170100 · SVP</option></select>') + campo('Item contábil', '<input value="340916414">'),
+  obs: campo('Observações internas', '<textarea rows="5">Confirmar a sala com o 5º andar.</textarea>', 'Só a administração vê.'),
+};
+const tabela = (cols, linhas, cel, novos) => '<div class="tabela"><table><thead><tr>' + cols.map((c, i) => '<th' + (cel && cel[i] ? ' class="esconde-cel"' : '') + '>' + c + '</th>').join('') + '</tr></thead><tbody>' +
+  linhas.map((l, j) => '<tr' + (novos && novos[j] ? ' class="novo"' : '') + '>' + l.map((c, i) => '<td' + (cel && cel[i] ? ' class="esconde-cel"' : '') + '>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+const filtros = ph => '<div class="filtros"><div class="busca"><input placeholder="' + ph + '" aria-label="Procurar"><button class="b p">Procurar</button></div><select aria-label="Estado"><option>Todos os estados</option></select><button class="b q">Limpar</button></div>';
+const chave = (on, fixa) => '<span class="chave' + (on ? ' on' : '') + (fixa ? ' fixa' : '') + '" role="switch" aria-checked="' + !!on + '"></span>';
+const ficha = (secoes, dec) => '<div class="ed"><div class="cartao campos">' + secoes.map(([h, pares]) => '<h2>' + h + '</h2><dl class="dados">' + pares.map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl>').join('') + '</div><aside class="cartao decisao decisao-col">' + dec + '</aside></div>';
+const decisao = (estados, atual, marcos, motivo) => '<h2>Estado</h2><div class="escolhas">' + estados.map((e, i) => '<label><input type="radio" name="est"' + (i === atual ? ' checked' : '') + '> ' + e + '</label>').join('') + '</div>' +
+  '<div class="campo" style="margin-top:14px"><label>O que falta, ou o motivo</label><textarea rows="3">' + (motivo || '') + '</textarea><span class="ajuda">Quem pediu lê este texto.</span></div><button class="b p" style="width:100%">Gravar o estado</button>' +
+  '<ul class="tempo">' + marcos.map(([o, q]) => '<li>' + o + ' ' + q + '</li>').join('') + '</ul>';
+const NOMES_ABAS = [['pedido','Pedido'],['solicitante','Solicitante'],['apoio','Apoio'],['contabil','Contábil'],['obs','Observações']];
+const TELAS = [
+  {id:'entrar', nome:'Entrar no painel', req:'7A; RN-50 e RN-51 (usuário e senha, como hoje)', titulo:'', normal: () => entrar(''),
+    erro: () => entrar('<div class="painel erro" role="alert" style="margin-bottom:14px">Usuário e senha não conferem. Confira e tente de novo.</div>'),
+    vazio: () => entrar('<div class="painel aviso" style="margin-bottom:14px">A entrada não tem estado vazio: sempre abre com os dois campos.</div>'),
+    carregando: () => entrar('', true),
+    semPermissao: () => entrar('<div class="painel aviso" role="alert" style="margin-bottom:14px">Sua conta entra só no site. Para usar o painel, fale com a administração.</div>')},
+  {id:'inicio', nome:'Início do Centro', req:'1A, 2A, 3A, 4A, 5A; RN-162, RN-163', titulo:'Início', lead:'O que espera a administração e o dia no prédio.', normal: () =>
+    '<div class="duas"><section><h2>Esperando a administração</h2><ul class="fila cartao">' + fila.map(([n, d, c]) => '<li><span>' + n + '<small>' + d + '</small></span><span class="num cond' + (c ? '' : ' zero') + '">' + c + '</span><button class="b min" data-ir="visitas">Abrir</button></li>').join('') + '</ul>' +
+    '<p style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"><button class="b p" data-ir="visita">Registrar visita</button><button class="b">Nova notícia</button><button class="b">Adicionar visitante avulso</button></p></section>' +
+    '<section><h2>Hoje no prédio <span class="cond" style="color:var(--ink2);font-size:16px">· TER 08/12</span></h2><ul class="fila agenda cartao">' + hoje.map(([h, n, s, m]) => '<li><span class="hora cond">' + h + '</span><span>' + n + '<small>' + s + ' ' + m + '</small></span></li>').join('') + '</ul><small style="margin-top:8px">Visitas e eventos aprovados e solicitados do dia, mais os visitantes avulsos.</small></section></div>',
+    vazio: () => app(T('inicio'), '', '<div class="painel">Nada esperando a administração e nada no prédio hoje.<br><br><button class="b p">Registrar visita</button></div>')},
+  {id:'visitas', nome:'Visitas e eventos', req:'5A; RN-166, RN-171', titulo:'Visitas e eventos', acoes:'<button class="b p" data-ir="visita">Registrar visita</button><button class="b">Ações</button><button class="b q">Opções</button>', normal: () =>
+    '<div class="filtros"><div class="busca"><input placeholder="Procurar por organização ou solicitante" aria-label="Procurar"><button class="b p">Procurar</button></div><select aria-label="Estado"><option>Todos os estados</option></select><select aria-label="Período" class="esconde-cel"><option>Esta semana</option></select><button class="b q">Limpar</button></div>' +
+    '<div class="tabela"><table><thead><tr><th>Horário</th><th>Organização e objetivo</th><th class="esconde-cel">Sala</th><th class="esconde-cel">Estado</th></tr></thead><tbody>' +
+    dias.map(([d, data, vs]) => '<tr><td colspan="4" class="dia"><b>' + d + '</b> ' + data + '</td></tr>' + vs.map(([h, o, ob, s, mc, m, novo, conf]) =>
+      '<tr class="' + (novo ? 'novo' : '') + '"><td class="cond" style="font-size:17px;white-space:nowrap">' + h + '</td><td><a href="#" data-ir="visita">' + o + '</a><small>' + ob + '</small><span class="so-cel"><span class="marc ' + mc + '">' + m + '</span>' + (conf ? ' <span class="marc m-con">conflito</span>' : '') + '</span></td><td class="esconde-cel">' + s + (conf ? ' <span class="marc m-con" title="Outra visita na mesma sala e horário">conflito</span>' : '') + '</td><td class="esconde-cel"><span class="marc ' + mc + '">' + m + '</span></td></tr>').join('')).join('') +
+    '</tbody></table></div><div class="pag"><button aria-current="page">1</button><button>2</button><button>›</button></div><small style="margin-top:8px"><span class="losango"></span>Traço laranja à esquerda: pedido ainda não aberto pela administração.</small>'},
+  {id:'visita', nome:'Editar visita', req:'5A; RN-167, RN-172', titulo:'Secretaria estadual de ciência', lead:'Visita técnica · Ter 08/12, 9h às 11h', acoes:'<button class="b p">Salvar</button><button class="b" data-ir="visitas">Salvar e fechar</button><button class="b esconde-cel">Salvar e registrar outra</button><button class="b q" data-ir="visitas">Fechar sem salvar</button>', normal: () =>
+    '<div class="ed"><div class="cartao"><div class="abas" role="tablist">' + NOMES_ABAS.map(([id, n]) => '<button role="tab" data-aba="' + id + '" aria-selected="' + (aba === id) + '">' + n + '</button>').join('') + '</div><div class="campos">' + ABAS[aba] + '</div></div>' +
+    '<aside class="cartao decisao decisao-col"><h2>Estado</h2><div class="escolhas">' + ['Solicitada','Aprovada','Realizada','Recusada','Cancelada'].map((e, i) => '<label><input type="radio" name="est"' + (i === 1 ? ' checked' : '') + '> ' + e + '</label>').join('') + '</div><span class="ajuda">Use "Solicitada" enquanto a sala ou o horário não estiverem confirmados.</span>' +
+    '<div class="campo" style="margin-top:14px"><label>Começa *</label><input value="08/12/2026 09:00"></div><div class="campo"><label>Termina *</label><input value="08/12/2026 11:00"></div><div class="campo"><label>Sala</label><select style="width:100%"><option>Sala GRT</option></select><span class="ajuda"><span class="marc m-con">conflito</span> Empresa do setor têxtil na mesma sala, 10h.</span></div>' +
+    '<ul class="tempo"><li>Recebido pelo site em 08/12/2026 às 9h40</li><li>Aberto pela administração em 08/12/2026 às 9h52</li></ul></aside></div>',
+    vazio: () => app(T('visita'), T('visita').acoes, '<div class="painel">A edição não tem estado vazio: "Registrar visita" abre os mesmos campos em branco.</div>')},
+  {id:'artigos', nome:'Notícias e páginas (tela do Joomla)', req:'1A, 5A; RN-171', titulo:'Notícias e páginas', acoes:'<button class="b p">Novo</button><button class="b">Ações</button><button class="b q esconde-cel">Opções</button>', normal: () =>
+    '<div class="filtros"><div class="busca"><input placeholder="Procurar" aria-label="Procurar"><button class="b p">Procurar</button></div><button class="b q">Filtros</button><button class="b q esconde-cel">Colunas</button><select aria-label="Ordem" class="esconde-cel"><option>Data, mais nova primeiro</option></select></div>' +
+    '<div class="tabela"><table><thead><tr><th style="width:36px"><input type="checkbox" aria-label="Marcar todas" style="min-height:0;width:auto"></th><th>Estágio</th><th>Título</th><th class="esconde-cel">Autor</th><th class="esconde-cel">Data</th></tr></thead><tbody>' +
+    [['m-apr','Publicada','Visita da secretaria estadual de ciência','Notícias · Conecta News dezembro','Pessoa Exemplo','07/12/2026'],['m-sol','Em revisão','Novo laboratório de fibras abre em janeiro','Notícias','Pessoa Exemplo','06/12/2026'],['m-neu','Não publicada','Agenda de férias do prédio','Páginas','Administração','02/12/2026']].map(([c, e, t, cat, a, d]) =>
+      '<tr><td><input type="checkbox" aria-label="Marcar" style="min-height:0;width:auto"></td><td><span class="marc ' + c + '">' + e + '</span></td><td><a href="#" data-ir="artigo">' + t + '</a><small>' + cat + '</small></td><td class="esconde-cel">' + a + '</td><td class="esconde-cel cond" style="font-size:16px">' + d + '</td></tr>').join('') +
+    '</tbody></table></div><div class="pag"><button aria-current="page">1</button><button>2</button><button>3</button><button>›</button></div><small style="margin-top:8px">Tela do próprio Joomla: muda só o desenho; filtros, colunas e ações continuam os dele.</small>'},
+  {id:'sistema', nome:'Sistema (menu do Joomla)', req:'1A, 3A, 5A; RN-162 (Centro | Joomla)', titulo:'Sistema', lead:'Tela do Joomla, aberta pelo menu "Joomla" do superusuário.', normal: () =>
+    '<div class="grade">' + [['Configuração',['Configuração global','Configuração do site','Configuração dos componentes']],['Instalar',['Extensões','Descobrir','Idiomas']],['Manutenção',['Limpar o cache','Verificar o banco de dados','Desbloquear itens']],['Gerenciar',['Extensões','Idiomas','Tarefas agendadas']]].map(([h, ls]) =>
+      '<section class="cartao"><h2>' + h + '</h2><ul>' + ls.map(l => '<li><a href="#"' + (l === 'Configuração global' ? ' data-ir="configuracao"' : '') + '>' + l + '</a></li>').join('') + '</ul></section>').join('') + '</div>',
+    vazio: () => app(T('sistema'), '', '<div class="painel">O painel do Sistema não tem estado vazio: os atalhos são sempre os mesmos.</div>')},
+  {id:'visitantes', nome:'Visitantes do dia', req:'5A; RN-171', titulo:'Visitantes do dia', lead:'Lista da recepção: quem chega hoje, pedido por pedido.', acoes:'<button class="b p">Adicionar visitante avulso</button><button class="b">Imprimir</button><button class="b q">Opções</button>', normal: () =>
+    '<div class="filtros"><input type="date" value="2026-12-08" aria-label="Dia" style="width:auto"><div class="busca"><input placeholder="Procurar por nome ou organização" aria-label="Procurar"><button class="b p">Procurar</button></div></div>' +
+    tabela(['Chegada','Visitante','Organização','Ponto focal'], [['9h','Visitante Exemplo A','Secretaria estadual de ciência','Pessoa Exemplo A'],['9h','Visitante Exemplo B','Secretaria estadual de ciência','Pessoa Exemplo A'],['10h','Visitante Avulso Exemplo','Empresa Exemplo','Recepção'],['14h','Visitante Exemplo C','Empresa do setor de energia','Pessoa Exemplo B']].map(([h, n, o, p]) => ['<span class="cond" style="font-size:17px">' + h + '</span>', n, o, p]), [0, 0, 1, 1]) +
+    '<small style="margin-top:8px">Só nome e e-mail são obrigatórios; a lista impressa sai sem os e-mails.</small>',
+    vazio: () => app(T('visitantes'), T('visitantes').acoes, '<div class="painel">Ninguém previsto para hoje.<br><br><button class="b p">Adicionar visitante avulso</button></div>')},
+  {id:'manutencoes', nome:'Manutenção', req:'5A; RN-171', titulo:'Manutenção', acoes:'<button class="b q">Opções</button>', normal: () =>
+    filtros('Procurar por local ou solicitante') + tabela(['Nº','Pedido','Local','Prioridade','Estado'], [
+      ['1', '<a href="#" data-ir="manutencao">Ar-condicionado pingando</a><small>Pessoa Exemplo B · hoje, 9h40</small>', 'Sala GRT', '<span class="marc m-con">Urgente</span>', '<span class="marc m-sol">Recebido</span>'],
+      ['2', '<a href="#" data-ir="manutencao">Lâmpada queimada no corredor</a><small>Pessoa Exemplo C · 04/12</small>', '5º andar', 'Normal', '<span class="marc m-apr">Concluído</span>']], [0, 0, 1, 1, 0], [1, 0])},
+  {id:'manutencao', pai:'manutencoes', nome:'Ficha de manutenção', req:'5A; RN-168', titulo:'Manutenção nº 1', lead:'Ar-condicionado pingando', acoes:'<button class="b" data-ir="manutencoes">Voltar à lista</button><button class="b q">Anterior</button><button class="b q">Próximo</button>', normal: () =>
+    ficha([['Quem pede', [['Nome','Pessoa Exemplo B, Analista'],['Unidade','Instituto SENAI de Inovação em Química Verde e Biossintéticos'],['Contato','pessoa.b@exemplo.invalid']]],
+      ['O pedido', [['Tipo','Predial'],['Prioridade','<span class="marc m-con">Urgente</span>'],['Local','Sala GRT, 5º andar'],['Descrição','Ar-condicionado pingando sobre a mesa de reunião desde ontem.'],['Foto','<a href="#">foto-ar.jpg</a> · 340 KB']]]],
+      decisao(['Recebido','Em andamento','Concluído','Não atendido'], 0, [['Chegou pelo site','hoje às 9h40'],['Aberto pela administração','hoje às 9h52']]))},
+  {id:'acessos', nome:'Acesso ao Parque', req:'5A; RN-171, RN-92', titulo:'Acesso ao Parque', acoes:'<button class="b q">Opções</button>', normal: () =>
+    filtros('Procurar por nome ou CPF') + tabela(['Nº','Pessoa','Contratação','Crachá','Estado'], [
+      ['1', '<a href="#" data-ir="acesso">Pessoa Exemplo D</a><small>Instituto SENAI de Inovação em Fibras · hoje, 9h40</small>', 'Bolsista', 'Novo', '<span class="marc m-sol">Recebido</span>']], [0, 0, 1, 1, 0], [1])},
+  {id:'acesso', pai:'acessos', nome:'Ficha do acesso (grupo Segurança)', req:'5A; RN-168, RN-92 (CPF só para a Segurança)', titulo:'Acesso nº 1', lead:'Pessoa Exemplo D · bolsista', acoes:'<button class="b" data-ir="acessos">Voltar à lista</button>', normal: () =>
+    ficha([['A pessoa', [['Nome','Pessoa Exemplo D'],['CPF','<span class="cond" style="font-size:17px">•••.•••.•••-••</span> <button class="b min">Mostrar o CPF</button><span class="ajuda">Mostrar fica registrado no histórico.</span>'],['E-mail','pessoa.d@exemplo.invalid']]],
+      ['O acesso', [['Contratação','Bolsista'],['Período','08/12/2026 a 30/06/2027'],['Áreas','Hub+, áreas comuns'],['De acordo','<a href="#">de-acordo-assinado.pdf</a>']]]],
+      decisao(['Recebido','Em andamento','Liberado','Não atendido'], 0, [['Chegou pelo site','hoje às 9h40']]))},
+  {id:'administrativos', nome:'Administrativo', req:'5A; RN-171', titulo:'Administrativo', acoes:'<button class="b q">Opções</button>', normal: () =>
+    filtros('Procurar por solicitante ou tipo') + tabela(['Nº','Pedido','Tipo','Estado'], [
+      ['2', '<a href="#" data-ir="administrativo">Pessoa Exemplo B</a><small>Química Verde · 04/12, 10h12</small>', 'Malote', '<span class="marc m-con">Aguardando correção</span>'],
+      ['1', '<a href="#" data-ir="administrativo">Pessoa Exemplo C</a><small>Fibras · hoje, 9h40</small>', 'Viagens', '<span class="marc m-sol">Recebido</span>']], [0, 0, 1, 0], [0, 1])},
+  {id:'administrativo', pai:'administrativos', nome:'Ficha do pedido administrativo', req:'5A; RN-168', titulo:'Pedido administrativo nº 2: Malote', acoes:'<button class="b" data-ir="administrativos">Voltar à lista</button><button class="b q">Anterior</button><button class="b q">Próximo</button>', normal: () =>
+    ficha([['Quem pede', [['Nome','Pessoa Exemplo B, Analista'],['Unidade','Instituto SENAI de Inovação em Química Verde e Biossintéticos'],['Contato','pessoa.b@exemplo.invalid']]],
+      ['O pedido', [['Tipo','Malote'],['Remetente','Remetente fictício'],['Destinatário','Destinatário fictício, unidade Tijuca'],['O que vai','Documentos de projeto, 1 envelope']]],
+      ['Anexos', [['No envio','<a href="#">guia-de-remessa.pdf</a> · 120 KB'],['Enviado depois','<a href="#">guia-de-remessa-assinada.pdf</a> · 05/12']]]],
+      decisao(['Recebido','Em andamento','Aguardando correção','Concluído','Não atendido'], 2, [['Chegou pelo site','04/12 às 10h12'],['Aguardando correção','04/12 às 11h45'],['Quem pediu enviou o que faltava','05/12 às 9h03']], 'Falta a assinatura do coordenador na guia.'))},
+  {id:'noticiasenviadas', nome:'Notícias enviadas', req:'5A; RN-30, RN-171', titulo:'Notícias enviadas', acoes:'<button class="b q">Opções</button>', normal: () =>
+    filtros('Procurar por título ou autor') + tabela(['Notícia','Enviada por','Estado'], [
+      ['<a href="#" data-ir="noticiaenviada">Visita da secretaria estadual de ciência</a><small>Sugestão: Conecta News, seção Visitas</small>', 'Pessoa Exemplo B<small>hoje, 9h40</small>', '<span class="marc m-sol">Para avaliar</span>'],
+      ['<a href="#" data-ir="noticiaenviada">Defesa de tese no laboratório de fibras</a><small>Sem conta no site</small>', 'Pessoa Exemplo E<small>03/12</small>', '<span class="marc m-apr">Virou notícia</span>']], [0, 1, 0], [1, 0])},
+  {id:'noticiaenviada', pai:'noticiasenviadas', nome:'Ficha da notícia enviada', req:'5A; RN-30, RN-168', titulo:'Visita da secretaria estadual de ciência', lead:'Enviada por Pessoa Exemplo B, hoje às 9h40', acoes:'<button class="b p" data-ir="artigo">Transformar em notícia</button><button class="b" data-ir="noticiasenviadas">Voltar à lista</button>', normal: () =>
+    ficha([['O texto', [['Título','Visita da secretaria estadual de ciência'],['Texto','A equipe da secretaria conheceu os laboratórios de química verde e de fibras e discutiu dois projetos em andamento.'],['Foto','<span class="foto"></span>']]],
+      ['Sugestões de quem enviou', [['Categoria','Conecta News · Visitas'],['Visita ligada','Secretaria estadual de ciência, 08/12']]]],
+      decisao(['Para avaliar','Virou notícia','Não publicada'], 0, [['Chegou pelo site','hoje às 9h40']]))},
+  {id:'achados', nome:'Achados do site', req:'5A; achados (pkg_achados)', titulo:'Achados do site', acoes:'<button class="b q">Opções</button>', normal: () =>
+    filtros('Procurar por texto ou página') + tabela(['Nº','Achado','Página','Estado'], [
+      ['122', '<a href="#">Painel inteiro no padrão do site</a><small>Pessoa Exemplo A · hoje, 9h10 · 1 captura</small>', '/administrator', '<span class="marc m-sol">Em análise</span>'],
+      ['121', '<a href="#">Menu Notícias não fica marcado</a><small>Pessoa Exemplo A · hoje, 9h05</small>', '/noticias', '<span class="marc m-apr">Implantado</span>']], [0, 0, 1, 0], [1, 0])},
+  {id:'opcoes', nome:'Listas de opções', req:'5A; RN-164', titulo:'Listas de opções', acoes:'<button class="b p">Nova opção em Salas</button><button class="b">Ativar</button><button class="b">Desativar</button>', normal: () =>
+    '<div class="indice"><nav class="cartao ind"><div style="padding:10px"><input placeholder="Procurar lista" aria-label="Procurar lista"></div>' +
+    [['Visitas e eventos',[['Salas',4,0,1],['Tipos de solicitação',5],['Objetivos',6],['Organizações',38,2],['Motivos de recusa',4],['Áreas de interesse',9]]],['Acesso',[['Tipos de contratação',6],['Áreas restritas',5]]],['Contábil',[['Centros de custo',14,1],['Itens contábeis',9]]],['Pessoas',[['Cargos',7]]]].map(([g, ls]) =>
+      '<div class="grupo-ind">' + g + '</div>' + ls.map(([n, c, s, at]) => '<a href="#"' + (at ? ' aria-current="page"' : '') + '>' + n + '<span class="qt">' + c + '</span>' + (s ? '<span class="cont">' + s + '</span>' : '') + '</a>').join('')).join('') + '</nav>' +
+    '<section><h2>Salas</h2><p class="ajuda" style="margin:-4px 0 12px">Aparece em Pedir visita, Pedir evento e na agenda. A ficha da sala aparece no pedido.</p>' +
+    tabela(['','Nome','Área','Lugares','Situação','Usos'], [['⋮⋮','<a href="#">Sala do Conselho</a><small>5º andar</small>','60 m²','24','<span class="marc m-apr">Ativa</span>','4'],['⋮⋮','<a href="#">Sala Conecta</a><small>5º andar</small>','45 m²','16','<span class="marc m-apr">Ativa</span>','4'],['⋮⋮','<a href="#">Sala GRT</a>','30 m²','10','<span class="marc m-apr">Ativa</span>','3'],['⋮⋮','<a href="#">Auditório antigo</a><small>térreo</small>','','','<span class="marc m-neu">Inativa</span>','9']], [0, 0, 1, 1, 0, 1]) +
+    '<small style="margin-top:8px">Arraste pela alça para mudar a ordem. Opção já usada não se exclui, só se desativa.</small></section></div>'},
+  {id:'equipes', nome:'Unidades e equipes', req:'5A; RN-165', titulo:'Unidades e equipes', acoes:'<button class="b p">Nova unidade</button><button class="b">Abrir todas</button><button class="b">Fechar todas</button>', normal: () =>
+    '<div class="filtros"><div class="busca"><input placeholder="Procurar unidade, coordenação ou pessoa" aria-label="Procurar"><button class="b p">Procurar</button></div><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" style="width:auto;min-height:0"> Mostrar inativas</label></div>' +
+    '<details class="arv cartao" open><summary><span><b>Instituto SENAI de Inovação em Química Verde e Biossintéticos</b><small>Instituto SENAI · 2 coordenações, 3 gestores</small></span><button class="b min">Editar unidade</button></summary>' +
+    '<div class="nivel"><div class="linha"><span>Pessoa Exemplo A <span class="marc m-con">em destaque</span><small>Gerente da unidade · pessoa.a@exemplo.invalid · ramal 1234</small></span><button class="b min q">Editar</button></div>' +
+    '<details open class="arv2"><summary><span>Coordenação de Biotecnologia<small>2 centros de custo</small></span><button class="b min q">Editar</button></summary><div class="nivel"><div class="linha"><span>Pessoa Exemplo B<small>Coordenador · pessoa.b@exemplo.invalid · ramal 1235</small></span><button class="b min q">Editar</button></div><button class="b min">Novo gestor aqui</button></div></details>' +
+    '<details class="arv2"><summary><span>Coordenação de Química Analítica<small>1 centro de custo · nenhum gestor</small></span><button class="b min q">Editar</button></summary></details>' +
+    '<p style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0"><button class="b min">Nova coordenação nesta unidade</button><button class="b min">Novo gestor da unidade</button></p></div></details>' +
+    ['Instituto SENAI de Inovação em Fibras e Integridade de Materiais|0 coordenações, 1 gestor','Instituto SENAI de Inovação em Sistemas Virtuais de Produção|Nenhuma equipe ainda','Centro de Inovação SESI em Saúde Ocupacional|Nenhuma equipe ainda'].map(x => { const [n, d] = x.split('|'); return '<details class="arv cartao"><summary><span><b>' + n + '</b><small>' + d + '</small></span><button class="b min">Editar unidade</button></summary></details>'; }).join('')},
+  {id:'sugestoes', nome:'Sugestões pendentes', req:'5A; RN-148', titulo:'Sugestões pendentes', lead:'Opções digitadas em "Outro" nos formulários, esperando a administração.', normal: () =>
+    tabela(['Sugestão','Lista','De onde veio',''], [['Laboratório universitário parceiro B','Organizações','Pedir visita · Pessoa Exemplo B, hoje','<span class="acs"><button class="b min p">Aceitar</button><button class="b min">Juntar a…</button><button class="b min q">Recusar</button></span>'],['9170200 · Projeto fictício','Centros de custo','Administrativo nº 1, hoje','<span class="acs"><button class="b min p">Aceitar</button><button class="b min">Juntar a…</button><button class="b min q">Recusar</button></span>']], [0, 1, 1, 0]),
+    vazio: () => app(T('sugestoes'), '', '<div class="painel">Nenhuma sugestão esperando. As opções digitadas em "Outro" aparecem aqui.</div>')},
+  {id:'formularios', nome:'Formulários', req:'5A; RN-169', titulo:'Formulários', acoes:'<button class="b q">Opções</button>', normal: () =>
+    tabela(['Formulário','No site','Mudanças'], [['<a href="#" data-ir="formulario">Pedir visita</a>','/pedir-visita','3 campos, 1 texto'],['<a href="#" data-ir="formulario">Pedir evento</a>','/pedir-evento','nenhuma'],['<a href="#" data-ir="formulario">Pedido administrativo</a>','/pedido-administrativo','2 campos'],['<a href="#" data-ir="formulario">Pedir manutenção</a>','/pedir-manutencao','nenhuma'],['<a href="#" data-ir="formulario">Pedir acesso</a>','/pedir-acesso','1 e-mail']], [0, 1, 0])},
+  {id:'formulario', pai:'formularios', nome:'Configurar formulário', req:'5A; RN-169', titulo:'Formulário: Pedido administrativo', acoes:'<button class="b p">Salvar e fechar</button><button class="b">Salvar</button><button class="b q" data-ir="formularios">Fechar</button><button class="b q esconde-cel">Ver no site ↗</button><button class="b q esconde-cel">Voltar tudo ao padrão</button>', normal: () =>
+    '<div class="indice"><nav class="cartao ind"><div style="padding:10px"><input placeholder="Procurar campo ou texto" aria-label="Procurar campo ou texto"></div><div class="grupo-ind">Textos</div><a href="#">Textos da página<span class="qt">5</span></a><a href="#">E-mails de aviso<span class="qt">3</span></a><div class="grupo-ind">Blocos do formulário</div>' +
+    [['Solicitante',0],['O pedido',2],['Abertura de SC',10],['Cadastro de produto',7],['Viagens',31,2,1],['Pagamentos',36],['Correios',10],['Malote',3],['Entrega e dados contábeis',6]].map(([n, c, m, at]) => '<a href="#"' + (at ? ' aria-current="page"' : '') + '>' + n + '<span class="qt">' + (c || 'comum') + '</span>' + (m ? '<span class="cont">' + m + '</span>' : '') + '</a>').join('') + '</nav>' +
+    '<section><h2>Viagens</h2><p class="ajuda" style="margin:-4px 0 12px">Aparece quando o tipo escolhido é Viagens. 31 campos, 2 mudados. <a href="#">Editar título e introdução</a></p>' +
+    tabela(['Campo','Aparece','Obrigatório','Limite'], [['<a href="#">Data de nascimento</a>',chave(1),chave(1),'Data'],['<a href="#">RG</a> <span class="marc m-con">mudado</span>',chave(1),chave(0),'Até 30 caracteres'],['<a href="#">Necessita adiantamento?</a><small>Fixo: os desvios dependem dele.</small>',chave(1, 1),chave(1, 1),'Sim ou Não'],['↳ <a href="#">Formulário do adiantamento assinado</a>',chave(1),chave(1),'1 arquivo de até 10 MB'],['<a href="#">Número do passaporte</a> <span class="marc m-con">mudado</span>',chave(1),chave(0),'Até 30 caracteres']], [0, 0, 0, 1]) + '</section></div>'},
+  {id:'opcoestela', pai:'visitas', nome:'Opções da tela (painel lateral)', req:'5A; RN-170', titulo:'Visitas e eventos', acoes:'<button class="b p">Registrar visita</button><button class="b">Ações</button><button class="b q" aria-pressed="true">Opções</button>', normal: () =>
+    T('visitas').normal() +
+    '<aside class="gaveta" aria-label="Opções das visitas"><header><h2 style="margin:0">Opções das visitas</h2><button class="b min q" data-ir="visitas">Fechar</button></header>' +
+    '<h3>Horários</h3><div class="dois">' + campo('Abre às', '<input value="08:00">') + campo('Fecha às', '<input value="18:00">') + '</div>' + campo('Intervalo dos horários', '<select style="width:100%"><option>30 minutos</option></select>', 'Passo entre os horários de início e fim nos formulários.') +
+    '<div class="campo"><span class="rot">Dias com visitas</span><div class="segs">' + ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map((d, i) => '<button aria-pressed="' + (i < 5) + '">' + d + '</button>').join('') + '</div></div>' +
+    '<h3>Pedido pelo site</h3>' + campo('Prazo do pedido com contratação (dias)', '<input value="40">', 'Com o início mais perto que isso, a página mostra um aviso, sem impedir o envio.') +
+    '<p style="display:flex;gap:8px"><button class="b p">Salvar</button><button class="b q" data-ir="visitas">Cancelar</button></p></aside>'},
+  {id:'tipos', nome:'Tipos administrativos', req:'5A; RN-171', titulo:'Tipos administrativos', lead:'O texto breve que aparece ao escolher o tipo no Pedido administrativo.', acoes:'<button class="b p">Salvar</button><button class="b q">Fechar</button>', normal: () =>
+    [['Abertura de SC','Solicitação de compra no sistema da Firjan. Tenha em mãos o centro de custo e a especificação.'],['Viagens','Passagens, hospedagem e adiantamento. Peça com 15 dias de antecedência.'],['Malote','Envio de documentos entre as unidades da Firjan. Sai às terças e quintas.']].map(([n, t]) =>
+      '<div class="cartao" style="padding:14px 16px;margin-bottom:10px">' + campo(n, '<textarea rows="2">' + t + '</textarea>') + '</div>').join('')},
+  {id:'modelos', nome:'Modelos de documentos', req:'5A; RN-152 a RN-160', titulo:'Modelos de documentos', acoes:'<button class="b p">Novo modelo</button><button class="b q">Opções</button>', normal: () =>
+    tabela(['Modelo','Formulário e campo','Arquivo',''], [['<a href="#">Formulário de adiantamento</a>','Administrativo · Viagens · Formulário do adiantamento','adiantamento.docx · 38 KB','<span class="acs"><button class="b min">Baixar</button><button class="b min q">Trocar</button></span>'],['<a href="#">Termo de de acordo</a>','Pedir acesso · De acordo','de-acordo.docx · 41 KB','<span class="acs"><button class="b min">Baixar</button><button class="b min q">Trocar</button></span>']], [0, 1, 1, 0]) +
+    '<small style="margin-top:8px"><span class="marc m-apr">Conversor no ar</span> O PDF de cada modelo é gerado no próprio site.</small>'},
+  {id:'inicial', nome:'Página inicial (tela do Joomla)', req:'1A, 5A; RN-149 a RN-151', titulo:'Página inicial', lead:'Os blocos da página inicial, na ordem em que aparecem.', acoes:'<button class="b p">Novo bloco</button><button class="b">Ações</button>', normal: () =>
+    tabela(['','Bloco','Tipo','Situação'], [['⋮⋮','<a href="#">Agenda</a><small>Hoje e a semana</small>','Agenda do Centro','<span class="marc m-apr">Publicado</span>'],['⋮⋮','<a href="#">Notícias</a>','Artigos','<span class="marc m-apr">Publicado</span>'],['⋮⋮','<a href="#">A unidade em números</a>','Conteúdo próprio','<span class="marc m-apr">Publicado</span>'],['⋮⋮','<a href="#">Fale com as nossas equipes</a>','Conteúdo próprio','<span class="marc m-apr">Publicado</span>'],['⋮⋮','<a href="#">Participe</a>','Conteúdo próprio','<span class="marc m-neu">Despublicado</span>']], [0, 0, 1, 0])},
+  {id:'artigo', pai:'artigos', nome:'Editar notícia (tela do Joomla)', req:'1A, 5A; RN-171', titulo:'Editar notícia', acoes:'<button class="b p">Salvar</button><button class="b">Salvar e fechar</button><button class="b esconde-cel">Salvar e novo</button><button class="b q" data-ir="artigos">Fechar</button>', normal: () =>
+    '<div class="campo"><label>Título *</label><input value="Visita da secretaria estadual de ciência"></div>' +
+    '<div class="ed"><div class="cartao"><div class="abas" role="tablist">' + ['Conteúdo','Imagens e links','Campos','Publicação'].map((n, i) => '<button role="tab" aria-selected="' + (i === 0) + '">' + n + '</button>').join('') + '</div><div class="campos"><div class="editor"><div class="barra-ed">' + ['B','I','U','Lista','Numerada','Link','Imagem'].map(x => '<button>' + x + '</button>').join('') + '</div><div class="texto-ed">A equipe da secretaria conheceu os laboratórios de química verde e de fibras e discutiu dois projetos em andamento.</div></div></div></div>' +
+    '<aside class="cartao decisao decisao-col">' + campo('Estágio', '<span class="marc m-sol">Em revisão</span> <button class="b min">Publicar</button>') + campo('Categoria *', '<select style="width:100%"><option>Notícias · Conecta News</option></select>') + campo('Em destaque', '<div class="segs"><button aria-pressed="false">Não</button><button aria-pressed="true">Sim</button></div>') + campo('Acesso', '<select style="width:100%"><option>Público</option></select>') + '</aside></div>'},
+  {id:'usuarios', nome:'Usuários (tela do Joomla)', req:'1A, 5A; RN-171', titulo:'Usuários', acoes:'<button class="b p">Novo</button><button class="b">Ações</button><button class="b q esconde-cel">Opções</button>', normal: () =>
+    '<div class="alerta ok" role="status">Usuário salvo.</div>' + filtros('Procurar por nome, usuário ou e-mail') +
+    tabela(['Nome','Grupos','Situação','Último acesso'], [['<a href="#">Pessoa Exemplo A</a><small>pessoa.a · pessoa.a@exemplo.invalid</small>','Administração','<span class="marc m-apr">Ativa</span>','hoje, 8h55'],['<a href="#">Pessoa Exemplo F</a><small>pessoa.f · pessoa.f@exemplo.invalid</small>','Segurança','<span class="marc m-apr">Ativa</span>','05/12'],['<a href="#">Pessoa Exemplo G</a><small>pessoa.g · pessoa.g@exemplo.invalid</small>','Registrado','<span class="marc m-neu">Bloqueada</span>','nunca']], [0, 1, 0, 1])},
+  {id:'configuracao', pai:'sistema', nome:'Configuração global (tela do Joomla)', req:'1A, 5A', titulo:'Configuração global', acoes:'<button class="b p">Salvar</button><button class="b">Salvar e fechar</button><button class="b q" data-ir="sistema">Cancelar</button>', normal: () =>
+    '<div class="alerta aviso" role="status">O site está fora do ar para manutenção. Só quem entra no painel vê as páginas.</div>' +
+    '<div class="cartao"><div class="abas" role="tablist">' + ['Site','Sistema','Servidor','Usuários','Permissões'].map((n, i) => '<button role="tab" aria-selected="' + (i === 0) + '">' + n + '</button>').join('') + '</div><div class="campos">' +
+    campo('Nome do site *', '<input value="Centro de Tecnologia">') + campo('Site fora do ar', '<div class="segs"><button aria-pressed="false">Não</button><button aria-pressed="true">Sim</button></div>', 'Mostra a página de manutenção a quem não entrou.') + campo('Mensagem de manutenção', '<textarea rows="2">Estamos ajustando o site. Volte em alguns minutos.</textarea>') + campo('Editor padrão', '<select><option>TinyMCE</option></select>') + '</div></div>'},
+];
+const T = id => TELAS.find(x => x.id === id);
+function entrar(alerta, carregando) {
+  return '<div class="entrar"><div><form class="cartao" onsubmit="return false"><h1>Entrar no painel</h1><p style="color:var(--ink2);margin:0 0 18px">Administração do site do Centro de Tecnologia.</p>' + alerta +
+    campo('Usuário', '<input autocomplete="username" value="' + (carregando ? 'administracao' : '') + '">') + campo('Senha', '<input type="password" autocomplete="current-password" value="' + (carregando ? 'xxxxxxxx' : '') + '">') +
+    '<button class="b p"' + (carregando ? ' disabled aria-busy="true"' : '') + '>' + (carregando ? 'Entrando…' : 'Entrar') + '</button><p style="margin:14px 0 0"><a href="#">Esqueceu a senha?</a></p></form><a class="voltar" href="#">← Voltar ao site</a></div></div>';
+}
+const PADRAO = {
+  vazio: t => '<div class="painel">Nenhum registro em "' + t.nome + '" ainda.<br><br><button class="b p">Criar o primeiro</button></div>',
+  erro: () => '<div class="painel erro" role="alert">Não foi possível carregar. Tente de novo.<br><br><button class="b">Tentar de novo</button></div>',
+  carregando: () => '<div aria-busy="true">' + '<div class="esqueleto"></div>'.repeat(6) + '</div>',
+  'sem-permissao': () => '<div class="painel aviso" role="alert">Você não tem permissão para esta tela. Fale com a administração.</div>',
+};
+const est = {aparelho:'pc', tema:'claro', estado:'normal', tela:'inicio'};
+function desenha() {
+  const t = T(est.tela), fr = document.getElementById('fr');
+  document.querySelectorAll('.esc .seg').forEach(b => b.setAttribute('aria-pressed', est[b.dataset.g] === b.dataset.v));
+  document.querySelectorAll('#abas .seg').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === est.tela));
+  document.getElementById('palco').className = 'palco ' + est.aparelho;
+  fr.className = 'fr' + (est.tema === 'escuro' ? ' escuro' : '');
+  document.getElementById('nota-tela').textContent = t.nome;
+  document.getElementById('nota-req').textContent = 'Atende: ' + t.req;
+  document.getElementById('fr-cab').innerHTML = barra(t);
+  const chave = est.estado === 'sem-permissao' ? 'semPermissao' : est.estado;
+  let html;
+  if (t.id === 'entrar') html = t[chave] ? t[chave]() : t.normal();
+  else if (t[chave] && chave !== 'normal') html = t[chave]();
+  else html = app(t, t.acoes || '', est.estado === 'normal' ? t.normal() : PADRAO[est.estado](t));
+  document.getElementById('fr-corpo').innerHTML = html;
+}
+const ORDEM = ['entrar','inicio','visitas','visita','opcoestela','visitantes','manutencoes','manutencao','acessos','acesso','administrativos','administrativo','noticiasenviadas','noticiaenviada','achados','opcoes','equipes','sugestoes','formularios','formulario','tipos','modelos','artigos','artigo','inicial','usuarios','sistema','configuracao'];
+TELAS.sort((a, b) => ORDEM.indexOf(a.id) - ORDEM.indexOf(b.id));
+const abas = document.getElementById('abas');
+TELAS.forEach(t => { const b = document.createElement('button'); b.className = 'seg'; b.dataset.g = 'tela'; b.dataset.v = t.id; b.textContent = t.nome; abas.appendChild(b); });
+document.addEventListener('click', e => {
+  const s = e.target.closest('.seg'); if (s) { est[s.dataset.g] = s.dataset.v; document.getElementById('fr').classList.remove('menu-aberto'); desenha(); return; }
+  const fr = document.getElementById('fr');
+  if (e.target.closest('[data-abre-menu]')) { fr.classList.toggle('menu-aberto'); return; }
+  const m = e.target.closest('[data-menu-de]'); if (m) { menu = m.dataset.menuDe; desenha(); if (est.aparelho === 'cel') document.getElementById('fr').classList.add('menu-aberto'); return; }
+  const a = e.target.closest('[data-aba]'); if (a) { aba = a.dataset.aba; desenha(); return; }
+  const ir = e.target.closest('[data-ir]'); if (ir) { e.preventDefault(); est.tela = ir.dataset.ir; est.estado = 'normal'; desenha(); return; }
+  if (e.target.closest('.fr a[href="#"]')) e.preventDefault();
+});
+desenha();
+}
+</script>
+</body>
+</html>

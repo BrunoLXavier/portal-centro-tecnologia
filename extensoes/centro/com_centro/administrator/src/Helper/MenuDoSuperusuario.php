@@ -67,22 +67,22 @@ final class MenuDoSuperusuario
     public static function botao(string $atual): string
     {
         $html = '';
-        foreach ([self::CENTRO => 'home', self::JOOMLA => 'joomla'] as $menu => $icone) {
+        // RN-191: só texto, sem ícones; a classe do menu escolhido diz ao tema que desenho usar.
+        foreach ([self::CENTRO, self::JOOMLA] as $menu) {
             $texto = Text::_('COM_CENTRO_MENU_' . strtoupper($menu));
             if ($menu === $atual) {
-                $html .= '<span class="centro-menus__opcao" aria-current="true"><span class="icon-' . $icone
-                    . ' icon-fw" aria-hidden="true"></span><span class="sidebar-item-title">' . $texto
-                    . '</span></span>';
+                $html .= '<span class="centro-menus__opcao" aria-current="true"><span class="sidebar-item-title">'
+                    . $texto . '</span></span>';
                 continue;
             }
             $endereco = Route::_('index.php?option=com_centro&task=menu.trocar&para=' . $menu . '&'
                 . Session::getFormToken() . '=1');
             $html .= '<a class="centro-menus__opcao" href="' . $endereco . '" title="'
-                . Text::sprintf('COM_CENTRO_MENU_TROCAR', $texto) . '"><span class="icon-' . $icone
-                . ' icon-fw" aria-hidden="true"></span><span class="sidebar-item-title">' . $texto . '</span></a>';
+                . Text::sprintf('COM_CENTRO_MENU_TROCAR', $texto) . '"><span class="sidebar-item-title">' . $texto
+                . '</span></a>';
         }
 
-        return '<nav class="centro-menus item item-level-1" aria-label="' . Text::_('COM_CENTRO_MENU_ESCOLHA') . '">'
-            . $html . '</nav>';
+        return '<nav class="centro-menus centro-menus--' . $atual . ' item item-level-1" aria-label="'
+            . Text::_('COM_CENTRO_MENU_ESCOLHA') . '">' . $html . '</nav>';
     }
 }

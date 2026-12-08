@@ -2,7 +2,7 @@
 
 /**
  * Favicon do painel nas opções do estilo (pedido do Bruno, 04/12/2026): troca os ícones do Joomla pelo arquivo
- * escolhido. Roda depois do arquivo do Atum, antes de o Joomla montar o cabeçalho; sem arquivo, nada muda.
+ * escolhido. Roda no preparar.php, antes de o Joomla montar o cabeçalho; sem arquivo, nada muda.
  */
 
 declare(strict_types=1);

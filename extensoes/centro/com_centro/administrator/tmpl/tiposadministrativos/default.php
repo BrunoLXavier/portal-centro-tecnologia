@@ -13,7 +13,7 @@ use Joomla\CMS\Router\Route;
 
 /** @var \Firjan\Component\Centro\Administrator\View\Tiposadministrativos\HtmlView $this */
 ?>
-<p class="form-text mt-0"><?php echo Text::_('COM_CENTRO_ADM_TIPOS_INTRO'); ?></p>
+<p class="centro-subtitulo"><?php echo Text::_('COM_CENTRO_ADM_TIPOS_INTRO'); ?></p>
 <form action="<?php echo Route::_('index.php?option=com_centro&view=tiposadministrativos'); ?>" method="post"
     name="adminForm" id="adminForm">
     <table class="table">

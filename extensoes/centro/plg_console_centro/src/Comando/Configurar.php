@@ -24,6 +24,7 @@ final class Configurar extends AbstractCommand
 {
     use ComConfiguracaoGlobal;
     use ComModelosDoJoomla;
+    use ConfigurarBarraDoPainel;
     use ConfigurarAgenda;
     use ConfigurarBlocos;
     use ConfigurarConecta;
@@ -95,6 +96,7 @@ final class Configurar extends AbstractCommand
         $this->criarTarefaDasRealizadas();
         $this->definirTemaPadrao();
         $this->prepararEntradaDoPainel();
+        $this->ajustarBarraDoPainel();
         (new SymfonyStyle($input, $output))->success('Site configurado.');
 
         return 0;

@@ -1,6 +1,6 @@
 <?php
 
-/** O arquivo do Atum, com o favicon das opções do estilo (favicon.php). */
+/** O painel de controle usa a mesma moldura das outras telas (index.php do atum_centro, ADR 0015). */
 
 declare(strict_types=1);
 
@@ -8,5 +8,4 @@ declare(strict_types=1);
 
 /** @var \Joomla\CMS\Document\HtmlDocument $this */
 
-require JPATH_ADMINISTRATOR . '/templates/atum/cpanel.php';
-require __DIR__ . '/favicon.php';
+require __DIR__ . '/index.php';
