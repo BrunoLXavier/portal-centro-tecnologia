@@ -245,8 +245,8 @@ Especificação `docs/especificacoes/2026-12-08-achados-123-a-130.md`.
 
 | ID | Regra | Seção |
 | --- | --- | --- |
-| RN-98 | Visita e evento têm o mesmo bloco Visitantes, depois de "A visita" ou "O evento": nome e e-mail obrigatórios; empresa, cargo, telefone, CPF (dígitos verificadores) e "primeira vez na unidade?" opcionais. A lista pode ficar vazia; com visitantes, a ciência de que os dados servem para liberar a entrada é obrigatória. | form. fase 4 |
-| RN-99 | "Colar lista" aceita uma pessoa por linha, "nome; e-mail", e cria os cartões; linha sem e-mail válido fica marcada para corrigir. | form. fase 4 |
+| RN-98 | Visita e evento têm o mesmo bloco Visitantes, depois de "A visita" ou "O evento": nome e e-mail obrigatórios; organização (RN-182), cargo, telefone, CPF (dígitos verificadores) e "primeira vez na unidade?" opcionais. A lista pode ficar vazia; com visitantes, a ciência de que os dados servem para liberar a entrada é obrigatória. | form. fase 4 |
+| RN-99 | "Colar lista" aceita uma pessoa por linha, "nome; e-mail; organização" (a organização é opcional, RN-182), e cria os cartões; linha sem e-mail válido fica marcada para corrigir. | form. fase 4 |
 | RN-100 | Até o fim do pedido, a lista se corrige: com login, em Minhas visitas ou Meus eventos; sem login, em "Corrigir visitantes", com o número do pedido e o código de 8 caracteres da confirmação. O site guarda só o resumo do código; cinco erros bloqueiam por uma hora. Nada mais do pedido muda por ali. | form. fase 4 |
 | RN-101 | O CPF do visitante segue o ADR 0007. Prazo, nas opções, para apagar CPF e telefone dos visitantes, contado do fim do pedido (ou do dia do avulso); vazio é nunca. Tarefa diária. | form. fase 4, ADR 0007 |
 | RN-102 | Painel Centro › Visitantes: os visitantes dos pedidos aprovados que ocupam o dia (hoje por padrão) e os avulsos, em ordem de horário, com horário, nome e e-mail, empresa, CPF, pedido, sala, ponto focal (quem pediu) e primeira vez; dia anterior, hoje, próximo dia, busca por nome ou empresa e "Imprimir", a folha do dia sem o menu do painel. | form. fase 4 |
