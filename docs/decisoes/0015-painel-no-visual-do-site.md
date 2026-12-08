@@ -21,6 +21,7 @@ As telas do Joomla dependem das classes e dos scripts do Atum (menu, barra de a�
 2. **Dois leiautes próprios no tema filho.** O `index.php` e o `login.php` do `atum_centro` deixam de incluir os do Atum e passam a ser cópias adaptadas dos do Atum 6.2.2, com um comentário que diz a versão de origem.
    - **`index.php`:** troca o cabeçalho pela barra do site, põe a faixa de trama e leva a posição `title` para o conteúdo.
    - **`login.php`:** desenha a entrada com a trama.
+   - **`preparar.php`:** a preparação comum aos dois (favicon, cores, CSS do Centro, modo escuro e acessibilidade), para não repetir o código nos dois leiautes.
    - **O resto fica igual ao do Atum:** as posições de módulos, o menu, a barra de ações, as mensagens, os scripts e o modo escuro.
 3. **Os módulos da barra:** o `centro:configurar` despublica os módulos da posição `status` do painel que saem da barra (RN-189), sem apagá-los.
 4. **O CSS dividido:** o tema registra os arquivos do Centro no próprio `index.php`, para nenhum passar de 300 linhas:
