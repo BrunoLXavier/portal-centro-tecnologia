@@ -25,7 +25,12 @@ $texto = static fn (array $cartao, string $campo): string
 $desenho = ($this->desenho ?? null)?->comum('visitantes');
 $cartao = function (string $indice, array $valores) use ($erro, $texto, $desenho): string {
     // $depois entra no grupo, depois do campo, como a seleção da organização (RN-182).
-    $campo = function (string $nome, string $rotulo, string $extra, string $depois = '') use (
+    $campo = function (
+        string $nome,
+        string $rotulo,
+        string $extra,
+        string $depois = ''
+    ) use (
         $indice,
         $valores,
         $erro,
