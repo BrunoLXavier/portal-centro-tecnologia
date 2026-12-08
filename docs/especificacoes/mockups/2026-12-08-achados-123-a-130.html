@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Achados 123 a 130: Pedir visita, "Outro" nas listas e agenda</title>
+<style>
+:root{--azul:#2b3fa6;--laranja:#f28c28;--laranja-texto:#b85a00;--noite:#0a1430;--texto:#0d1a2b;--sec:#55657a;
+  --fundo:#eef2f7;--borda:#d3dbe6;--borda-campo:#b9c5d4;--azul-claro:#e8ecfb}
+*{box-sizing:border-box}
+body{margin:0;background:#dfe5ee;color:var(--texto);font:16px/1.5 "Barlow",system-ui,sans-serif;padding:32px}
+h1,h2,h3{font-family:"Chakra Petch","Barlow",sans-serif;font-weight:500;margin:0}
+.folha{max-width:1280px;margin:0 auto}
+.folha>h1{font-size:26px}
+.folha>p{color:var(--sec);max-width:80ch;margin:6px 0 22px}
+.tela{background:var(--fundo);border:1px solid var(--borda);margin-bottom:36px}
+.tela__nome{background:#fff;border-bottom:1px solid var(--borda);padding:10px 18px;font-size:14px;color:var(--sec)}
+.tela__nome b{color:var(--texto);font-weight:600}
+.barra{background:var(--noite);color:#fff;padding:12px 24px;font-family:"Chakra Petch","Barlow",system-ui,sans-serif;display:flex;gap:28px;font-size:15px}
+.barra span{opacity:.75}
+.corpo{display:grid;grid-template-columns:220px 1fr;gap:32px;padding:24px 32px 32px}
+.indice{font-size:14px;position:sticky;top:0;align-self:start}
+.indice ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--borda)}
+.indice li{padding:5px 12px;color:var(--sec)}
+.indice li.at{color:var(--texto);border-left:3px solid var(--laranja);margin-left:-2px;font-weight:600}
+.indice li.novo::after{content:"novo";font-size:11px;color:var(--laranja-texto);margin-left:6px}
+form{max-width:720px}
+form h2{font-size:22px;margin:30px 0 4px}
+form h2:first-child{margin-top:0}
+.intro{color:var(--sec);margin:0 0 14px;font-size:15px}
+.campo{margin-bottom:18px}
+.campo>label,.campo>legend{display:block;font-weight:500;margin:0}
+.ajuda{display:block;font-size:14px;color:var(--sec);margin:0 0 6px;line-height:1.35}
+.entrada{display:block;width:100%;background:#fff;border:1px solid var(--borda-campo);padding:8px 12px;font:inherit;min-height:42px}
+.entrada.curta{width:auto;min-width:140px}
+.lado{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+.lado .campo{margin-bottom:0}
+fieldset{border:0;padding:0;margin:0 0 18px}
+.op{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--borda-campo);background:#fff;padding:9px 12px;margin-bottom:6px}
+.op.marcada{border-color:var(--azul);border-left:4px solid var(--azul);padding-left:9px}
+.op i{font-style:normal;display:block;font-size:14px;color:var(--sec)}
+.bolinha{width:16px;height:16px;border-radius:50%;border:1.5px solid #6b7a90;margin-top:4px;flex:none}
+.marcada .bolinha{border:5px solid var(--azul)}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.revela{border-left:3px solid var(--laranja);padding:10px 14px;background:#fff8f0;margin:6px 0 0}
+.caixa-busca{background:#fff;border:1px solid var(--borda-campo);padding:6px 8px;min-height:42px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pilula{display:inline-flex;align-items:center;gap:6px;background:var(--azul-claro);border:1px solid var(--azul);color:var(--texto);
+  padding:2px 4px 2px 10px;font-size:15px;line-height:1.4}
+.pilula b{font-weight:400;color:var(--azul);font-size:18px;line-height:1;padding:0 4px}
+.caixa-busca .digite{color:var(--sec);font-size:14px}
+.lista-aberta{border:1px solid var(--borda-campo);border-top:0;background:#fff;font-size:15px}
+.lista-aberta div{padding:6px 12px;border-top:1px solid #edf0f5}
+.lista-aberta div i{display:block;font-style:normal;font-size:13px;color:var(--sec)}
+.lista-aberta .outro{background:#f6f8fc}
+.nota{font-size:13px;color:var(--laranja-texto);margin-top:4px}
+.chamada{display:inline-block;background:var(--laranja);color:#111;font-size:12px;font-weight:600;padding:1px 7px;margin-left:6px;
+  vertical-align:middle;font-family:"Barlow"}
+.marca{outline:2px dashed var(--laranja);outline-offset:6px}
+.visitante{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:6px}
+.btn{display:inline-block;border:1px solid var(--azul);color:var(--azul);background:#fff;padding:6px 14px;font-size:15px}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:24px 32px 32px}
+/* agenda */
+.agenda{background:#fff;border:1px solid var(--borda);max-width:620px}
+.agenda h3{font-size:18px;padding:14px 16px 6px}
+.cartao{display:grid;grid-template-columns:128px 1fr;border-top:1px solid var(--borda)}
+.cartao__hora{padding:12px 14px;border-right:3px solid var(--azul);font-family:"Chakra Petch","Barlow",system-ui,sans-serif;line-height:1.25}
+.cartao__hora strong{display:block;font-size:15px;font-weight:600}
+.cartao__hora span{font-size:15px;color:var(--sec)}
+.cartao__texto{padding:12px 16px}
+.cartao__texto b{display:block;font-weight:600}
+.cartao__texto small{color:var(--sec);font-size:14px}
+.antes .cartao__hora{font-size:15px}
+.legenda{font-size:14px;color:var(--sec);margin:8px 0 0}
+.painel{background:#fff;border:1px solid var(--borda);font-size:14px}
+.painel table{border-collapse:collapse;width:100%}
+.painel th,.painel td{border-bottom:1px solid var(--borda);padding:8px 10px;text-align:left;vertical-align:top}
+.painel th{background:#f3f5f9;color:var(--sec);font-weight:500}
+.painel .acoes span{display:inline-block;border:1px solid var(--azul);color:var(--azul);padding:1px 8px;margin:0 4px 4px 0;font-size:13px}
+</style>
+</head>
+<body>
+<div class="folha">
+<h1>Achados 123 a 130: Pedir visita, "Outro" nas listas e agenda</h1>
+<p>Respostas 2A a 7A de 08/12. A mesma divisão de blocos vale para o Pedir evento, que usa os mesmos blocos. As
+  marcações laranja numeradas indicam o achado de cada mudança. O painel (achado 122) fica para uma conversa própria.</p>
+
+<!-- TELA 1 -->
+<section class="tela">
+  <div class="tela__nome"><b>Tela 1.</b> Pedir visita com 8 blocos (7A), ajuda abaixo do rótulo (4A), "Outro" nas listas (2A) e item escolhido em pílula (3A)</div>
+  <div class="barra">Centro de Tecnologia <span>Agenda</span><span>Notícias</span><span>Unidade</span><span>Contatos</span><span>Pedidos</span></div>
+  <div class="corpo">
+    <nav class="indice" aria-label="Blocos do formulário">
+      <ol>
+        <li>1. Solicitante</li>
+        <li>2. Quando</li>
+        <li class="at">3. A visita</li>
+        <li class="novo">4. Organizações</li>
+        <li>5. Visitantes</li>
+        <li class="novo">6. Espaço</li>
+        <li>7. Apoio do prédio</li>
+        <li>8. Antes de enviar</li>
+      </ol>
+    </nav>
+    <form>
+      <h2>3. A visita <span class="chamada">129</span></h2>
+      <p class="intro">O que a visita é e por que acontece.</p>
+
+      <fieldset class="campo">
+        <legend>Tipo *</legend>
+        <span class="ajuda">O formato da visita.</span>
+        <div class="op marcada"><span class="bolinha"></span><span>Visita técnica<i>Conhecer laboratórios e projetos.</i></span></div>
+        <div class="op"><span class="bolinha"></span><span>Reunião<i>Conversa com a equipe, sem circuito pelo prédio.</i></span></div>
+        <div class="op"><span class="bolinha"></span><span>Outro<i>Descreva o tipo no campo que abre.</i></span></div>
+      </fieldset>
+
+      <div class="campo">
+        <label>Objetivo *</label>
+        <span class="ajuda">O que a visita quer alcançar.</span>
+        <div class="caixa-busca"><span class="pilula">Prospecção de projeto <b aria-hidden="true">×</b></span></div>
+      </div>
+
+      <div class="campo marca">
+        <label>Setor de interesse * <span class="chamada">123 124</span></label>
+        <span class="ajuda">O assunto que mais interessa aos visitantes.</span>
+        <div class="caixa-busca"><span class="pilula">Outro <b aria-hidden="true">×</b></span><span class="chamada">125</span></div>
+        <div class="revela">
+          <label>Qual setor? *</label>
+          <span class="ajuda">Um nome curto. A administração decide se ele entra na lista.</span>
+          <input class="entrada" value="Hidrogênio verde">
+        </div>
+        <p class="nota">"Outro" fica sempre no fim da lista e é posto pelo site. A opção "Outra" cadastrada à mão sai da lista; os pedidos que a usaram continuam com ela.</p>
+      </div>
+
+      <div class="campo">
+        <label>Lista aberta do Setor de interesse, para referência</label>
+        <div class="caixa-busca"><span class="digite">Digite para buscar</span></div>
+        <div class="lista-aberta">
+          <div>Óleo e gás<i>Exploração, refino e cadeia de fornecedores.</i></div>
+          <div>Indústria 4.0<i>Automação, sensores e dados na produção.</i></div>
+          <div class="outro">Outro<i>Não está na lista; descreva no campo que abre.</i></div>
+        </div>
+      </div>
+
+      <fieldset class="campo">
+        <legend>De quem foi a iniciativa? *</legend>
+        <span class="ajuda">Quem propôs a visita.</span>
+        <div class="duas"><div class="op marcada"><span class="bolinha"></span>Interna</div><div class="op"><span class="bolinha"></span>Do cliente</div></div>
+      </fieldset>
+
+      <fieldset class="campo">
+        <legend>É de um projeto em andamento?</legend>
+        <span class="ajuda">Marque Sim se a visita faz parte de um projeto da unidade.</span>
+        <div class="duas"><div class="op"><span class="bolinha"></span>Sim</div><div class="op marcada"><span class="bolinha"></span>Não</div></div>
+      </fieldset>
+
+      <h2>4. Organizações <span class="chamada">129</span></h2>
+      <p class="intro">De onde vêm os visitantes.</p>
+      <div class="campo">
+        <label>Organizações visitantes *</label>
+        <span class="ajuda">Escolha uma ou mais. Se não achar, escreva no campo de baixo.</span>
+        <div class="caixa-busca"><span class="pilula">Petrobras <b aria-hidden="true">×</b></span><span class="pilula">Senai Cetiqt <b aria-hidden="true">×</b></span></div>
+      </div>
+      <div class="campo">
+        <label>Organizações que não estão na lista</label>
+        <span class="ajuda">Uma por linha. Viram sugestão para a administração.</span>
+        <textarea class="entrada" rows="2">Ternium</textarea>
+      </div>
+      <fieldset class="campo">
+        <legend>Nacional ou internacional? *</legend>
+        <span class="ajuda">Internacional pede mais prazo para a liberação de entrada.</span>
+        <div class="duas"><div class="op marcada"><span class="bolinha"></span>Nacional</div><div class="op"><span class="bolinha"></span>Internacional</div></div>
+      </fieldset>
+
+      <h2>5. Visitantes <span class="chamada">130</span></h2>
+      <p class="intro">Quantas pessoas vêm e quem são. A lista de nomes libera a entrada no Parque.</p>
+      <div class="campo marca">
+        <label>Pessoas previstas *</label>
+        <span class="ajuda">Total de visitantes, sem contar quem recebe.</span>
+        <input class="entrada curta" value="6">
+      </div>
+      <div class="campo">
+        <label>Nomes e e-mails</label>
+        <span class="ajuda">Pode completar depois, até a véspera.</span>
+        <div class="visitante"><input class="entrada" value="Nome da pessoa"><input class="entrada" value="pessoa@exemplo.invalid"><span class="btn">Tirar</span></div>
+        <span class="btn">Adicionar visitante</span> <span class="btn">Colar lista</span>
+      </div>
+
+      <h2>6. Espaço</h2>
+      <p class="intro">Onde a visita acontece.</p>
+      <p class="intro">Sala desejada e Laboratórios que vão visitar, como hoje.</p>
+
+      <h2>7. Apoio do prédio</h2>
+      <p class="intro">Estacionamento, alimentação e dados contábeis, como hoje, com ajuda também nos três dados contábeis <span class="chamada">126</span>.</p>
+    </form>
+  </div>
+</section>
+
+<!-- TELA 2 -->
+<section class="tela">
+  <div class="tela__nome"><b>Tela 2.</b> Bloco Quando com data e hora separadas (6A)</div>
+  <div class="dupla" style="grid-template-columns:3fr 2fr">
+    <form>
+      <h2>2. Quando <span class="chamada">128</span></h2>
+      <p class="intro">Os horários seguem o intervalo e o funcionamento definidos pela administração.</p>
+      <div class="lado">
+        <div class="campo">
+          <label>Data *</label>
+          <span class="ajuda">O dia da visita.</span>
+          <input class="entrada curta" value="15/12/2026  📅">
+        </div>
+        <div class="campo">
+          <label>Começa *</label>
+          <span class="ajuda">&nbsp;</span>
+          <select class="entrada curta"><option>9h00</option></select>
+        </div>
+        <div class="campo">
+          <label>Termina *</label>
+          <span class="ajuda">&nbsp;</span>
+          <select class="entrada curta"><option>11h30</option></select>
+        </div>
+      </div>
+      <p style="margin:14px 0 0"><label><input type="checkbox"> Termina em outro dia</label></p>
+      <p class="legenda">Marcado, aparece "Data do fim" ao lado da Data, e Termina passa a valer para esse dia.</p>
+    </form>
+    <div>
+      <h3 style="font-size:16px;margin-bottom:6px">Lista aberta de Começa (intervalo de 30 minutos)</h3>
+      <div class="lista-aberta" style="border-top:1px solid var(--borda-campo);max-width:220px">
+        <div>8h00</div><div>8h30</div><div style="background:var(--azul-claro)">9h00</div><div>9h30</div><div>…</div><div>17h30</div>
+      </div>
+      <p class="legenda">Termina só oferece horários depois de Começa, no mesmo dia. Com intervalo de 15 minutos, a lista mostra 8h00, 8h15, 8h30…</p>
+    </div>
+  </div>
+</section>
+
+<!-- TELA 3 -->
+<section class="tela">
+  <div class="tela__nome"><b>Tela 3.</b> Cartões da agenda, na página inicial e na agenda completa (5A)</div>
+  <div class="dupla">
+    <div>
+      <div class="agenda antes">
+        <h3>Hoje</h3>
+        <div class="cartao"><div class="cartao__hora">Ter 10h</div><div class="cartao__texto"><b>Empresa visitante</b><small>Sala Conecta · Aprovada</small></div></div>
+        <div class="cartao"><div class="cartao__hora">9h / 11h30</div><div class="cartao__texto"><b>Outra empresa</b><small>Sala Conecta · Realizada</small></div></div>
+      </div>
+      <p class="legenda">Hoje: dia da semana às vezes, sem data, e o fim só em alguns cartões.</p>
+    </div>
+    <div>
+      <div class="agenda">
+        <h3>Agenda da semana <span class="chamada">127</span></h3>
+        <div class="cartao"><div class="cartao__hora"><strong>Ter 08/12/26</strong><span>9h às 11h30</span></div><div class="cartao__texto"><b>Empresa visitante</b><small>Sala Conecta · Realizada</small></div></div>
+        <div class="cartao"><div class="cartao__hora"><strong>Ter 08/12/26</strong><span>14h às 16h</span></div><div class="cartao__texto"><b>Outra empresa</b><small>Laboratório de Automação · Aprovada</small></div></div>
+        <div class="cartao"><div class="cartao__hora"><strong>Qua 09/12/26</strong><span>10h às 12h</span></div><div class="cartao__texto"><b>Terceira empresa</b><small>Auditório · Aprovada</small></div></div>
+        <div class="cartao"><div class="cartao__hora"><strong>Qui 10/12/26</strong><span>9h às 18h<br>até Sex 11/12</span></div><div class="cartao__texto"><b>Evento de dois dias</b><small>Inovateca · Aprovado</small></div></div>
+      </div>
+      <p class="legenda">Todo cartão: dia da semana abreviado e DD/MM/AA em cima; início e fim embaixo. Evento de mais de um dia diz até quando vai.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TELA 4 -->
+<section class="tela">
+  <div class="tela__nome"><b>Tela 4.</b> Painel, Sugestões pendentes: o "Outro" de qualquer lista chega aqui, como hoje (2A, RN-04)</div>
+  <div style="padding:24px 32px 32px">
+    <div class="painel">
+      <table>
+        <tr><th>Lista</th><th>Texto sugerido</th><th>Origem</th><th>Parecidas na lista</th><th>Decisão</th></tr>
+        <tr><td>Áreas de interesse</td><td>Hidrogênio verde</td><td>Visita de 15/12/2026</td><td>nenhuma</td><td class="acoes"><span>Criar opção</span><span>Associar</span><span>Descartar</span></td></tr>
+        <tr><td>Tipos de visita</td><td>Banca de avaliação</td><td>Evento de 10/12/2026</td><td>nenhuma</td><td class="acoes"><span>Criar opção</span><span>Associar</span><span>Descartar</span></td></tr>
+        <tr><td>Organizações</td><td>Ternium</td><td>Visita de 15/12/2026</td><td>Ternium Brasil</td><td class="acoes"><span>Criar opção</span><span>Associar</span><span>Descartar</span></td></tr>
+      </table>
+    </div>
+    <p class="legenda">Vale para toda lista que vem das Listas de opções, em todos os formulários. Escolhas fixas (Sim e Não, Nacional e Internacional, Interna e Do cliente) não ganham "Outro". Quem cria a opção decide também a descrição dela.</p>
+  </div>
+</section>
+</div>
+</body>
+</html>
