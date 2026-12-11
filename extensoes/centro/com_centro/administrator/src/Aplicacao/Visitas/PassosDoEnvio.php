@@ -60,10 +60,14 @@ final class PassosDoEnvio
         return $conflitos !== [] && !$enviarMesmoComConflito ? ResultadoDoPedido::conflito($conflitos) : null;
     }
 
-    /** @return list<VisitaPublica> */
-    public function conflitosComAprovadas(Intervalo $intervalo, ?int $salaId): array
+    /**
+     * @param list<Intervalo> $dias
+     * @return list<VisitaPublica>
+     */
+    public function conflitosComAprovadas(Intervalo $intervalo, ?int $salaId, array $dias = []): array
     {
-        $alvo = new Visita(null, $intervalo, $salaId, EstadoVisita::Solicitada);
+        // RN-200: com dias, o conflito é dia a dia; as noites entre eles ficam livres.
+        $alvo = new Visita(null, $intervalo, $salaId, EstadoVisita::Solicitada, $dias);
         $conflitos = $this->detector->conflitos(
             $alvo,
             $this->repositorio->sobrepostas($intervalo),

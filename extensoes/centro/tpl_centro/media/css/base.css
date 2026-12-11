@@ -249,3 +249,17 @@ h2,.h4{font-size:1.375rem;margin:2.1rem 0 .75rem}
   .centro-orgs__procedencia{grid-column:1/2}
   .centro-orgs__tira{grid-row:1;grid-column:2;margin-top:28px}
 }
+/* Dias do Quando (RN-199): Dia N, Data, Começa, Termina e o × de tirar; no celular, a data ocupa a linha. */
+.centro-dias{border:1px solid var(--borda);background:#fff;margin-bottom:10px}
+.centro-dias__linha{display:grid;grid-template-columns:64px 1.4fr 1fr 1fr 42px;gap:12px;align-items:end;padding:12px;border-top:1px solid var(--borda)}
+.centro-dias__linha:first-child{border-top:0}
+.centro-dias__numero{font-family:"Chakra Petch",sans-serif;padding-bottom:10px}
+.centro-dias__numero b{font-weight:500}
+.centro-dias__tira{width:42px;height:42px;border:1px solid var(--borda-campo,#b9c5d4);background:#fff;font-size:20px;color:var(--texto-secundario);cursor:pointer}
+.centro-dias__linha:only-child .centro-dias__tira{visibility:hidden}
+.centro-dias__soma{margin-bottom:8px}
+@media (max-width:575.98px){
+  .centro-dias__linha{grid-template-columns:1fr 1fr 42px;row-gap:6px}
+  .centro-dias__numero{grid-column:1/-1;padding:0}
+  .centro-dias__data{grid-column:1/-1}
+}

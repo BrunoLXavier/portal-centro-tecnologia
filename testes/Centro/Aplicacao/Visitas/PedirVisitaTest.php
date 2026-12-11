@@ -183,15 +183,15 @@ final class PedirVisitaTest extends TestCase
         }
     }
 
-    #[TestDox('RN-13: data passada, sábado, fora do funcionamento e fim antes do início são recusados')]
+    #[TestDox('RN-13, RN-199: data passada, sábado, fora do funcionamento e fim antes do início são recusados')]
     public function testDataEHorario(): void
     {
-        self::assertArrayHasKey('inicio_em', $this->enviar(['data' => '2026-12-04'])->erros);
-        self::assertArrayHasKey('inicio_em', $this->enviar(['data' => '2026-12-12'])->erros);
-        self::assertArrayHasKey('inicio_em', $this->enviar(['data' => '2026-02-30'])->erros);
-        self::assertArrayHasKey('inicio_em', $this->enviar(['inicio' => '07:30', 'fim' => '09:00'])->erros);
-        self::assertArrayHasKey('inicio_em', $this->enviar(['inicio' => '10:15', 'fim' => '11:00'])->erros);
-        self::assertArrayHasKey('fim_em', $this->enviar(['inicio' => '11:00', 'fim' => '10:00'])->erros);
+        self::assertArrayHasKey('dias', $this->enviar(['data' => '2026-12-04'])->erros);
+        self::assertArrayHasKey('dias', $this->enviar(['data' => '2026-12-12'])->erros);
+        self::assertArrayHasKey('dias', $this->enviar(['data' => '2026-02-30'])->erros);
+        self::assertArrayHasKey('dias', $this->enviar(['inicio' => '07:30', 'fim' => '09:00'])->erros);
+        self::assertArrayHasKey('dias', $this->enviar(['inicio' => '10:15', 'fim' => '11:00'])->erros);
+        self::assertArrayHasKey('dias', $this->enviar(['inicio' => '11:00', 'fim' => '10:00'])->erros);
         self::assertTrue($this->enviar(['data' => '2026-12-07', 'inicio' => '08:00', 'fim' => '09:00'])->foiEnviado());
     }
 

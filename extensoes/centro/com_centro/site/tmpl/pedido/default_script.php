@@ -201,6 +201,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const endereco = new URL(formulario.dataset.ocupacao, window.location.href);
         endereco.searchParams.set('inicio_em', inicio);
         endereco.searchParams.set('fim_em', fim);
+        // RN-200: cada dia escolhido, para a ocupação não contar as noites entre eles.
+        const cadaDia = document.getElementById('jform_dias_em')?.value;
+        if (cadaDia) endereco.searchParams.set('dias', cadaDia);
         fetch(endereco, { headers: { Accept: 'application/json' } })
             .then((resposta) => (resposta.ok ? resposta.json() : {}))
             .then((ocupadas) => { ultimas = ocupadas; mostrar(ultimas); })

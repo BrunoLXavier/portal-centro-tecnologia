@@ -10,7 +10,6 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
 use Firjan\Component\Centro\Administrator\Dominio\Formatos\Placa;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\Limites;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
-use InvalidArgumentException;
 
 /**
  * As conferências que a visita e o evento dividem (RN-13, RN-24, RN-28, RN-48): período, solicitante (RN-55), apoio do
@@ -34,32 +33,63 @@ final class ConferenciasDoPedido
     }
 
     /**
-     * RN-13: as duas pontas no horário de funcionamento; o início a partir de hoje; pode atravessar dias.
+     * RN-199: cada dia com data, começa e termina, o fim depois do começo, dentro da grade (RN-13), a partir de hoje
+     * e sem data repetida. Os problemas vão juntos em erros['dias'], cada um com o número do dia. Sem dias, nulo.
      *
+     * @param list<array{0: string, 1: string}> $dias
      * @param array<string, string> $erros
+     * @return ?list<Intervalo> os dias em ordem; nulo com algum problema
      */
-    public function periodo(string $inicioEm, string $fimEm, DateTimeImmutable $agora, array &$erros): ?Intervalo
+    public function dias(array $dias, DateTimeImmutable $agora, array &$erros): ?array
     {
-        $instantes = (new DadosDaVisita(['inicio_em' => $inicioEm, 'fim_em' => $fimEm]))->instantes();
+        if ($dias === []) {
+            $erros['dias'] = 'Escolha a data, a hora do começo e a do fim.';
+
+            return null;
+        }
+        $problemas = [];
+        $intervalos = [];
+        $datas = [];
+        foreach ($dias as $i => [$inicio, $fim]) {
+            $problema = $this->problemaDoDia($inicio, $fim, $agora, $datas);
+            if ($problema !== null) {
+                $problemas[] = 'Dia ' . ($i + 1) . ': ' . $problema;
+                continue;
+            }
+            $intervalos[] = new Intervalo(new DateTimeImmutable($inicio), new DateTimeImmutable($fim));
+            $datas[] = substr($inicio, 0, 10);
+        }
+        if ($problemas !== []) {
+            $erros['dias'] = implode(' ', $problemas);
+
+            return null;
+        }
+
+        return $intervalos;
+    }
+
+    /** @param list<string> $datas as datas dos dias anteriores */
+    private function problemaDoDia(string $inicio, string $fim, DateTimeImmutable $agora, array $datas): ?string
+    {
+        $instantes = (new DadosDaVisita(['inicio_em' => $inicio, 'fim_em' => $fim]))->instantes();
         if ($instantes === null) {
-            $erros['inicio_em'] = 'Escolha a data e a hora do início e do fim.';
-
-            return null;
+            return 'escolha a data, a hora do começo e a do fim.';
         }
-        try {
-            $intervalo = new Intervalo(...$instantes);
-        } catch (InvalidArgumentException) {
-            $erros['fim_em'] = 'O fim precisa vir depois do início.';
-
-            return null;
+        if ($instantes[1] <= $instantes[0]) {
+            return 'o fim precisa ser depois do começo.';
         }
-        if ($intervalo->inicio->format('Y-m-d') < $agora->format('Y-m-d')) {
-            $erros['inicio_em'] = 'Escolha um início a partir de hoje.';
-        } elseif (($mensagem = $this->opcoes->grade->confere($intervalo)) !== null) {
-            $erros[str_starts_with($mensagem, 'O fim') ? 'fim_em' : 'inicio_em'] = $mensagem;
+        if ($instantes[1]->format('Y-m-d') !== $instantes[0]->format('Y-m-d')) {
+            return 'o dia começa e termina na mesma data.';
         }
+        if (in_array($instantes[0]->format('Y-m-d'), $datas, true)) {
+            return 'essa data já está em outro dia.';
+        }
+        if ($instantes[0]->format('Y-m-d') < $agora->format('Y-m-d')) {
+            return 'escolha uma data a partir de hoje.';
+        }
+        $mensagem = $this->opcoes->grade->confere(new Intervalo(...$instantes));
 
-        return $intervalo;
+        return $mensagem === null ? null : mb_strtolower(mb_substr($mensagem, 0, 1)) . mb_substr($mensagem, 1);
     }
 
     /** @param array<string, string> $erros */
