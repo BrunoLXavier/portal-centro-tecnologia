@@ -51,7 +51,29 @@ final class ConsultarAgendaPublica
             $aSeguir === null ? null : $item($aSeguir),
             $periodo,
             self::porDia(array_map($item, $visitas), $periodo),
+            $this->diaDoProximo($aSeguir, $emCurso, $agoraLocal),
         );
+    }
+
+    /**
+     * RN-196: sem mais nada hoje, todas as visitas do dia da próxima, na ordem do dia; vazio quando a próxima é
+     * hoje ou não há próxima.
+     *
+     * @param list<Visita> $emCurso
+     * @return list<ItemDaAgenda>
+     */
+    private function diaDoProximo(?Visita $aSeguir, array $emCurso, DateTimeImmutable $agora): array
+    {
+        $dia = $aSeguir?->intervalo->inicio->setTime(0, 0);
+        if ($dia === null || $dia->format('Y-m-d') === $agora->format('Y-m-d')) {
+            return [];
+        }
+        $visitas = $this->repositorio->publicasEntre($dia, $dia);
+        $publicas = $this->repositorio->publicas(self::ids($visitas));
+        $item = fn (Visita $visita): ItemDaAgenda => $this->item($visita, $publicas, $emCurso, $agora);
+        $itens = array_map($item, $visitas);
+
+        return self::porDia($itens, new Periodo($dia, $dia));
     }
 
     /**

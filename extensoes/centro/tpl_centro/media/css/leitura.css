@@ -248,13 +248,28 @@
   .centro-entrar__senha summary{display:none}
   .centro-entrar__senha h2{display:block;font-size:1.125rem}
 }
-/* Cartão "Agora / A seguir" sem mais nada hoje: o próximo vai numa faixa própria, com o dia dele (RN-19). */
-.centro-agenda__hoje strong,.centro-agenda__outro-dia-titulo strong{font-weight:500;text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
-.centro-agenda__hoje strong{color:var(--texto)}
-.centro-agenda__outro-dia{margin:12px -14px -12px;border-top:2px solid var(--azul)}
-.centro-agenda__outro-dia-titulo{background:var(--fundo-leitura);padding:6px 14px}
-.centro-agenda__outro-dia-titulo strong{color:var(--azul)}
-.centro-agenda__outro-dia>.d-flex{padding:4px 14px 12px}
+/* Agenda do dia (RN-196): uma linha por visita; o local só em Agora e A seguir, e não no celular. */
+.leitura .centro-agenda__dia{border:1px solid var(--azul);padding:0}
+.centro-agenda__faixa{display:flex;gap:8px;align-items:baseline;background:var(--fundo-leitura);padding:8px 16px;font-size:.875rem}
+.centro-agenda__faixa+.centro-agenda__faixa,.centro-agenda__linha+.centro-agenda__faixa,.centro-agenda__vazio+.centro-agenda__faixa,
+.centro-agenda__realizadas+.centro-agenda__faixa{border-top:2px solid var(--azul)}
+.centro-agenda__faixa strong{font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--azul)}
+.centro-agenda__faixa:first-child strong{color:var(--texto)}
+.centro-agenda__faixa span{color:var(--texto-secundario)}
+.centro-agenda__conta{margin-left:auto}
+.centro-agenda__linha{display:flex;gap:10px;align-items:baseline;padding:6px 16px;border-top:1px solid var(--borda)}
+.centro-agenda__linha .centro-agenda__hora{min-width:44px;font-size:1.05rem;color:var(--azul)}
+.centro-agenda__nome{flex:1 1 auto}
+.centro-agenda__local{color:var(--texto-secundario);font-size:.875rem}
+.centro-agenda__selo{flex:none;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:0 6px}
+.centro-agenda__selo--agora{background:var(--laranja);color:#111}
+.centro-agenda__selo--a-seguir{border:1px solid var(--azul);color:var(--azul)}
+.centro-agenda__linha--agora{border-left:4px solid var(--laranja);padding-left:12px;background:#fff8f0}
+.centro-agenda__realizadas>summary{padding:6px 16px;border-top:1px solid var(--borda);color:var(--texto-secundario);font-size:.875rem;cursor:pointer}
+.centro-agenda__realizadas .centro-agenda__linha{color:var(--texto-secundario)}
+.centro-agenda__realizadas .centro-agenda__hora{color:var(--texto-secundario)}
+.centro-agenda__vazio{margin:0;padding:8px 16px}
+@media (max-width:575.98px){.centro-agenda__local{display:none}}
 /* Páginas de erro (tela 20) e site em manutenção (mockup 2026-12-07-pagina-de-erro). */
 .erro__codigo{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:500;font-size:13px;letter-spacing:.08em;
   text-transform:uppercase;color:var(--laranja-texto);margin:0 0 2px}
