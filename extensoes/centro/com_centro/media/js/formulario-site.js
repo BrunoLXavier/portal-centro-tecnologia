@@ -239,7 +239,16 @@
     }
   };
 
+  // Achado 131: o validador do Joomla só reconfere o campo ao sair dele, e o calendário preenche a data sem a pessoa
+  // passar pelo campo; o aviso "preencha este campo" ficava sobre a data já escolhida. Na captura, antes do índice.
+  const reconferir = (form) => form.addEventListener('change', (evento) => {
+    if (evento.target.classList?.contains('invalid') && document.formvalidator) {
+      document.formvalidator.validate(evento.target);
+    }
+  }, true);
+
   const comecar = () => {
+    document.querySelectorAll('form[data-indice]').forEach(reconferir);
     document.querySelectorAll('form[data-indice]').forEach(iniciar);
     document.querySelectorAll('form[data-indice]').forEach(ligarBuscas);
     document.querySelectorAll('[data-descricao-de]').forEach(descrever);
