@@ -287,6 +287,7 @@ Ao fim de cada mudança, registre aqui uma linha com o aprendizado durável (com
 - Menu lateral do painel: o `.main-nav` do Atum tem 18rem fixos (os contadores saíam da lateral de 236 px); a ficha marca a lista de origem pelo `MenuDoPainel::marcarListaDaFicha` (propriedade dinâmica `active`, a mesma que o `CssMenu` grava). Abaixo de 576 px, o `template.js` põe `collapse` na barra de ações; o `centro-moldura.css` a mantém à vista.
 - Capturas do painel num site de teste: o tour guiado de boas-vindas redireciona toda tela ao painel de controle; desligue-o com `autostart = 0` em `#__guidedtours` (só no site de teste). Comandos de console num site com `live_site` precisam de `--live-site=` com a barra final.
 - Testes de código do Joomla sem o Joomla: o `ConfigurarBarraDoPainelTest` usa o trait dentro de uma classe anônima, com `testes/Centro/Apoio/JoomlaMinimo` (banco em SQLite na memória que monta a mesma consulta, e só as classes do Joomla que o trait usa, fora do phpstan). O `index.php` e o `login.php` do `atum_centro` declaram em `@var` as variáveis do `preparar.php`, que o phpstan não acompanha pelo `require`.
+- Validador do Joomla e calendário (1.32.1, achado 131): o validador só reconfere o campo no `blur`, e o calendário preenche a data com um `change` sem passar pelo campo; o `formulario-site.js` (`reconferir`) reconfere no `change` o campo marcado `invalid`.
 
 ## 16. Nunca
 
