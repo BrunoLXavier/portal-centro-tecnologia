@@ -3,7 +3,7 @@
      aparecem com Sim não são "required" aqui: o caso de uso os exige só quando valem (RN-26, RN-28). -->
 <form addfieldprefix="Firjan\Component\Centro\Administrator\Field">
     <fieldset name="quem">
-        <field name="demandante" type="text" maxlength="150" filter="string" required="true"
+        <field name="demandante" type="text" data-captura="ocultar" maxlength="150" filter="string" required="true"
             autocomplete="name" label="COM_CENTRO_PEDIDO_NOME"/>
         <field name="cargo_id" type="listacentro" outro="true" lista="Cargos" filter="string" required="true"
             validate="options" label="COM_CENTRO_PEDIDO_CARGO"/>

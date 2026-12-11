@@ -71,7 +71,10 @@ $erros = (array) ($tecnicos['erros'] ?? []);
             <dl class="mb-0">
                 <?php foreach ($linhasTecnicas as $rotulo => $valor) : ?>
                     <dt><?php echo Text::_($rotulo); ?></dt>
-                    <dd class="text-break"><?php echo $this->escape((string) $valor); ?></dd>
+                    <?php // RN-ACH-05: o nome de quem relatou sai coberto numa captura desta tela. ?>
+                    <?php $autor = $rotulo === 'COM_ACHADOS_TEC_AUTOR'; ?>
+                    <dd class="text-break"<?php echo $autor ? ' data-captura="ocultar"' : ''; ?>>
+                        <?php echo $this->escape((string) $valor); ?></dd>
                 <?php endforeach; ?>
                 <dt><?php echo Text::_('COM_ACHADOS_TEC_ERROS'); ?></dt>
                 <dd><?php echo $erros === [] ? Text::_('COM_ACHADOS_TEC_SEM_ERROS')

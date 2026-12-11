@@ -21,12 +21,14 @@ $texto = static fn (string $valor): string => htmlspecialchars($valor, ENT_QUOTE
 <h2 class="achados-titulo"><?php echo Text::_('COM_ACHADOS_HISTORICO'); ?></h2>
 <ul class="achados-historico list-unstyled">
     <?php foreach ($chamado->historico as $mudanca) : ?>
-        <li><?php echo $texto(Text::sprintf(
+        <?php // RN-ACH-05: o nome de quem mudou o estado sai coberto numa captura desta tela. ?>
+        <?php $linha = Text::sprintf(
             'COM_ACHADOS_HISTORICO_LINHA',
-            $quando((string) $mudanca->quando),
-            $listas->nomeDoEstado(EstadoAchado::from((string) $mudanca->para)),
-            (string) $mudanca->autor_nome
-        )); ?>
+            $texto($quando((string) $mudanca->quando)),
+            $texto($listas->nomeDoEstado(EstadoAchado::from((string) $mudanca->para))),
+            '<span data-captura="ocultar">' . $texto((string) $mudanca->autor_nome) . '</span>'
+        ); ?>
+        <li><?php echo $linha; ?>
             <?php if ((string) $mudanca->comentario !== '') : ?>
                 <div class="small"><?php echo $texto((string) $mudanca->comentario); ?></div>
             <?php endif; ?>
@@ -39,8 +41,8 @@ $texto = static fn (string $valor): string => htmlspecialchars($valor, ENT_QUOTE
 <?php endif; ?>
 <?php foreach ($chamado->comentarios as $comentario) : ?>
     <div class="card card-body mb-2 achados-comentario">
-        <?php $assinatura = (string) $comentario->autor_nome . ', ' . $quando((string) $comentario->quando); ?>
-        <div class="small"><?php echo $texto($assinatura); ?></div>
+        <div class="small"><span data-captura="ocultar"><?php echo $texto((string) $comentario->autor_nome); ?></span>,
+            <?php echo $texto($quando((string) $comentario->quando)); ?></div>
         <div><?php echo nl2br($texto((string) $comentario->texto)); ?></div>
     </div>
 <?php endforeach; ?>

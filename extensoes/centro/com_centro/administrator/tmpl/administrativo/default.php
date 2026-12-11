@@ -9,6 +9,7 @@
 declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\EstadoAdministrativo;
+use Firjan\Component\Centro\Administrator\Helper\DadoPessoal;
 use Firjan\Component\Centro\Administrator\Helper\Ficha;
 use Firjan\Component\Centro\Administrator\Helper\OutrosDaFicha;
 use Joomla\CMS\Language\Text;
@@ -22,10 +23,14 @@ use Joomla\CMS\Session\Session;
 $item = $this->item;
 $estado = static fn (string $valor): string => Text::_('COM_CENTRO_ADMINISTRATIVO_ESTADO_' . strtoupper($valor));
 // RF-78: o texto do "Outro" do cargo vai junto do Solicitante.
-$solicitante = OutrosDaFicha::de('administrativo', (int) $item->id)->junto('cargo_id', $this->escape(
-    implode(', ', array_filter([(string) $item->nome, (string) $item->unidade, (string) $item->cargo]))
-));
-$contato = implode(' · ', array_filter([(string) $item->email, (string) $item->telefone]));
+$solicitante = DadoPessoal::comResto(
+    $this->escape((string) $item->nome),
+    OutrosDaFicha::de('administrativo', (int) $item->id)->junto('cargo_id', $this->escape(
+        implode(', ', array_filter([(string) $item->unidade, (string) $item->cargo]))
+    ))
+);
+$contato = DadoPessoal::marcar($this->escape(implode(' · ', array_filter([(string) $item->email,
+    (string) $item->telefone]))));
 $conta = Text::_((int) $item->conta_id > 0 ? 'COM_CENTRO_NOTICIA_COM_CONTA' : 'COM_CENTRO_NOTICIA_SEM_CONTA');
 // RN-147: o nome do documento antes de cada arquivo.
 $anexos = array_map(
@@ -38,14 +43,17 @@ $anexos = array_map(
 );
 $quemPede = [[
     Text::_('COM_CENTRO_SOLICITANTE'),
-    $solicitante . '<br>' . $this->escape($contato) . " ({$conta})",
+    $solicitante . '<br>' . $contato . " ({$conta})",
 ]];
 [$doTipo, $daEntrega] = $this->respostas + [[], []];
+// PEN-004: CPF, documentos, endereço e dados bancários saem cobertos na captura dos achados.
+$pessoal = fn (array $linha): string => $linha[2] ? DadoPessoal::marcar($this->escape($linha[1]))
+    : $this->escape($linha[1]);
 $doTipo = array_map(
-    fn (array $linha): array => [$linha[0], '<span class="centro-texto-longo">' . $this->escape($linha[1]) . '</span>'],
+    fn (array $linha): array => [$linha[0], '<span class="centro-texto-longo">' . $pessoal($linha) . '</span>'],
     $doTipo
 );
-$daEntrega = array_map(fn (array $linha): array => [$linha[0], $this->escape($linha[1])], $daEntrega);
+$daEntrega = array_map(fn (array $linha): array => [$linha[0], $pessoal($linha)], $daEntrega);
 if ((string) $item->coordenacao !== '') {
     $rotulo = $this->nomes->bloco('o_pedido')->rotulo('coordenacao', 'COM_CENTRO_ADMINISTRATIVO_COORDENACAO');
     array_unshift($doTipo, [$rotulo, $this->escape((string) $item->coordenacao)]);

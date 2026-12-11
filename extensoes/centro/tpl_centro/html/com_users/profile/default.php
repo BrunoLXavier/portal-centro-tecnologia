@@ -9,6 +9,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Helper\DadoPessoal;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Site\Helper\Perfil;
 use Firjan\Component\Centro\Site\Helper\SecaoDadosDeViagem;
@@ -34,6 +35,7 @@ $daMicrosoft = [
     'TPL_CENTRO_CONTA_NOME' => (string) $this->data->name,
     'TPL_CENTRO_CONTA_EMAIL' => (string) $this->data->email,
 ];
+$pessoais = ['TPL_CENTRO_CONTA_NOME', 'TPL_CENTRO_CONTA_USUARIO', 'TPL_CENTRO_CONTA_EMAIL'];
 $linhas = [
     'TPL_CENTRO_CONTA_NOME' => (string) $this->data->name,
     'TPL_CENTRO_CONTA_USUARIO' => (string) $this->data->username,
@@ -53,7 +55,7 @@ $editar = Route::_('index.php?option=com_users&task=profile.edit&user_id=' . (in
         <dl class="card card-body centro-conta__dados mb-1">
             <?php foreach ($daMicrosoft as $rotulo => $valor) : ?>
                 <dt><?php echo Text::_($rotulo); ?></dt>
-                <dd><?php echo $this->escape($valor); ?></dd>
+                <dd <?php echo DadoPessoal::ATRIBUTO; ?>><?php echo $this->escape($valor); ?></dd>
             <?php endforeach; ?>
         </dl>
         <p class="form-text mb-3"><?php echo Text::_('TPL_CENTRO_CONTA_DA_FIRJAN'); ?></p>
@@ -61,7 +63,9 @@ $editar = Route::_('index.php?option=com_users&task=profile.edit&user_id=' . (in
     <dl class="card card-body centro-conta__dados">
         <?php foreach ($linhas as $rotulo => $valor) : ?>
             <dt><?php echo Text::_($rotulo); ?></dt>
-            <dd><?php echo $this->escape($valor); ?></dd>
+            <?php // PEN-004: nome, usuário e e-mail saem cobertos na captura dos achados. ?>
+            <dd<?php echo in_array($rotulo, $pessoais, true) ? ' ' . DadoPessoal::ATRIBUTO : ''; ?>>
+                <?php echo $this->escape($valor); ?></dd>
         <?php endforeach; ?>
     </dl>
     <?php if ($this->getCurrentUser()->id == $this->data->id) : ?>

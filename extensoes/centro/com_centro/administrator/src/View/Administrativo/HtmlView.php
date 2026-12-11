@@ -27,7 +27,7 @@ final class HtmlView extends BaseHtmlView
 {
     public object $item;
 
-    /** @var list<list<array{string, string}>> RN-168: as respostas do tipo e as de entrega e dados contábeis */
+    /** @var list<list<array{string, string, bool}>> RN-168: as respostas do tipo e as de entrega e dados contábeis */
     public array $respostas = [];
 
     /** @var list<object> as correções enviadas, para a linha do tempo */

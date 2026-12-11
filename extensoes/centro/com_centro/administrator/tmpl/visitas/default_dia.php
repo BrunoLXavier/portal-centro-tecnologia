@@ -80,7 +80,7 @@ $editar = static fn (object $linha): string => Route::_('index.php?option=com_ce
                 <?php endif; ?>
             </th>
             <td><?php echo $this->escape($sala($linha)); ?></td>
-            <td><?php echo $this->escape($juntar($linha->demandante, $linha->cargo)); ?></td>
+            <td data-captura="ocultar"><?php echo $this->escape($juntar($linha->demandante, $linha->cargo)); ?></td>
             <td><?php echo Text::_('COM_CENTRO_ORIGEM_' . strtoupper($linha->origem)); ?></td>
             <td><span class="centro-marcador centro-marcador--<?php echo $this->escape((string) $linha->estado); ?>">
                 <?php echo Text::_('COM_CENTRO_ESTADO_' . strtoupper($linha->estado)); ?></span></td>

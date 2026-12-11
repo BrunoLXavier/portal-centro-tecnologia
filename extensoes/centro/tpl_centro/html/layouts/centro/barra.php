@@ -97,7 +97,8 @@ $sair = static fn (string $classe): string => '<form action="' . Route::_('index
                 <summary><?php echo Text::_('TPL_CENTRO_MINHA_AREA'); ?><?php echo $lembretes === []
                     ? '' : ' <span class="barra__aviso" aria-hidden="true"></span>'; ?></summary>
                 <div class="barra__menu">
-                    <div class="barra__pessoa"><?php echo htmlspecialchars((string) $usuario->name); ?></div>
+                    <div class="barra__pessoa" data-captura="ocultar">
+                        <?php echo htmlspecialchars((string) $usuario->name); ?></div>
                     <?php foreach ($lembretes as $lembrete) : ?>
                         <a class="barra__lembrete" href="<?php echo Lembretes::contar($lembrete); ?>">
                             <?php echo htmlspecialchars(Lembretes::pergunta($lembrete)); ?></a>

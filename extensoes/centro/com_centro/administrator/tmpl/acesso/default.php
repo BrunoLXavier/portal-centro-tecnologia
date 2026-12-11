@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Dominio\Acesso\EstadoAcesso;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
+use Firjan\Component\Centro\Administrator\Helper\DadoPessoal;
 use Firjan\Component\Centro\Administrator\Helper\Ficha;
 use Firjan\Component\Centro\Administrator\Helper\NomesDaFicha;
 use Firjan\Component\Centro\Administrator\Helper\OutrosDaFicha;
@@ -27,10 +28,11 @@ $item = $this->item;
 $estado = static fn (string $valor): string => Text::_('COM_CENTRO_ACESSO_ESTADO_' . strtoupper($valor));
 // RF-78: o texto do "Outro" de cada lista vai junto do campo.
 $outros = OutrosDaFicha::de('acesso', (int) $item->id);
-$solicitante = $outros->junto('cargo_id', $this->escape(
-    implode(', ', array_filter([(string) $item->nome, (string) $item->unidade, (string) $item->cargo]))
-));
-$contato = implode(' · ', array_filter([(string) $item->email, (string) $item->telefone]));
+$solicitante = DadoPessoal::comResto($this->escape((string) $item->nome), $outros->junto('cargo_id', $this->escape(
+    implode(', ', array_filter([(string) $item->unidade, (string) $item->cargo]))
+)));
+$contato = DadoPessoal::marcar($this->escape(implode(' · ', array_filter([(string) $item->email,
+    (string) $item->telefone]))));
 $conta = Text::_((int) $item->conta_id > 0 ? 'COM_CENTRO_NOTICIA_COM_CONTA' : 'COM_CENTRO_NOTICIA_SEM_CONTA');
 $juntar = fn (string $lista): string => $this->escape(implode(', ', $this->escolhas[$lista] ?? []));
 $arquivos = array_map(
@@ -44,13 +46,14 @@ $nomes = NomesDaFicha::de('acesso');
 $quemPede = $nomes->linhas([
     'solicitante' => [
         'COM_CENTRO_SOLICITANTE',
-        $solicitante . '<br>' . $this->escape($contato) . " ({$conta})",
+        $solicitante . '<br>' . $contato . " ({$conta})",
     ],
-    'recebe_nome' => ['COM_CENTRO_ACESSO_QUEM_RECEBE', $this->escape((string) $item->recebe_nome) . ' · '
-        . $this->escape((string) $item->recebe_telefone)],
+    'recebe_nome' => ['COM_CENTRO_ACESSO_QUEM_RECEBE', DadoPessoal::marcar($this->escape(
+        (string) $item->recebe_nome . ' · ' . (string) $item->recebe_telefone
+    ))],
 ]);
 $pedido = [
-    'cpf' => ['COM_CENTRO_ACESSO_CPF', $this->escape($this->cpf)],
+    'cpf' => ['COM_CENTRO_ACESSO_CPF', DadoPessoal::marcar($this->escape($this->cpf))],
     'cracha' => ['COM_CENTRO_ACESSO_CRACHA', $this->escape((string) $item->cracha)],
     'contratacao_id' => ['COM_CENTRO_ACESSO_CONTRATACAO', $outros->junto(
         'contratacao_id',
@@ -84,7 +87,7 @@ $decisao = $this->podeMudar ? Ficha::mudarEstado(
     $item
 ) : '';
 
-echo Subtitulo::de((string) $item->nome, (string) $item->contratacao);
+echo Subtitulo::dePessoa((string) $item->nome, (string) $item->contratacao);
 echo Ficha::desenhar(
     [
         [Text::_('COM_CENTRO_GRUPO_QUEM_PEDE'), $quemPede],

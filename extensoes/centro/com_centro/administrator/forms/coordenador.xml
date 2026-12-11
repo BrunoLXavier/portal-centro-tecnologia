@@ -6,7 +6,7 @@
         <field name="id" type="hidden" filter="integer"/>
         <field name="ordem" type="hidden" filter="integer"/>
         <field name="coordenacao_id" type="hidden" filter="integer"/>
-        <field name="nome" type="text" label="COM_CENTRO_COORDENADOR_NOME" required="true" maxlength="150"
+        <field name="nome" type="text" data-captura="ocultar" label="COM_CENTRO_COORDENADOR_NOME" required="true" maxlength="150"
             filter="string"/>
         <field name="unidade_id" type="sql" label="COM_CENTRO_COORDENADOR_UNIDADE" required="true"
             query="SELECT id, nome FROM #__centro_unidades ORDER BY ordem, id" key_field="id" value_field="nome"

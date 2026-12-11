@@ -8,6 +8,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Helper\DadoPessoal;
 use Joomla\CMS\Language\Text;
 
 \defined('_JEXEC') or die;
@@ -54,7 +55,11 @@ $cartao = function (string $indice, array $valores) use ($erro, $texto, $desenho
             . '><span class="escolha__texto">' . Text::_($rotulo) . '</span></label>';
     }
     $trechos = [
-        'nome' => fn (): string => $campo('nome', 'COM_CENTRO_VISITANTE_NOME', 'maxlength="150" required'),
+        'nome' => fn (): string => $campo(
+            'nome',
+            'COM_CENTRO_VISITANTE_NOME',
+            'maxlength="150" required ' . DadoPessoal::ATRIBUTO
+        ),
         'email' => fn (): string => $campo(
             'email',
             'COM_CENTRO_VISITANTE_EMAIL',
@@ -75,8 +80,9 @@ $cartao = function (string $indice, array $valores) use ($erro, $texto, $desenho
             'type="tel" maxlength="30" data-formato="telefone"'
         ),
         'cpf' => fn (): string => ($this->cpfDisponivel
-            ? $campo('cpf', 'COM_CENTRO_VISITANTE_CPF', 'inputmode="numeric" maxlength="14"') : '')
-            . ($texto($valores, 'cpf_gravado') === '' ? '' : '<div class="form-text">'
+            ? $campo('cpf', 'COM_CENTRO_VISITANTE_CPF', 'inputmode="numeric" maxlength="14" '
+                . DadoPessoal::ATRIBUTO) : '')
+            . ($texto($valores, 'cpf_gravado') === '' ? '' : '<div class="form-text" ' . DadoPessoal::ATRIBUTO . '>'
             . Text::sprintf('COM_CENTRO_VISITANTE_CPF_GRAVADO', $texto($valores, 'cpf_gravado')) . '</div>'),
         'primeira_vez' => fn (): string => '<fieldset class="escolha escolha--lado"><legend>'
             . ($desenho?->rotulo('primeira_vez', 'COM_CENTRO_VISITANTE_PRIMEIRA_VEZ')
@@ -115,7 +121,7 @@ echo ($this->desenho ?? null)?->campos('previstos', ['pessoas' => fn (): string 
 </div>
 <div class="centro-pedido__revela" data-colar hidden>
     <label for="centro-colar-lista"><?php echo Text::_('COM_CENTRO_VISITANTES_COLAR_DICA'); ?></label>
-    <textarea class="form-control" id="centro-colar-lista" rows="5"></textarea>
+    <textarea class="form-control" id="centro-colar-lista" rows="5" data-captura="ocultar"></textarea>
     <p class="small" data-colar-aviso aria-live="polite"></p>
     <button type="button" class="btn btn-primary" data-colar-adicionar>
         <?php echo Text::_('COM_CENTRO_VISITANTES_COLAR_ADICIONAR'); ?></button>

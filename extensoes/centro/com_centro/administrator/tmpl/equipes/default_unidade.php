@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Helper\DadoPessoal;
 use Joomla\CMS\Language\Text;
 
 \defined('_JEXEC') or die;
@@ -21,7 +22,8 @@ $gestor = function (object $pessoa): string {
         . strtoupper((string) $pessoa->cargo)) . '</small>';
 
     return '<li data-equipes-item>' . $this->marcar('gestores', (int) $pessoa->id, (string) $pessoa->nome)
-        . ' <a href="' . $this->tarefa('coordenador.edit&id=' . (int) $pessoa->id) . '" data-equipes-texto>'
+        . ' <a href="' . $this->tarefa('coordenador.edit&id=' . (int) $pessoa->id) . '" data-equipes-texto '
+        . DadoPessoal::ATRIBUTO . '>'
         . $this->escape((string) $pessoa->nome) . '</a>' . $cargo . '</li>';
 };
 ?>

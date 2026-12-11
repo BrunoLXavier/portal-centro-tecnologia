@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Helper\DadoPessoal;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -15,14 +16,17 @@ use Joomla\CMS\Router\Route;
 
 /** @var \Firjan\Component\Centro\Administrator\View\Visitanteavulso\HtmlView $this */
 
-$campo = function (string $nome, string $rotulo, string $tipo, bool $obrigatorio = false): string {
+// PEN-004: nome, ponto focal e CPF saem cobertos na captura dos achados; o e-mail já sai pela regra automática.
+$pessoais = ['nome', 'ponto_focal', 'cpf'];
+$campo = function (string $nome, string $rotulo, string $tipo, bool $obrigatorio = false) use ($pessoais): string {
     $erro = $this->erros[$nome] ?? '';
     $id = 'avulso-' . $nome;
 
     return '<div class="mb-3"><label class="form-label" for="' . $id . '">' . Text::_($rotulo)
         . ($obrigatorio ? ' *' : '') . '</label><input type="' . $tipo . '" id="' . $id . '" name="jform[' . $nome
         . ']" class="form-control' . ($erro === '' ? '' : ' is-invalid') . '" value="'
-        . $this->escape($this->dados[$nome] ?? '') . '"' . ($obrigatorio ? ' required' : '') . '>'
+        . $this->escape($this->dados[$nome] ?? '') . '"' . ($obrigatorio ? ' required' : '')
+        . (in_array($nome, $pessoais, true) ? ' ' . DadoPessoal::ATRIBUTO : '') . '>'
         . ($erro === '' ? '' : '<div class="invalid-feedback">' . $this->escape($erro) . '</div>') . '</div>';
 };
 $primeira = $this->dados['primeira_vez'] ?? '';

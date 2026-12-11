@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\Helper;
 
+use Firjan\Component\Centro\Administrator\Helper\DadoPessoal;
 use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Lista;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\RespostaOutro;
@@ -128,8 +129,9 @@ final class BlocoSolicitante
         $unidade = implode(', ', array_filter([$unidade, trim($this->valores['coordenacao_nome'] ?? '')]));
 
         return '<div class="solicitante-resumo" data-solicitante-resumo hidden><div class="solicitante-resumo__linha">'
-            . '<div><b>' . htmlspecialchars($valor('nome')) . '</b>, ' . htmlspecialchars($unidade)
-            . '<span>' . htmlspecialchars($detalhes) . '</span></div>'
+            . '<div><b ' . DadoPessoal::ATRIBUTO . '>' . htmlspecialchars($valor('nome')) . '</b>, '
+            . htmlspecialchars($unidade) . '<span ' . DadoPessoal::ATRIBUTO . '>' . htmlspecialchars($detalhes)
+            . '</span></div>'
             . '<button type="button" class="btn btn-link" data-corrigir-solicitante>'
             . Text::_('COM_CENTRO_SITE_SOLICITANTE_CORRIGIR') . '</button></div>'
             . '<p class="form-text mb-0">' . Text::_('COM_CENTRO_SITE_SOLICITANTE_DA_CONTA') . '</p></div>';

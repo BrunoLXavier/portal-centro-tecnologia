@@ -41,7 +41,8 @@ $data = static fn (string $utc): string => HTMLHelper::_('date', $utc, 'd/m H\hi
                 <?php echo $opcao('tipo', $tipo->value, $listas->nomeDoTipo($tipo)); ?>
             <?php endforeach; ?>
         </select>
-        <select name="autor" class="form-select w-auto" aria-label="<?php echo Text::_('COM_ACHADOS_FILTRO_AUTOR'); ?>"
+        <select name="autor" class="form-select w-auto" data-captura="ocultar"
+            aria-label="<?php echo Text::_('COM_ACHADOS_FILTRO_AUTOR'); ?>"
             onchange="this.form.submit()">
             <?php echo $opcao('autor', '0', Text::_('COM_ACHADOS_FILTRO_TODOS_AUTORES')); ?>
             <?php foreach ($this->autores as $id => $nome) : ?>
@@ -82,7 +83,7 @@ $data = static fn (string $utc): string => HTMLHelper::_('date', $utc, 'd/m H\hi
                     <?php $naoLido = in_array((int) $linha->id, $this->naoLidos, true); ?>
                     <tr<?php echo $naoLido ? ' class="fw-bold"' : ''; ?>>
                         <td><?php echo $data((string) $linha->criado_em); ?></td>
-                        <td><?php echo $this->escape((string) $linha->autor_nome); ?></td>
+                        <td data-captura="ocultar"><?php echo $this->escape((string) $linha->autor_nome); ?></td>
                         <?php $abrir = Route::_('index.php?option=com_achados&view=achado&id=' . (int) $linha->id); ?>
                         <td><a href="<?php echo $abrir; ?>">
                             <?php echo $this->escape(Resumo::tela($linha)); ?></a>

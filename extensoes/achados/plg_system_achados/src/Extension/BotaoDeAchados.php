@@ -42,7 +42,7 @@ final class BotaoDeAchados extends CMSPlugin implements SubscriberInterface
         'DESCRICAO_DICA',
         'DESCRICAO', 'DESCRICAO_OPCIONAL', 'VOLTAR', 'ENVIAR', 'MARCACOES', 'NO', 'TEC_TELA', 'TEC_VERSAO',
         'TEC_PERFIL', 'TEC_NAVEGADOR', 'TEC_ERROS', 'NENHUM', 'VAI_JUNTO', 'ERRO_COMENTARIO', 'ERRO_DESCRICAO',
-        'FALHA_ENVIO', 'FALHA_CAPTURA', 'ENVIADO'];
+        'FALHA_ENVIO', 'FALHA_CAPTURA', 'ENVIADO', 'DADO_PESSOAL', 'DADOS_COBERTOS'];
 
     /** @return array<string, string> */
     public static function getSubscribedEvents(): array
@@ -77,12 +77,13 @@ final class BotaoDeAchados extends CMSPlugin implements SubscriberInterface
             ->registerAndUseStyle('achados', 'com_achados/achados.css')
             ->registerAndUseScript('achados.html2canvas', 'com_achados/html2canvas.min.js', [], ['defer' => true])
             ->registerAndUseScript('achados.copia', 'com_achados/captura-copia.js', [], ['defer' => true])
+            ->registerAndUseScript('achados.cobertura', 'com_achados/captura-cobertura.js', [], ['defer' => true])
             ->registerAndUseScript(
                 'achados.captura',
                 'com_achados/captura.js',
                 [],
                 ['defer' => true],
-                ['core', 'messages', 'achados.html2canvas', 'achados.copia']
+                ['core', 'messages', 'achados.html2canvas', 'achados.copia', 'achados.cobertura']
             );
     }
 
