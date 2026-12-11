@@ -17,14 +17,8 @@
         <field name="unidade_nome" type="text" maxlength="150" filter="string" label="COM_CENTRO_SITE_UNIDADE_QUAL"/>
     </fieldset>
     <fieldset name="periodo">
-        <!-- RN-184: data, horas da grade e, noutro dia, a data do fim; o controlador junta em inicio_em e fim_em. -->
-        <field name="data" type="calendar" label="COM_CENTRO_PEDIDO_DATA" required="true" format="%d/%m/%Y"
-            translateformat="false" weeknumbers="false" filter="raw"/>
-        <field name="hora_inicio" type="text" filter="string" label="COM_CENTRO_PEDIDO_COMECA"/>
-        <field name="hora_fim" type="text" filter="string" label="COM_CENTRO_PEDIDO_TERMINA"/>
-        <field name="outro_dia" type="text" filter="string" label="COM_CENTRO_PEDIDO_OUTRO_DIA"/>
-        <field name="data_fim" type="calendar" label="COM_CENTRO_PEDIDO_DATA_FIM" format="%d/%m/%Y"
-            translateformat="false" weeknumbers="false" filter="raw"/>
+        <!-- RN-199: lista de dias (data, hora_inicio, hora_fim); o controlador junta em dias_em, inicio_em e fim_em. -->
+        <field name="dias" type="hidden" filter="array" label="COM_CENTRO_PEDIDO_QUANDO"/>
         <!-- O início e o fim juntos (aaaa-mm-dd hh:mm), para o prazo, a ocupação das salas e a volta com erro. -->
         <field name="inicio_em" type="hidden" filter="raw"/>
         <field name="fim_em" type="hidden" filter="raw"/>

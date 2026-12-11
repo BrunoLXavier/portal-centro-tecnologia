@@ -7,6 +7,7 @@ namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarAdministracao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Listas\RespostasOutro;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\OrigemDaSugestao;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\OrigemVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\RegraDosDocumentos;
 
@@ -51,7 +52,8 @@ final class PedirEvento
             static fn (DocumentoDoEnvio $documento): bool => $documento->enviada()
         ));
         $erros = [];
-        $intervalo = $this->conferencias->periodo($pedido->inicioEm, $pedido->fimEm, $agora, $erros);
+        $dias = $this->conferencias->dias($pedido->dias, $agora, $erros) ?? [];
+        $intervalo = $dias === [] ? null : new Intervalo($dias[0]->inicio, $dias[count($dias) - 1]->fim);
         $this->conferirCampos($pedido, $erros);
         $this->conferirDocumentos($enviados, $erros);
         $tamanhos = array_map(static fn (DocumentoDoEnvio $documento): int => $documento->bytes(), $enviados);
@@ -59,7 +61,7 @@ final class PedirEvento
         if ($erros !== [] || $intervalo === null) {
             return ResultadoDoPedido::invalido($erros);
         }
-        $conflitos = $this->passos->conflitosComAprovadas($intervalo, $pedido->salaId);
+        $conflitos = $this->passos->conflitosComAprovadas($intervalo, $pedido->salaId, $dias);
         $parado = $this->passos->pararPelaSala($conflitos, $conta, $envio->mesmoComConflito);
         if ($parado !== null) {
             return $parado;

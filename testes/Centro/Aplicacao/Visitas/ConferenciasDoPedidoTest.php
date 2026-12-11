@@ -27,22 +27,6 @@ final class ConferenciasDoPedidoTest extends TestCase
         ));
     }
 
-    #[TestDox('RN-13: o pedido pode atravessar dias; só as duas pontas seguem o funcionamento')]
-    public function testAtravessaDias(): void
-    {
-        self::assertSame([], $this->periodo('2026-12-10 17:00', '2026-12-14 09:00'));
-        self::assertArrayHasKey('fim_em', $this->periodo('2026-12-10 17:00', '2026-12-12 09:00'));
-    }
-
-    #[TestDox('RN-13: início antes de hoje, fim antes do início e data ilegível são recusados')]
-    public function testPeriodoInvalido(): void
-    {
-        self::assertSame(['inicio_em'], array_keys($this->periodo('2026-12-04 09:00', '2026-12-04 10:00')));
-        self::assertSame(['fim_em'], array_keys($this->periodo('2026-12-10 10:00', '2026-12-10 09:00')));
-        self::assertSame(['inicio_em'], array_keys($this->periodo('amanhã', '2026-12-10 09:00')));
-        self::assertSame([], $this->periodo('2026-12-07 10:00', '2026-12-07 11:00'), 'hoje vale');
-    }
-
     #[TestDox('RN-28, RN-137: pessoas sempre; placas só com estacionamento; contábeis só com a alimentação que pede')]
     public function testApoio(): void
     {
@@ -130,15 +114,6 @@ final class ConferenciasDoPedidoTest extends TestCase
         ));
         $erros = [];
         $conferencias->apoio(new ApoioDoPredio($campos + ['pessoas' => '10', 'alimentacao_id' => '6']), null, $erros);
-
-        return $erros;
-    }
-
-    /** @return array<string, string> */
-    private function periodo(string $inicio, string $fim): array
-    {
-        $erros = [];
-        $this->conferencias->periodo($inicio, $fim, new DateTimeImmutable('2026-12-07 10:00'), $erros);
 
         return $erros;
     }

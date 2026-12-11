@@ -28,16 +28,13 @@ final class BlocosDoPedido
         );
     }
 
-    /** RN-184: a data, as horas de início e fim e, quando termina noutro dia, a data do fim. */
+    /** RN-199: a lista de dias, cada um com a data e as horas de início e fim. */
     public static function quando(): BlocoDoCatalogo
     {
         return new BlocoDoCatalogo('quando', 'COM_CENTRO_PEDIDO_QUANDO', [
             Campos::data('data', 'COM_CENTRO_PEDIDO_DATA')->comTrava(self::TRAVA),
             Campos::escolha('hora_inicio', 'COM_CENTRO_PEDIDO_COMECA', true)->comTrava(self::TRAVA),
             Campos::escolha('hora_fim', 'COM_CENTRO_PEDIDO_TERMINA', true)->comTrava(self::TRAVA),
-            Campos::marcar('outro_dia', 'COM_CENTRO_PEDIDO_OUTRO_DIA', false)->comTrava(self::TRAVA),
-            Campos::data('data_fim', 'COM_CENTRO_PEDIDO_DATA_FIM')->comTrava(self::TRAVA)
-                ->dependenteDe('outro_dia', ['1']),
         ]);
     }
 

@@ -36,6 +36,8 @@ final readonly class PedidoDeVisita
 
     public string $inicioEm;
     public string $fimEm;
+    /** @var list<array{0: string, 1: string}> início e fim de cada dia (RN-199), vazios no dia que não se lê */
+    public array $dias;
     public ?int $salaId;
     public ?int $tipoId;
     /** @var list<int> */
@@ -73,6 +75,7 @@ final readonly class PedidoDeVisita
         $this->campos = $campos;
         $this->inicioEm = CamposDoFormulario::instante(CamposDoFormulario::texto($campos, 'inicio_em'));
         $this->fimEm = CamposDoFormulario::instante(CamposDoFormulario::texto($campos, 'fim_em'));
+        $this->dias = self::diasDoFormulario($campos);
         $this->salaId = CamposDoFormulario::id($campos, 'sala_id');
         $this->tipoId = CamposDoFormulario::id($campos, 'tipo_id');
         $this->organizacoes = DadosDaVisita::ids($campos['organizacoes'] ?? []);
@@ -141,6 +144,7 @@ final readonly class PedidoDeVisita
         return new DadosDaVisita([
             'inicio_em' => $this->inicioEm,
             'fim_em' => $this->fimEm,
+            'dias' => $this->dias,
             'estado' => EstadoVisita::Solicitada->value,
             'sala_id' => $this->salaId,
             'organizacoes' => $this->organizacoes,
@@ -156,5 +160,28 @@ final readonly class PedidoDeVisita
             'iniciativa' => $this->iniciativa,
             'ciente_em' => $cienteEm,
         ] + $this->linhasParaDados() + $this->quem->paraColunas() + $this->apoio->paraColunas($contabeisPelaLista));
+    }
+
+    /**
+     * @param array<string, mixed> $campos
+     * @return list<array{0: string, 1: string}>
+     */
+    private static function diasDoFormulario(array $campos): array
+    {
+        // Sem a lista de dias (console, testes), o início e o fim valem como um dia só.
+        if (!isset($campos['dias_em'])) {
+            $inicio = CamposDoFormulario::instante(CamposDoFormulario::texto($campos, 'inicio_em'));
+            $fim = CamposDoFormulario::instante(CamposDoFormulario::texto($campos, 'fim_em'));
+
+            return $inicio === '' && $fim === '' ? [] : [[$inicio, $fim]];
+        }
+
+        return array_values(array_map(
+            static fn (mixed $dia): array => [
+                CamposDoFormulario::instante(trim((string) (((array) $dia)[0] ?? ''))),
+                CamposDoFormulario::instante(trim((string) (((array) $dia)[1] ?? ''))),
+            ],
+            is_array($campos['dias_em']) ? $campos['dias_em'] : []
+        ));
     }
 }

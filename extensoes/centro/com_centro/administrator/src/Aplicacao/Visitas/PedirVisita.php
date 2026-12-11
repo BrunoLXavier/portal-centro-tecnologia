@@ -7,6 +7,7 @@ namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisarAdministracao;
 use Firjan\Component\Centro\Administrator\Aplicacao\Listas\RespostasOutro;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\OrigemDaSugestao;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\OrigemVisita;
 
 /**
@@ -46,13 +47,14 @@ final class PedirVisita
             return $barrado;
         }
         $erros = [];
-        $intervalo = $this->conferencias->periodo($pedido->inicioEm, $pedido->fimEm, $agora, $erros);
+        $dias = $this->conferencias->dias($pedido->dias, $agora, $erros) ?? [];
+        $intervalo = $dias === [] ? null : new Intervalo($dias[0]->inicio, $dias[count($dias) - 1]->fim);
         $this->conferirCampos($pedido, $erros);
         $this->conferencias->ajustar('visita', $pedido->campos, $erros);
         if ($erros !== [] || $intervalo === null) {
             return ResultadoDoPedido::invalido($erros);
         }
-        $conflitos = $this->passos->conflitosComAprovadas($intervalo, $pedido->salaId);
+        $conflitos = $this->passos->conflitosComAprovadas($intervalo, $pedido->salaId, $dias);
         $parado = $this->passos->pararPelaSala($conflitos, $conta, $enviarMesmoComConflito);
         if ($parado !== null) {
             return $parado;

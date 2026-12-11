@@ -57,7 +57,7 @@ final class PedidoController extends BaseController
         $intervalo = $this->intervaloPedido();
         $visitas = $intervalo === null
             ? []
-            : CentroComponent::instancia()->consultarSalasOcupadas()->executar($intervalo);
+            : CentroComponent::instancia()->consultarSalasOcupadas()->executar($intervalo, $this->diasPedidos());
         foreach ($visitas as $visita) {
             $ocupadas[(string) $visita->salaId][] = self::quando($visita->intervalo);
         }
@@ -103,6 +103,26 @@ final class PedidoController extends BaseController
             'erros' => $resultado->erros,
             'conflitos' => $modelo->conflitosParaATela($resultado->conflitos),
         ]);
+    }
+
+    /**
+     * RN-200: os dias escolhidos, que chegam como "aaaa-mm-dd hh:mm|aaaa-mm-dd hh:mm" separados por ponto e vírgula;
+     * os que não se leem ficam de fora.
+     *
+     * @return list<Intervalo>
+     */
+    private function diasPedidos(): array
+    {
+        $dias = [];
+        foreach (explode(';', $this->input->getString('dias', '')) as $dia) {
+            [$inicio, $fim] = array_pad(explode('|', $dia), 2, '');
+            $instantes = (new DadosDaVisita(['inicio_em' => $inicio, 'fim_em' => $fim]))->instantes();
+            if ($instantes !== null && $instantes[1] > $instantes[0]) {
+                $dias[] = new Intervalo(...$instantes);
+            }
+        }
+
+        return $dias;
     }
 
     /** O período escolhido no formulário; nulo enquanto ele não se lê ou o fim não vem depois do início. */

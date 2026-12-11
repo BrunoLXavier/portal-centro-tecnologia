@@ -18,14 +18,17 @@ final class ConsultarSalasOcupadas
     {
     }
 
-    /** @return list<Visita> as aprovadas com sala que se sobrepõem ao período, inclusive de vários dias (RN-14) */
-    public function executar(Intervalo $intervalo): array
+    /**
+     * @param list<Intervalo> $dias os dias pedidos (RN-199); vazio vale o período inteiro
+     * @return list<Visita> as aprovadas com sala que se sobrepõem a algum dia pedido (RN-14, RN-200)
+     */
+    public function executar(Intervalo $intervalo, array $dias = []): array
     {
         return array_values(array_filter(
             $this->repositorio->sobrepostas($intervalo),
             static fn (Visita $visita): bool => $visita->salaId !== null
                 && EscopoDoConflito::SoAprovadas->considera($visita->estado())
-                && $visita->sobrepoe(new Visita(null, $intervalo, $visita->salaId, $visita->estado()))
+                && $visita->sobrepoe(new Visita(null, $intervalo, $visita->salaId, $visita->estado(), $dias))
         ));
     }
 }
