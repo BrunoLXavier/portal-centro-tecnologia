@@ -25,8 +25,8 @@ use Testes\Centro\Apoio\RespostasOutroEmMemoria;
 
 final class PedirVisitaTest extends TestCase
 {
-    private const SALA = 2;
-    private const TIPO_PADRAO = 9;
+    private const SALA = PedidoDeVisitaDeTeste::SALA;
+    private const TIPO_PADRAO = PedidoDeVisitaDeTeste::TIPO_PADRAO;
     private const CHAVE = 'navegador-a';
     private const APROVADA = 1;
 
@@ -260,31 +260,9 @@ final class PedirVisitaTest extends TestCase
         bool $mesmoComConflito = false,
         string $chave = self::CHAVE
     ): ResultadoDoPedido {
-        $campos += [
-            'data' => '2026-12-10',
-            'inicio' => '10:00',
-            'fim' => '12:00',
-            'sala_id' => (string) self::SALA,
-            'tipo_id' => (string) self::TIPO_PADRAO,
-            'organizacoes' => ['11'],
-            'objetivo_id' => '21',
-            'unidade_id' => '31',
-            'demandante' => 'Pessoa Exemplo F',
-            'cargo_id' => '41',
-            'email' => 'pessoa.f@exemplo.invalid',
-            'procedencia' => 'nacional',
-            'area_interesse_id' => '51',
-            'iniciativa' => 'interna',
-            'pessoas' => '5',
-            'ciente' => '1',
-            PedidoDeVisita::ARMADILHA => '',
-        ];
-        $campos += [
-            'inicio_em' => "{$campos['data']} {$campos['inicio']}",
-            'fim_em' => "{$campos['data']} {$campos['fim']}",
-        ];
+        $pedido = new PedidoDeVisita(PedidoDeVisitaDeTeste::campos($campos));
 
-        return $this->pedir->executar(new PedidoDeVisita($campos), $conta, $mesmoComConflito, $chave);
+        return $this->pedir->executar($pedido, $conta, $mesmoComConflito, $chave);
     }
 
     /** @return list<string> */
