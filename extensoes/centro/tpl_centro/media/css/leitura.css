@@ -230,6 +230,12 @@
 .centro-entrar__firjan :focus-visible{outline-color:#fff}
 .centro-entrar__marca{display:grid;grid-template-columns:8px 8px;gap:2px;flex:none}
 .centro-entrar__marca i{width:8px;height:8px;background:currentColor}
+/* RN-197: "Permanecer conectado" nas duas portas; na da Firjan, sobre o azul-noite. */
+.centro-entrar__lembrar{display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px;cursor:pointer}
+.centro-entrar__lembrar input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--azul)}
+.centro-entrar__lembrar small{display:block;font-size:13px;color:var(--texto-secundario)}
+.centro-entrar__firjan .centro-entrar__lembrar small{color:#c9d3ea}
+.centro-entrar__firjan .centro-entrar__lembrar input{accent-color:var(--laranja)}
 .centro-entrar__avisos{list-style:none;padding:0;margin:18px 0 0;color:#c9d3ea;font-size:14px;max-width:44ch}
 .centro-entrar__avisos li{position:relative;padding-left:18px;margin:0 0 6px}
 .centro-entrar__avisos li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;

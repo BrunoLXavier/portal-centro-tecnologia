@@ -23,7 +23,7 @@ final class EntradaNaSessao
 {
     public const TIPO = 'Microsoft';
 
-    public static function abrir(CMSApplication $aplicacao, int $conta): bool
+    public static function abrir(CMSApplication $aplicacao, int $conta, bool $lembrar = false): bool
     {
         $usuario = new User($conta);
         if ((int) $usuario->id !== $conta || (int) $usuario->block === 1 || !empty($usuario->activation)) {
@@ -37,7 +37,7 @@ final class EntradaNaSessao
         $resposta->email = $usuario->email;
         $resposta->language = (string) $usuario->getParam('language');
         $resposta->error_message = '';
-        $opcoes = ['remember' => false, 'action' => 'core.login.site'];
+        $opcoes = ['remember' => $lembrar, 'action' => 'core.login.site'];
         $despachante = $aplicacao->getDispatcher();
         PluginHelper::importPlugin('user', null, true, $despachante);
         $entrada = new LoginEvent('onUserLogin', ['options' => $opcoes, 'subject' => (array) $resposta]);
@@ -51,6 +51,8 @@ final class EntradaNaSessao
         $aplicacao->getSession()->set('user', $usuario);
         $opcoes['user'] = $usuario;
         $opcoes['responseType'] = self::TIPO;
+        // RN-197: o cookie do "Permanecer conectado" nasce no onUserAfterLogin do plugin de autenticação por cookie.
+        PluginHelper::importPlugin('authentication', null, true, $despachante);
         $depois = new AfterLoginEvent('onUserAfterLogin', ['options' => $opcoes, 'subject' => (array) $resposta]);
         $despachante->dispatch('onUserAfterLogin', $depois);
 

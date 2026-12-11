@@ -26,6 +26,9 @@ final class MicrosoftController extends BaseController
 {
     private const SESSAO = 'centro.entrada_microsoft';
 
+    /** RN-197: a caixa "Permanecer conectado" vale na volta da Microsoft. */
+    private const LEMBRAR = 'centro.entrada_lembrar';
+
     public function entrar(): void
     {
         $provedor = CentroComponent::instancia()->contas()->provedor();
@@ -36,6 +39,7 @@ final class MicrosoftController extends BaseController
         }
         $pedido = PedidoDeEntrada::novo();
         $this->aplicacao()->getSession()->set(self::SESSAO, $pedido->paraSessao());
+        $this->aplicacao()->getSession()->set(self::LEMBRAR, $this->input->getBool('lembrar', false));
         $this->setRedirect($provedor->enderecoDeEntrada($pedido, self::enderecoDeRetorno()));
     }
 
@@ -44,6 +48,8 @@ final class MicrosoftController extends BaseController
         $sessao = $this->aplicacao()->getSession();
         $guardado = $sessao->get(self::SESSAO, []);
         $sessao->remove(self::SESSAO);
+        $lembrar = (bool) $sessao->get(self::LEMBRAR, false);
+        $sessao->remove(self::LEMBRAR);
         $pedido = PedidoDeEntrada::daSessao(is_array($guardado) ? $guardado : []);
         $contas = CentroComponent::instancia()->contas();
         try {
@@ -68,7 +74,7 @@ final class MicrosoftController extends BaseController
             return;
         }
         $abriu = $resultado->situacao === SituacaoDaEntrada::Entrou
-            && EntradaNaSessao::abrir($this->aplicacao(), $resultado->conta);
+            && EntradaNaSessao::abrir($this->aplicacao(), $resultado->conta, $lembrar);
         if (!$abriu) {
             $this->recusar('COM_CENTRO_MICROSOFT_FALHA', 'Conta do site recusada (bloqueada ou de outro oid).');
 
