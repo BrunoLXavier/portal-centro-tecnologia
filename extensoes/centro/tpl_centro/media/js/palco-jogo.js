@@ -1,7 +1,8 @@
 /**
- * Minijogo escondido no palco (RN-198, achado 129): só na visita seguinte do dia e sem "reduzir movimento". Três
- * toques seguidos no mesmo losango de bordas laranja começam um jogo de repetir a sequência de losangos acesos. A
- * geometria é a da fachada pronta do palco.js (largura 118, inclinação 1/1,4). Não guarda nada e não usa o teclado.
+ * Minijogo escondido no palco (RN-198, achado 129): só na visita seguinte do dia e sem "reduzir movimento". Tocar
+ * nos dois losangos azuis preenchidos da fachada, em qualquer ordem e em até 1,5 s, começa um jogo de repetir a
+ * sequência de losangos acesos. A geometria é a da fachada pronta do palco.js (largura 118, inclinação 1/1,4). Não
+ * guarda nada e não usa o teclado.
  */
 (() => {
   'use strict';
@@ -10,8 +11,7 @@
   const M = 1 / 1.4;
   const ACESO = 500;
   const APAGADO = 250;
-  const TOQUES = 3;
-  const JANELA_DOS_TOQUES = 1200;
+  const JANELA_DOS_TOQUES = 1500;
 
   const raiz = document.documentElement;
   const tela = document.querySelector('[data-palco] .palco__tela');
@@ -23,7 +23,6 @@
     (t, v, i) => t.replace(`%${i + 1}$d`, v).replace('%d', v),
     window.Joomla && Joomla.Text ? Joomla.Text._(chave) : chave,
   );
-  const mod = (n, d) => ((n % d) + d) % d;
 
   /** Losango (a, b) entre os fios a e a+1 de uma direção e b e b+1 da outra, como no palco.js. */
   const centro = () => ({ x: tela.clientWidth / 2, y: tela.clientHeight / 2 });
@@ -41,9 +40,9 @@
     .map(([u, v]) => ponto(u * LARGURA, v * LARGURA));
   const meio = ({ a, b }) => ponto((a + 0.5) * LARGURA, (b + 0.5) * LARGURA);
   const igual = (p, q) => p.a === q.a && p.b === q.b;
-  // Fio laranja: o quarto de cada direção (corDoFio do palco.js); o losango laranja tem um em cada direção.
-  const laranja = ({ a, b }) => [a, a + 1].some((k) => mod(k, 4) === 3)
-    && [b, b + 1].some((k) => mod(-k + 1, 4) === 3);
+  // Os dois painéis azuis preenchidos da fachada (paineis do palco.js), acima do centro da tela.
+  const PAINEIS = [{ a: 0, b: -2 }, { a: 1, b: -1 }];
+  const painel = (cel) => PAINEIS.some((p) => igual(p, cel));
 
   const camada = document.createElement('canvas');
   camada.className = 'palco__jogo';
@@ -171,10 +170,14 @@
       responder(cel);
       return;
     }
+    if (!painel(cel)) {
+      toques = [];
+      return;
+    }
     const agora = Date.now();
-    toques = toques.filter((t) => agora - t.quando < JANELA_DOS_TOQUES && igual(t.cel, cel));
+    toques = toques.filter((t) => agora - t.quando < JANELA_DOS_TOQUES && !igual(t.cel, cel));
     toques.push({ cel, quando: agora });
-    if (toques.length >= TOQUES && laranja(cel)) {
+    if (PAINEIS.every((p) => toques.some((t) => igual(t.cel, p)))) {
       toques = [];
       comecar();
     }
