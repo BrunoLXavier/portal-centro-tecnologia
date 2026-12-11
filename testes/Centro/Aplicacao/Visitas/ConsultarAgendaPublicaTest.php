@@ -91,6 +91,30 @@ final class ConsultarAgendaPublicaTest extends TestCase
         self::assertSame('org 1', $agenda->aSeguir?->visita->organizacao);
     }
 
+    #[TestDox('RN-196: sem mais nada hoje, a faixa traz todas as visitas do dia da próxima, em ordem')]
+    public function testDiaDoProximo(): void
+    {
+        $this->guardar(1, '09:00', '10:00', EstadoVisita::Realizada);
+        $this->guardar(2, '14:00', '15:00', EstadoVisita::Aprovada, '2026-12-11');
+        $this->guardar(3, '09:00', '10:00', EstadoVisita::Aprovada, '2026-12-11');
+        $this->guardar(4, '09:00', '10:00', EstadoVisita::Aprovada, '2026-12-14');
+
+        $agenda = $this->consultar('2026-12-10 16:00');
+        self::assertSame(
+            ['org 3', 'org 2'],
+            array_map(static fn (ItemDaAgenda $item): string => $item->visita->organizacao, $agenda->diaDoProximo)
+        );
+    }
+
+    #[TestDox('RN-196: com a próxima ainda hoje, não há faixa do próximo dia')]
+    public function testSemDiaDoProximo(): void
+    {
+        $this->guardar(1, '17:00', '18:00', EstadoVisita::Aprovada);
+        $this->guardar(2, '09:00', '10:00', EstadoVisita::Aprovada, '2026-12-11');
+
+        self::assertSame([], $this->consultar('2026-12-10 16:00')->diaDoProximo);
+    }
+
     private function consultar(string $agora): AgendaPublica
     {
         return (new ConsultarAgendaPublica($this->repositorio, new RelogioFixo($agora), 5, '12:00'))->executar();
