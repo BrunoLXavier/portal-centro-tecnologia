@@ -505,3 +505,15 @@ CREATE TABLE IF NOT EXISTS `#__centro_respostas_outro` (
   PRIMARY KEY (`id`),
   KEY `idx_pedido` (`formulario`, `pedido_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
+
+-- RN-199 e RN-200 (achado 131): os dias de cada visita, cada um com início e fim.
+CREATE TABLE IF NOT EXISTS `#__centro_visitas_dias` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `visita_id` INT UNSIGNED NOT NULL,
+  `ordem` INT NOT NULL DEFAULT 1,
+  `inicio_em` DATETIME NOT NULL,
+  `fim_em` DATETIME NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_visita` (`visita_id`, `ordem`),
+  KEY `idx_periodo` (`inicio_em`, `fim_em`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;

@@ -55,10 +55,12 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
         $linha = LinhaDaVisita::de($dados);
         $organizacoes = new OrganizacoesDaVisita($this->banco);
         $escolhas = new EscolhasDaVisita($this->banco);
+        $dias = new DiasDaVisita($this->banco);
         if ($dados->id !== null) {
             $linha->id = $dados->id;
             $this->banco->updateObject(self::TABELA, $linha, 'id', true);
             $organizacoes->gravar($dados->id, $dados->organizacoesDoPedido);
+            $dias->gravar($dados->id, $dados->dias);
             $escolhas->gravar($dados->id, $dados->detalhes->escolhas);
 
             return $dados->id;
@@ -73,6 +75,7 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
         try {
             $this->banco->insertObject(self::TABELA, $linha, 'id');
             $organizacoes->gravar((int) $linha->id, $dados->organizacoesDoPedido);
+            $dias->gravar((int) $linha->id, $dados->dias);
             $escolhas->gravar((int) $linha->id, $dados->detalhes->escolhas);
             $this->registrarSugestoes($dados, (int) $linha->id, $agora);
             $this->banco->transactionCommit();
@@ -97,6 +100,7 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
             ->select(['v.natureza', 'v.evento_nome', 'a.nome AS area_interesse'])
             ->select(EscolhasDaVisita::nomesEmSql($this->banco, 'v', Lista::Laboratorios) . ' AS laboratorios')
             ->select(EscolhasDaVisita::nomesEmSql($this->banco, 'v', Lista::PublicosEvento) . ' AS publicos')
+            ->select(DiasDaVisita::emSql($this->banco, 'v') . ' AS dias')
             ->from($this->banco->quoteName(self::TABELA, 'v'))
             ->join('LEFT', $this->banco->quoteName(self::OPCOES, 'a'), 'a.id = v.area_interesse_id')
             ->join('LEFT', $this->banco->quoteName(self::OPCOES, 's'), 's.id = v.sala_id')
@@ -130,6 +134,7 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
             (string) $linha->area_interesse,
             EscolhasDaVisita::separar($linha->laboratorios),
             EscolhasDaVisita::separar($linha->publicos),
+            DiasDaVisita::ler($linha->dias),
         );
     }
 
@@ -213,6 +218,7 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
             self::intervalo($linha),
             $linha->sala_id === null ? null : (int) $linha->sala_id,
             EstadoVisita::from((string) $linha->estado),
+            DiasDaVisita::ler(isset($linha->dias) ? (string) $linha->dias : null),
         );
     }
 
@@ -234,7 +240,8 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
     private function selecionar(): QueryInterface
     {
         return $this->banco->getQuery(true)
-            ->select(['id', 'inicio_em', 'fim_em', 'sala_id', 'estado'])
-            ->from($this->banco->quoteName(self::TABELA));
+            ->select(['v.id', 'v.inicio_em', 'v.fim_em', 'v.sala_id', 'v.estado'])
+            ->select(DiasDaVisita::emSql($this->banco, 'v') . ' AS dias')
+            ->from($this->banco->quoteName(self::TABELA, 'v'));
     }
 }

@@ -23,7 +23,7 @@ final class VisitaPublicaTest extends TestCase
         );
         sort($propriedades);
         $esperadas = [
-            'areaDeInteresse', 'conflito', 'intervalo', 'laboratorios', 'natureza', 'nomeDoEvento', 'objetivo',
+            'areaDeInteresse', 'conflito', 'dias', 'intervalo', 'laboratorios', 'natureza', 'nomeDoEvento', 'objetivo',
             'organizacao', 'organizacoes', 'publicos', 'sala', 'tipo', 'unidade',
         ];
         self::assertSame($esperadas, $propriedades);
