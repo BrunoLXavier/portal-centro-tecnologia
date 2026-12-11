@@ -1,14 +1,14 @@
 <?php
 
 /**
- * Bloco "Organizações" do Pedir visita (RN-05, RN-181, RN-183): as organizações visitantes, com "Outra" e o
- * "Quais organizações?" que ela abre, e se a visita é nacional ou internacional.
+ * Bloco "Organizações" do Pedir visita (RN-201, altera RN-05 e RN-181): uma linha por organização, com a seleção com
+ * busca (Choices.js, pelo fancy-select do Joomla), "Outra" no fim, que abre "Qual organização?", e "De onde vem?"
+ * (nacional ou internacional). "+ Adicionar organização" copia o modelo; "×" tira a linha (a primeira fica).
  */
 
 declare(strict_types=1);
 
 use Firjan\Component\Centro\Administrator\Dominio\Listas\RespostaOutro;
-use Firjan\Component\Centro\Site\Helper\Escolha;
 use Joomla\CMS\Language\Text;
 
 \defined('_JEXEC') or die;
@@ -17,78 +17,97 @@ use Joomla\CMS\Language\Text;
 
 $tela = $this->tela;
 $desenho = $this->desenho;
-// Organizações (RN-05, chamado 101): seleção múltipla com busca por digitação, pelo fancy-select do Joomla
-// (Choices.js); cada escolhida vira uma etiqueta com ×. Sem JavaScript, fica a seleção múltipla comum. RN-181: "Outra"
-// no fim abre "Quais organizações?" (organizacoes_texto), que o formulario-site.js liga só com ela escolhida.
-$organizacoes = function () use ($tela, $desenho): string {
-    $escolhidas = array_map('strval', (array) $this->form->getValue('organizacoes', null, []));
-    Text::script('JGLOBAL_SELECT_NO_RESULTS_MATCH');
-    Text::script('JGLOBAL_SELECT_PRESS_TO_SELECT');
-    $this->getDocument()->getWebAssetManager()->usePreset('choicesjs')->useScript('webcomponent.field-fancy-select');
-    $opcoes = array_map(static fn ($organizacao): array => [
-        'valor' => (string) (int) $organizacao->id,
-        'texto' => (string) $organizacao->nome,
-        'definicao' => '',
-    ], $this->organizacoes);
-    $opcoes[] = [
-        'valor' => RespostaOutro::VALOR,
-        'texto' => Text::_('COM_CENTRO_SITE_UNIDADE_OUTRA'),
-        'definicao' => Text::_('COM_CENTRO_SITE_OUTRO_DEFINICAO'),
-    ];
-    ob_start(); ?>
-        <div class="control-group organizacoes">
-            <label for="jform_organizacoes"><?php
-                echo $desenho->rotulo('organizacoes', 'COM_CENTRO_PEDIDO_ORGANIZACOES'); ?> *</label>
-            <joomla-field-fancy-select
-                placeholder="<?php echo Text::_('COM_CENTRO_PEDIDO_ORGANIZACOES_BUSCA'); ?>">
-                <select class="form-select" id="jform_organizacoes" name="jform[organizacoes][]" multiple>
-                    <?php foreach ($opcoes as $opcao) : ?>
-                        <?php $marcada = in_array($opcao['valor'], $escolhidas, true) ? ' selected' : ''; ?>
-                        <?php $descricao = $opcao['definicao'] === '' ? ''
-                            : ' data-label-description="' . $this->escape($opcao['definicao']) . '"'; ?>
-                        <option value="<?php echo $opcao['valor']; ?>"<?php echo $marcada . $descricao; ?>>
-                            <?php echo $this->escape($opcao['texto']); ?></option>
-                    <?php endforeach; ?>
-                </select>
-            </joomla-field-fancy-select>
-            <?php echo $tela->erro('organizacoes'); ?>
-        </div>
-    <?php return (string) ob_get_clean();
-};
-$organizacoesTexto = function () use ($tela, $desenho): string {
-    $aberto = in_array(RespostaOutro::VALOR, (array) $this->form->getValue('organizacoes', null, []), true);
-    ob_start(); ?>
-        <div class="control-group centro-pedido__revela centro-outro" data-outro="jform[organizacoes]"<?php
-            echo $aberto ? '' : ' hidden'; ?>>
-            <label for="jform_organizacoes_texto">
-                <?php echo $desenho->rotulo('organizacoes_texto', 'COM_CENTRO_PEDIDO_ORGANIZACOES_TEXTO'); ?> *</label>
-            <div class="form-text" id="organizacoes-dica">
-                <?php echo $desenho->ajuda('organizacoes_texto', 'COM_CENTRO_PEDIDO_ORGANIZACOES_DICA'); ?></div>
-            <textarea class="form-control" id="jform_organizacoes_texto" name="jform[organizacoes_texto]" rows="2"
-                aria-describedby="organizacoes-dica"<?php
-                echo $aberto ? ' required' : ' disabled';
-                echo rtrim(' ' . $desenho->atributos('organizacoes_texto', '')); ?>><?php
-                echo $this->escape($tela->valor('organizacoes_texto')); ?></textarea>
-            <?php echo $tela->erro('organizacoes_texto'); ?>
-        </div>
-    <?php return (string) ob_get_clean();
-};
-// Nacional ou internacional: escolha fixa, por ser binária (RN-29).
-$procedencia = static fn (): string => Escolha::campo(
-    'procedencia',
-    $desenho->texto('procedencia', 'COM_CENTRO_PEDIDO_PROCEDENCIA'),
-    [
-        ['valor' => 'nacional', 'texto' => Text::_('COM_CENTRO_PEDIDO_NACIONAL')],
-        ['valor' => 'internacional', 'texto' => Text::_('COM_CENTRO_PEDIDO_INTERNACIONAL')],
-    ],
-    $tela->valor('procedencia'),
-    $desenho->vazio('procedencia', ''),
-    $tela->erro('procedencia')
+Text::script('JGLOBAL_SELECT_NO_RESULTS_MATCH');
+Text::script('JGLOBAL_SELECT_PRESS_TO_SELECT');
+$this->getDocument()->getWebAssetManager()->usePreset('choicesjs')->useScript('webcomponent.field-fancy-select');
+$opcoes = array_map(
+    static fn ($organizacao): array => [(string) (int) $organizacao->id, (string) $organizacao->nome],
+    $this->organizacoes
 );
+$opcoes[] = [RespostaOutro::VALOR, Text::_('COM_CENTRO_SITE_UNIDADE_OUTRA')];
+$linhas = array_values(array_filter((array) $this->form->getValue('linhas_organizacoes', null, []), 'is_array'));
+$linhas = $linhas === [] ? [[]] : $linhas;
+
+// Uma linha; $n é o número da linha ou __N__ no modelo.
+$linha = function (string $n, array $valor) use ($opcoes, $desenho): string {
+    $nome = 'jform[linhas_organizacoes][' . $n . ']';
+    $id = 'jform_linhas_organizacoes_' . $n;
+    $escolhida = (string) ($valor['organizacao'] ?? '');
+    $outra = $escolhida === RespostaOutro::VALOR;
+    $procedencia = (string) ($valor['procedencia'] ?? '');
+    $html = '<div class="centro-orgs__linha" data-org-linha><div class="centro-orgs__nome">'
+        . '<label for="' . $id . '_organizacao">' . $desenho->rotulo('organizacoes', 'COM_CENTRO_PEDIDO_ORGANIZACOES')
+        . ' *</label><joomla-field-fancy-select search-placeholder="' . Text::_('COM_CENTRO_ESCOLHA_BUSCA')
+        . '"><select class="form-select" id="' . $id . '_organizacao" name="' . $nome . '[organizacao]" '
+        . 'data-org-escolha><option value="">' . Text::_('COM_CENTRO_PEDIDO_ESCOLHA_ORGANIZACAO') . '</option>';
+    foreach ($opcoes as [$opcao, $texto]) {
+        $html .= '<option value="' . $opcao . '"' . ($opcao === $escolhida ? ' selected' : '') . '>'
+            . htmlspecialchars($texto) . '</option>';
+    }
+    $html .= '</select></joomla-field-fancy-select><div class="centro-pedido__revela" data-org-outra'
+        . ($outra ? '' : ' hidden') . '><label for="' . $id . '_texto">'
+        . $desenho->rotulo('organizacoes_texto', 'COM_CENTRO_PEDIDO_ORGANIZACOES_TEXTO') . ' *</label>'
+        . '<div class="form-text">' . $desenho->ajuda('organizacoes_texto', 'COM_CENTRO_PEDIDO_ORGANIZACOES_DICA')
+        . '</div><input class="form-control" id="' . $id . '_texto" name="' . $nome . '[texto]" maxlength="150" '
+        . 'value="' . htmlspecialchars((string) ($valor['texto'] ?? '')) . '"' . ($outra ? ' required' : ' disabled')
+        . '></div></div><fieldset class="centro-orgs__procedencia"><legend>'
+        . $desenho->texto('procedencia', 'COM_CENTRO_PEDIDO_PROCEDENCIA') . ' *</legend>';
+    $procedencias = ['nacional' => 'COM_CENTRO_PEDIDO_NACIONAL', 'internacional' => 'COM_CENTRO_PEDIDO_INTERNACIONAL'];
+    foreach ($procedencias as $v => $t) {
+        $html .= '<label><input type="radio" name="' . $nome . '[procedencia]" value="' . $v . '" required'
+            . ($procedencia === $v ? ' checked' : '') . '><span>' . Text::_($t) . '</span></label>';
+    }
+
+    $tirar = Text::_('COM_CENTRO_PEDIDO_ORGANIZACAO_TIRA');
+
+    return $html . '</fieldset><button type="button" class="centro-orgs__tira" data-org-tira title="' . $tirar
+        . '" aria-label="' . $tirar . '">×</button></div>';
+};
+$lista = function () use ($linhas, $linha, $tela): string {
+    $html = '<div class="centro-orgs" data-orgs data-proxima="' . count($linhas) . '">';
+    foreach ($linhas as $n => $valor) {
+        $html .= $linha((string) $n, $valor);
+    }
+
+    return $html . '</div><template data-org-modelo>' . $linha('__N__', []) . '</template>'
+        . '<button type="button" class="btn btn-outline-primary centro-orgs__soma" data-org-soma>'
+        . Text::_('COM_CENTRO_PEDIDO_ORGANIZACAO_SOMA') . '</button>'
+        . $tela->erro('organizacoes') . $tela->erro('organizacoes_texto') . $tela->erro('procedencia');
+};
+$this->getDocument()->getWebAssetManager()->addInlineScript(<<<'JS'
+// RN-201: linhas de organizações; "Outra" abre o nome digitado só naquela linha.
+document.addEventListener('DOMContentLoaded', () => {
+    const lista = document.querySelector('[data-orgs]');
+    const modelo = document.querySelector('[data-org-modelo]');
+    if (!lista || !modelo) return;
+    let proxima = Number(lista.dataset.proxima || 1);
+    const outra = (linha) => {
+        const aberta = linha.querySelector('[data-org-escolha]').value === 'outro';
+        const caixa = linha.querySelector('[data-org-outra]');
+        const texto = caixa.querySelector('input');
+        caixa.hidden = !aberta;
+        texto.disabled = !aberta;
+        texto.required = aberta;
+    };
+    const avisar = () => lista.dispatchEvent(new Event('change', { bubbles: true }));
+    lista.addEventListener('change', (evento) => {
+        const linha = evento.target.closest('[data-org-linha]');
+        if (linha && evento.target.matches('[data-org-escolha]')) outra(linha);
+    });
+    lista.addEventListener('click', (evento) => {
+        const tira = evento.target.closest('[data-org-tira]');
+        if (!tira || lista.querySelectorAll('[data-org-linha]').length < 2) return;
+        tira.closest('[data-org-linha]').remove();
+        avisar();
+    });
+    document.querySelector('[data-org-soma]').addEventListener('click', () => {
+        lista.insertAdjacentHTML('beforeend', modelo.innerHTML.replaceAll('__N__', String(proxima++)));
+        avisar();
+    });
+});
+JS);
 ?>
         <h2><?php echo $desenho->tituloDoBloco('organizacoes', Text::_('COM_CENTRO_PEDIDO_ORGANIZACOES_BLOCO')); ?></h2>
         <?php echo $desenho->introducaoDoBloco('organizacoes') . $desenho->campos('organizacoes', [
-            'organizacoes' => $organizacoes,
-            'organizacoes_texto' => $organizacoesTexto,
-            'procedencia' => $procedencia,
+            'organizacoes' => $lista,
         ]); ?>

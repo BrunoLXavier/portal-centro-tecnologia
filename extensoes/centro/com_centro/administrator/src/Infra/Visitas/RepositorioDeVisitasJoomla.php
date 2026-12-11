@@ -58,7 +58,7 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
         if ($dados->id !== null) {
             $linha->id = $dados->id;
             $this->banco->updateObject(self::TABELA, $linha, 'id', true);
-            $organizacoes->gravar($dados->id, $dados->organizacoes, $dados->organizacoesTexto);
+            $organizacoes->gravar($dados->id, $dados->organizacoesDoPedido);
             $escolhas->gravar($dados->id, $dados->detalhes->escolhas);
 
             return $dados->id;
@@ -72,7 +72,7 @@ final class RepositorioDeVisitasJoomla implements RepositorioDeVisitas
         $this->banco->transactionStart();
         try {
             $this->banco->insertObject(self::TABELA, $linha, 'id');
-            $organizacoes->gravar((int) $linha->id, $dados->organizacoes, $dados->organizacoesTexto);
+            $organizacoes->gravar((int) $linha->id, $dados->organizacoesDoPedido);
             $escolhas->gravar((int) $linha->id, $dados->detalhes->escolhas);
             $this->registrarSugestoes($dados, (int) $linha->id, $agora);
             $this->banco->transactionCommit();

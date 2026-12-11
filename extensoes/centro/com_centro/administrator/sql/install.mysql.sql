@@ -220,6 +220,7 @@ CREATE TABLE IF NOT EXISTS `#__centro_visitas_organizacoes` (
   `visita_id` INT UNSIGNED NOT NULL,
   `organizacao_id` INT UNSIGNED NULL DEFAULT NULL,
   `texto` VARCHAR(150) NULL DEFAULT NULL,
+  `procedencia` VARCHAR(20) NULL DEFAULT NULL,
   `ordem` INT NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`),
   KEY `idx_visita` (`visita_id`, `ordem`),

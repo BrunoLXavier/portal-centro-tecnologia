@@ -23,16 +23,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!lista || !modelo) return;
     let proximo = Number(lista.dataset.proximo || 0);
     const simples = (texto) => texto.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().trim();
-    // As organizações do bloco Organizações: as escolhidas na lista e as de "Quais organizações?", na ordem.
+    // As organizações do bloco Organizações (RN-201): o nome escolhido ou o digitado em cada linha, na ordem.
     const doPedido = () => {
-        const escolhas = document.getElementById('jform_organizacoes');
-        if (!escolhas) return [];
-        const nomes = [...escolhas.selectedOptions].filter((opcao) => opcao.value !== 'outro')
-            .map((opcao) => opcao.textContent.trim());
-        const digitadas = document.getElementById('jform_organizacoes_texto');
-        if (digitadas && !digitadas.disabled) {
-            nomes.push(...digitadas.value.split(/\\r?\\n/).map((linha) => linha.trim()).filter(Boolean));
-        }
+        const nomes = [...document.querySelectorAll('[data-orgs] [data-org-linha]')].map((linha) => {
+            const escolha = linha.querySelector('[data-org-escolha]');
+            if (escolha.value === 'outro') return linha.querySelector('[data-org-outra] input').value.trim();
+            return escolha.value ? escolha.selectedOptions[0].textContent.trim() : '';
+        }).filter(Boolean);
         return [...new Set(nomes)];
     };
     const ligarOrganizacao = (grupo, nomes) => {
@@ -59,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     // Depois do formulario-site.js, que liga e desliga "Quais organizações?".
     document.addEventListener('change', () => setTimeout(ligarOrganizacoes));
-    document.getElementById('jform_organizacoes_texto')?.addEventListener('input', ligarOrganizacoes);
+    document.querySelector('[data-orgs]')?.addEventListener('input', ligarOrganizacoes);
     const novo = (nome = '', email = '', organizacao = '') => {
         const html = modelo.innerHTML.replaceAll('__N__', String(proximo++));
         lista.insertAdjacentHTML('beforeend', html);

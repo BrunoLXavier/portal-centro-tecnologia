@@ -9,6 +9,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Visitas\EscopoDoConflito;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\GradeDeHorarios;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\NaturezaPedido;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\OrigemVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Visita;
 use InvalidArgumentException;
@@ -97,11 +98,22 @@ final class RegistrarVisita
         }
     }
 
+    /** RN-201: na visita, cada organização das linhas do painel diz se é nacional ou internacional. */
+    private static function faltaProcedencia(DadosDaVisita $dados): bool
+    {
+        $organizacoes = $dados->organizacoesDoPedido;
+
+        return $dados->natureza === NaturezaPedido::Visita && $organizacoes->emLinhas
+            && $organizacoes->procedenciaFaltando();
+    }
+
     /** @param array<string, string> $erros */
     private function conferirCampos(DadosDaVisita $dados, array &$erros): void
     {
         if ($dados->organizacoes === [] && $dados->organizacoesTexto === []) {
             $erros['organizacoes'] = 'Inclua ao menos uma organização visitante (RN-05).';
+        } elseif (self::faltaProcedencia($dados)) {
+            $erros['linhas_organizacoes'] = 'Marque se cada organização é nacional ou internacional (RN-201).';
         }
         if ($dados->email !== '' && filter_var($dados->email, FILTER_VALIDATE_EMAIL) === false) {
             $erros['email'] = 'O e-mail de contato não parece válido.';

@@ -43,6 +43,8 @@ final readonly class PedidoDeVisita
     /** @var list<string> */
     public array $organizacoesTexto;
     public bool $organizacaoOutra;
+    /** As organizações em linhas, cada uma com a procedência (RN-201). */
+    public OrganizacoesDoPedido $organizacoesDoPedido;
     public int $objetivoId;
     public string $objetivoTexto;
     public Solicitante $quem;
@@ -64,6 +66,10 @@ final readonly class PedidoDeVisita
     /** @param array<string, mixed> $campos com os nomes dos campos do formulário */
     public function __construct(array $campos)
     {
+        $this->organizacoesDoPedido = isset($campos['linhas_organizacoes'])
+            ? OrganizacoesDoPedido::doFormulario($campos['linhas_organizacoes'])
+            : OrganizacoesDoPedido::dasListas([], [], '');
+        $campos = self::comAsListas($campos, $this->organizacoesDoPedido);
         $this->campos = $campos;
         $this->inicioEm = CamposDoFormulario::instante(CamposDoFormulario::texto($campos, 'inicio_em'));
         $this->fimEm = CamposDoFormulario::instante(CamposDoFormulario::texto($campos, 'fim_em'));
@@ -88,6 +94,37 @@ final readonly class PedidoDeVisita
         $this->ciente = CamposDoFormulario::texto($campos, 'ciente') === self::SIM;
         $this->caiuNaArmadilha = CamposDoFormulario::texto($campos, self::ARMADILHA) !== '';
         $this->outros = OutrosDoEnvio::ler($campos, self::OUTROS);
+    }
+
+    /**
+     * RN-201: as linhas viram as listas de antes (organizacoes com "outro", organizacoes_texto e a procedência da
+     * visita), que a conferência pela configuração (RN-120) e o resto do pedido leem.
+     *
+     * @param array<string, mixed> $campos
+     * @return array<string, mixed>
+     */
+    private static function comAsListas(array $campos, OrganizacoesDoPedido $organizacoes): array
+    {
+        if (!isset($campos['linhas_organizacoes'])) {
+            return $campos;
+        }
+        $outras = count($organizacoes->linhas) > count($organizacoes->ids());
+        $campos['organizacoes'] = array_merge(
+            array_map('strval', $organizacoes->ids()),
+            $outras ? [RespostaOutro::VALOR] : []
+        );
+        $campos['organizacoes_texto'] = implode("\n", $organizacoes->textos());
+        $campos['procedencia'] = $organizacoes->procedencia();
+
+        return $campos;
+    }
+
+    /** @return array<string, mixed> as linhas de organizações, só quando o formulário as mandou (RN-201) */
+    private function linhasParaDados(): array
+    {
+        $organizacoes = $this->organizacoesDoPedido;
+
+        return $organizacoes->emLinhas ? ['linhas_organizacoes' => $organizacoes->linhas] : [];
     }
 
     /**
@@ -118,6 +155,6 @@ final readonly class PedidoDeVisita
             'projeto' => $this->projeto,
             'iniciativa' => $this->iniciativa,
             'ciente_em' => $cienteEm,
-        ] + $this->quem->paraColunas() + $this->apoio->paraColunas($contabeisPelaLista));
+        ] + $this->linhasParaDados() + $this->quem->paraColunas() + $this->apoio->paraColunas($contabeisPelaLista));
     }
 }

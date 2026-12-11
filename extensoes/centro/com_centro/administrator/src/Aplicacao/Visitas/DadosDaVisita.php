@@ -24,6 +24,8 @@ final readonly class DadosDaVisita
     public array $organizacoes;
     /** @var list<string> organizações digitadas, uma por linha, que viram sugestões (RN-04) */
     public array $organizacoesTexto;
+    /** As mesmas organizações em linhas, cada uma com a procedência (RN-201). */
+    public OrganizacoesDoPedido $organizacoesDoPedido;
     public ?int $objetivoId;
     public ?string $objetivoTexto;
     public ?int $tipoSolicitacaoId;
@@ -48,8 +50,19 @@ final readonly class DadosDaVisita
         $this->fimEm = self::texto($campos, 'fim_em');
         $this->estado = EstadoVisita::tryFrom(self::texto($campos, 'estado')) ?? EstadoVisita::Solicitada;
         $this->salaId = self::id($campos, 'sala_id');
-        $this->organizacoes = self::ids($campos['organizacoes'] ?? []);
-        $this->organizacoesTexto = self::linhas($campos['organizacoes_texto'] ?? '');
+        $this->organizacoesDoPedido = isset($campos['linhas_organizacoes'])
+            ? OrganizacoesDoPedido::doFormulario($campos['linhas_organizacoes'])
+            : OrganizacoesDoPedido::dasListas(
+                self::ids($campos['organizacoes'] ?? []),
+                self::linhas($campos['organizacoes_texto'] ?? ''),
+                self::texto($campos, 'procedencia')
+            );
+        $this->organizacoes = $this->organizacoesDoPedido->ids();
+        $this->organizacoesTexto = $this->organizacoesDoPedido->textos();
+        // RN-201: a procedência da visita sai das organizações (internacional se alguma for).
+        if (isset($campos['linhas_organizacoes'])) {
+            $campos['procedencia'] = $this->organizacoesDoPedido->procedencia();
+        }
         $this->objetivoId = self::id($campos, 'objetivo_id');
         $this->objetivoTexto = self::textoOuNulo($campos, 'objetivo_texto');
         $this->tipoSolicitacaoId = self::id($campos, 'tipo_solicitacao_id');
