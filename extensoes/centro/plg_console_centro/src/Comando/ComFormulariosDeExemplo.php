@@ -57,7 +57,9 @@ trait ComFormulariosDeExemplo
         ];
         $repositorio = $componente->repositorioDeVisitas();
         $repositorio->registrar(new DadosDaVisita($comuns + [
-            'natureza' => 'evento', 'inicio_em' => "{$quinta} 09:00", 'fim_em' => "{$sexta} 12:00",
+            // RN-199: dois dias, cada um com o seu horário.
+            'natureza' => 'evento',
+            'dias' => [["{$quinta} 09:00", "{$quinta} 17:00"], ["{$sexta} 09:00", "{$sexta} 12:00"]],
             'sala_id' => $this->idDaOpcao(Lista::Salas, 'Inovateca'),
             'evento_nome' => 'Encontro fictício de inovação',
             'evento_descricao' => 'Formato fictício.', 'evento_cronograma' => "9h abertura\n10h apresentação",
@@ -67,8 +69,14 @@ trait ComFormulariosDeExemplo
         $repositorio->registrar(new DadosDaVisita($comuns + [
             'inicio_em' => "{$sexta} 14:00", 'fim_em' => "{$sexta} 16:00",
             'sala_id' => $this->idDaOpcao(Lista::Salas, 'Sala GRT'),
-            'organizacoes' => [$this->idDaOpcao(Lista::OrganizacoesVisitantes, 'Empresa do setor de energia')],
-            'procedencia' => 'nacional', 'area_interesse_id' => $this->idDaOpcao(Lista::AreasInteresse, 'Óleo e gás'),
+            // RN-201: uma organização nacional e uma internacional; a visita conta como internacional.
+            'linhas_organizacoes' => [
+                ['id' => $this->idDaOpcao(Lista::OrganizacoesVisitantes, 'Empresa do setor de energia'),
+                    'procedencia' => 'nacional'],
+                ['id' => $this->idDaOpcao(Lista::OrganizacoesVisitantes, 'Empresa do setor têxtil'),
+                    'procedencia' => 'internacional'],
+            ],
+            'area_interesse_id' => $this->idDaOpcao(Lista::AreasInteresse, 'Óleo e gás'),
             'laboratorios' => [$this->idDaOpcao(Lista::Laboratorios, 'Processos Químicos')], 'pessoas' => 6,
             'placas' => 'ABC1D23, carro fictício', 'demandante' => 'Pessoa Exemplo H',
             'email' => 'pessoa.h' . self::DOMINIO_DOS_EMAILS,
