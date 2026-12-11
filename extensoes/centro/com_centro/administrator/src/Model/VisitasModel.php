@@ -9,6 +9,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Visitas\DetectorDeConflito;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EscopoDoConflito;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Visita;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
+use Firjan\Component\Centro\Administrator\Infra\Visitas\DiasDaVisita;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\OrganizacoesDaVisita;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\RepositorioDeVisitasJoomla;
 use Joomla\CMS\Application\CMSApplication;
@@ -192,6 +193,7 @@ final class VisitasModel extends BaseDatabaseModel
         return $banco->getQuery(true)
             ->select('v.*')
             ->select(OrganizacoesDaVisita::nomesEmSql($banco, 'v') . ' AS organizacao')
+            ->select(DiasDaVisita::emSql($banco, 'v') . ' AS dias')
             ->select(['s.nome AS sala', 's.complemento AS andar', 'c.nome AS cargo'])
             ->from($banco->quoteName(RepositorioDeVisitasJoomla::TABELA, 'v'))
             ->join('LEFT', $banco->quoteName('#__centro_opcoes', 's'), 's.id = v.sala_id')

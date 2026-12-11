@@ -12,6 +12,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\RepositorioDeVisi
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\VisitanteAvulso;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\VisitanteDoDia;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitantes\VisitanteGravado;
+use Firjan\Component\Centro\Administrator\Infra\Visitas\DiasDaVisita;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Joomla\Database\QueryInterface;
@@ -185,21 +186,24 @@ final class RepositorioDeVisitantesJoomla implements RepositorioDeVisitantes
         return $this->banco->getAffectedRows();
     }
 
-    /** @return list<object> visitantes dos pedidos aprovados que ocupam ao menos parte do dia (RN-102) */
+    /** @return list<object> visitantes dos pedidos aprovados com um dia que ocupa ao menos parte do dia (RN-102, RN-200) */
     private function dosPedidos(string $inicio, string $fim, string $busca): array
     {
         $consulta = $this->banco->getQuery(true)
             ->select(['t.nome', 't.email', 't.empresa', 't.cpf_cifrado', 't.cpf_finais', 't.primeira_vez'])
-            ->select(['v.id AS pedido', 'v.natureza', 'v.inicio_em AS quando', 'v.demandante AS ponto_focal'])
+            ->select(['v.id AS pedido', 'v.natureza', 'v.demandante AS ponto_focal'])
+            ->select(DiasDaVisita::inicioNoPeriodoEmSql($this->banco, 'v', ':inicio2', ':fim2') . ' AS quando')
             ->select('s.nome AS sala')
             ->from($this->banco->quoteName(self::TABELA, 't'))
             ->join('INNER', $this->banco->quoteName(self::VISITAS, 'v'), 'v.id = t.visita_id')
             ->join('LEFT', $this->banco->quoteName('#__centro_opcoes', 's'), 's.id = v.sala_id')
             ->where('v.estado = ' . $this->banco->quote('aprovada'))
-            ->where('v.inicio_em < :fim AND v.fim_em > :inicio')
+            ->where(DiasDaVisita::tocaEmSql($this->banco, 'v', ':inicio', ':fim'))
             ->bind(':fim', $fim)
             ->bind(':inicio', $inicio)
-            ->order(['v.inicio_em', 'v.id', 't.ordem']);
+            ->bind(':fim2', $fim)
+            ->bind(':inicio2', $inicio)
+            ->order(['quando', 'v.id', 't.ordem']);
 
         return $this->comBusca($consulta, $busca);
     }

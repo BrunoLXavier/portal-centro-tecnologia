@@ -10,9 +10,11 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\PedidoDeAcesso;
 use Firjan\Component\Centro\Administrator\Aplicacao\Avisos\AvisoPorEmail;
 use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\TipoAdministrativo;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
 use Firjan\Component\Centro\Administrator\Infra\Administrativo\RepositorioDeAdministrativosJoomla;
 use Firjan\Component\Centro\Administrator\Infra\Manutencao\RepositorioDeManutencaoJoomla;
 use Firjan\Component\Centro\Administrator\Infra\Predio\RepositorioDoPredioJoomla;
+use Firjan\Component\Centro\Administrator\Infra\Visitas\DiasDaVisita;
 use Joomla\CMS\Date\Date;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
@@ -85,6 +87,7 @@ final class AvisoPeloJoomla implements AvisoPorEmail
             $this->banco->getQuery(true)
                 ->select(['v.natureza', 'v.inicio_em', 'v.fim_em', 's.nome AS sala'])
                 ->select('COALESCE(u.nome, v.unidade_nome) AS unidade')
+                ->select(DiasDaVisita::emSql($this->banco, 'v') . ' AS dias')
                 ->from($this->banco->quoteName('#__centro_visitas', 'v'))
                 ->join('LEFT', $this->banco->quoteName(RepositorioDoPredioJoomla::UNIDADES, 'u'), 'u.id = v.unidade_id')
                 ->join('LEFT', $this->banco->quoteName('#__centro_opcoes', 's'), 's.id = v.sala_id')
@@ -105,7 +108,7 @@ final class AvisoPeloJoomla implements AvisoPorEmail
             Text::sprintf('COM_CENTRO_SITE_AVISO_PEDIDO_' . $natureza, $sala === '' ? $quando : "{$quando}, {$sala}"),
             Text::_('COM_CENTRO_SITE_AVISO_CHEGOU_' . $natureza),
             [
-                'COM_CENTRO_SITE_AVISO_PERIODO' => ($this->periodo)($inicio, $fim),
+                'COM_CENTRO_SITE_AVISO_PERIODO' => $this->periodoDosDias($inicio, $fim, (string) $visita->dias),
                 'COM_CENTRO_SITE_AVISO_SALA' => $sala === '' ? Text::_('COM_CENTRO_SEM_PREFERENCIA') : $sala,
                 'COM_CENTRO_PEDIDO_UNIDADE' => (string) $visita->unidade,
                 'COM_CENTRO_SITE_AVISO_CONFLITO' => $conflitos === 0 ? Text::_('COM_CENTRO_SITE_AVISO_NENHUM')
@@ -113,6 +116,19 @@ final class AvisoPeloJoomla implements AvisoPorEmail
             ],
             'index.php?option=com_centro&task=visita.edit&id=' . $visitaId
         ));
+    }
+
+    /** RN-200: com dias próprios, o horário de cada dia. */
+    private function periodoDosDias(DateTimeImmutable $inicio, DateTimeImmutable $fim, string $dias): string
+    {
+        $lidos = DiasDaVisita::ler($dias);
+        if (count($lidos) < 2) {
+            return ($this->periodo)($inicio, $fim);
+        }
+
+        $periodo = fn (Intervalo $dia): string => ($this->periodo)($dia->inicio, $dia->fim);
+
+        return implode('; ', array_map($periodo, $lidos));
     }
 
     public function pedidoDeAcesso(int $numero, PedidoDeAcesso $pedido, string $para): void

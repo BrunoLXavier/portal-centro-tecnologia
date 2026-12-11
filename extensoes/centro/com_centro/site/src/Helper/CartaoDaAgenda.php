@@ -7,6 +7,7 @@ namespace Firjan\Component\Centro\Site\Helper;
 use DateTimeImmutable;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\ItemDaAgenda;
 use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\VisitaPublica;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\NaturezaPedido;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\PedacoDoDia;
 use Joomla\CMS\Language\Text;
@@ -54,10 +55,14 @@ final class CartaoDaAgenda
 
     private static function detalhes(VisitaPublica $visita): string
     {
-        $periodo = Formato::periodo($visita->intervalo->inicio, $visita->intervalo->fim);
+        // RN-200: com dias próprios, um horário por dia.
+        $periodos = array_map(
+            static fn (Intervalo $dia): string => Formato::periodo($dia->inicio, $dia->fim),
+            $visita->dias()
+        );
 
         return '<dl class="centro-agenda__detalhes">'
-            . self::linha('COM_CENTRO_AGENDA_HORARIO', [$periodo])
+            . self::linha('COM_CENTRO_AGENDA_HORARIO', $periodos)
             . self::linha('COM_CENTRO_AGENDA_ORGANIZACOES', $visita->organizacoes)
             . self::linha('COM_CENTRO_AGENDA_TIPO', [$visita->tipo])
             . self::linha('COM_CENTRO_AGENDA_OBJETIVO', [$visita->objetivo])
@@ -87,6 +92,10 @@ final class CartaoDaAgenda
     {
         $fim = $visita->intervalo->fim;
         $data = Formato::diaCurto($pedaco->dia->format('Y-m-d')) . ' ' . $pedaco->dia->format('d/m/y');
+        // RN-200: o dia com horário próprio mostra só o horário dele.
+        if (count($visita->dias()) > 1) {
+            return [$data, [Formato::horario($pedaco->inicio->format('H:i'), $pedaco->fim->format('H:i'))]];
+        }
         if (!$pedaco->ehPrimeiro()) {
             $ate = Text::sprintf('COM_CENTRO_AGENDA_ATE', self::hora($fim));
 
@@ -109,6 +118,8 @@ final class CartaoDaAgenda
 
         return match (true) {
             $pedaco->totalDeDias === 1 => '',
+            count($visita->dias()) > 1
+                => Text::sprintf('COM_CENTRO_AGENDA_DIA_N_DE', $pedaco->numero, $pedaco->totalDeDias),
             $pedaco->ehPrimeiro() => Text::sprintf(
                 'COM_CENTRO_AGENDA_DIAS',
                 $pedaco->totalDeDias,

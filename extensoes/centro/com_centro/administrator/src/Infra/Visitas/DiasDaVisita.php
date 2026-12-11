@@ -32,6 +32,26 @@ final class DiasDaVisita
     }
 
     /**
+     * RN-200: a visita tem um dia que toca o período entre os dois parâmetros nomeados (relógio de parede).
+     */
+    public static function tocaEmSql(DatabaseInterface $banco, string $visita, string $de, string $ate): string
+    {
+        return 'EXISTS (SELECT 1 FROM ' . $banco->quoteName(self::TABELA, 'vt') . ' WHERE vt.visita_id = ' . $visita
+            . '.id AND vt.inicio_em < ' . $ate . ' AND vt.fim_em > ' . $de . ')';
+    }
+
+    /** O começo do dia da visita que toca o período entre os dois parâmetros nomeados. */
+    public static function inicioNoPeriodoEmSql(
+        DatabaseInterface $banco,
+        string $visita,
+        string $de,
+        string $ate
+    ): string {
+        return '(SELECT MIN(vi.inicio_em) FROM ' . $banco->quoteName(self::TABELA, 'vi') . ' WHERE vi.visita_id = '
+            . $visita . '.id AND vi.inicio_em < ' . $ate . ' AND vi.fim_em > ' . $de . ')';
+    }
+
+    /**
      * Os dias vindos de emSql; vazio quando a visita não tem dias gravados.
      *
      * @return list<Intervalo>
@@ -66,5 +86,29 @@ final class DiasDaVisita
             ];
             $this->banco->insertObject(self::TABELA, $registro);
         }
+    }
+
+    /**
+     * Para o formulário do painel: os dias no subformulário, AAAA-MM-DD HH:MM.
+     *
+     * @return array{dias: array<string, array{inicio_em: string, fim_em: string}>}
+     */
+    public function daVisita(int $visitaId): array
+    {
+        $consulta = $this->banco->getQuery(true)
+            ->select(['inicio_em', 'fim_em'])
+            ->from($this->banco->quoteName(self::TABELA))
+            ->where('visita_id = :visita')
+            ->bind(':visita', $visitaId, ParameterType::INTEGER)
+            ->order('ordem');
+        $dias = [];
+        foreach ($this->banco->setQuery($consulta)->loadObjectList() as $n => $linha) {
+            $dias['dias' . $n] = [
+                'inicio_em' => substr((string) $linha->inicio_em, 0, 16),
+                'fim_em' => substr((string) $linha->fim_em, 0, 16),
+            ];
+        }
+
+        return ['dias' => $dias];
     }
 }
