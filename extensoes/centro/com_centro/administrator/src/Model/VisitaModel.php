@@ -11,6 +11,7 @@ use Firjan\Component\Centro\Administrator\Dominio\Visitas\EscopoDoConflito;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Visita;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
+use Firjan\Component\Centro\Administrator\Infra\Visitas\DiasDaVisita;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\EscolhasDaVisita;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\OrganizacoesDaVisita;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\RepositorioDeVisitasJoomla;
@@ -127,6 +128,7 @@ final class VisitaModel extends AdminModel
             if (!empty($dados['id'])) {
                 $id = (int) $dados['id'];
                 $dados = (new OrganizacoesDaVisita($this->getDatabase()))->daVisita($id)
+                    + (new DiasDaVisita($this->getDatabase()))->daVisita($id)
                     + (new EscolhasDaVisita($this->getDatabase()))->daVisita($id) + $dados;
             }
         }
@@ -142,7 +144,9 @@ final class VisitaModel extends AdminModel
             return null;
         }
 
-        return new Visita($dados->id, new Intervalo($inicio, $fim), $dados->salaId, $dados->estado);
+        $intervalo = new Intervalo($inicio, $fim);
+
+        return new Visita($dados->id, $intervalo, $dados->salaId, $dados->estado, $dados->intervalos());
     }
 
     private function lembrarConflito(bool $esperaConfirmacao): void

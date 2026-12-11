@@ -9,6 +9,7 @@ use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\AjusteDoEnvio;
 use Firjan\Component\Centro\Administrator\Aplicacao\Pedidos\Solicitante;
 use Firjan\Component\Centro\Administrator\Dominio\Formatos\Placa;
 use Firjan\Component\Centro\Administrator\Dominio\Formularios\Limites;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\ConferenciaDosDias;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
 
 /**
@@ -47,18 +48,7 @@ final class ConferenciasDoPedido
 
             return null;
         }
-        $problemas = [];
-        $intervalos = [];
-        $datas = [];
-        foreach ($dias as $i => [$inicio, $fim]) {
-            $problema = $this->problemaDoDia($inicio, $fim, $agora, $datas);
-            if ($problema !== null) {
-                $problemas[] = 'Dia ' . ($i + 1) . ': ' . $problema;
-                continue;
-            }
-            $intervalos[] = new Intervalo(new DateTimeImmutable($inicio), new DateTimeImmutable($fim));
-            $datas[] = substr($inicio, 0, 10);
-        }
+        [$intervalos, $problemas] = (new ConferenciaDosDias($this->opcoes->grade))->conferir($dias, $agora);
         if ($problemas !== []) {
             $erros['dias'] = implode(' ', $problemas);
 
@@ -66,30 +56,6 @@ final class ConferenciasDoPedido
         }
 
         return $intervalos;
-    }
-
-    /** @param list<string> $datas as datas dos dias anteriores */
-    private function problemaDoDia(string $inicio, string $fim, DateTimeImmutable $agora, array $datas): ?string
-    {
-        $instantes = (new DadosDaVisita(['inicio_em' => $inicio, 'fim_em' => $fim]))->instantes();
-        if ($instantes === null) {
-            return 'escolha a data, a hora do começo e a do fim.';
-        }
-        if ($instantes[1] <= $instantes[0]) {
-            return 'o fim precisa ser depois do começo.';
-        }
-        if ($instantes[1]->format('Y-m-d') !== $instantes[0]->format('Y-m-d')) {
-            return 'o dia começa e termina na mesma data.';
-        }
-        if (in_array($instantes[0]->format('Y-m-d'), $datas, true)) {
-            return 'essa data já está em outro dia.';
-        }
-        if ($instantes[0]->format('Y-m-d') < $agora->format('Y-m-d')) {
-            return 'escolha uma data a partir de hoje.';
-        }
-        $mensagem = $this->opcoes->grade->confere(new Intervalo(...$instantes));
-
-        return $mensagem === null ? null : mb_strtolower(mb_substr($mensagem, 0, 1)) . mb_substr($mensagem, 1);
     }
 
     /** @param array<string, string> $erros */

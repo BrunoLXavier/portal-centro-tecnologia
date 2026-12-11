@@ -7,6 +7,7 @@ namespace Firjan\Component\Centro\Administrator\Infra\Painel;
 use DateTimeImmutable;
 use Firjan\Component\Centro\Administrator\Aplicacao\Painel\CompromissoDoDia;
 use Firjan\Component\Centro\Administrator\Aplicacao\Painel\RepositorioDoDia;
+use Firjan\Component\Centro\Administrator\Infra\Visitas\DiasDaVisita;
 use Firjan\Component\Centro\Administrator\Infra\Visitas\OrganizacoesDaVisita;
 use Joomla\Database\DatabaseInterface;
 
@@ -23,15 +24,19 @@ final class RepositorioDoDiaJoomla implements RepositorioDoDia
     {
         [$inicio, $fim] = self::limites($dia);
         $consulta = $this->banco->getQuery(true)
-            ->select(['v.inicio_em', 'v.natureza', 'v.evento_nome', 'v.demandante', 'v.estado', 's.nome AS sala'])
+            // RN-200: o começo do dia da visita que cai neste dia; as noites entre os dias ficam livres.
+            ->select(DiasDaVisita::inicioNoPeriodoEmSql($this->banco, 'v', ':inicio2', ':fim2') . ' AS inicio_em')
+            ->select(['v.natureza', 'v.evento_nome', 'v.demandante', 'v.estado', 's.nome AS sala'])
             ->select(OrganizacoesDaVisita::nomesEmSql($this->banco, 'v') . ' AS organizacoes')
             ->select('(SELECT COUNT(*) FROM #__centro_visitantes t WHERE t.visita_id = v.id) AS visitantes')
             ->from($this->banco->quoteName('#__centro_visitas', 'v'))
             ->join('LEFT', $this->banco->quoteName('#__centro_opcoes', 's'), 's.id = v.sala_id')
             ->where('v.estado IN (' . $this->banco->quote('aprovada') . ', ' . $this->banco->quote('solicitada') . ')')
-            ->where('v.inicio_em < :fim AND v.fim_em > :inicio')
+            ->where(DiasDaVisita::tocaEmSql($this->banco, 'v', ':inicio', ':fim'))
             ->bind(':fim', $fim)
-            ->bind(':inicio', $inicio);
+            ->bind(':inicio', $inicio)
+            ->bind(':fim2', $fim)
+            ->bind(':inicio2', $inicio);
         $compromissos = [];
         foreach ($this->banco->setQuery($consulta)->loadObjectList() as $linha) {
             $comeco = new DateTimeImmutable((string) $linha->inicio_em);

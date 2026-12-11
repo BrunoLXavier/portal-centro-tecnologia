@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\ConferenciaDosDias;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\DetectorDeConflito;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EscopoDoConflito;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
@@ -12,7 +13,6 @@ use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\NaturezaPedido;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\OrigemVisita;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\Visita;
-use InvalidArgumentException;
 
 /**
  * Tela 10: a administração registra ou edita uma visita. O aviso de conflito considera solicitadas e
@@ -30,13 +30,14 @@ final class RegistrarVisita
     public function executar(DadosDaVisita $dados, bool $salvarMesmoComConflito): ResultadoDoRegistro
     {
         $erros = [];
-        $intervalo = $this->intervalo($dados, $erros);
+        $dias = $this->dias($dados, $erros);
         $this->conferirEstado($dados, $erros);
         $this->conferirCampos($dados, $erros);
-        if ($erros !== [] || $intervalo === null) {
+        if ($erros !== [] || $dias === null || $dias === []) {
             return ResultadoDoRegistro::invalido($erros);
         }
-        $alvo = new Visita($dados->id, $intervalo, $dados->salaId, $dados->estado);
+        $intervalo = new Intervalo($dias[0]->inicio, $dias[count($dias) - 1]->fim);
+        $alvo = new Visita($dados->id, $intervalo, $dados->salaId, $dados->estado, $dias);
         $conflitos = $this->detector->conflitos(
             $alvo,
             $this->repositorio->sobrepostas($intervalo),
@@ -52,29 +53,27 @@ final class RegistrarVisita
         );
     }
 
-    /** @param array<string, string> $erros */
-    private function intervalo(DadosDaVisita $dados, array &$erros): ?Intervalo
+    /**
+     * RN-199: cada dia na mesma data e dentro da grade (RN-13); o painel registra também dias que já passaram.
+     *
+     * @param array<string, string> $erros
+     * @return ?list<Intervalo> os dias, em ordem
+     */
+    private function dias(DadosDaVisita $dados, array &$erros): ?array
     {
-        $instantes = $dados->instantes();
-        if ($instantes === null) {
-            $erros['inicio_em'] = 'Informe a data e a hora do início e do fim.';
+        if ($dados->dias === []) {
+            $erros['dias'] = 'Informe a data e a hora do início e do fim.';
 
             return null;
         }
-        try {
-            $intervalo = new Intervalo(...$instantes);
-        } catch (InvalidArgumentException $erro) {
-            $erros['fim_em'] = $erro->getMessage();
+        [$intervalos, $problemas] = (new ConferenciaDosDias($this->grade))->conferir($dados->dias, null);
+        if ($problemas !== []) {
+            $erros['dias'] = implode(' ', $problemas);
 
             return null;
         }
-        // RN-13: as duas pontas no horário de funcionamento; o pedido pode atravessar dias.
-        $mensagem = $this->grade->confere($intervalo);
-        if ($mensagem !== null) {
-            $erros[str_starts_with($mensagem, 'O fim') ? 'fim_em' : 'inicio_em'] = $mensagem;
-        }
 
-        return $intervalo;
+        return $intervalos;
     }
 
     /** @param array<string, string> $erros */
@@ -110,7 +109,9 @@ final class RegistrarVisita
     /** @param array<string, string> $erros */
     private function conferirCampos(DadosDaVisita $dados, array &$erros): void
     {
-        if ($dados->organizacoes === [] && $dados->organizacoesTexto === []) {
+        // O Pedir evento não pede organizações visitantes: a regra vale só para a visita.
+        $visita = $dados->natureza === NaturezaPedido::Visita;
+        if ($visita && $dados->organizacoes === [] && $dados->organizacoesTexto === []) {
             $erros['organizacoes'] = 'Inclua ao menos uma organização visitante (RN-05).';
         } elseif (self::faltaProcedencia($dados)) {
             $erros['linhas_organizacoes'] = 'Marque se cada organização é nacional ou internacional (RN-201).';

@@ -29,7 +29,7 @@ $origem = match (true) {
 <aside class="card centro-decisao" aria-labelledby="centro-decisao-titulo">
     <div class="card-body">
         <h2 id="centro-decisao-titulo" class="h5"><?php echo Text::_('COM_CENTRO_VISITA_ESTADO'); ?></h2>
-        <?php echo $campo('estado') . $campo('inicio_em') . $campo('fim_em') . $campo('sala_id'); ?>
+        <?php echo $campo('estado') . $campo('dias') . $campo('sala_id'); ?>
         <?php if ($this->conflitos !== []) : ?>
             <div class="centro-decisao__conflito" role="alert">
                 <strong><?php echo Text::_('COM_CENTRO_CONFLITO_DE_SALA'); ?></strong>

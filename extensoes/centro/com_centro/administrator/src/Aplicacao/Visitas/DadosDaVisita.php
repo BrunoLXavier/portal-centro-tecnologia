@@ -6,6 +6,7 @@ namespace Firjan\Component\Centro\Administrator\Aplicacao\Visitas;
 
 use DateTimeImmutable;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\EstadoVisita;
+use Firjan\Component\Centro\Administrator\Dominio\Visitas\Intervalo;
 use Firjan\Component\Centro\Administrator\Dominio\Visitas\NaturezaPedido;
 
 /**
@@ -103,6 +104,20 @@ final readonly class DadosDaVisita
         }
 
         return $dias;
+    }
+
+    /** @return list<Intervalo> os dias que se leem, com o fim depois do começo (RN-200) */
+    public function intervalos(): array
+    {
+        $intervalos = [];
+        foreach ($this->dias as [$inicio, $fim]) {
+            [$de, $ate] = [self::instante($inicio), self::instante($fim)];
+            if ($de !== null && $ate !== null && $ate > $de) {
+                $intervalos[] = new Intervalo($de, $ate);
+            }
+        }
+
+        return $intervalos;
     }
 
     /** @return ?array{DateTimeImmutable, DateTimeImmutable} início e fim; nulo quando um dos dois não se lê */

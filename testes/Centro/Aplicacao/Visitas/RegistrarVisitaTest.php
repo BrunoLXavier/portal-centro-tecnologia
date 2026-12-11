@@ -76,26 +76,26 @@ final class RegistrarVisitaTest extends TestCase
         self::assertSame(OrigemVisita::Administracao, $this->repositorio->origens[(int) $id]);
     }
 
-    #[TestDox('RN-13: horário fora da grade é inválido e não grava')]
+    #[TestDox('RN-13, RN-199: horário fora da grade é inválido e não grava')]
     public function testForaDaGrade(): void
     {
         $resultado = $this->registrar->executar($this->dados(['inicio' => '10:15']), true);
-        self::assertArrayHasKey('inicio_em', $resultado->erros);
+        self::assertArrayHasKey('dias', $resultado->erros);
         self::assertCount(1, $this->repositorio->visitas);
     }
 
-    #[TestDox('RN-13: fim antes do início é inválido')]
+    #[TestDox('RN-13, RN-199: fim antes do início é inválido')]
     public function testFimAntes(): void
     {
         $resultado = $this->registrar->executar($this->dados(['inicio' => '11:00', 'fim' => '10:00']), true);
-        self::assertArrayHasKey('fim_em', $resultado->erros);
+        self::assertArrayHasKey('dias', $resultado->erros);
     }
 
-    #[TestDox('RN-13: sábado é inválido')]
+    #[TestDox('RN-13, RN-199: sábado é inválido')]
     public function testSabado(): void
     {
         $resultado = $this->registrar->executar($this->dados(['data' => '2026-12-05']), true);
-        self::assertArrayHasKey('inicio_em', $resultado->erros);
+        self::assertArrayHasKey('dias', $resultado->erros);
     }
 
     #[TestDox('RN-11: registrar recusada sem motivo é inválido')]

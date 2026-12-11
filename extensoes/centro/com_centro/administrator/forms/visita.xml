@@ -40,11 +40,16 @@
             <option value="recusada">COM_CENTRO_ESTADO_RECUSADA</option>
             <option value="cancelada">COM_CENTRO_ESTADO_CANCELADA</option>
         </field>
-        <!-- RN-13: data e hora contínuas, no relógio de parede do prédio. -->
-        <field name="inicio_em" type="calendar" label="COM_CENTRO_VISITA_INICIO_EM" required="true"
-            format="%Y-%m-%d %H:%M" translateformat="false" showtime="true" timeformat="24" filter="raw"/>
-        <field name="fim_em" type="calendar" label="COM_CENTRO_VISITA_FIM_EM" required="true"
-            format="%Y-%m-%d %H:%M" translateformat="false" showtime="true" timeformat="24" filter="raw"/>
+        <!-- RN-199: um dia por linha, cada um começando e terminando na mesma data, no relógio de parede do prédio. -->
+        <field name="dias" type="subform" multiple="true" layout="joomla.form.field.subform.repeatable"
+            buttons="add,remove" min="1" label="COM_CENTRO_VISITA_DIAS" description="COM_CENTRO_VISITA_DIAS_DESC">
+            <form>
+                <field name="inicio_em" type="calendar" label="COM_CENTRO_VISITA_INICIO_EM" required="true"
+                    format="%Y-%m-%d %H:%M" translateformat="false" showtime="true" timeformat="24" filter="raw"/>
+                <field name="fim_em" type="calendar" label="COM_CENTRO_VISITA_FIM_EM" required="true"
+                    format="%Y-%m-%d %H:%M" translateformat="false" showtime="true" timeformat="24" filter="raw"/>
+            </form>
+        </field>
         <field name="sala_id" type="listacentro" lista="Salas" filter="integer" label="COM_CENTRO_VISITA_SALA">
             <option value="">COM_CENTRO_SEM_PREFERENCIA</option>
         </field>
