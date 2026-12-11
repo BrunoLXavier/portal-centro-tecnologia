@@ -249,7 +249,7 @@ Especificação `docs/especificacoes/2026-12-11-achados-127-a-133.md`. Alteram R
 | RN-62 | Pedido de visita ou de evento feito pelo site avisa o e-mail da administração, com período, sala, unidade, conflito e link, nas regras de vazio e de falha de RN-61. | form. fase 2, ADR 0006 |
 | RN-63 | Minhas manutenções e Meus acessos (RN-96), em Minha área, listam os pedidos da própria conta: manutenção com número, começo da descrição, tipo, prioridade, envio, estado e o motivo do não atendido; acesso com número, quem recebe, o que foi pedido, envio, estado e motivo. | form. fase 2, fase 3, achado 92 |
 | RF-14 | Painel Centro › Manutenção: filtros de estado (padrão: abertos), tipo, prioridade, unidade e busca; ordem por prioridade e envio; novos em destaque até abrir; ficha com o Solicitante primeiro e a mudança de estado. | form. fase 2 |
-| RF-15 | Grupo Manutenção, que no painel vê só Manutenção; a Administração vê também. | form. fase 2, ADR 0006 |
+| RF-15 | Grupo Manutenção, que no painel vê só Manutenção; a Administração vê também. Tela do Centro sem permissão definida é recusada (só o Início é livre), e o nome da tela vale sem diferenciar maiúsculas; o documento do evento exige a mesma permissão da tela de visitas (varredura de segurança, 11/12/2026). | form. fase 2, ADR 0006 |
 | RF-16 | Opções do Centro, aba "Avisos por e-mail": e-mails da manutenção predial, da manutenção de laboratório e da administração. | form. fase 2 |
 
 ## Acesso ao Parque (formulários, fase 3)
