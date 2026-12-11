@@ -12,6 +12,7 @@ declare(strict_types=1);
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Router\Route;
 
 \defined('_JEXEC') or die;
@@ -20,13 +21,19 @@ use Joomla\CMS\Router\Route;
 
 $this->getDocument()->getWebAssetManager()->useScript('keepalive')->useScript('form.validate');
 $microsoft = CentroComponent::instancia()->contas()->provedor()->configurado();
+// RN-197: "Permanecer conectado" usa o lembrar do Joomla (plugin de autenticação por cookie), desmarcado.
+$comLembrar = PluginHelper::isEnabled('authentication', 'cookie');
+$lembrar = fn (string $nome, string $valor, string $dica): string => !$comLembrar ? ''
+    : '<label class="centro-entrar__lembrar"><input type="checkbox" name="' . $nome . '" value="' . $valor . '">'
+    . '<span>' . Text::_('TPL_CENTRO_ENTRAR_LEMBRAR') . '<small>' . Text::_($dica) . '</small></span></label>';
 $tentouSenha = (string) (Factory::getApplication()->getUserState('users.login.form.data', [])['username'] ?? '') !== '';
 ?>
 <?php
-$senha = function () use ($microsoft): void {
+$senha = function () use ($microsoft, $lembrar): void {
     ?>
     <form action="<?php echo Route::_('index.php?task=user.login'); ?>" method="post" class="form-validate">
         <?php echo $this->form->renderFieldset('credentials'); ?>
+        <?php echo $lembrar('remember', 'yes', 'TPL_CENTRO_ENTRAR_LEMBRAR_DICA_SENHA'); ?>
         <button type="submit" class="btn <?php echo $microsoft ? 'btn-outline-primary' : 'btn-primary'; ?> w-100 mt-2">
             <?php echo Text::_($microsoft ? 'TPL_CENTRO_ENTRAR_COM_SENHA' : 'TPL_CENTRO_ENTRAR_BOTAO'); ?></button>
         <?php echo $this->form->renderControlFields(); ?>
@@ -44,10 +51,15 @@ $senha = function () use ($microsoft): void {
             <section class="centro-entrar__firjan" aria-labelledby="centro-entrar-firjan">
                 <h2 id="centro-entrar-firjan"><?php echo Text::_('TPL_CENTRO_ENTRAR_PORTA_FIRJAN'); ?></h2>
                 <p><?php echo Text::_('TPL_CENTRO_ENTRAR_PORTA_FIRJAN_INTRO'); ?></p>
-                <a class="btn centro-entrar__botao"
-                    href="<?php echo Route::_('index.php?option=com_centro&task=microsoft.entrar'); ?>">
-                    <span class="centro-entrar__marca" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                    <?php echo Text::_('TPL_CENTRO_ENTRAR_FIRJAN'); ?></a>
+                <?php // Formulário GET: a consulta do endereço da ação se perde, por isso option e task vão ocultos. ?>
+                <form action="<?php echo Route::_('index.php'); ?>" method="get">
+                    <input type="hidden" name="option" value="com_centro">
+                    <input type="hidden" name="task" value="microsoft.entrar">
+                    <?php echo $lembrar('lembrar', '1', 'TPL_CENTRO_ENTRAR_LEMBRAR_DICA'); ?>
+                    <button type="submit" class="btn centro-entrar__botao">
+                        <span class="centro-entrar__marca" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                        <?php echo Text::_('TPL_CENTRO_ENTRAR_FIRJAN'); ?></button>
+                </form>
                 <ul class="centro-entrar__avisos">
                     <li><?php echo Text::_('TPL_CENTRO_ENTRAR_FIRJAN_DICA'); ?></li>
                     <li class="centro-entrar__so-computador">
