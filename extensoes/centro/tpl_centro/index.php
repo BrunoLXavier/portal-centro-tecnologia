@@ -35,7 +35,12 @@ if ($favicon !== '') {
 $ativos = $this->getWebAssetManager()->useStyle('template.centro')->useScript('template.centro.ourela');
 if ($inicial) {
     $ativos->useStyle('template.centro.palco')->useScript('template.centro.palco')
-        ->useScript('template.centro.numeros')->useScript('template.centro.menu');
+        ->useScript('template.centro.numeros')->useScript('template.centro.menu')
+        ->useScript('template.centro.palco.jogo');
+    // Textos do minijogo escondido no palco (RN-198).
+    foreach (['REPITA', 'NIVEL', 'PARAR', 'ERROU', 'DE_NOVO', 'FECHAR'] as $chave) {
+        Text::script('TPL_CENTRO_JOGO_' . $chave);
+    }
 }
 // Rodapé com o LinkedIn da unidade (RN-46, achado 75); opção vazia tira o ícone.
 $linkedinPadrao = 'https://www.linkedin.com/company/firjansenaisesitecnologia/posts/';

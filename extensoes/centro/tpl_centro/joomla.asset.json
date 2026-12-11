@@ -81,6 +81,18 @@
       "dependencies": [
         "template.centro.palco.visita"
       ]
+    },
+    {
+      "name": "template.centro.palco.jogo",
+      "type": "script",
+      "uri": "palco-jogo.js",
+      "attributes": {
+        "defer": true
+      },
+      "dependencies": [
+        "core",
+        "template.centro.palco"
+      ]
     }
   ]
 }
