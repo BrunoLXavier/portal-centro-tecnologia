@@ -233,3 +233,19 @@ h2,.h4{font-size:1.375rem;margin:2.1rem 0 .75rem}
 .centro-modelos__linha{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--borda);padding:10px 12px;margin-bottom:6px}
 .centro-modelos__linha small{display:block;color:var(--texto-secundario);font-size:13px}
 .centro-modelos__acoes{display:flex;gap:14px;white-space:nowrap}
+/* Organizações em linhas (RN-201): organização, "De onde vem?" e o × de tirar; no celular, empilhadas. */
+.centro-orgs{border:1px solid var(--borda);background:#fff;margin-bottom:10px}
+.centro-orgs__linha{display:grid;grid-template-columns:1fr 250px 42px;gap:12px;align-items:start;padding:12px;border-top:1px solid var(--borda)}
+.centro-orgs__linha:first-child{border-top:0}
+.centro-orgs__procedencia{border:0;margin:0;padding:0}
+.centro-orgs__procedencia legend{font-size:1rem;font-weight:500;margin:0 0 4px;float:none}
+.centro-orgs__procedencia label{display:inline-flex;gap:6px;align-items:center;margin-right:16px;min-height:42px;cursor:pointer}
+.centro-orgs__tira{width:42px;height:42px;margin-top:28px;border:1px solid var(--borda-campo,#b9c5d4);background:#fff;font-size:20px;
+  color:var(--texto-secundario);cursor:pointer}
+.centro-orgs__linha:only-child .centro-orgs__tira{visibility:hidden}
+.centro-orgs__soma{margin-bottom:8px}
+@media (max-width:575.98px){
+  .centro-orgs__linha{grid-template-columns:1fr 42px}
+  .centro-orgs__procedencia{grid-column:1/2}
+  .centro-orgs__tira{grid-row:1;grid-column:2;margin-top:28px}
+}

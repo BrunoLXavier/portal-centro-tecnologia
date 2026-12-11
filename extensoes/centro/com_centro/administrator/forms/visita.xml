@@ -12,11 +12,23 @@
             <option value="evento">COM_CENTRO_NATUREZA_EVENTO</option>
         </field>
         <!-- Várias organizações por visita (RN-05, chamado 58): da lista e digitadas, uma por linha. -->
-        <field name="organizacoes" type="listacentro" lista="OrganizacoesVisitantes" multiple="true"
-            filter="array" layout="joomla.form.field.list-fancy-select" label="COM_CENTRO_VISITA_ORGANIZACOES"
-            showon="natureza:visita"/>
-        <field name="organizacoes_texto" type="textarea" rows="2" filter="string" showon="natureza:visita"
-            label="COM_CENTRO_VISITA_ORGANIZACOES_TEXTO" description="COM_CENTRO_VISITA_ORGANIZACOES_TEXTO_DESC"/>
+        <!-- RN-201: uma linha por organização, da lista ou digitada, com a procedência; a da visita sai delas. -->
+        <field name="linhas_organizacoes" type="subform" multiple="true" layout="joomla.form.field.subform.repeatable-table"
+            buttons="add,remove" min="1" label="COM_CENTRO_VISITA_ORGANIZACOES" showon="natureza:visita">
+            <form>
+                <field name="organizacao" type="listacentro" lista="OrganizacoesVisitantes" filter="string"
+                    label="COM_CENTRO_VISITA_ORGANIZACAO">
+                    <option value="">COM_CENTRO_VISITA_ORGANIZACAO_DIGITADA</option>
+                </field>
+                <field name="texto" type="text" maxlength="150" filter="string"
+                    label="COM_CENTRO_VISITA_ORGANIZACOES_TEXTO" description="COM_CENTRO_VISITA_ORGANIZACOES_TEXTO_DESC"/>
+                <field name="procedencia" type="list" filter="string" label="COM_CENTRO_VISITA_PROCEDENCIA">
+                    <option value="">COM_CENTRO_ESCOLHA_PROCEDENCIA</option>
+                    <option value="nacional">COM_CENTRO_VISITA_NACIONAL</option>
+                    <option value="internacional">COM_CENTRO_VISITA_INTERNACIONAL</option>
+                </field>
+            </form>
+        </field>
         <field name="evento_nome" type="text" maxlength="255" filter="string" showon="natureza:evento"
             label="COM_CENTRO_VISITA_EVENTO_NOME"/>
         <!-- RN-167: o estado em botões de escolha, na coluna parada. -->
@@ -63,12 +75,6 @@
     </fieldset>
     <!-- RN-26: só da visita. -->
     <fieldset name="forms_visita" label="COM_CENTRO_VISITA_A_VISITA">
-        <field name="procedencia" type="list" filter="string" label="COM_CENTRO_VISITA_PROCEDENCIA"
-            showon="natureza:visita">
-            <option value="">COM_CENTRO_ESCOLHA_PROCEDENCIA</option>
-            <option value="nacional">COM_CENTRO_VISITA_NACIONAL</option>
-            <option value="internacional">COM_CENTRO_VISITA_INTERNACIONAL</option>
-        </field>
         <field name="area_interesse_id" type="listacentro" lista="AreasInteresse" filter="integer"
             label="COM_CENTRO_VISITA_AREA_INTERESSE" showon="natureza:visita">
             <option value="">COM_CENTRO_ESCOLHA_AREA</option>

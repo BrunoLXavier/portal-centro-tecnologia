@@ -95,8 +95,10 @@ final class PedirVisita
      */
     private function conferirOForms(PedidoDeVisita $pedido, array &$erros): void
     {
-        if (!in_array($pedido->procedencia, self::PROCEDENCIAS, true)) {
-            $erros['procedencia'] = 'Escolha Nacional ou Internacional.';
+        // RN-201: cada organização é nacional ou internacional.
+        $faltando = $pedido->organizacoesDoPedido->procedenciaFaltando();
+        if ($faltando || !in_array($pedido->procedencia, self::PROCEDENCIAS, true)) {
+            $erros['procedencia'] = 'Marque se cada organização é nacional ou internacional.';
         }
         if ($pedido->areaInteresseId === null && !$pedido->outros->escolheu('area_interesse_id')) {
             $erros['area_interesse_id'] = 'Escolha a área de interesse.';
@@ -112,8 +114,8 @@ final class PedirVisita
      */
     private function conferirOrganizacoes(PedidoDeVisita $pedido, array &$erros): void
     {
-        if ($pedido->organizacaoOutra && $pedido->organizacoesTexto === []) {
-            $erros['organizacoes_texto'] = 'Diga quais, uma por linha.';
+        if ($pedido->organizacoesDoPedido->temOutraSemNome()) {
+            $erros['organizacoes_texto'] = 'Diga o nome de cada organização marcada como "Outra".';
         } elseif ($pedido->organizacoes === [] && $pedido->organizacoesTexto === []) {
             $erros['organizacoes'] = 'Escolha ao menos uma organização ou "Outra".';
         }

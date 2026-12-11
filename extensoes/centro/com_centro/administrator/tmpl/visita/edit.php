@@ -48,11 +48,10 @@ $contabil = static fn (string $escolha, string $texto): string => '<div class="c
         <div class="card centro-abas">
             <?php echo HTMLHelper::_('uitab.startTabSet', 'visitaAbas', ['active' => 'pedido', 'recall' => true]); ?>
             <?php echo $aba('pedido'); ?>
-            <?php echo $campos('natureza', 'tipo_solicitacao_id', 'organizacoes', 'organizacoes_texto', 'evento_nome')
+            <?php echo $campos('natureza', 'tipo_solicitacao_id', 'linhas_organizacoes', 'evento_nome')
                 . $campo('objetivo_id') . $veioDaSugestao($item->objetivo_texto ?? null); ?>
             <?php echo $campos(
                 'area_interesse_id',
-                'procedencia',
                 'laboratorios',
                 'evento_descricao',
                 'evento_cronograma',

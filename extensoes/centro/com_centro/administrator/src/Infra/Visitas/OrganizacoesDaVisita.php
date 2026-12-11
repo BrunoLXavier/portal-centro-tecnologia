@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Administrator\Infra\Visitas;
 
+use Firjan\Component\Centro\Administrator\Aplicacao\Visitas\OrganizacoesDoPedido;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 
@@ -11,7 +12,8 @@ use Joomla\Database\ParameterType;
 
 /**
  * RN-05 (chamado 58): as organizações de cada visita, em #__centro_visitas_organizacoes. Cada linha é uma opção da
- * lista ou um nome digitado, que vira sugestão (RN-04); quando a sugestão é associada, a linha ganha a opção.
+ * lista ou um nome digitado, que vira sugestão (RN-04); quando a sugestão é associada, a linha ganha a opção. Cada
+ * linha guarda se a organização é nacional ou internacional (RN-201).
  */
 final class OrganizacoesDaVisita
 {
@@ -45,41 +47,47 @@ final class OrganizacoesDaVisita
         return implode(', ', $lista) . ' e ' . $ultima;
     }
 
-    /**
-     * @param list<int> $ids
-     * @param list<string> $textos
-     */
-    public function gravar(int $visitaId, array $ids, array $textos): void
+    public function gravar(int $visitaId, OrganizacoesDoPedido $organizacoes): void
     {
         $apagar = $this->banco->getQuery(true)
             ->delete($this->banco->quoteName(self::TABELA))
             ->where('visita_id = :visita')
             ->bind(':visita', $visitaId, ParameterType::INTEGER);
         $this->banco->setQuery($apagar)->execute();
-        $ordem = 0;
-        $linhas = array_merge(
-            array_map(static fn (int $id): array => [$id, null], $ids),
-            array_map(static fn (string $texto): array => [null, $texto], $textos)
-        );
-        foreach ($linhas as [$id, $texto]) {
-            $ordem++;
-            $linha = (object) ['visita_id' => $visitaId, 'organizacao_id' => $id, 'texto' => $texto, 'ordem' => $ordem];
-            $this->banco->insertObject(self::TABELA, $linha);
+        foreach ($organizacoes->linhas as $ordem => $linha) {
+            $registro = (object) [
+                'visita_id' => $visitaId,
+                'organizacao_id' => $linha['id'],
+                'texto' => $linha['texto'],
+                'procedencia' => $linha['procedencia'] === '' ? null : $linha['procedencia'],
+                'ordem' => $ordem + 1,
+            ];
+            $this->banco->insertObject(self::TABELA, $registro);
         }
     }
 
-    /** @return array{organizacoes: list<int>, organizacoes_texto: string} para o formulário do painel */
+    /**
+     * Para o formulário do painel: as listas de antes e as linhas do subformulário (RN-201).
+     *
+     * @return array{organizacoes: list<int>, organizacoes_texto: string, linhas_organizacoes: array<string, mixed>}
+     */
     public function daVisita(int $visitaId): array
     {
         $consulta = $this->banco->getQuery(true)
-            ->select(['organizacao_id', 'texto'])
+            ->select(['organizacao_id', 'texto', 'procedencia'])
             ->from($this->banco->quoteName(self::TABELA))
             ->where('visita_id = :visita')
             ->bind(':visita', $visitaId, ParameterType::INTEGER)
             ->order('ordem');
         $ids = [];
         $textos = [];
-        foreach ($this->banco->setQuery($consulta)->loadObjectList() as $linha) {
+        $linhas = [];
+        foreach ($this->banco->setQuery($consulta)->loadObjectList() as $n => $linha) {
+            $linhas['linhas_organizacoes' . $n] = [
+                'organizacao' => $linha->organizacao_id === null ? '' : (string) $linha->organizacao_id,
+                'texto' => (string) $linha->texto,
+                'procedencia' => (string) $linha->procedencia,
+            ];
             if ($linha->organizacao_id !== null) {
                 $ids[] = (int) $linha->organizacao_id;
             } else {
@@ -87,7 +95,11 @@ final class OrganizacoesDaVisita
             }
         }
 
-        return ['organizacoes' => $ids, 'organizacoes_texto' => implode("\n", $textos)];
+        return [
+            'organizacoes' => $ids,
+            'organizacoes_texto' => implode("\n", $textos),
+            'linhas_organizacoes' => $linhas,
+        ];
     }
 
     /**
