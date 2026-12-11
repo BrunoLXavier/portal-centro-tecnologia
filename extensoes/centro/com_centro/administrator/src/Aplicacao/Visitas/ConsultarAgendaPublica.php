@@ -64,7 +64,7 @@ final class ConsultarAgendaPublica
      */
     private function diaDoProximo(?Visita $aSeguir, array $emCurso, DateTimeImmutable $agora): array
     {
-        $dia = $aSeguir?->intervalo->inicio->setTime(0, 0);
+        $dia = $aSeguir?->proximoInicioDepois($agora)?->setTime(0, 0);
         if ($dia === null || $dia->format('Y-m-d') === $agora->format('Y-m-d')) {
             return [];
         }
@@ -86,7 +86,7 @@ final class ConsultarAgendaPublica
     {
         $porDia = [];
         foreach ($itens as $item) {
-            foreach (PedacoDoDia::doIntervalo($item->visita->intervalo, $periodo) as $pedaco) {
+            foreach (PedacoDoDia::dosDias($item->visita->dias(), $periodo) as $pedaco) {
                 $porDia[] = $item->comPedaco($pedaco);
             }
         }

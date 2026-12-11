@@ -20,6 +20,7 @@ final readonly class VisitaPublica
      * @param list<string> $organizacoes os nomes, um por linha no cartão aberto (chamado 66)
      * @param list<string> $laboratorios
      * @param list<string> $publicos
+     * @param list<Intervalo> $dias cada dia com o seu horário (RN-200); vazio vale o intervalo inteiro
      */
     public function __construct(
         public Intervalo $intervalo,
@@ -35,7 +36,14 @@ final readonly class VisitaPublica
         public string $areaDeInteresse = '',
         public array $laboratorios = [],
         public array $publicos = [],
+        public array $dias = [],
     ) {
+    }
+
+    /** @return list<Intervalo> */
+    public function dias(): array
+    {
+        return $this->dias === [] ? [$this->intervalo] : $this->dias;
     }
 
     public function comConflito(): self
@@ -54,6 +62,7 @@ final readonly class VisitaPublica
             $this->areaDeInteresse,
             $this->laboratorios,
             $this->publicos,
+            $this->dias,
         );
     }
 

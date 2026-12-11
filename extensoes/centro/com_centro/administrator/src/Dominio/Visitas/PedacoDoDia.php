@@ -23,6 +23,29 @@ final readonly class PedacoDoDia
     ) {
     }
 
+    /**
+     * RN-200: com dias próprios, um pedaço por dia, com o horário daquele dia e a marca "dia N de T"; com um dia só,
+     * o intervalo dividido pela meia-noite, como antes.
+     *
+     * @param list<Intervalo> $dias
+     * @return list<self>
+     */
+    public static function dosDias(array $dias, Periodo $janela): array
+    {
+        if (count($dias) < 2) {
+            return $dias === [] ? [] : self::doIntervalo($dias[0], $janela);
+        }
+        $pedacos = [];
+        foreach ($dias as $i => $dia) {
+            $data = $dia->inicio->setTime(0, 0);
+            if (self::naJanela($data, $janela)) {
+                $pedacos[] = new self($data, $dia->inicio, $dia->fim, $i + 1, count($dias));
+            }
+        }
+
+        return $pedacos;
+    }
+
     /** @return list<self> os pedaços dentro da janela, em ordem de dia */
     public static function doIntervalo(Intervalo $intervalo, Periodo $janela): array
     {

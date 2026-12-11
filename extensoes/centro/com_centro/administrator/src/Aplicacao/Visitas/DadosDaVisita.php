@@ -18,6 +18,8 @@ final readonly class DadosDaVisita
     public NaturezaPedido $natureza;
     public string $inicioEm;
     public string $fimEm;
+    /** @var list<array{0: string, 1: string}> início e fim de cada dia (RN-199), em ordem; um dia sem dias próprios */
+    public array $dias;
     public EstadoVisita $estado;
     public ?int $salaId;
     /** @var list<int> organizações escolhidas na lista (RN-05, chamado 58) */
@@ -46,8 +48,10 @@ final readonly class DadosDaVisita
     {
         $this->id = self::id($campos, 'id');
         $this->natureza = NaturezaPedido::tryFrom(self::texto($campos, 'natureza')) ?? NaturezaPedido::Visita;
-        $this->inicioEm = self::texto($campos, 'inicio_em');
-        $this->fimEm = self::texto($campos, 'fim_em');
+        $this->dias = self::dias($campos);
+        // Com dias próprios, início e fim da visita são o começo do primeiro e o fim do último (RN-200).
+        $this->inicioEm = $this->dias === [] ? self::texto($campos, 'inicio_em') : $this->dias[0][0];
+        $this->fimEm = $this->dias === [] ? self::texto($campos, 'fim_em') : $this->dias[count($this->dias) - 1][1];
         $this->estado = EstadoVisita::tryFrom(self::texto($campos, 'estado')) ?? EstadoVisita::Solicitada;
         $this->salaId = self::id($campos, 'sala_id');
         $this->organizacoesDoPedido = isset($campos['linhas_organizacoes'])
@@ -76,6 +80,29 @@ final readonly class DadosDaVisita
         $this->observacoes = self::texto($campos, 'observacoes');
         $this->registradoPor = self::id($campos, 'registrado_por');
         $this->detalhes = new DetalhesDoPedido($campos);
+    }
+
+    /**
+     * Os dias de campos['dias'] (pares início e fim), em ordem de início; sem eles, o início e o fim da visita.
+     *
+     * @param array<string, mixed> $campos
+     * @return list<array{0: string, 1: string}>
+     */
+    private static function dias(array $campos): array
+    {
+        $dias = [];
+        foreach ((array) ($campos['dias'] ?? []) as $dia) {
+            $par = array_values((array) $dia);
+            if (count($par) === 2 && trim((string) $par[0]) !== '' && trim((string) $par[1]) !== '') {
+                $dias[] = [trim((string) $par[0]), trim((string) $par[1])];
+            }
+        }
+        usort($dias, static fn (array $a, array $b): int => $a[0] <=> $b[0]);
+        if ($dias === [] && self::texto($campos, 'inicio_em') !== '' && self::texto($campos, 'fim_em') !== '') {
+            return [[self::texto($campos, 'inicio_em'), self::texto($campos, 'fim_em')]];
+        }
+
+        return $dias;
     }
 
     /** @return ?array{DateTimeImmutable, DateTimeImmutable} início e fim; nulo quando um dos dois não se lê */

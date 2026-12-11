@@ -25,7 +25,7 @@ final class ConsultarSalasOcupadas
             $this->repositorio->sobrepostas($intervalo),
             static fn (Visita $visita): bool => $visita->salaId !== null
                 && EscopoDoConflito::SoAprovadas->considera($visita->estado())
-                && $visita->intervalo->sobrepoe($intervalo)
+                && $visita->sobrepoe(new Visita(null, $intervalo, $visita->salaId, $visita->estado()))
         ));
     }
 }

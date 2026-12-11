@@ -31,6 +31,6 @@ final class DetectorDeConflito
         return ($alvo->id === null || $outra->id !== $alvo->id)
             && $outra->salaId === $alvo->salaId
             && $escopo->considera($outra->estado())
-            && $outra->intervalo->sobrepoe($alvo->intervalo);
+            && $outra->sobrepoe($alvo);
     }
 }

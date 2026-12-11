@@ -25,18 +25,22 @@ final readonly class AgoraASeguir
             if (!$visita->estado()->ehPublico()) {
                 continue;
             }
-            if ($visita->intervalo->contem($agora)) {
-                $emAndamento = self::aPrimeira($emAndamento, $visita);
-            } elseif ($visita->intervalo->inicio > $agora) {
-                $proxima = self::aPrimeira($proxima, $visita);
+            if ($visita->contem($agora)) {
+                $emAndamento = self::aPrimeira($emAndamento, $visita, $agora);
+            } elseif ($visita->proximoInicioDepois($agora) !== null) {
+                $proxima = self::aPrimeira($proxima, $visita, $agora);
             }
         }
 
         return new self($emAndamento, $proxima);
     }
 
-    private static function aPrimeira(?Visita $atual, Visita $candidata): Visita
+    /** Pelo começo do dia que importa agora (RN-200): o dia em andamento ou o próximo dia da visita. */
+    private static function aPrimeira(?Visita $atual, Visita $candidata, DateTimeImmutable $agora): Visita
     {
-        return $atual === null || $candidata->intervalo->inicio < $atual->intervalo->inicio ? $candidata : $atual;
+        $inicio = static fn (Visita $visita): DateTimeImmutable => $visita->proximoInicioDepois($agora)
+            ?? $visita->intervalo->inicio;
+
+        return $atual === null || $inicio($candidata) < $inicio($atual) ? $candidata : $atual;
     }
 }

@@ -9,13 +9,54 @@ final class Visita
 {
     private ?int $motivoId = null;
 
-    /** @param ?int $salaId nulo é "Sem preferência" */
+    /**
+     * @param ?int $salaId nulo é "Sem preferência"
+     * @param list<Intervalo> $dias cada dia com o seu horário (RN-199); vazio vale o intervalo inteiro
+     */
     public function __construct(
         public readonly ?int $id,
         public readonly Intervalo $intervalo,
         public readonly ?int $salaId,
         private EstadoVisita $estado,
+        public readonly array $dias = [],
     ) {
+    }
+
+    /** @return list<Intervalo> os dias da visita; o intervalo inteiro quando ela não tem dias (RN-200) */
+    public function dias(): array
+    {
+        return $this->dias === [] ? [$this->intervalo] : $this->dias;
+    }
+
+    /** RN-200: ocupa o instante só se ele cai num dos dias; as noites entre eles ficam livres. */
+    public function sobrepoe(self $outra): bool
+    {
+        foreach ($this->dias() as $dia) {
+            foreach ($outra->dias() as $outro) {
+                if ($dia->sobrepoe($outro)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    public function contem(\DateTimeImmutable $instante): bool
+    {
+        return array_filter($this->dias(), static fn (Intervalo $dia): bool => $dia->contem($instante)) !== [];
+    }
+
+    /** O começo do primeiro dia que ainda não começou; nulo quando todos já começaram. */
+    public function proximoInicioDepois(\DateTimeImmutable $instante): ?\DateTimeImmutable
+    {
+        foreach ($this->dias() as $dia) {
+            if ($dia->inicio > $instante) {
+                return $dia->inicio;
+            }
+        }
+
+        return null;
     }
 
     public function estado(): EstadoVisita

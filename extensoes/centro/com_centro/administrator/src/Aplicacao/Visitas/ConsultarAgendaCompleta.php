@@ -39,7 +39,7 @@ final class ConsultarAgendaCompleta
                 continue;
             }
             $terminou = $visita->estado() === EstadoVisita::Realizada || $visita->intervalo->fim <= $agora;
-            foreach (PedacoDoDia::doIntervalo($visita->intervalo, $periodo) as $pedaco) {
+            foreach (PedacoDoDia::dosDias($visita->dias(), $periodo) as $pedaco) {
                 $itens[] = new ItemDaAgenda($publica, $terminou, null, $pedaco);
             }
         }
