@@ -8,7 +8,7 @@
 @font-face{font-family:"Barlow Condensed";font-weight:500;font-style:normal;font-display:swap;
   src:url("../fonts/barlow-condensed-latin-500-normal.woff2") format("woff2")}
 
-/* Cores aproximadas da especificação (7.5, PEN-003); o laranja-escuro de texto foi a #b85a00 porque #c25e00
+/* Cores finais da especificação (7.5); o laranja-escuro de texto foi a #b85a00 porque #c25e00
    dá 4,29:1 sobre branco, abaixo dos 4,5:1 da RN-83. */
 :root{
   --azul:#2b3fa6;--azul-trama:#3d5bd9;--azul-trama-claro:#5f7cf0;
