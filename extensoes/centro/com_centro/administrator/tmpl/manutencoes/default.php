@@ -106,7 +106,8 @@ foreach ($this->unidades as $unidade) {
                     <th scope="row">
                         <a href="<?php echo Route::_($abrir . (int) $item->id); ?>">
                             <?php echo $this->escape(mb_strimwidth((string) $item->descricao, 0, 80, '…')); ?></a>
-                        <div class="small text-muted fw-normal"><?php echo $this->escape((string) $item->nome); ?></div>
+                        <div class="small text-muted fw-normal" data-captura="ocultar">
+                            <?php echo $this->escape((string) $item->nome); ?></div>
                     </th>
                     <td><?php echo $texto('COM_CENTRO_MANUTENCAO_TIPO_', (string) $item->tipo); ?></td>
                     <td><?php echo $this->escape((string) $item->unidade); ?></td>

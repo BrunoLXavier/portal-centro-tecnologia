@@ -11,7 +11,7 @@ use Joomla\CMS\Language\Text;
 /** @var \Firjan\Component\Centro\Administrator\Dominio\Predio\Coordenador $coordenador */
 ?>
 <div class="predio__coordenador">
-    <?php echo htmlspecialchars($coordenador->nome); ?><br>
+    <span data-captura="ocultar"><?php echo htmlspecialchars($coordenador->nome); ?></span><br>
     <?php // RN-145: Coordenador ou Gerente, da ficha do gestor. ?>
     <?php $cargo = 'TPL_CENTRO_PREDIO_CARGO_' . strtoupper($coordenador->cargo->value); ?>
     <span class="small"><?php echo Text::_($cargo); ?></span><br>
@@ -19,7 +19,7 @@ use Joomla\CMS\Language\Text;
         <?php echo htmlspecialchars($coordenador->email); ?></a>
     <?php if ($coordenador->celular !== '') : ?>
         <?php $celular = Text::sprintf('TPL_CENTRO_PREDIO_CELULAR', $coordenador->celular); ?>
-        <div class="small"><?php echo htmlspecialchars($celular); ?></div>
+        <div class="small" data-captura="ocultar"><?php echo htmlspecialchars($celular); ?></div>
     <?php endif; ?>
     <?php if ($coordenador->linkDoWhatsapp() !== '') : ?>
         <?php $whatsapp = htmlspecialchars($coordenador->linkDoWhatsapp()); ?>

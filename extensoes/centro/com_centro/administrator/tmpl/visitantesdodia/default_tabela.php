@@ -45,15 +45,16 @@ $ouTraco = fn (string $texto): string => $texto === '' ? '—' : $this->escape($
             <?php foreach ($doGrupo as $visitante) : ?>
                 <tr>
                     <td class="centro-num"><?php echo Formato::hora($visitante->inicio->format('H:i')); ?></td>
-                    <th scope="row"><?php echo $this->escape($visitante->nome); ?>
-                        <div class="small text-muted fw-normal"><?php echo $visitante->email === ''
+                    <th scope="row"><span data-captura="ocultar"><?php echo $this->escape($visitante->nome); ?></span>
+                        <div class="small text-muted fw-normal" data-captura="ocultar">
+                            <?php echo $visitante->email === ''
                             ? Text::_('COM_CENTRO_VISITANTES_SEM_EMAIL') : $this->escape($visitante->email); ?></div>
                     </th>
                     <td><?php echo $ouTraco($visitante->empresa); ?></td>
-                    <td><?php echo $ouTraco($visitante->cpf); ?></td>
+                    <td data-captura="ocultar"><?php echo $ouTraco($visitante->cpf); ?></td>
                     <td><?php echo $pedido($visitante->pedido, $visitante->natureza); ?></td>
                     <td><?php echo $ouTraco($visitante->sala); ?></td>
-                    <td><?php echo $ouTraco($visitante->pontoFocal); ?></td>
+                    <td data-captura="ocultar"><?php echo $ouTraco($visitante->pontoFocal); ?></td>
                     <td><?php echo $simOuNao($visitante->primeiraVez); ?></td>
                 </tr>
             <?php endforeach; ?>

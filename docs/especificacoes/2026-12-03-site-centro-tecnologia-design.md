@@ -277,7 +277,7 @@ O componente de achados registra erros, sugestões e pontos de atenção sobre o
 - O componente traz os textos em português, inglês e espanhol, porque o Prometheus é trilíngue. Neste site, só o português aparece.
 - Parâmetros (limites e retenção), listas (estados e tipos de marcação) e auditoria têm pontos de extensão. Assim, um sistema hospedeiro como o Prometheus pode fornecer os dele, com vigência e domínios protegidos. Sem hospedeiro, valem as opções e listas do próprio componente.
 - O botão tem um lugar previsto no cabeçalho do tema hospedeiro. O atalho de teclado é configurável, porque o Prometheus usa Ctrl+Alt+R.
-- Campos marcados com `data-captura="ocultar"` saem cobertos na captura, como no Prometheus.
+- Dados pessoais saem cobertos na captura por uma faixa cinza "dado pessoal": a regra automática do `captura-cobertura.js` e os campos marcados com `data-captura="ocultar"` (RN-ACH-05, PEN-004).
 - As demais diferenças de regra (estados, conversa, autor que comenta) são decididas pelo responsável na entrega 9 do Prometheus-Joomla. O componente atende este site primeiro.
 
 ## 7. Design visual

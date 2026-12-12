@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\Helper;
 
+use Firjan\Component\Centro\Administrator\Helper\DadoPessoal;
 use Closure;
 use Firjan\Component\Centro\Administrator\Aplicacao\Formularios\Catalogos\PedidoAdministrativo;
 use Firjan\Component\Centro\Administrator\Dominio\Administrativo\CampoDeAnexo;
@@ -205,7 +206,7 @@ final class CamposDoCaminho
     {
         return $this->aparece($nome) ? '<div class="control-group"><span class="form-label d-block">'
             . ($this->doBloco?->rotulo($nome, $rotulo) ?? Text::_($rotulo)) . '</span>'
-            . htmlspecialchars($mascarado, ENT_COMPAT, 'UTF-8') . '</div>' : '';
+            . DadoPessoal::marcar(htmlspecialchars($mascarado, ENT_COMPAT, 'UTF-8')) . '</div>' : '';
     }
 
     /**
@@ -304,8 +305,10 @@ final class CamposDoCaminho
     private function atributos(string $nome, string $deHoje): string
     {
         $atributos = trim($this->doBloco?->atributos($nome, trim($deHoje)) ?? trim($deHoje));
+        // PEN-004: coberto na captura dos achados.
+        $atributos .= in_array($nome, DadoPessoal::DO_ADMINISTRATIVO, true) ? ' ' . DadoPessoal::ATRIBUTO : '';
 
-        return $atributos === '' ? '' : ' ' . $atributos;
+        return trim($atributos) === '' ? '' : ' ' . trim($atributos);
     }
 
     private function rotulo(string $nome, string $rotulo, bool $obrigatorio): string

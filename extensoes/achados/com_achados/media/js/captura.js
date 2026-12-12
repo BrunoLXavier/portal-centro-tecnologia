@@ -1,6 +1,6 @@
 /**
- * Relatar achado (telas 12 e 13, RF-ACH-01). Captura a parte visível da tela com o html2canvas local, com senhas e
- * [data-captura="ocultar"] cobertos já na cópia que ele desenha (RN-ACH-05); a pessoa marca com mouse ou dedo,
+ * Relatar achado (telas 12 e 13, RF-ACH-01). Captura a parte visível da tela com o html2canvas local, com os dados
+ * pessoais cobertos já na cópia que ele desenha (RN-ACH-05, captura-cobertura.js); a pessoa marca com mouse ou dedo,
  * detalha e envia só a imagem composta, com as marcações e a tarja por cima de tudo. A original não sai daqui.
  * Configuração em Joomla.getOptions('achados'), posta pelo plg_system_achados.
  */
@@ -74,13 +74,7 @@
         logging: false,
         ignoreElements: (no) => no.id === 'achados-dialogo' || no.hasAttribute?.('data-achados-botao'),
         onclone: (copia) => {
-          copia.querySelectorAll('input[type="password"], [data-captura="ocultar"]').forEach((campo) => {
-            Object.assign(campo.style, { background: '#000', color: '#000', borderColor: '#000', textShadow: 'none' });
-            if ('value' in campo) {
-              campo.value = '';
-            }
-            campo.querySelectorAll('*').forEach((filho) => { filho.style.visibility = 'hidden'; });
-          });
+          window.AchadosCobertura.cobrir(copia, T('DADO_PESSOAL'));
           window.AchadosCopia.corrigir(copia);
         },
       });
@@ -154,7 +148,8 @@
     ferramentas.append(desfazer);
     continuar.addEventListener('click', () => passo2(dialogo));
     marcarComPonteiro(camada, atualizar);
-    dialogo.append(palco, ferramentas, el('p', { class: 'small', texto: T('DICA_MARCAR') }), continuar);
+    dialogo.append(el('p', { class: 'achados-aviso-dados', texto: T('DADOS_COBERTOS') }), palco, ferramentas,
+      el('p', { class: 'small', texto: T('DICA_MARCAR') }), continuar);
     atualizar();
   }
 
