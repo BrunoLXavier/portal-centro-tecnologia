@@ -17,13 +17,13 @@ final class VisitaController extends FormController
     protected $view_list = 'visitas';
 
     /**
-     * RN-49, RF-13: entrega o documento do evento só a quem administra o componente; ele não tem endereço público.
+     * RN-49, RF-13: entrega o documento do evento só a quem gerencia as visitas; ele não tem endereço público.
      * O navegador recebe o arquivo para salvar, com o tipo conferido no envio, sem tentar adivinhar outro.
      */
     public function documento(): void
     {
         $this->checkToken('get');
-        if (!($this->app->getIdentity()?->authorise('core.manage', 'com_centro') ?? false)) {
+        if (!$this->podeGerir()) {
             throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
         }
         $anexos = CentroComponent::instancia()->anexosDoPedido();

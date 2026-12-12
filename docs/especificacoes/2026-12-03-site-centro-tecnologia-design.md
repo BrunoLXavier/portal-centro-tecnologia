@@ -329,12 +329,12 @@ A escala TRL é inspiração. Ela não aparece como régua, rótulo ou contador 
 - **Marcadores de seção:** um losango azul menor, entre a faixa e o título, sem sobrepor a faixa (chamado 35). Começa tracejado e vazado, termina sólido (azul a pedido do Bruno, chamado 12).
 - **Sem indicador de posição:** o losango que acompanhava a rolagem saiu a pedido do Bruno (chamado 12).
 
-### 7.5 Cores (aproximadas)
+### 7.5 Cores
 
-Os tons finais devem vir do manual da marca Firjan SENAI SESI.
+As cores do tema, abaixo, são as finais: o Bruno decidiu em 11/12/2026 (resposta 7C) não aplicar o manual da marca Firjan SENAI SESI.
 
 - Azul SENAI principal: `#2b3fa6`, com tons de trama `#3d5bd9` e `#5f7cf0`.
-- Laranja SESI: `#f28c28`; para texto sobre fundo claro, laranja-escuro (cerca de `#c25e00` e `#a3500a`) para manter o contraste.
+- Laranja SESI: `#f28c28`; para texto sobre fundo claro, laranja-escuro (`#b85a00` e `#a3500a`) para manter o contraste.
 - Azul-noite do palco: `#050b18` a `#0a1430`.
 - Grafite da ourela: `#121b29`.
 - Texto da área de leitura: `#0d1a2b`; texto secundário: `#55657a`.

@@ -134,7 +134,7 @@ Especificação e plano próprios (`docs/especificacoes/2026-12-05-producao-rede
 - [ ] Plano aprovado pelo Bruno
 - [ ] A. Ajustes pequenos
 - [ ] D. Memorando da LGPD
-- [ ] C. Agenda de 21 a 25/09
+- [x] C. Agenda de 21 a 25/09: não achada; o Bruno desistiu em 11/12/2026 (resposta 8A)
 - [ ] B. Testes
 - [ ] G. Roteiro da validação
 - [ ] E. PEN-008: questionário, mockup, especificação e plano aprovados
