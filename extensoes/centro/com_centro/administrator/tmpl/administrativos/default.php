@@ -87,7 +87,7 @@ $selecao = function (string $nome, string $rotulo, array $opcoes, string $atual)
                     <th scope="row">
                         <a href="<?php echo Route::_('index.php?option=com_centro&view=administrativo&id='
                             . (int) $item->id); ?>"><?php echo $tipo((string) $item->tipo); ?></a></th>
-                    <td><?php echo $this->escape((string) $item->nome); ?></td>
+                    <td data-captura="ocultar"><?php echo $this->escape((string) $item->nome); ?></td>
                     <td><?php echo $this->escape((string) $item->coordenacao); ?></td>
                     <td><?php echo $estado((string) $item->estado); ?></td>
                 </tr>

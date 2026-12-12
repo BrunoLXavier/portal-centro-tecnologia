@@ -4,6 +4,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Helper\DadoPessoal;
 use Firjan\Component\Centro\Site\Helper\TextoConfigurado;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
@@ -26,9 +27,11 @@ $linhas = array_filter([
 ?>
 <div class="centro-pedido-enviado centro-noticia-enviada">
     <h1><?php echo $textos->linha('confirmacao_titulo', Text::_('COM_CENTRO_NOTICIA_ENVIADA_TITULO')); ?></h1>
-    <p><?php echo $textos->corpo(
+    <?php // PEN-004: o e-mail sai coberto na captura dos achados; no texto mudado, a frase inteira. ?>
+    <p<?php echo $textos->modelo('confirmacao_texto') === null ? '' : ' ' . DadoPessoal::ATRIBUTO; ?>><?php
+    echo $textos->corpo(
         'confirmacao_texto',
-        Text::sprintf('COM_CENTRO_NOTICIA_ENVIADA_RESPOSTA', $texto('email')),
+        Text::sprintf('COM_CENTRO_NOTICIA_ENVIADA_RESPOSTA', DadoPessoal::marcar($texto('email'))),
         '',
         ['email' => (string) ($resumo['email'] ?? '')]
     ); ?></p>

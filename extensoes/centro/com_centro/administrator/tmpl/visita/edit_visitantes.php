@@ -32,10 +32,11 @@ $ouTraco = fn (string $texto): string => $texto === '' ? '—' : $this->escape($
             </tr>
             <?php foreach ($doGrupo as $visitante) : ?>
                 <tr>
-                    <th scope="row"><?php echo $this->escape($visitante->nome); ?>
-                        <div class="small text-muted fw-normal"><?php echo $ouTraco($visitante->email); ?></div></th>
+                    <th scope="row"><span data-captura="ocultar"><?php echo $this->escape($visitante->nome); ?></span>
+                        <div class="small text-muted fw-normal" data-captura="ocultar">
+                            <?php echo $ouTraco($visitante->email); ?></div></th>
                     <td><?php echo $ouTraco($visitante->cargo); ?></td>
-                    <td><?php echo $ouTraco($visitante->telefone); ?></td>
+                    <td data-captura="ocultar"><?php echo $ouTraco($visitante->telefone); ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

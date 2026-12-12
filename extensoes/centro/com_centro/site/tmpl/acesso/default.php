@@ -8,6 +8,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Helper\DadoPessoal;
 use Firjan\Component\Centro\Administrator\Aplicacao\Acesso\PedidoDeAcesso;
 use Firjan\Component\Centro\Site\Helper\BlocoSolicitante;
 use Firjan\Component\Centro\Site\Helper\FormularioDoSite;
@@ -115,7 +116,7 @@ JS);
                             'recebe_nome' => fn (): string => $campo(
                                 'recebe_nome',
                                 'COM_CENTRO_SITE_ACESSO_RECEBE_NOME',
-                                'maxlength="150" required'
+                                'maxlength="150" required ' . DadoPessoal::ATRIBUTO
                             ),
                             'recebe_telefone' => fn (): string => $campo(
                                 'recebe_telefone',
@@ -127,7 +128,7 @@ JS);
                     'cpf' => fn (): string => $campo(
                         'cpf',
                         'COM_CENTRO_SITE_ACESSO_CPF',
-                        'inputmode="numeric" maxlength="14" autocomplete="off"',
+                        'inputmode="numeric" maxlength="14" autocomplete="off" ' . DadoPessoal::ATRIBUTO,
                         'COM_CENTRO_SITE_ACESSO_CPF_DICA'
                     ),
                     'cracha' => fn (): string => $campo(
