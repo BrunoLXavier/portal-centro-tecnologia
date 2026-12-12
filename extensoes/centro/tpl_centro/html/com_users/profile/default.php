@@ -38,6 +38,9 @@ $linhas = [
     'TPL_CENTRO_CONTA_NOME' => (string) $this->data->name,
     'TPL_CENTRO_CONTA_USUARIO' => (string) $this->data->username,
     'TPL_CENTRO_CONTA_EMAIL' => (string) $this->data->email,
+    // RN-131 (PEN-010): o telefone do perfil, que vem preenchido no Solicitante.
+    'TPL_CENTRO_CONTA_TELEFONE' => ($valores['telefone'] ?? '') === ''
+        ? Text::_('TPL_CENTRO_CONTA_SEM_TELEFONE') : $valores['telefone'],
     'TPL_CENTRO_CONTA_CARGO' => $cargo === '' ? Text::_('TPL_CENTRO_CONTA_SEM_CARGO') : $cargo,
     'TPL_CENTRO_CONTA_UNIDADE' => $unidade === '' ? Text::_('TPL_CENTRO_CONTA_SEM_UNIDADE') : $unidade,
     'TPL_CENTRO_CONTA_COORDENACAO' => $coordenacao === '' ? Text::_('TPL_CENTRO_CONTA_SEM_COORDENACAO') : $coordenacao,
