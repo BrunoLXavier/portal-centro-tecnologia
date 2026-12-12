@@ -79,6 +79,9 @@ trait ComNoticiasDeExemplo
                 'image_intro_alt' => $alt,
                 'image_fulltext' => $foto,
                 'image_fulltext_alt' => $alt,
+                // O mod_articles do Joomla 6.2 acrescenta texto a estes dois e avisa quando faltam.
+                'float_intro' => '',
+                'float_fulltext' => '',
             ],
         ]);
         if ($foto !== '') {
