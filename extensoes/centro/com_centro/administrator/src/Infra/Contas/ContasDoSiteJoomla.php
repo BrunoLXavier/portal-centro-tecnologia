@@ -57,12 +57,12 @@ final class ContasDoSiteJoomla implements ContasDoSite
             $banco->getQuery(true)->delete('#__session')
                 ->where($banco->quoteName('userid') . ' = :conta')->bind(':conta', $conta, ParameterType::INTEGER)
         )->execute();
-        $usuario = $banco->getQuery(true)->select($banco->quoteName('username'))->from('#__users')
+        $consulta = $banco->getQuery(true)->select($banco->quoteName('username'))->from('#__users')
             ->where($banco->quoteName('id') . ' = :conta')->bind(':conta', $conta, ParameterType::INTEGER);
+        $usuario = (string) $banco->setQuery($consulta)->loadResult();
         $banco->setQuery(
             $banco->getQuery(true)->delete('#__user_keys')
-                ->where($banco->quoteName('user_id') . ' = :usuario')
-                ->bind(':usuario', (string) $banco->setQuery($usuario)->loadResult())
+                ->where($banco->quoteName('user_id') . ' = :usuario')->bind(':usuario', $usuario)
         )->execute();
     }
 
