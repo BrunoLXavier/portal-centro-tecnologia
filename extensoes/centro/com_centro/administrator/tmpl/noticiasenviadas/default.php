@@ -4,6 +4,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Helper\DadoPessoal;
 use Firjan\Component\Centro\Administrator\Helper\OpcoesDaTela;
 use Firjan\Component\Centro\Administrator\Model\NoticiaenviadaModel;
 use Firjan\Component\Centro\Administrator\Model\NoticiasenviadasModel;
@@ -73,8 +74,8 @@ $abrir = 'index.php?option=com_centro&view=noticiaenviada&id=';
                         <?php endif; ?>
                     </th>
                     <td>
-                        <?php echo $this->escape($item->nome); ?>
-                        <div class="small text-muted"><?php echo $this->escape($item->email); ?>,
+                        <?php echo DadoPessoal::marcar($this->escape($item->nome)); ?>
+                        <div class="small text-muted"><?php echo DadoPessoal::marcar($this->escape($item->email)); ?>,
                             <?php echo Text::_((int) $item->conta_id > 0
                                 ? 'COM_CENTRO_NOTICIA_COM_CONTA' : 'COM_CENTRO_NOTICIA_SEM_CONTA'); ?></div>
                     </td>

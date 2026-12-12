@@ -7,10 +7,10 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Helper\DadoPessoal;
 use Firjan\Component\Centro\Administrator\Helper\Ficha;
 use Firjan\Component\Centro\Administrator\Helper\NomesDaFicha;
 use Firjan\Component\Centro\Administrator\Helper\OutrosDaFicha;
-use Firjan\Component\Centro\Administrator\Helper\Subtitulo;
 use Firjan\Component\Centro\Administrator\Model\NoticiaenviadaModel;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
@@ -28,12 +28,12 @@ $autorizacao = ['sem-pessoas' => 'COM_CENTRO_NOTICIA_SEM_PESSOAS', 'autorizada' 
 $outros = OutrosDaFicha::de('noticia', (int) $item->id);
 // RN-119: o nome atual de cada campo; o desligado que o envio preencheu vem com a marca.
 $quemPede = [
-    'solicitante' => ['COM_CENTRO_SOLICITANTE', $outros->junto('cargo_id', $this->escape(implode(', ', array_filter([
-        $item->nome,
-        (string) $item->unidade,
-        (string) $item->cargo,
-    ])))) . ', ' . $this->escape(implode(', ', array_filter([$item->email, (string) $item->telefone])))
-        . ' (' . $conta . ')'],
+    'solicitante' => ['COM_CENTRO_SOLICITANTE', DadoPessoal::comResto(
+        $this->escape((string) $item->nome),
+        $outros->junto('cargo_id', $this->escape(implode(', ', array_filter([(string) $item->unidade,
+            (string) $item->cargo]))))
+    ) . ', ' . DadoPessoal::marcar($this->escape(implode(', ', array_filter([$item->email,
+        (string) $item->telefone])))) . ' (' . $conta . ')'],
 ];
 $linhas = [
     'sobre' => ['COM_CENTRO_ENVIADA_SOBRE', Text::_('COM_CENTRO_ENVIADA_SOBRE_' . strtoupper((string) $item->sobre))],
@@ -95,11 +95,11 @@ $anexos = [
 // A decisão: Transformar em notícia e Descartar com o motivo; depois dela, a situação.
 $decisao = $this->loadTemplate('decisao');
 
-echo Subtitulo::de(Text::sprintf(
+echo '<p class="centro-subtitulo">' . Text::sprintf(
     'COM_CENTRO_NOTICIA_SUB_ENVIADA',
-    (string) $item->nome,
-    NoticiaenviadaModel::quando((string) $item->criada_em)
-));
+    DadoPessoal::marcar($this->escape((string) $item->nome)),
+    $this->escape(NoticiaenviadaModel::quando((string) $item->criada_em))
+) . '</p>';
 echo Ficha::desenhar(
     [
         [Text::_('COM_CENTRO_GRUPO_QUEM_PEDE'), $nomes->linhas($quemPede)],

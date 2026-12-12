@@ -72,7 +72,7 @@ final class RespostasDaFicha
      *
      * @param string $json a coluna respostas: {"valores": {...}, "cifrados": [...]}
      * @param list<NomesDaFicha> $nomes os blocos onde procurar o campo, em ordem
-     * @return list<array{string, string}> rótulo em HTML e valor em texto
+     * @return list<array{string, string, bool}> rótulo em HTML, valor em texto e se é dado pessoal (PEN-004)
      */
     public function linhas(string $json, array $nomes = []): array
     {
@@ -81,12 +81,14 @@ final class RespostasDaFicha
         $cifrados = is_array($respostas['cifrados'] ?? null) ? $respostas['cifrados'] : [];
         $linhas = [];
         foreach ($valores as $campo => $valor) {
-            $texto = in_array($campo, $cifrados, true) ? $this->decifrado((string) $valor) : (string) $valor;
-            $linhas[] = [self::rotulo((string) $campo, $nomes), $this->legivel((string) $campo, $texto)];
+            $cifrado = in_array($campo, $cifrados, true);
+            $texto = $cifrado ? $this->decifrado((string) $valor) : (string) $valor;
+            $pessoal = $cifrado || in_array($campo, DadoPessoal::DO_ADMINISTRATIVO, true);
+            $linhas[] = [self::rotulo((string) $campo, $nomes), $this->legivel((string) $campo, $texto), $pessoal];
         }
         // RN-111: o que o prazo de exclusão apagou continua na ficha, só com o aviso.
         foreach ((array) ($respostas['apagados'] ?? []) as $campo) {
-            $linhas[] = [self::rotulo((string) $campo, $nomes), Text::_('COM_CENTRO_ADM_APAGADO')];
+            $linhas[] = [self::rotulo((string) $campo, $nomes), Text::_('COM_CENTRO_ADM_APAGADO'), false];
         }
 
         return $linhas;
@@ -97,7 +99,7 @@ final class RespostasDaFicha
      * para o primeiro.
      *
      * @param list<NomesDaFicha> $nomes
-     * @return list<list<array{string, string}>>
+     * @return list<list<array{string, string, bool}>>
      */
     public function emGrupos(string $json, array $nomes): array
     {

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Component\Centro\Site\Helper;
 
+use Firjan\Component\Centro\Administrator\Helper\DadoPessoal;
 use Firjan\Component\Centro\Administrator\Aplicacao\Administrativo\DadosParaViagem;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Joomla\CMS\Application\CMSApplication;
@@ -59,7 +60,8 @@ final class SecaoDadosDeViagem
         return '<div class="control-group"><label for="' . $id . '">'
             . Text::_('COM_CENTRO_VIAGEM_' . strtoupper($campo)) . '</label><input class="form-control'
             . ($erro === '' ? '' : ' is-invalid') . '" type="' . (self::TIPOS[$campo] ?? 'text') . '" id="' . $id
-            . '" name="viagem[' . $campo . ']" value="' . htmlspecialchars($valor) . '" maxlength="255">'
+            . '" name="viagem[' . $campo . ']" value="' . htmlspecialchars($valor) . '" maxlength="255" '
+            . DadoPessoal::ATRIBUTO . '>'
             . ($erro === '' ? '' : '<div class="invalid-feedback d-block">' . htmlspecialchars($erro) . '</div>')
             . '</div>';
     }

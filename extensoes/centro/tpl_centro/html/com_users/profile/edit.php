@@ -47,6 +47,10 @@ document.addEventListener('DOMContentLoaded', () => {
     mostrar();
 });
 JS);
+// PEN-004: nome e usuário saem cobertos na captura dos achados; o e-mail já sai pela regra automática.
+foreach (['name', 'username'] as $pessoal) {
+    $this->form->setFieldAttribute($pessoal, 'data-captura', 'ocultar');
+}
 $visiveis = [];
 $ocultos = [];
 foreach ($this->form->getFieldsets() as $grupo => $conjunto) {

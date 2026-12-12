@@ -16,4 +16,13 @@ final class Subtitulo
         return $partes === [] ? '' : '<p class="centro-subtitulo">'
             . htmlspecialchars(implode(' · ', $partes), ENT_QUOTES, 'UTF-8') . '</p>';
     }
+
+    /** O mesmo, com o nome de uma pessoa na frente, coberto na captura dos achados (PEN-004). */
+    public static function dePessoa(string $pessoa, string ...$partes): string
+    {
+        $resto = substr(self::de(...$partes), strlen('<p class="centro-subtitulo">'), -strlen('</p>'));
+        $nome = DadoPessoal::marcar(htmlspecialchars(trim($pessoa), ENT_QUOTES, 'UTF-8'));
+
+        return '<p class="centro-subtitulo">' . implode(' · ', array_filter([$nome, $resto])) . '</p>';
+    }
 }

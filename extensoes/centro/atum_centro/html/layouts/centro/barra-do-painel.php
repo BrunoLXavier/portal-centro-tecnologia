@@ -66,7 +66,8 @@ if ($imagem !== '') {
             <details class="centro-barra__area">
                 <summary><?php echo Text::_('TPL_ATUM_CENTRO_MINHA_AREA'); ?></summary>
                 <div class="centro-barra__lista">
-                    <div class="centro-barra__pessoa"><?php echo htmlspecialchars((string) $usuario->name); ?></div>
+                    <div class="centro-barra__pessoa" data-captura="ocultar">
+                        <?php echo htmlspecialchars((string) $usuario->name); ?></div>
                     <a href="<?php echo Route::_($conta); ?>"><?php echo Text::_('TPL_ATUM_CENTRO_EDITAR_CONTA'); ?></a>
                     <a href="<?php echo Route::_($sair); ?>"><?php echo Text::_('TPL_ATUM_CENTRO_SAIR'); ?></a>
                 </div>
