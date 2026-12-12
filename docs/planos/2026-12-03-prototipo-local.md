@@ -20,7 +20,7 @@ Valem para toda tarefa.
 - Nenhum segredo no repositório; senhas no `.env`, fora do Git. Dados fictícios com o domínio `exemplo.invalid`; nenhum dado pessoal real, nem em captura de tela.
 - Interface em português do Brasil, com o pacote oficial de idioma pt-BR do Joomla como padrão no site e no painel (tarefa 2b); o `com_achados` traz também `en-GB` e `es-ES`.
 - Contraste mínimo de 4,5:1, teclado com foco visível, `prefers-reduced-motion` respeitado (RN-81, RN-83).
-- Cores (variáveis CSS do tema, aproximadas, PEN-003): azul SENAI `#2b3fa6`, trama `#3d5bd9` e `#5f7cf0`; laranja SESI `#f28c28`; laranja-escuro para texto `#b85a00` (o `#c25e00` da especificação dá 4,29:1 sobre branco, abaixo da RN-83) e `#a3500a`; azul-noite `#050b18` a `#0a1430`; grafite `#121b29`; texto `#0d1a2b`, secundário `#55657a`; fundo de leitura `#eef2f7`.
+- Cores (variáveis CSS do tema, finais desde 11/12/2026): azul SENAI `#2b3fa6`, trama `#3d5bd9` e `#5f7cf0`; laranja SESI `#f28c28`; laranja-escuro para texto `#b85a00` (o `#c25e00` da especificação dá 4,29:1 sobre branco, abaixo da RN-83) e `#a3500a`; azul-noite `#050b18` a `#0a1430`; grafite `#121b29`; texto `#0d1a2b`, secundário `#55657a`; fundo de leitura `#eef2f7`.
 - Tipografia: títulos Chakra Petch 500; texto Barlow 400 e 500; horários e números Barlow Condensed 500; corpo ≥ 15 px no celular, auxiliar ≥ 12 px.
 - Sem ícones nas seções; destaques só por cor e posição (especificação, 7.3).
 - Fuso do site: `America/Sao_Paulo`. Datas e horas das visitas são gravadas no horário local (`DATE` e `TIME`), porque a agenda é de um prédio só.

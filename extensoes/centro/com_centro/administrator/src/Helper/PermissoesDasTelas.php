@@ -48,11 +48,20 @@ final class PermissoesDasTelas
         'formulario' => 'formularios',
     ];
 
+    /** @var list<string> telas que todo quem entra no componente abre */
+    private const LIVRES = ['inicio'];
+
     public static function podeVer(User $usuario, string $tela): bool
     {
+        // O Joomla acha a classe da tela por ucfirst(), então "Visitantesdodia" abre a mesma tela que
+        // "visitantesdodia": a consulta não pode diferenciar maiúsculas, e tela desconhecida é recusada.
+        $tela = strtolower($tela);
+        if (in_array($tela, self::LIVRES, true)) {
+            return true;
+        }
         $lista = self::DA_LISTA[$tela] ?? $tela;
         if (!isset(self::LISTAS[$lista])) {
-            return true;
+            return false;
         }
         [$acao, $componente] = self::LISTAS[$lista];
 
