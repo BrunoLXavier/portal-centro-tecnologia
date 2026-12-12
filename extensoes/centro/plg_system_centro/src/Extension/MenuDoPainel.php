@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Firjan\Plugin\System\Centro\Extension;
 
+use Firjan\Component\Centro\Administrator\Helper\EmailDaFirjanNoPerfil;
 use Firjan\Component\Centro\Administrator\Helper\MenuDoSuperusuario;
 use Firjan\Component\Centro\Administrator\Helper\PermissoesDasTelas;
 use Firjan\Component\Centro\Administrator\Helper\SenhaDaFirjan;
@@ -30,7 +31,8 @@ use Joomla\Registry\Registry;
  * O grupo que fica sem item o próprio Joomla tira (RN-162). Quem abre o painel cai na página Início do Centro
  * (RN-163, ADR 0012). O superusuário vê um menu por vez, o do Centro ou o do Joomla, com o botão para trocar
  * (RN-162, chamado 117). As Opções do Joomla para o Centro têm só as permissões (RN-170): salvar ali mantém as
- * opções de cada tela. No site, com a entrada pela Microsoft ligada, recusa a senha de conta @firjan.com.br (RN-176).
+ * opções de cada tela. No site, com a entrada pela Microsoft ligada, recusa a senha de conta @firjan.com.br (RN-176),
+ * e o perfil não aceita um e-mail @firjan.com.br novo (RN-202).
  */
 final class MenuDoPainel extends CMSPlugin implements SubscriberInterface
 {
@@ -172,6 +174,7 @@ final class MenuDoPainel extends CMSPlugin implements SubscriberInterface
         $aplicacao = $this->getApplication();
         if ($aplicacao instanceof CMSApplication) {
             SenhaDaFirjan::recusarSeFor($aplicacao);
+            EmailDaFirjanNoPerfil::recusarSeFor($aplicacao);
         }
         $this->levarAoInicio();
     }

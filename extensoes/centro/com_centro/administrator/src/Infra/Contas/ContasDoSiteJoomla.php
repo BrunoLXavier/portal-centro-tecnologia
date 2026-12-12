@@ -43,6 +43,27 @@ final class ContasDoSiteJoomla implements ContasDoSite
         )->execute();
         $linha = (object) ['user_id' => $conta, 'oid' => $oid, 'ligada_em' => Factory::getDate()->toSql()];
         $banco->insertObject('#__centro_contas_microsoft', $linha);
+        $this->encerrarSessoes($conta);
+    }
+
+    /**
+     * RN-202: a conta que passa a ser de quem entrou pela Microsoft não fica aberta em outro navegador, nem pela
+     * sessão nem pelo "Permanecer conectado" de quem a usava antes.
+     */
+    private function encerrarSessoes(int $conta): void
+    {
+        $banco = $this->banco;
+        $banco->setQuery(
+            $banco->getQuery(true)->delete('#__session')
+                ->where($banco->quoteName('userid') . ' = :conta')->bind(':conta', $conta, ParameterType::INTEGER)
+        )->execute();
+        $usuario = $banco->getQuery(true)->select($banco->quoteName('username'))->from('#__users')
+            ->where($banco->quoteName('id') . ' = :conta')->bind(':conta', $conta, ParameterType::INTEGER);
+        $banco->setQuery(
+            $banco->getQuery(true)->delete('#__user_keys')
+                ->where($banco->quoteName('user_id') . ' = :usuario')
+                ->bind(':usuario', (string) $banco->setQuery($usuario)->loadResult())
+        )->execute();
     }
 
     public function criar(IdentidadeMicrosoft $identidade): int
