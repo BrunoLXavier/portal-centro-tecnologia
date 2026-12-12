@@ -7,6 +7,9 @@ namespace Firjan\Plugin\Fields\Centro\Extension;
 use Firjan\Component\Centro\Administrator\Dominio\Formatos\Telefone;
 use Firjan\Component\Centro\Administrator\Extension\CentroComponent;
 use Firjan\Component\Centro\Administrator\Field\TelefoneField;
+use Firjan\Component\Centro\Site\Helper\FormularioDoSite;
+use Joomla\CMS\Application\CMSWebApplicationInterface;
+use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Form\FormHelper;
 use Joomla\Component\Fields\Administrator\Plugin\FieldsPlugin;
@@ -38,6 +41,7 @@ final class Centro extends FieldsPlugin implements SubscriberInterface
             $no->setAttribute('validate', 'telefone');
             $no->setAttribute('message', Telefone::MENSAGEM);
             $no->setAttribute('filter', TelefoneField::class . '::formatar');
+            $this->formatoAoDigitar($no);
         }
 
         if ($no !== null && $field->context === 'com_users.user') {
@@ -45,6 +49,20 @@ final class Centro extends FieldsPlugin implements SubscriberInterface
         }
 
         return $no;
+    }
+
+    /** PEN-010: no site, o telefone ganha o formato enquanto se digita, como nos formulários (RN-136). */
+    private function formatoAoDigitar(\DOMElement $no): void
+    {
+        $aplicacao = $this->getApplication();
+        if (!$aplicacao instanceof CMSWebApplicationInterface || !$aplicacao->isClient('site')) {
+            return;
+        }
+        $documento = $aplicacao->getDocument();
+        if ($documento instanceof HtmlDocument) {
+            $no->setAttribute('data-formato', 'telefone');
+            FormularioDoSite::usarFormatos($documento);
+        }
     }
 
     /**

@@ -91,12 +91,15 @@ final class CamposDoCaminho
             return '';
         }
         // RN-128 (achado 94): em cartões; dois lado a lado, como Sim e Não.
+        $obrigatorio = $this->obrigatorio($nome, $obrigatorio);
         $html = '<fieldset class="escolha' . (count($opcoes) === 2 ? ' escolha--lado' : '') . '"><legend>'
-            . $this->rotulo($nome, $rotulo, $this->obrigatorio($nome, $obrigatorio)) . '</legend>';
+            . $this->rotulo($nome, $rotulo, $obrigatorio) . '</legend>';
         foreach ($opcoes as $valor => $chave) {
             $marcado = ($this->valores[$nome] ?? '') === (string) $valor ? ' checked' : '';
+            // PEN-009: o navegador cobra a escolha antes do resumo (RN-133); desligada no desvio fechado, não cobra.
             $html .= '<label class="escolha__item"><input type="radio" id="' . $this->id($nome) . '_' . $valor
-                . '" name="' . $this->nome($nome) . '" value="' . $valor . '"' . $marcado . '><span'
+                . '" name="' . $this->nome($nome) . '" value="' . $valor . '"' . ($obrigatorio ? ' required' : '')
+                . $marcado . '><span'
                 . ' class="escolha__texto">' . Text::_($chave) . '</span></label>';
         }
 
@@ -130,7 +133,7 @@ final class CamposDoCaminho
         foreach ($opcoes as $opcao) {
             $html .= Escolha::opcaoDaSelecao($opcao, $atual);
         }
-        $html = Escolha::comBusca($html . '</select>', $opcoes) . Escolha::descricaoAbaixo($this->id($nome), $opcoes);
+        $html = Escolha::comBusca($html . '</select>') . Escolha::descricaoAbaixo($this->id($nome), $opcoes);
         $html = $this->grupo($nome, $this->rotulo($nome, $rotulo, $obrigatorio), $html);
         if (!$comOutro) {
             return $html;

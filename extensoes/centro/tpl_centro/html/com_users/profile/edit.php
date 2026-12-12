@@ -26,6 +26,7 @@ $rotulos = $trocaObrigatoria
     : [
         'name' => 'TPL_CENTRO_CONTA_NOME',
         'email1' => 'TPL_CENTRO_CONTA_EMAIL',
+        'telefone' => 'TPL_CENTRO_CONTA_TELEFONE',
         'unidade' => 'TPL_CENTRO_CONTA_UNIDADE',
         'unidade-outra' => 'TPL_CENTRO_CONTA_UNIDADE_QUAL',
         'coordenacao' => 'TPL_CENTRO_CONTA_COORDENACAO',
@@ -33,6 +34,7 @@ $rotulos = $trocaObrigatoria
         'password1' => 'TPL_CENTRO_CONTA_SENHA_NOVA',
         'password2' => 'TPL_CENTRO_CONTA_SENHA_REPETIR',
     ];
+$ajudas = ['telefone' => 'TPL_CENTRO_CONTA_TELEFONE_AJUDA'];
 $daFirjan = CentroComponent::instancia()->contas()->contas()->ligada((int) $this->data->id);
 if ($daFirjan) {
     unset($rotulos['name'], $rotulos['email1'], $rotulos['password1'], $rotulos['password2']);
@@ -76,9 +78,10 @@ foreach ($this->form->getFieldsets() as $grupo => $conjunto) {
                     <label class="form-label" for="<?php echo $visiveis[$nome]->id; ?>">
                         <?php echo Text::_($rotulo); ?></label>
                     <?php echo $visiveis[$nome]->input; ?>
-                    <?php // RN-145: no gestor, a explicação de cargo e coordenação só para leitura. ?>
-                    <?php if ((string) $visiveis[$nome]->description !== '') : ?>
-                        <div class="form-text"><?php echo Text::_((string) $visiveis[$nome]->description); ?></div>
+                    <?php // RN-145: a explicação de cargo e coordenação do gestor; PEN-010: a ajuda do telefone. ?>
+                    <?php $ajuda = (string) $visiveis[$nome]->description ?: ($ajudas[$nome] ?? ''); ?>
+                    <?php if ($ajuda !== '') : ?>
+                        <div class="form-text"><?php echo Text::_($ajuda); ?></div>
                     <?php endif; ?>
                 </div>
             <?php endif; ?>
