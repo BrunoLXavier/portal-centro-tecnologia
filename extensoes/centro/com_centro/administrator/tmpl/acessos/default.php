@@ -4,6 +4,7 @@
 
 declare(strict_types=1);
 
+use Firjan\Component\Centro\Administrator\Helper\DadoPessoal;
 use Firjan\Component\Centro\Administrator\Helper\OpcoesDaTela;
 use Firjan\Component\Centro\Administrator\Dominio\Acesso\EstadoAcesso;
 use Firjan\Component\Centro\Administrator\Dominio\Listas\Opcao;
@@ -97,15 +98,15 @@ $selecao = function (string $nome, string $rotulo, array $opcoes, string $atual)
                     <td><?php echo NoticiaenviadaModel::quando((string) $item->criado_em); ?></td>
                     <th scope="row">
                         <a href="<?php echo Route::_($abrir . (int) $item->id); ?>">
-                            <?php echo $this->escape((string) $item->recebe_nome); ?></a>
+                            <?php echo DadoPessoal::marcar($this->escape((string) $item->recebe_nome)); ?></a>
                         <div class="small text-muted fw-normal">
                             <?php echo $this->escape((string) $item->contratacao); ?>
                             <?php if ($item->nome !== $item->recebe_nome) : ?>
-                                <?php $porQuem = $this->escape((string) $item->nome); ?>
+                                <?php $porQuem = DadoPessoal::marcar($this->escape((string) $item->nome)); ?>
                                 · <?php echo Text::sprintf('COM_CENTRO_ACESSO_PEDIDO_POR', $porQuem); ?>
                             <?php endif; ?></div>
                     </th>
-                    <td><?php echo $item->cpf_finais === null ? '—'
+                    <td data-captura="ocultar"><?php echo $item->cpf_finais === null ? '—'
                         : $this->escape(Cpf::mascaraDosFinais((string) $item->cpf_finais)); ?></td>
                     <td><?php echo $this->escape((string) $item->cracha); ?></td>
                     <td><?php echo $this->escape((string) $item->area); ?></td>

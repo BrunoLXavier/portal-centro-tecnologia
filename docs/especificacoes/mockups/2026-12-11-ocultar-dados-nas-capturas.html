@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site do Centro: dados pessoais cobertos nas capturas dos achados</title>
+<meta name="claude:search" content="Mockup clicável de alta fidelidade da janela Relatar achado, com antes e depois da captura de tela. Mostra nomes, e-mails e telefones cobertos por uma faixa cinza escrita dado pessoal, no painel e no site. Troca entre computador e celular, tema claro e escuro e estados da tela.">
+<style>
+:root{color-scheme:light dark;--cbg:light-dark(#f3f4f6,#0f1215);--cink:light-dark(#212529,#e9ecef);--cink2:light-dark(#505153,#aeb4bb);--cline:light-dark(#d6d9df,#2c333a);--cpan:light-dark(#fff,#171b20)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cbg);color:var(--cink);font:15px/1.5 system-ui,"Segoe UI",sans-serif}
+.casca{max-width:1480px;margin:0 auto;padding:20px max(3vw,16px) 40px}
+.casca h1{font-size:24px;margin:0 0 4px}
+.casca .sub{color:var(--cink2);margin:0 0 16px;max-width:75ch}
+.esc{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;background:var(--cpan);border:1px solid var(--cline);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.esc fieldset{border:0;margin:0;padding:0;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.esc legend{float:left;font-size:13px;color:var(--cink2);margin-right:6px}
+.seg{border:1px solid var(--cline);background:transparent;color:var(--cink);border-radius:6px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer;min-height:34px}
+.seg[aria-pressed=true]{background:var(--cink);border-color:var(--cink);color:var(--cbg);font-weight:600}
+.telas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.nota{background:var(--cpan);border:1px solid var(--cline);border-radius:10px;padding:10px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.nota .req{font-size:13px;color:var(--cink2)}
+.palco{display:flex;justify-content:center;overflow-x:auto}
+.palco.pc .fr{width:100%;min-width:980px;min-height:640px}
+.palco.cel .fr{width:360px;min-height:700px;border-radius:22px;box-shadow:0 0 0 8px #2b2f33}
+
+/* Identidade do site do Centro (tpl_centro e atum_centro). */
+.fr{--bg:#eef2f7;--sf:#fff;--ink:#0d1a2b;--ink2:#55657a;--line:#d3dbe6;--acc:#2b3fa6;--onacc:#fff;--lar:#f28c28;--erbg:#fbe3e1;--erink:#9b1c14;--avbg:#fff4d6;--avink:#6b4a00;--erro:#b3261e;--sug:#2b3fa6;
+  background:var(--bg);color:var(--ink);font:14px/1.5 "Barlow",system-ui,sans-serif;border:1px solid var(--line);overflow:hidden}
+.fr.escuro{--bg:#0a1430;--sf:#121b29;--ink:#e9eef5;--ink2:#a9b6c7;--line:#2a3850;--acc:#7f93ff;--onacc:#050b18;--erbg:#3d1916;--erink:#ffb4ab;--avbg:#3a2f12;--avink:#f3d58a;--erro:#ff8a80;--sug:#9fb0ff}
+.fr .cab{display:flex;align-items:center;gap:12px;padding:0 16px;height:56px;background:#050b18;color:#fff;border-bottom:3px solid var(--lar);font:500 16px "Chakra Petch",sans-serif}
+.fr .cab .pill{margin-left:auto;font:13px "Barlow",sans-serif;border:1px solid #fff6;padding:4px 10px}
+.fr .corpo{padding:20px}
+.fr h2,.fr h3{font-family:"Chakra Petch",sans-serif;font-weight:500;margin:0 0 8px}
+.fr .b{min-height:36px;padding:6px 14px;border:1px solid var(--line);background:var(--sf);color:var(--ink);font:500 14px "Chakra Petch",sans-serif;cursor:pointer}
+.fr .b.p{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.fr .painel{background:var(--sf);border:1px solid var(--line);padding:24px;text-align:center;color:var(--ink2)}
+.fr .painel.erro{background:var(--erbg);color:var(--erink);border-color:transparent}
+.fr .painel.aviso{background:var(--avbg);color:var(--avink);border-color:transparent}
+.fr .esqueleto{height:14px;background:var(--line);margin:10px 0;animation:pulsa 1.2s ease-in-out infinite}
+@keyframes pulsa{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.fr .esqueleto{animation:none}}
+
+/* Janela "Relatar achado" e a imagem capturada */
+.dlg{background:var(--sf);border:1px solid var(--line);padding:14px;max-width:760px;margin:0 auto;box-shadow:0 10px 40px #050b1855}
+.dlg .topo{display:flex;justify-content:space-between;align-items:baseline}
+.dlg .passo{margin:4px 0 6px;font-size:14px}
+.dlg .aviso-dp{display:flex;gap:8px;align-items:flex-start;background:var(--bg);border-left:4px solid #5b6675;padding:8px 10px;margin:0 0 8px;font-size:13px;color:var(--ink2)}
+.dlg .ferr{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dlg .ferr .t{border:2px solid currentColor;background:var(--sf);padding:4px 10px;font:500 13px "Chakra Petch",sans-serif}
+.cap{border:1px solid #9aa7b8;background:#eef2f7;color:#0d1a2b;position:relative;font:13px/1.45 "Barlow",sans-serif;overflow:hidden}
+.cap .bar{background:#050b18;color:#fff;padding:8px 12px;display:flex;gap:14px;align-items:center;font-size:12px}
+.cap .bar .eu{margin-left:auto}
+.cap .pg{padding:12px}
+.cap h4{font:500 15px "Chakra Petch",sans-serif;margin:0 0 8px}
+.cap .lin{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;align-items:center;margin-bottom:6px}
+.cap .lin > span:first-child{color:#55657a}
+.cap .campo{background:#fff;border:1px solid #c5cfdc;padding:4px 8px;min-height:28px}
+.cap table{width:100%;border-collapse:collapse;background:#fff}
+.cap th,.cap td{border-bottom:1px solid #d3dbe6;padding:5px 6px;text-align:left;font-size:12px}
+.cap th{background:#f6f8fb;font-weight:500}
+.cap .marca{position:absolute;border:3px solid #b3261e;border-radius:4px}
+.cap .num{position:absolute;background:#b3261e;color:#fff;font:600 11px system-ui;width:20px;height:20px;border-radius:50%;display:grid;place-items:center}
+/* A faixa: cinza, com a palavra; nunca preta, para não confundir com a tarja desenhada à mão (resposta 4A). */
+.dp{display:inline-flex;align-items:center;justify-content:center;background:#5b6675;color:#fff;font:600 10px/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:0 6px;min-height:18px;vertical-align:middle;white-space:nowrap;overflow:hidden}
+.campo .dp,.lin .dp.cheia{display:flex;width:100%;min-height:26px;margin:-4px -8px;width:calc(100% + 16px)}
+td .dp{width:100%;display:flex}
+.antes .dp{background:none;color:inherit;font:inherit;letter-spacing:0;text-transform:none;padding:0}
+.legenda{font-size:12px;color:var(--ink2);margin-top:6px}
+.lado{display:flex;gap:6px;margin:0 0 8px}
+.ficha-achado{display:grid;grid-template-columns:1fr 280px;gap:16px}
+.ficha-achado .card{background:var(--sf);border:1px solid var(--line);padding:12px}
+.palco.cel .ficha-achado{grid-template-columns:1fr}
+.palco.cel .cap .lin{grid-template-columns:1fr}
+.palco.cel .dlg{padding:10px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;background:var(--bg);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="casca">
+  <h1>Dados pessoais cobertos nas capturas dos achados (PEN-004)</h1>
+  <p class="sub">Alta fidelidade. Respostas 1A 2A 3A 4A 5A 6A. Em cada captura, use "Hoje" e "Com a mudança" para comparar. Todos os nomes e e-mails são fictícios (exemplo.invalid).</p>
+  <div class="esc">
+    <fieldset><legend>Aparelho</legend><button class="seg" data-g="aparelho" data-v="pc">Computador</button><button class="seg" data-g="aparelho" data-v="cel">Celular 360 px</button></fieldset>
+    <fieldset><legend>Tema</legend><button class="seg" data-g="tema" data-v="claro">Claro</button><button class="seg" data-g="tema" data-v="escuro">Escuro</button></fieldset>
+    <fieldset><legend>Estado</legend><button class="seg" data-g="estado" data-v="normal">Normal</button><button class="seg" data-g="estado" data-v="vazio">Vazio</button><button class="seg" data-g="estado" data-v="erro">Erro</button><button class="seg" data-g="estado" data-v="carregando">Carregando</button><button class="seg" data-g="estado" data-v="sem-permissao">Sem permissão</button></fieldset>
+  </div>
+  <nav class="telas" id="abas"></nav>
+  <div class="nota"><span id="nota-tela"></span><span class="req" id="nota-req"></span></div>
+  <div class="palco" id="palco"><div class="fr" id="fr"><div class="cab" id="fr-cab"></div><div class="corpo" id="fr-corpo"></div></div></div>
+</div>
+<script>
+let antes = false;
+const dp = (txt, cheia) => '<span class="dp' + (cheia ? ' cheia' : '') + '">' + (antes ? txt : 'dado pessoal') + '</span>';
+const lado = () => '<div class="lado"><button class="b' + (antes ? ' p' : '') + '" data-antes="1">Hoje</button><button class="b' + (antes ? '' : ' p') + '" data-antes="0">Com a mudança</button></div>';
+const aviso = () => antes ? '' : '<p class="aviso-dp"><span aria-hidden="true">■</span><span>Nomes, e-mails, telefones e documentos saem cobertos pela faixa cinza. Se o problema estiver num desses campos, conte no próximo passo.</span></p>';
+const dialogo = (passo, captura) => '<div class="dlg"><div class="topo"><h2>Relatar achado</h2><button class="b">Fechar</button></div>' +
+  '<p class="passo">' + passo + '</p>' + aviso() + lado() + captura +
+  '<div class="ferr"><span class="t" style="color:var(--erro)">Erro</span><span class="t" style="color:#b45309">Atenção</span><span class="t" style="color:var(--sug)">Sugestão</span><span class="t">Tarja</span></div>' +
+  '<p style="margin:8px 0 0"><button class="b p" style="width:100%">Continuar com 1 marcação</button></p></div>';
+
+const capFicha = () => '<div class="cap' + (antes ? ' antes' : '') + '"><div class="bar"><b>Centro de Tecnologia · Painel</b><span>Visitas</span><span class="eu">' + dp('Bruno Exemplo') + '</span></div><div class="pg">' +
+  '<h4>Visita 124: Indústria Exemplo S.A.</h4>' +
+  '<div class="lin"><span>Demandante</span><span class="campo">' + dp('Ana Exemplo da Silva', 1) + '</span></div>' +
+  '<div class="lin"><span>E-mail</span><span class="campo">' + dp('ana.silva@exemplo.invalid', 1) + '</span></div>' +
+  '<div class="lin"><span>Telefone</span><span class="campo">' + dp('(21) 99999-0000', 1) + '</span></div>' +
+  '<div class="lin"><span>Unidade</span><span class="campo">Instituto SENAI de Inovação</span></div>' +
+  '<div class="lin"><span>Quando</span><span class="campo">Ter 15/12/26, 9h às 11h30</span></div>' +
+  '<div class="lin"><span>Sala</span><span class="campo">Auditório</span></div>' +
+  '<div class="lin"><span>Estado</span><span class="campo">Aprovada</span></div>' +
+  '</div><span class="marca" style="left:150px;top:206px;width:200px;height:32px"></span><span class="num" style="left:340px;top:196px">1</span></div>';
+
+const capLista = () => '<div class="cap' + (antes ? ' antes' : '') + '"><div class="bar"><b>Centro de Tecnologia · Painel</b><span>Visitas</span><span class="eu">' + dp('Bruno Exemplo') + '</span></div><div class="pg"><h4>Agenda de visitas</h4>' +
+  '<table><thead><tr><th>Data</th><th>Organizações</th><th>Demandante</th><th>Sala</th><th>Estado</th></tr></thead><tbody>' +
+  [['Ter 15/12','Indústria Exemplo S.A.','Ana Exemplo da Silva','Auditório','Aprovada'],['Qua 16/12','Escola Fictícia','Carlos Teste Souza','Sala 2','Pedida'],['Qui 17/12','Startup Modelo','Beatriz Amostra','Hub+','Aprovada']]
+    .map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + dp(r[2]) + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td></tr>').join('') +
+  '</tbody></table></div></div>';
+
+const capSite = () => '<div class="cap' + (antes ? ' antes' : '') + '"><div class="bar"><b>Centro de Tecnologia</b><span>Agenda</span><span>Pedidos</span><span class="eu">Minha área: ' + dp('Ana Exemplo') + '</span></div><div class="pg">' +
+  '<h4>Pedir visita · 1. Solicitante</h4>' +
+  '<div class="lin"><span>Nome</span><span class="campo">' + dp('Ana Exemplo da Silva', 1) + '</span></div>' +
+  '<div class="lin"><span>E-mail</span><span class="campo">' + dp('ana.silva@exemplo.invalid', 1) + '</span></div>' +
+  '<div class="lin"><span>Unidade</span><span class="campo">Instituto SENAI de Inovação</span></div>' +
+  '<h4 style="margin-top:12px">6. Visitantes</h4>' +
+  '<table><thead><tr><th>Nome</th><th>E-mail</th><th>Organização</th></tr></thead><tbody>' +
+  [['Davi Fictício','davi@exemplo.invalid','Indústria Exemplo S.A.'],['Elisa Modelo','elisa@exemplo.invalid','Indústria Exemplo S.A.']]
+    .map(r => '<tr><td>' + dp(r[0]) + '</td><td>' + dp(r[1]) + '</td><td>' + r[2] + '</td></tr>').join('') +
+  '</tbody></table></div></div>';
+
+const TELAS = [
+  {id:'ficha', nome:'1. Relatar achado sobre a ficha da visita (painel)', req:'PEN-004, RN-ACH-05; respostas 1A, 3A, 4A, 5A', normal: () =>
+    dialogo('Passo 1 de 2: marque na imagem o que quer relatar.', capFicha()),
+    vazio: () => '<div class="painel">A janela não tem estado vazio: sempre abre com a captura da tela à vista. Uma tela sem nenhum dado pessoal sai igual a hoje, sem faixa e com o aviso.</div>',
+    erro: () => '<div class="painel erro">Não foi possível capturar a tela. Tente de novo.<br><small>Mensagem de hoje. Se a cobertura dos dados falhar, a captura falha inteira: nunca sai uma imagem sem cobrir.</small></div>',
+    carregando: () => '<div class="painel">Preparando a captura… (alguns décimos de segundo; a cobertura é feita na cópia da página, antes de a imagem existir)</div>',
+    semPermissao: () => '<div class="painel aviso">O botão Relatar achado só aparece para quem entrou com login (RN-ACH-01). Sem login, não há captura.</div>'},
+  {id:'lista', nome:'2. Captura de uma lista do painel', req:'PEN-004; respostas 1A, 3A (marca nas células)', normal: () =>
+    dialogo('Passo 1 de 2: marque na imagem o que quer relatar.', capLista()) + '<p class="legenda">O nome do demandante numa célula de tabela não tem como ser reconhecido por regra: a coluna leva a marca no leiaute. Organização, sala, datas e estados continuam visíveis (não são dados pessoais, resposta 1A).</p>',
+    vazio: () => '<div class="painel">Lista vazia: a captura sai sem faixa, igual a hoje.</div>'},
+  {id:'site', nome:'3. Captura de um formulário do site', req:'PEN-004; respostas 2A (dados da própria pessoa também), 3A', normal: () =>
+    dialogo('Passo 1 de 2: marque na imagem o que quer relatar.', capSite()) + '<p class="legenda">O nome de quem relata (Minha área) e o bloco Solicitante, preenchido pelo perfil, também saem cobertos (2A). Campos de e-mail e telefone são cobertos pela regra automática mesmo que um leiaute novo esqueça a marca.</p>',
+    vazio: () => '<div class="painel">Formulário em branco: os campos vazios saem cobertos do mesmo jeito, para a imagem não mudar conforme o preenchimento.</div>'},
+  {id:'leitura', nome:'4. Achado gravado, visto pela administração', req:'RN-ACH-05; resposta 6A', normal: () =>
+    '<div class="ficha-achado"><div><h2>Achado 134 · Erro</h2>' + lado() + capFicha() +
+    '<p class="legenda">A imagem gravada é a mesma que a pessoa viu no passo 1: a faixa já está nela, não há como descobrir depois (5A).</p></div>' +
+    '<div class="card"><h3>Detalhes</h3><p><span class="tag">Aberto</span></p><p><b>1 · Erro</b><br>O horário do fim aparece antes do início.</p><p class="legenda">Capturas registradas antes desta versão ficam como estão e somem pela retenção de 180 dias (6A).</p></div></div>',
+    vazio: () => '<div class="painel">Achado sem captura (envio antigo ou falha): a ficha mostra só o texto, como hoje.</div>',
+    semPermissao: () => '<div class="painel aviso">Só quem administra os achados abre esta ficha (permissões do com_achados, sem mudança).</div>'},
+];
+const PADRAO = {
+  vazio: t => '<div class="painel">Nenhum registro em "' + t.nome + '" ainda.</div>',
+  erro: () => '<div class="painel erro">Não foi possível capturar a tela. Tente de novo.</div>',
+  carregando: () => '<div aria-busy="true">' + '<div class="esqueleto"></div>'.repeat(6) + '</div>',
+  'sem-permissao': () => '<div class="painel aviso">O botão Relatar achado só aparece para quem entrou com login (RN-ACH-01).</div>',
+};
+const est = {aparelho:'pc', tema:'claro', estado:'normal', tela:TELAS[0].id};
+function desenha() {
+  const t = TELAS.find(x => x.id === est.tela);
+  document.querySelectorAll('.esc .seg').forEach(b => b.setAttribute('aria-pressed', est[b.dataset.g] === b.dataset.v));
+  document.querySelectorAll('#abas .seg').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === est.tela));
+  document.getElementById('palco').className = 'palco ' + est.aparelho;
+  document.getElementById('fr').className = 'fr' + (est.tema === 'escuro' ? ' escuro' : '');
+  document.getElementById('nota-tela').textContent = t.nome;
+  document.getElementById('nota-req').textContent = 'Requisitos: ' + t.req;
+  document.getElementById('fr-cab').innerHTML = 'Relatar achado <span class="pill">' + (antes ? 'Hoje: só senhas cobertas' : 'Com a mudança') + '</span>';
+  const chave = est.estado === 'sem-permissao' ? 'semPermissao' : est.estado;
+  document.getElementById('fr-corpo').innerHTML = t[chave] ? t[chave]() : (est.estado === 'normal' ? t.normal() : PADRAO[est.estado](t));
+}
+const abas = document.getElementById('abas');
+TELAS.forEach(t => { const b = document.createElement('button'); b.className = 'seg'; b.dataset.g = 'tela'; b.dataset.v = t.id; b.textContent = t.nome; abas.appendChild(b); });
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-antes]'); if (a) { antes = a.dataset.antes === '1'; desenha(); return; }
+  const s = e.target.closest('.seg'); if (s) { est[s.dataset.g] = s.dataset.v; desenha(); return; }
+  const ir = e.target.closest('[data-ir]'); if (ir) { est.tela = ir.dataset.ir; est.estado = 'normal'; desenha(); }
+});
+desenha();
+</script>
+</body>
+</html>
