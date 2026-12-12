@@ -24,7 +24,7 @@ final class PermissoesDasTelasTest extends TestCase
     #[TestDox('RF-15: a lista da recepção com maiúscula exige a mesma permissão que em minúsculas')]
     public function testMaiusculaNaoPulaAPermissao(): void
     {
-        $manutencao = new User(['centro.manutencao.gerir']);
+        $manutencao = self::usuario('centro.manutencao.gerir');
 
         self::assertFalse(PermissoesDasTelas::podeVer($manutencao, 'visitantesdodia'));
         self::assertFalse(PermissoesDasTelas::podeVer($manutencao, 'Visitantesdodia'));
@@ -35,7 +35,7 @@ final class PermissoesDasTelasTest extends TestCase
     #[TestDox('RF-15: quem tem a permissão abre a tela com qualquer grafia do nome')]
     public function testQuemTemAPermissaoAbre(): void
     {
-        $recepcao = new User(['centro.visitantes.ver']);
+        $recepcao = self::usuario('centro.visitantes.ver');
 
         self::assertTrue(PermissoesDasTelas::podeVer($recepcao, 'Visitantesdodia'));
         self::assertTrue(PermissoesDasTelas::podeVer($recepcao, 'visitanteavulso'));
@@ -44,10 +44,30 @@ final class PermissoesDasTelasTest extends TestCase
     #[TestDox('RF-15: tela que o mapa não conhece é recusada, e o Início é livre')]
     public function testTelaDesconhecidaERecusadaEInicioLivre(): void
     {
-        $semNada = new User();
+        $semNada = self::usuario();
 
         self::assertFalse(PermissoesDasTelas::podeVer($semNada, 'telanova'));
         self::assertTrue(PermissoesDasTelas::podeVer($semNada, 'inicio'));
         self::assertTrue(PermissoesDasTelas::podeVer($semNada, 'Inicio'));
+    }
+
+    /** Usuário com só as ações dadas; o construtor do User verdadeiro carregaria a conta do banco. */
+    private static function usuario(string ...$acoes): User
+    {
+        return new class ($acoes) extends User {
+            /** @param list<string> $acoes */
+            public function __construct(private readonly array $acoes)
+            {
+            }
+
+            /**
+             * @param string $action
+             * @param string|null $assetname
+             */
+            public function authorise($action, $assetname = null): bool
+            {
+                return in_array($action, $this->acoes, true);
+            }
+        };
     }
 }

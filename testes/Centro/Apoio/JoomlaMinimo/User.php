@@ -10,14 +10,10 @@ namespace Joomla\CMS\User;
 if (!class_exists(User::class)) {
     class User
     {
-        /** @param list<string> $acoes as ações que o usuário tem */
-        public function __construct(private readonly array $acoes = [])
+        /** @return bool */
+        public function authorise($action, $assetname = null)
         {
-        }
-
-        public function authorise(string $acao, ?string $ativo = null): bool
-        {
-            return in_array($acao, $this->acoes, true);
+            return false;
         }
     }
 }
