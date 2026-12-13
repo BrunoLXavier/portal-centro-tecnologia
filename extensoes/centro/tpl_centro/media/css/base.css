@@ -106,6 +106,9 @@ h2,.h4{font-size:1.375rem;margin:2.1rem 0 .75rem}
 /* Formulários do Forms (mockup 2026-12-04): Sim e Não lado a lado, prazo em faixa e bloco que se abre com Sim. */
 .escolha--lado{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
 .escolha--lado legend,.escolha--lado .invalid-feedback{grid-column:1 / -1}
+/* PEN-009: a escolha obrigatória sem resposta, marcada pela conferência antes do resumo (RN-133). */
+.escolha__item:has(> input.is-invalid){border-color:var(--bs-form-invalid-color,#b42318);
+  box-shadow:inset 0 0 0 1px var(--bs-form-invalid-color,#b42318)}
 .centro-pedido__prazo{background:#fff4e6;border:1px solid #e3b27a;color:#6b3a06;padding:8px 10px;font-size:14px}
 /* RN-130: o Solicitante de quem entrou, numa linha, com Corrigir. */
 .solicitante-resumo{margin:0 0 16px}

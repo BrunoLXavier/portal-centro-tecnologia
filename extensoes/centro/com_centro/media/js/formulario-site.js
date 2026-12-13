@@ -66,7 +66,37 @@
     }
   });
 
-  window.CentroFormulario = { texto, titulos, porBloco, doBloco, marcar };
+  // PEN-011: a seleção com busca (Choices.js) refaz as opções a partir do <select>; esconder a opção não basta. O
+  // filtro feito por script (centros de custo e coordenações, RN-134, RN-137) tira e devolve as opções do <select> e
+  // pede à busca que as releia. A lista inteira, na ordem de origem, fica guardada.
+  const guardadas = new WeakMap();
+  const opcoes = (lista) => {
+    if (!guardadas.has(lista)) {
+      guardadas.set(lista, [...lista.options]);
+    }
+    return guardadas.get(lista);
+  };
+  const buscaDe = (lista) => lista.closest('joomla-field-fancy-select')?.choicesInstance;
+  // A busca, ao tirar a escolha de antes, desmarca a opção do <select>: o valor vai por último.
+  const escolher = (lista, valor) => {
+    const busca = buscaDe(lista);
+    if (busca) {
+      busca.removeActiveItems();
+      busca.setChoiceByValue(valor);
+    }
+    lista.value = valor;
+  };
+  const filtrarOpcoes = (lista, mostra) => {
+    const valor = lista.value;
+    const todas = opcoes(lista);
+    const visiveis = todas.filter((opcao) => opcao.value === '' || mostra(opcao));
+    todas.filter((opcao) => !visiveis.includes(opcao)).forEach((opcao) => opcao.remove());
+    visiveis.forEach((opcao) => lista.appendChild(opcao));
+    buscaDe(lista)?.refresh(false, false, true);
+    escolher(lista, visiveis.some((opcao) => opcao.value === valor) ? valor : '');
+  };
+
+  window.CentroFormulario = { texto, titulos, porBloco, doBloco, marcar, opcoes, filtrarOpcoes, escolher };
 
   const iniciar = (form) => {
     const nav = document.createElement('nav');
@@ -200,15 +230,31 @@
 
   // RN-148: a busca (Choices.js) que nasce dentro de um caminho desligado se desliga, e a seleção junto, para sempre;
   // quando o script da página liga e mostra o caminho, as duas voltam. Escondida, a busca fica como está.
+  // PEN-011: a busca procura também na descrição da opção (data-label-description, RN-146). O Choices.js do Joomla
+  // não tem opção para isso: acrescenta-se a chave à busca interna dele; se ela mudar numa versão nova, a busca volta a
+  // procurar só no nome.
+  const DESCRICAO = 'labelDescription.trusted';
+  const comDescricao = (busca) => {
+    const chaves = busca._searcher?._fuseOptions?.keys;
+    if (Array.isArray(chaves) && !chaves.includes(DESCRICAO)) {
+      chaves.push(DESCRICAO);
+      busca._searcher.reset();
+    }
+  };
+
   const ligarBuscas = (form) => {
     const ligar = () => form.querySelectorAll('joomla-field-fancy-select').forEach((campo) => {
       const busca = campo.choicesInstance;
+      if (busca) {
+        comDescricao(busca);
+      }
       if (busca && busca.containerOuter.isDisabled && !campo.closest('fieldset:disabled, [hidden]')) {
         busca.enable();
       }
     });
-    // Depois dos outros ouvintes da mudança, que ligam e desligam os blocos.
+    // Depois dos outros ouvintes da mudança, que ligam e desligam os blocos; a busca pode nascer depois do script.
     form.addEventListener('change', () => setTimeout(ligar));
+    form.addEventListener('focusin', ligar);
     if (window.customElements) {
       customElements.whenDefined('joomla-field-fancy-select').then(ligar);
     }

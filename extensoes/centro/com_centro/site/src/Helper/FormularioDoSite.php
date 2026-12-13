@@ -28,11 +28,23 @@ final class FormularioDoSite
     public static function usar(Document $documento): void
     {
         $documento->getWebAssetManager()->useScript('com_centro.formulario-site')
-            ->useScript('com_centro.formulario-resumo')->useScript('com_centro.formatos-site');
+            ->useScript('com_centro.formulario-resumo');
+        self::usarFormatos($documento);
         CartaoDeArquivo::usar($documento);
         foreach (self::TEXTOS as $chave) {
             Text::script('COM_CENTRO_SITE_' . $chave);
         }
+    }
+
+    /**
+     * Só os formatos (RN-136), também fora do com_centro, como no telefone de Minha conta (PEN-010): lá o Joomla não
+     * carrega o registro de recursos do componente.
+     */
+    public static function usarFormatos(Document $documento): void
+    {
+        $recursos = $documento->getWebAssetManager();
+        $recursos->getRegistry()->addExtensionRegistryFile('com_centro');
+        $recursos->useScript('com_centro.formatos-site');
         $documento->addScriptOptions('com_centro.formatos', [
             'telefone' => Telefone::MENSAGEM,
             'cep' => Cep::MENSAGEM,
