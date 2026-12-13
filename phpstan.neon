@@ -21,3 +21,5 @@ parameters:
             - testes/Centro/Apoio/JoomlaMinimo/ParameterType.php
             - testes/Centro/Apoio/JoomlaMinimo/Registry.php
             - testes/Centro/Apoio/JoomlaMinimo/User.php
+            - testes/Centro/Apoio/JoomlaMinimo/Text.php
+            - testes/Centro/Apoio/JoomlaMinimo/Factory.php
