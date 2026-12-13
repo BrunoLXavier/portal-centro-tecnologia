@@ -27,7 +27,8 @@ $realizadas = array_values(array_filter($doDia, static fn (ItemDaAgenda $item): 
 $restantes = array_values(array_filter($doDia, static fn (ItemDaAgenda $item): bool => !$item->realizada));
 $agora = $agenda->emAndamento?->visita;
 $aSeguir = $agenda->aSeguir?->visita;
-$proximoDia = $agenda->diaDoProximo[0]->pedaco?->dia->format('Y-m-d') ?? null;
+// O `??` não protege uma cadeia que termina em método: sem a lista, o PHP avisava a cada página.
+$proximoDia = ($agenda->diaDoProximo[0] ?? null)?->pedaco?->dia->format('Y-m-d');
 $amanha = (new \DateTimeImmutable($hoje))->modify('+1 day')->format('Y-m-d');
 
 // Uma linha: hora do dia, nome (com "dia 2 de 3" no evento de vários dias), o local e o selo só no destaque.

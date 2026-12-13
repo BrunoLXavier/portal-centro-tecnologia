@@ -133,6 +133,9 @@ final class NoticiaenviadaModel extends BaseDatabaseModel
             'image_intro_alt' => $descricao,
             'image_fulltext' => $foto,
             'image_fulltext_alt' => $descricao,
+            // O mod_articles do Joomla 6.2 acrescenta texto a estes dois e avisa quando faltam.
+            'float_intro' => '',
+            'float_fulltext' => '',
         ];
     }
 
