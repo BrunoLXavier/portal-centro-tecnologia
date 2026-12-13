@@ -114,7 +114,7 @@ final class Escolha
         foreach ($opcoes as $opcao) {
             $html .= self::opcaoDaSelecao($opcao, $selecionado);
         }
-        $html = self::comBusca($html . '</select>', $opcoes);
+        $html = self::comBusca($html . '</select>');
 
         return '<div class="control-group"><label for="' . $id . '">' . $legenda . '</label>' . $html
             . self::descricaoAbaixo($id, $opcoes) . $erro . '</div>';
@@ -157,16 +157,12 @@ final class Escolha
     }
 
     /**
-     * RN-146, RN-148: a seleção com a busca por digitação (Choices.js), que mostra a descrição de cada opção. A lista
-     * que o script da página filtra (opções com atributos, como os centros de custo por unidade, RN-134) fica comum.
-     *
-     * @param list<array{valor: string, texto: string, definicao?: ?string, atributos?: string}> $opcoes
+     * RN-146, RN-148: a seleção com a busca por digitação (Choices.js), que procura no nome e na descrição de cada
+     * opção e a mostra. A lista que o script da página filtra (centros de custo e coordenações, RN-134, RN-137) também
+     * tem a busca: o filtro passa pelo `CentroFormulario.filtrarOpcoes` do formulario-site.js (PEN-011).
      */
-    public static function comBusca(string $selecao, array $opcoes): string
+    public static function comBusca(string $selecao): string
     {
-        if (array_filter($opcoes, static fn (array $opcao): bool => ($opcao['atributos'] ?? '') !== '') !== []) {
-            return $selecao;
-        }
         self::usarBusca();
 
         return '<joomla-field-fancy-select search-placeholder="'

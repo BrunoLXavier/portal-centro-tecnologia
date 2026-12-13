@@ -74,36 +74,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const unidadeAtual = () => document.querySelector('input[name="jform[unidade_id]"]:checked')?.value
         ?? document.querySelector('select[name="jform[unidade_id]"]')?.value ?? '';
     const filtrarCentros = () => {
-        if (!centros || centros.closest('[data-contabeis]').hidden) {
+        const lista = centros?.querySelector('select');
+        if (!lista || centros.closest('[data-contabeis]').hidden) {
             return;
         }
+        const { opcoes, filtrarOpcoes, escolher } = window.CentroFormulario;
         const unidade = unidadeAtual();
-        const itens = [...centros.querySelectorAll('[data-unidades]')];
-        const entrada = (item) => (item.matches('option') ? item : item.querySelector('input'));
+        const itens = opcoes(lista).filter((opcao) => opcao.dataset.unidades !== undefined);
         const ligados = itens.filter((item) => unidade !== '' && unidade !== 'outra'
             && item.dataset.unidades.split(' ').includes(unidade));
         const mostrados = ligados.length > 0 ? ligados : itens;
-        itens.forEach((item) => {
-            const mostra = mostrados.includes(item);
-            item.hidden = !mostra;
-            entrada(item).disabled = !mostra;
-            if (!mostra) {
-                entrada(item).checked = false;
-                entrada(item).selected = false;
-            }
-        });
+        // PEN-011: a seleção tem busca; o filtro passa pelo formulario-site.js. O "Outro" fica sempre.
+        filtrarOpcoes(lista, (opcao) => !itens.includes(opcao) || mostrados.includes(opcao));
         // O que o script marcou sozinho sai quando deixa de ser o único ligado; o que a pessoa escolheu fica.
-        const marcadoAntes = centros.dataset.marcadoPeloScript;
-        const escolhido = itens.map(entrada).find((campo) => campo.checked || campo.selected);
-        if (marcadoAntes && escolhido && escolhido.value === marcadoAntes) {
-            escolhido.checked = false;
-            escolhido.selected = false;
+        if (centros.dataset.marcadoPeloScript && lista.value === centros.dataset.marcadoPeloScript) {
+            escolher(lista, '');
         }
         delete centros.dataset.marcadoPeloScript;
-        if (ligados.length === 1 && !itens.map(entrada).some((campo) => campo.checked || campo.selected)) {
-            entrada(ligados[0]).checked = true;
-            entrada(ligados[0]).selected = true;
-            centros.dataset.marcadoPeloScript = entrada(ligados[0]).value;
+        if (ligados.length === 1 && lista.value === '') {
+            escolher(lista, ligados[0].value);
+            centros.dataset.marcadoPeloScript = lista.value;
         }
     };
     campos.forEach((campo) => campo.addEventListener('change', mostrar));

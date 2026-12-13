@@ -5,7 +5,7 @@
  * (data-mostra-se="campo=valor|valor") aparecem só com a resposta que os abre. Desligado, o campo não vai no envio.
  * RN-134 e RN-137: a Coordenação mostra só as da unidade escolhida (com "Outra", todas) e some sem nenhuma; o Centro
  * de custo mostra os ligados à coordenação ou à unidade (um só já vem marcado; nenhum, a lista inteira). O servidor
- * confere de novo.
+ * confere de novo. As seleções têm busca: o filtro passa pelo formulario-site.js (PEN-011).
  */
 
 declare(strict_types=1);
@@ -25,31 +25,40 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const unidadeAtual = () => formulario.querySelector('input[name="jform[unidade_id]"]:checked')?.value
         ?? formulario.querySelector('select[name="jform[unidade_id]"]')?.value ?? '';
+    const { opcoes: opcoesDe, filtrarOpcoes, escolher } = window.CentroFormulario;
     const filtrarCoordenacoes = (unidade) => {
         const bloco = formulario.querySelector('[data-coordenacoes]');
         if (!bloco) {
             return '';
         }
         const todas = unidade === '' || unidade === 'outra';
+        const daUnidade = (item) => todas || item.dataset.unidades.split(' ').includes(unidade);
+        const lista = bloco.querySelector('select');
         let visiveis = 0;
-        bloco.querySelectorAll('[data-unidades]').forEach((item) => {
-            const mostra = todas || item.dataset.unidades.split(' ').includes(unidade);
-            const entrada = item.matches('option') ? item : item.querySelector('input');
+        if (lista) {
+            // PEN-011: a seleção tem busca; o filtro passa pelo formulario-site.js.
+            filtrarOpcoes(lista, daUnidade);
+            visiveis = lista.options.length - 1;
+        }
+        bloco.querySelectorAll('label[data-unidades]').forEach((item) => {
+            const mostra = daUnidade(item);
+            const entrada = item.querySelector('input');
             item.hidden = !mostra;
             entrada.disabled = !mostra;
             if (!mostra) {
                 entrada.checked = false;
-                entrada.selected = false;
             }
             visiveis += mostra ? 1 : 0;
         });
         bloco.hidden = visiveis === 0;
-        bloco.querySelectorAll('select').forEach((lista) => { lista.disabled = visiveis === 0; });
-        return bloco.querySelector('input:checked')?.value ?? bloco.querySelector('select')?.value ?? '';
+        if (lista) {
+            lista.disabled = visiveis === 0;
+        }
+        return bloco.querySelector('input:checked')?.value ?? lista?.value ?? '';
     };
     const filtrarCentros = (unidade, coordenacao) => {
         formulario.querySelectorAll('select[name="jform[caminho][centro_custo]"]').forEach((lista) => {
-            const opcoes = [...lista.options].filter((opcao) => opcao.value !== '');
+            const opcoes = opcoesDe(lista).filter((opcao) => opcao.value !== '');
             // RN-137, como no servidor (OpcoesDoAdministrativo::idsPara): os da coordenação; sem nenhum, os da unidade.
             const todas = unidade === '' || unidade === 'outra';
             const daCoordenacao = (opcao) => (opcao.dataset.coordenacoes || '').split(' ').includes(coordenacao);
@@ -57,21 +66,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const pelaCoordenacao = coordenacao !== '' ? opcoes.filter(daCoordenacao) : [];
             const ligadas = pelaCoordenacao.length > 0 ? pelaCoordenacao : opcoes.filter(daUnidade);
             const mostradas = ligadas.length > 0 ? ligadas : opcoes;
-            opcoes.forEach((opcao) => {
-                const mostra = mostradas.includes(opcao);
-                opcao.hidden = !mostra;
-                opcao.disabled = !mostra;
-                if (!mostra && opcao.selected) {
-                    lista.value = '';
-                }
-            });
+            filtrarOpcoes(lista, (opcao) => mostradas.includes(opcao));
             // O que o script marcou sozinho sai quando deixa de ser o único ligado; o que a pessoa escolheu fica.
             if (lista.dataset.marcadoPeloScript && lista.value === lista.dataset.marcadoPeloScript) {
-                lista.value = '';
+                escolher(lista, '');
             }
             delete lista.dataset.marcadoPeloScript;
             if (ligadas.length === 1 && lista.value === '') {
-                lista.value = ligadas[0].value;
+                escolher(lista, ligadas[0].value);
                 lista.dataset.marcadoPeloScript = lista.value;
             }
         });
