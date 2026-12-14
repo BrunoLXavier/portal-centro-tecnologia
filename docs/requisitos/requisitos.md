@@ -182,6 +182,16 @@ Especificação `docs/especificacoes/2026-12-11-achados-127-a-133.md`. Alteram R
 | RN-201 | Altera RN-05 e RN-181. O bloco Organizações é uma lista: cada linha tem Organização (seleção com busca, uma por linha, com "Outra", que abre "Qual organização?") e "De onde vem?" (Nacional ou Internacional, obrigatório); "+ Adicionar organização" acrescenta e "×" tira. Sai o campo único "Nacional ou internacional?". A visita conta como internacional se alguma organização for; filtros e relatórios usam essa conta. Nas visitas antigas, cada organização herda a marcação da visita. Os visitantes continuam escolhendo a organização entre as do bloco (RN-182). | achados 127-133 |
 | RN-202 | Altera RN-175. No perfil do site, ninguém põe na própria conta um e-mail @firjan.com.br diferente do que ela já tem: o salvar volta à edição com "Só a administração põe um e-mail @firjan.com.br numa conta…"; pelo painel, a administração grava esse e-mail. Quando a conta é ligada à Microsoft, as sessões abertas dela e o "Permanecer conectado" de quem a usava antes acabam. | varredura de segurança, 11/12/2026 |
 
+## Perfis do painel (14/12/2026)
+
+Questionário de 14/12/2026, respostas 1B 2A 3B 4A: dois grupos novos para as equipes que tratam notícias e visitas, no desenho dos grupos Manutenção e Financeiro (filhos de Registrado, nível "Painel do Centro").
+
+| ID | Regra | Origem |
+| --- | --- | --- |
+| RN-203 | O grupo Notícias entra no painel e cria, edita, publica e tira de publicação artigos (notícias e edições da Conecta News), preenche os campos personalizados, envia imagens à mídia e trata as Notícias enviadas. Não vê visitas, manutenção, acesso, visitantes, administrativo, listas, usuários nem achados. | Bruno, 14/12/2026 (2A) |
+| RN-204 | O grupo Visitas e eventos entra no painel e trata só Visitas e eventos (lista, ficha, registrar, aprovar e mudar o estado, documentos do evento). Não vê as demais telas nem os artigos. | Bruno, 14/12/2026 (2A) |
+| RF-80 | Grupos Notícias e Visitas e eventos criados e ligados pelo `centro:configurar` (`ConfigurarPermissoes`), sem mexer nos grupos que já existem. A coordenação que trata todos os chamados usa o grupo Administração (4A). | Bruno, 14/12/2026 |
+
 ## Agenda de visitas (6.1)
 
 | ID | Regra | Seção |
@@ -324,7 +334,7 @@ Especificação `docs/especificacoes/2026-12-11-achados-127-a-133.md`. Alteram R
 
 | ID | Regra | Seção |
 | --- | --- | --- |
-| RN-50 | Cadastro aberto desligado; contas criadas pela administração, nos grupos Contribuidor ou Administração. Exceção: conta @firjan.com.br nasce na primeira entrada pela Microsoft, no grupo Registrado (RN-175). | 6.8, ADR 0014 |
+| RN-50 | Cadastro aberto desligado; contas criadas pela administração, nos grupos Contribuidor, Administração ou de equipe (Manutenção, Segurança, Recepção, Financeiro, Notícias, Visitas e eventos). Exceção: conta @firjan.com.br nasce na primeira entrada pela Microsoft, no grupo Registrado (RN-175). | 6.8, ADR 0014 |
 | RN-51 | Sem recuperação de senha por e-mail: a administração define senha provisória e exige a troca no próximo acesso. | 6.8 |
 | RN-52 | O site só envia os avisos de pedido novo de RN-61, RN-62, RN-92 e RN-112 e o resumo diário à recepção de RN-104 (ADR 0006). Não envia e-mail a quem pede, a visitantes nem para recuperar senha. | 3, 9, ADR 0006, form. fase 2 |
 | RF-50 | Minhas visitas e Minhas notícias, cada uma na sua página (achado 82): visitas pedidas e notícias enviadas logado, com estado e motivo. O endereço antigo "Meus envios" leva a Minhas visitas. | 6.8, 7.8 (8) |

@@ -16,6 +16,8 @@ Roteiro da tarefa 13 do plano do protótipo local (`docs/planos/2026-12-03-proto
 | Recepção | Recepção | Centro › Visitantes do dia |
 | Financeiro | Financeiro | Centro › Pedidos administrativos |
 | Manutenção | Manutenção | Centro › Manutenções |
+| Notícias | Notícias | Artigos, Conecta News e Notícias enviadas (RN-203) |
+| Visitas e eventos | Visitas e eventos | Centro › Visitas e eventos (RN-204) |
 | Colaborador | Registrado (nasce na primeira entrada pela Microsoft, RN-175) | Só o site: formulários e Minha área |
 
 5. Duas janelas: uma com o site (colaborador) e outra com o painel (`/administrator`). A sessão do painel não vale no site.
