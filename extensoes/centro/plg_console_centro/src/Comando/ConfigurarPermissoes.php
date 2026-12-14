@@ -14,10 +14,10 @@ use RuntimeException;
 \defined('_JEXEC') or die;
 
 /**
- * Permissões dos grupos Administração (6.8), Manutenção (RF-15), Segurança (RF-56) e Recepção (RF-58): no Joomla, o
- * Gerente só administra os componentes que lhe dão "Acessar a interface administrativa"; sem isto, a Administração
- * recebe 403 na agenda de visitas e nos achados. O com_achados recebe as permissões pelo nome, sem o Centro importar o
- * componente (ADR 0005); sem ele, fica de fora.
+ * Permissões dos grupos Administração (6.8), Manutenção (RF-15), Segurança (RF-56), Recepção (RF-58), Notícias e
+ * Visitas e eventos (RF-80): no Joomla, o Gerente só administra os componentes que lhe dão "Acessar a interface
+ * administrativa"; sem isto, a Administração recebe 403 na agenda de visitas e nos achados. O com_achados recebe as
+ * permissões pelo nome, sem o Centro importar o componente (ADR 0005); sem ele, fica de fora.
  */
 trait ConfigurarPermissoes
 {
@@ -94,11 +94,37 @@ trait ConfigurarPermissoes
         $financeiro = $this->grupo('Financeiro');
         $this->permitir('root.1', ['core.login.admin'], $financeiro);
         $this->permitir('com_centro', ['core.manage', 'centro.administrativo.gerir'], $financeiro);
-        $this->abrirMolduraDoPainel([$manutencao, $seguranca, $recepcao, $financeiro]);
+        $noticias = $this->grupo('Notícias');
+        $visitas = $this->grupo('Visitas e eventos');
+        $this->permitirNoticiasEVisitas($noticias, $visitas);
+        $this->abrirMolduraDoPainel([$manutencao, $seguranca, $recepcao, $financeiro, $noticias, $visitas]);
         // RN-95: quem entrou grava cargo e unidade em Minha conta; sem "Editar valor do campo", o Joomla descarta
         // os campos do perfil em silêncio (seção 15 do AGENTS.md). Vai no Público porque o Gerente, pai da
         // Administração, não descende de Registrado; visitante não tem perfil para editar.
         $this->permitir('com_users', ['core.edit.value'], self::GRUPO_PUBLICO);
+    }
+
+    /**
+     * RF-80 (RN-203, RN-204): Notícias trata artigos, Conecta News e notícias enviadas (a tela pede core.create no
+     * com_content), e escolhe imagens na mídia; Visitas e eventos trata só a agenda de visitas e eventos.
+     */
+    private function permitirNoticiasEVisitas(int $noticias, int $visitas): void
+    {
+        foreach ([$noticias, $visitas] as $grupo) {
+            $this->permitir('root.1', ['core.login.admin'], $grupo);
+        }
+        $this->permitir('com_centro', ['core.manage'], $noticias);
+        $this->permitir('com_content', [
+            'core.manage',
+            'core.create',
+            'core.edit',
+            'core.edit.own',
+            'core.edit.state',
+            'core.edit.value',
+            'core.execute.transition',
+        ], $noticias);
+        $this->permitir('com_media', ['core.manage', 'core.create'], $noticias);
+        $this->permitir('com_centro', ['core.manage', 'centro.visitas.gerir'], $visitas);
     }
 
     /**
